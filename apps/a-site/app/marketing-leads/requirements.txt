@@ -1,0 +1,5 @@
+# Installed into app/vendor for the current Windows Python runtime.
+PyMySQL[rsa]==1.1.2
+cryptography==50.0.2
+cffi==2.1.1
+pycparser==3.12

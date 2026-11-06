@@ -1,0 +1,56 @@
+{
+  "name": "kingsway-sdk",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "prepare": "husky",
+    "clean": "pnpm -r exec -- rm -rf node_modules",
+    "dev": "pnpm --parallel --filter \"./packages/**\" dev",
+    "serve:player": "pnpm --filter @kingsway/vod-player build:test && node scripts/serve-vod-player.mjs",
+    "build:test": "pnpm --filter \"./packages/**\" build:test",
+    "build:pre": "pnpm --filter \"./packages/**\" build:pre",
+    "build:prod": "pnpm --filter \"./packages/**\" build:prod",
+    "echo-success": "echo 'A POLYV project was successfully build.'",
+    "lint": "pnpm --filter \"./packages/**\" lint"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@types/lodash-es": "^4.17.12",
+    "async-validator": "^4.2.5",
+    "axios": "^1.6.7",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.1",
+    "husky": "^9.0.11",
+    "lodash": "^4.17.21",
+    "lodash-es": "^4.17.21",
+    "mitt": "^3.0.1",
+    "vite-bundle-analyzer": "^0.15.2",
+    "vite-plugin-css-injected-by-js": "^3.5.0"
+  },
+  "devDependencies": {
+    "@polyv/sdk-cli": "^1.2.0",
+    "@types/lodash": "^4.17.0",
+    "@typescript-eslint/eslint-plugin": "^7.1.0",
+    "@typescript-eslint/parser": "^7.1.0",
+    "ali-oss-upload-cli": "^2.1.0",
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-svelte": "^2.35.1",
+    "postcss": "^8.4.38",
+    "postcss-html": "^1.6.0",
+    "prettier": "^3.2.5",
+    "prettier-plugin-svelte": "^3.2.1",
+    "sass": "^1.71.1",
+    "stylelint": "^16.2.1",
+    "stylelint-config-recess-order": "^4.6.0",
+    "stylelint-config-standard": "^36.0.0",
+    "stylelint-config-standard-scss": "^13.0.0",
+    "svelte-preprocess": "^5.1.3"
+  }
+}

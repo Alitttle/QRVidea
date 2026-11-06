@@ -1,0 +1,329 @@
+// @file 全局样式
+
+// 第三四级导航样式覆盖
+.g-children-nav-bar {
+  .plv-menu__title {
+    margin-bottom: 8px;
+    padding: 8px 0 0 28px;
+    height: 40px;
+    font-size: 16px;
+    line-height: 40px;
+    color: #172554;
+  }
+
+  .plv-menu-group__inner {
+    margin-top: 8px;
+    padding-left: 20px;
+    height: 40px;
+    font-size: 14px;
+
+    .plv-menu-group__inner__icon {
+      margin-right: 6px;
+    }
+  }
+
+  // .plv-menu-group {
+  //   .plv-menu-item__inner {
+  //     padding-left: 52px;padding-leftpadding-leftpadding-leftpadding-left
+  //   }
+  //   &:first-of-type {
+  //     margin-top: 0;margin-topmargin-topmargin-topmargin-top
+  //   }
+  // }
+
+  .plv-menu-item__inner {
+    height: 40px;
+    font-size: 14px;
+  }
+}
+
+.plv-menu__content {
+  pointer-events: auto !important;
+}
+
+// 无延迟图标
+.g-icon-no-delay {
+  display: inline-block;
+  width: 59px;
+  height: 18px;
+  background: url('../images/icon-no-delay.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  flex-shrink: 0;
+}
+
+// 模块头部开关描述
+.g-header-switch {
+  display: flex;
+  padding-top: 24px;
+  padding-bottom: 24px;
+  align-items: flex-start;
+
+  &.g-header-switch--pt0 {
+    padding-top: 0;
+  }
+
+  .g-header-switch__title {
+    margin-right: 4px;
+    font-size: 14px;
+    line-height: 20px;
+    color: #172554;
+    flex-shrink: 0;
+  }
+
+  .plv-switch {
+    flex-shrink: 0;
+  }
+
+  .plv-tips {
+    display: inline-flex;
+    margin-top: 2px;
+    margin-left: 16px;
+  }
+}
+
+// 链接展示组件
+.g-link-viewer {
+  display: inline-block;
+  overflow: hidden;
+  box-sizing: border-box;
+  border-radius: 2px;
+  padding: 0 8px;
+  height: 40px;
+  font-size: 14px;
+  line-height: 40px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #172554 !important;
+  background: #F8FAFC;
+  flex-shrink: 0;
+}
+
+.g-large-font-size-tabs {
+  .plv-tabs-header .plv-tabs-header__item {
+    font-size: 16px;
+  }
+}
+
+// ///////////////////////////////////////////////
+// Zoom Fade
+// ///////////////////////////////////////////////
+.zoom-fade-enter-active,
+.zoom-fade-leave-active {
+  transition:
+    transform 0.35s,
+    opacity 0.28s ease-in-out;
+}
+
+.zoom-fade-enter {
+  opacity: 0;
+  transform: scale(0.97);
+}
+
+.zoom-fade-leave-to {
+  opacity: 0;
+  transform: scale(1.03);
+}
+
+// ///////////////////////////////////////////////
+// Fade Regular
+// ///////////////////////////////////////////////
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.28s ease-in-out;
+}
+
+.fade-enter,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.plv-live-player-password-wrap-i {
+  color: fieldtext;
+}
+
+.g-slide-verify.plv-slide-verify {
+  .nc_scale {
+    height: 40px !important;
+    background: rgb(17 94 89 / 60%) !important;
+  }
+
+  .nc_ok,
+  .nc-container .nc_scale .nc_bg {
+    background: rgb(15 118 110 / 80%) !important;
+  }
+
+  .nc-container .scale_text.scale_text span[data-nc-lang='SLIDE'] {
+    color: #FFFFFF !important;
+  }
+}
+
+.plv-tooltip.plv-tooltip--dark {
+  color: #FFFFFF !important;
+}
+
+.plv-dialog {
+  position: absolute !important;
+}
+
+.g-singleline {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 多行内容，只兼容webkit（默认 2 行） */
+.g-multiline {
+  display: -webkit-box;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-word;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+// 合并冲突发现丢失，先注释保留
+// .c-image-upload--materual-library {
+//   .plv-image-upload__image-content__body__item .plv-icon {
+//     font-size: 24px !important;font-sizefont-sizefont-sizefont-size
+//     margin-bottom: 4px;margin-bottommargin-bottommargin-bottommargin-bottom
+//   }
+// }
+
+.g-cover-style-el-steps.el-steps {
+  display: flex;
+  width: 100%;
+
+  .el-step {
+    display: flex;
+    align-items: center;
+    cursor: default;
+  }
+
+  .el-step__head {
+    width: auto;
+  }
+
+  .el-step__main {
+    margin-left: 8px;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+  }
+
+  .el-step__description {
+    margin: 0 8px;
+    flex: 1;
+    height: 2px;
+    background: #E2E8F0;
+  }
+
+  .el-step__icon {
+    border-color: #E2E8F0;
+  }
+
+  .el-step__icon-inner {
+    color: #172554;
+    font-weight: normal;
+  }
+
+  .el-step__line {
+    background-color: #E2E8F0;
+  }
+
+  .el-step__title {
+    color: #172554;
+    font-weight: normal;
+  }
+
+  .is-process {
+    .el-step__icon {
+      border-color: #0F766E;
+      background: #0F766E;
+
+      .el-step__icon-inner {
+        color: #FFFFFF;
+      }
+    }
+  }
+
+  .is-success {
+    .el-step__icon {
+      border-color: #0F766E;
+
+      .el-step__icon-inner {
+        color: #0F766E;
+        font-weight: 700;
+      }
+    }
+  }
+}
+
+.plv-tips {
+  .plv-tips__text {
+    margin-left: 0 !important;
+  }
+
+  .plv-icon + .plv-tips__text {
+    margin-left: 4px !important;
+  }
+}
+
+// 新功能标签公共样式
+.g-new-badge {
+  display: inline-block;
+  padding: 2px 2px;
+  font-size: 11px;
+  line-height: 1;
+  color: red;
+  border-radius: 2px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.g-label-suffix-question-icon {
+  color: #64748B;
+  font-size: 18px !important;
+  display: inline-block;
+  cursor: pointer;
+  position: relative;
+  top: 0;
+}
+
+.g-hidden {
+  opacity: 0;
+}
+
+/* 因为图标替换作为强制变更 */
+.plv-admin-icon-question-circle {
+  font-size: 12px !important;
+}
+
+/* 在表格中强制变更为14 */
+.plv-table-header__th {
+  .plv-admin-icon-question-circle {
+    font-size: 14px !important;
+  }
+}
+
+.g-error-text {
+  font-size: 12px;
+  color: #DC2626 !important;
+}
+
+/* 表格表头背景色覆盖 */
+.plv-table-header .plv-table-header__th {
+  background: #F8FAFC !important;
+}
+
+@keyframes plv-admin-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}

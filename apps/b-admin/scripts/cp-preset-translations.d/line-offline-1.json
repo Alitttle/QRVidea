@@ -1,0 +1,187 @@
+{
+  "END 圆点收尾线，简洁内容结尾": {
+    "en_US": "END dot rule — clean closing",
+    "ko_KR": "END 점 라인",
+    "ja_JP": "ENDドット仕切り"
+  },
+  "END 字样横线收尾，页面章节结束": {
+    "en_US": "END rule — section close",
+    "ko_KR": "END 가로선",
+    "ja_JP": "END横線で締め"
+  },
+  "END 气泡收尾标记，长页内容结束": {
+    "en_US": "END bubble marker — long page end",
+    "ko_KR": "END 말풍선",
+    "ja_JP": "END吹き出し終端"
+  },
+  "三段柱形小节拍，短内容停顿点缀": {
+    "en_US": "Triple bar beat — short pause accent",
+    "ko_KR": "3단 기둥 리듬",
+    "ja_JP": "三段柱アクセント"
+  },
+  "中段色块横线，简约章节分隔": {
+    "en_US": "Mid color block rule — simple section break",
+    "ko_KR": "중간 색 블록 구분선",
+    "ja_JP": "中段色帯区切り"
+  },
+  "分割线 1": {
+    "en_US": "Divider 1",
+    "ko_KR": "구분선 1",
+    "ja_JP": "区切り線1"
+  },
+  "分割线 10": {
+    "en_US": "Divider 10",
+    "ko_KR": "구분선 10",
+    "ja_JP": "区切り線10"
+  },
+  "分割线 11": {
+    "en_US": "Divider 11",
+    "ko_KR": "구분선 11",
+    "ja_JP": "区切り線11"
+  },
+  "分割线 13": {
+    "en_US": "Divider 13",
+    "ko_KR": "구분선 13",
+    "ja_JP": "区切り線13"
+  },
+  "分割线 14": {
+    "en_US": "Divider 14",
+    "ko_KR": "구분선 14",
+    "ja_JP": "区切り線14"
+  },
+  "分割线 15": {
+    "en_US": "Divider 15",
+    "ko_KR": "구분선 15",
+    "ja_JP": "区切り線15"
+  },
+  "分割线 16": {
+    "en_US": "Divider 16",
+    "ko_KR": "구분선 16",
+    "ja_JP": "区切り線16"
+  },
+  "分割线 17": {
+    "en_US": "Divider 17",
+    "ko_KR": "구분선 17",
+    "ja_JP": "区切り線17"
+  },
+  "分割线 18": {
+    "en_US": "Divider 18",
+    "ko_KR": "구분선 18",
+    "ja_JP": "区切り線18"
+  },
+  "分割线 19": {
+    "en_US": "Divider 19",
+    "ko_KR": "구분선 19",
+    "ja_JP": "区切り線19"
+  },
+  "分割线 2": {
+    "en_US": "Divider 2",
+    "ko_KR": "구분선 2",
+    "ja_JP": "区切り線2"
+  },
+  "分割线 20": {
+    "en_US": "Divider 20",
+    "ko_KR": "구분선 20",
+    "ja_JP": "区切り線20"
+  },
+  "分割线 4": {
+    "en_US": "Divider 4",
+    "ko_KR": "구분선 4",
+    "ja_JP": "区切り線4"
+  },
+  "分割线 5": {
+    "en_US": "Divider 5",
+    "ko_KR": "구분선 5",
+    "ja_JP": "区切り線5"
+  },
+  "分割线 7": {
+    "en_US": "Divider 7",
+    "ko_KR": "구분선 7",
+    "ja_JP": "区切り線7"
+  },
+  "分割线 8": {
+    "en_US": "Divider 8",
+    "ko_KR": "구분선 8",
+    "ja_JP": "区切り線8"
+  },
+  "分割线 9": {
+    "en_US": "Divider 9",
+    "ko_KR": "구분선 9",
+    "ja_JP": "区切り線9"
+  },
+  "双层细线分隔，信息层次过渡": {
+    "en_US": "Double hairline — tiered transition",
+    "ko_KR": "이중 미세선",
+    "ja_JP": "二重細線"
+  },
+  "双边框配菱形点缀，精致标题分隔": {
+    "en_US": "Twin borders + diamond accent — refined title break",
+    "ko_KR": "이중 테두리·다이아",
+    "ja_JP": "二重枠・ダイヤ装飾"
+  },
+  "叶片装饰分隔线，生活方式内容页": {
+    "en_US": "Leaf motif divider — lifestyle pages",
+    "ko_KR": "잎사귀 장식 구분선",
+    "ja_JP": "葉モチーフ区切り"
+  },
+  "图标配粗点线，标题下轻提示分隔": {
+    "en_US": "Icon + bold dotted rule — subtle title cue",
+    "ko_KR": "아이콘+굵은 점선",
+    "ja_JP": "アイコン＋太点線"
+  },
+  "对称花纹装饰线，品牌感内容过渡": {
+    "en_US": "Symmetric pattern rule — brand transition",
+    "ko_KR": "대칭 패턴 구분선",
+    "ja_JP": "対称文様区切り"
+  },
+  "星点对称分隔线，强调重点模块": {
+    "en_US": "Star-dot symmetric rule — highlight break",
+    "ko_KR": "별점 대칭 구분선",
+    "ja_JP": "星点対称区切り"
+  },
+  "极简纯色细横线，基础内容分隔": {
+    "en_US": "Minimal solid hairline — basic split",
+    "ko_KR": "미니멀 솔리드 라인",
+    "ja_JP": "極細ソリッド線"
+  },
+  "清新虚线配徽章图标，卡片内容分隔": {
+    "en_US": "Fresh dashed rule + badge — card split",
+    "ko_KR": "점선+배지",
+    "ja_JP": "破線＋バッジ"
+  },
+  "渐变圆点中轴线，柔和分隔段落": {
+    "en_US": "Gradient dot spine — soft paragraph break",
+    "ko_KR": "그라데이션 점 축",
+    "ja_JP": "グラデ点の軸"
+  },
+  "粗虚线分隔条，强调段落边界": {
+    "en_US": "Bold dashed bar — strong boundary",
+    "ko_KR": "굵은 점선 바",
+    "ja_JP": "太破線バー"
+  },
+  "红线配旗标图形，活动专题分隔": {
+    "en_US": "Red line + pennant — campaign break",
+    "ko_KR": "빨간선+깃발",
+    "ja_JP": "赤線＋旗マーク"
+  },
+  "细虚线分隔条，轻量内容切分": {
+    "en_US": "Fine dashed bar — light split",
+    "ko_KR": "가는 점선 바",
+    "ja_JP": "細破線バー"
+  },
+  "草地插画分隔线，亲和自然主题页面": {
+    "en_US": "Meadow illustration divider — friendly nature theme",
+    "ko_KR": "잔디 일러스트 구분선",
+    "ja_JP": "草地イラスト区切り"
+  },
+  "连续三角装饰线，活泼风格区块过渡": {
+    "en_US": "Triangle chain — playful section shift",
+    "ko_KR": "연속 삼각 장식",
+    "ja_JP": "連続三角装飾"
+  },
+  "连续波纹装饰线，柔和区块过渡": {
+    "en_US": "Ripple chain — soft section shift",
+    "ko_KR": "연속 물결 장식",
+    "ja_JP": "連続波紋装飾"
+  }
+}

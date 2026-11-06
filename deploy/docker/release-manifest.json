@@ -1,0 +1,65 @@
+{
+  "version": "0.0.60",
+  "name": "vod-private",
+  "description": "私有化安装包元数据（发版时钉死各 submodule commit 与镜像 tag）",
+  "createdAt": "2026-07-10",
+  "deployAssets": "private-deploy/",
+  "images": {
+    "api": "vod-private/polyv-cuplayer-node:0.0.60",
+    "worker": "vod-private/polyv-cuplayer-node:0.0.60",
+    "admin": "vod-private/cuplayer-admin:0.0.60",
+    "official": "vod-private/mexico-official:0.0.60",
+    "front": "vod-private/kingsway-front:0.0.60",
+    "player": "vod-private/kingsway-player:0.0.60",
+    "encoder": "vod-private/global-vod-encoder:0.0.60",
+    "nginxVod": "vod-private/nginx-vod:0.0.60",
+    "s3mc": "vod-private/s3mc:0.0.60"
+  },
+  "submodules": {
+    "polyv-cuplayer-node": {
+      "commit": "e67204c76a09971a50a9c1383c38c03285f2833e",
+      "ref": "HEAD"
+    },
+    "cuplayer-admin": {
+      "commit": "dc3c79c211cb1680efdbf15c7ccacfd5240860b5",
+      "ref": "HEAD"
+    },
+    "kingsway-front": {
+      "commit": "a1afddcdfca1205aaa9551d2f1392718c1b02574",
+      "ref": "HEAD"
+    },
+    "kingsway-player": {
+      "commit": "1b8e41be9d956eef214b9d9f87010b7f3d982584",
+      "ref": "HEAD"
+    },
+    "global-vod-encoder": {
+      "commit": "ddf6b3c1ccb7f6000437aa7ddaa1b0e8a74df6c2",
+      "ref": "HEAD"
+    },
+    "mexico-official": {
+      "commit": "5b04c12f2c120c99468a8734b325052030d9170a",
+      "ref": "feature-private"
+    }
+  },
+  "middleware": {
+    "mysql": "8.0",
+    "redis": "7",
+    "rustfs": {
+      "defaultVersion": "1.0.1",
+      "image": "rustfs/rustfs:1.0.1",
+      "imageDigest": "sha256:1803faef57627e2d9c2e7d89d655d712ddded5389040054987163043fecb6a3c",
+      "bucketInitImage": "vod-private/s3mc:0.0.60",
+      "fallbackChain": []
+    }
+  },
+  "nodePorts": {
+    "api": 30015,
+    "admin": 30081,
+    "official": 30082,
+    "front": 30112,
+    "hls": 30090,
+    "rustfs": 30900
+  },
+  "builtAt": "2026-10-19T16:35:26Z",
+  "imagePlatform": "linux/amd64"
+}

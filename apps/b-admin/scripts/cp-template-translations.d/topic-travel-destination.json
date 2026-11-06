@@ -1,0 +1,162 @@
+{
+  "迷雾衬线 Hero": {
+    "en_US": "Serif mist hero — deep green, gold trim",
+    "ja_JP": "ミストセリフヒーロー・深緑に金のアクセント",
+    "ko_KR": "안개 질감 세리프 히어로·짙은 녹색과 골드 포인트"
+  },
+  "空心圆点小节": {
+    "en_US": "Dotted hollow-circle section heads",
+    "ja_JP": "中抜き丸ドットの小見出し",
+    "ko_KR": "속 빈 원형 도트 소제목"
+  },
+  "风景图集四格": {
+    "en_US": "Four-tile landscape photo set",
+    "ja_JP": "風景フォトの4枚ギャラリー",
+    "ko_KR": "풍경 사진 4칸 갤러리"
+  },
+  "三时段行程时间线": {
+    "en_US": "Three-part itinerary timeline",
+    "ja_JP": "3つの時間帯の行程タイムライン",
+    "ko_KR": "세 구간 일정 타임라인"
+  },
+  "必看亮点三步": {
+    "en_US": "Three-step must-see highlights",
+    "ja_JP": "必見ハイライトの3ステップ",
+    "ko_KR": "꼭 볼 하이라이트 3단계"
+  },
+  "邀请函式关注 QR": {
+    "en_US": "Invitation-style follow QR",
+    "ja_JP": "招待状風のフォロー用QR",
+    "ko_KR": "초대장형 팔로우 QR"
+  },
+  "旅": {
+    "en_US": "Travel",
+    "ja_JP": "旅",
+    "ko_KR": "여행"
+  },
+  "迷雾小东江": {
+    "en_US": "Xiaodongjiang in the mist",
+    "ja_JP": "霧に包まれる小東江",
+    "ko_KR": "안개 낀 샤오둥장(小东江)"
+  },
+  "湘南旅行路线介绍": {
+    "en_US": "South Hunan routes — plan trip",
+    "ja_JP": "湖南南部のルート紹介・旅行を予約",
+    "ko_KR": "후남(湖南) 남부 노선 소개·여행 예약"
+  },
+  "为什么要去这里？": {
+    "en_US": "Why come here?",
+    "ja_JP": "なぜここへ？",
+    "ko_KR": "왜 이곳일까요?"
+  },
+  "何为小东江": {
+    "en_US": "What is Xiaodongjiang?",
+    "ja_JP": "小東江とは？",
+    "ko_KR": "샤오둥장이란?"
+  },
+  "小东江的雾，轻若薄纱、恍若若梦；每当旭日东升或夕阳西下时，在令人止步陶醉的湖面上，泛起一层层魔幻般的雾色，宛若一条白色的玉带在山涧中飘舞。": {
+    "en_US": "The mist here is sheer as gauze, dream-soft: at sunrise or sunset it lifts in veils over the lake—like a white silk ribbon drifting through the gorge.",
+    "ja_JP": "小東江の霧は薄絹のように軽く、夢のよう。朝日が昇るとき、夕陽が沈むとき、思わず足を止めたくなる湖面に魔幻的な霧が重なり、白い玉帯が山峡を舞うようです。",
+    "ko_KR": "샤오둥장의 안개는 얇은 베일처럼 가볍고 꿈결 같습니다. 해가 뜨거나 지는 순간, 발길을 멈추게 하는 호수 위로 마법 같은 층층의 안개가 피어오르며, 마치 흰 비단 띠가 산골짜기 사이를 흩날립니다."
+  },
+  "课程花絮": {
+    "en_US": "Trip highlights",
+    "ja_JP": "旅のハイライト",
+    "ko_KR": "여행 하이라이트"
+  },
+  "直播现场": {
+    "en_US": "On location",
+    "ja_JP": "現地レポート",
+    "ko_KR": "현지 현장"
+  },
+  "学员反馈": {
+    "en_US": "Traveler notes",
+    "ja_JP": "旅人の声",
+    "ko_KR": "여행자 후기"
+  },
+  "幕后记录": {
+    "en_US": "Behind the journey",
+    "ja_JP": "舞台裏の記録",
+    "ko_KR": "여정 비하인드"
+  },
+  "晨雾观景台 · 日出破晓": {
+    "en_US": "Mist viewpoint · sunrise break",
+    "ja_JP": "朝霧ビューポイント・夜明け",
+    "ko_KR": "아침 안개 전망대·동이 트는 순간"
+  },
+  "最佳出片时段，带上三脚架与保暖外套": {
+    "en_US": "Best light for photos—pack a tripod and a warm layer.",
+    "ja_JP": "撮影に最適な時間帯。三脚と防寒アウターを忘れずに。",
+    "ko_KR": "사진 명시간대입니다. 삼각대와 보온 아우터를 챙기세요."
+  },
+  "东江湖游船 · 鱼市集": {
+    "en_US": "Dongjiang Lake cruise · fish market",
+    "ja_JP": "東江湖クルーズ・鮮魚市場",
+    "ko_KR": "둥장호 유람선·생선 시장"
+  },
+  "体验渔民撒网 · 品当地鱼粉与小吃": {
+    "en_US": "Watch the net cast · taste local fish noodles and snacks",
+    "ja_JP": "漁の撒き網を体験・地元の魚粉麺と軽食を味わう",
+    "ko_KR": "어부의 그물 던지기 체험·현지 생선국수와 길거리 간식"
+  },
+  "莽山野营 · 观星之夜": {
+    "en_US": "Mangshan camp · stargazing night",
+    "ja_JP": "莽山キャンプ・星空観賞の夜",
+    "ko_KR": "망산 캠핑·별빛 밤"
+  },
+  "山顶开阔视野，预定帐篷营地与篝火晚餐": {
+    "en_US": "Wide summit views—book tent pads and a fireside dinner.",
+    "ja_JP": "山頂の開けた眺望。テントサイトと焚き火ディナーを予約。",
+    "ko_KR": "정상의 탁 트인 시야. 텐트 캠프와 모닥불 디너를 예약하세요."
+  },
+  "了解课程目标": {
+    "en_US": "Map your route",
+    "ja_JP": "ルートを計画",
+    "ko_KR": "동선 짜기"
+  },
+  "先明确这一阶段要学什么、能解决什么问题，帮助用户快速进入状态。": {
+    "en_US": "Clarify each leg—routes, city specials, culture trips—so you land ready to explore.",
+    "ja_JP": "各区間で何を見るか—ルート、街の名物、文化めぐり—を決め、すぐ旅モードに入れるようにします。",
+    "ko_KR": "각 구간에서 무엇을 볼지—노선, 도시 스폐셜, 문화 여행—를 정해 바로 여행에 몰입하세요."
+  },
+  "完成案例实操": {
+    "en_US": "Book city specials",
+    "ja_JP": "都市の特別体験を予約",
+    "ko_KR": "도시 특선 예약"
+  },
+  "通过可复用的案例演示，把抽象内容变成更容易理解的实际操作。": {
+    "en_US": "Follow curated stops—markets, viewpoints, and short walks—to turn the map into a day plan.",
+    "ja_JP": "市場、ビューポイント、短い散策など厳選ストップで、地図をその日のプランに落とし込みます。",
+    "ko_KR": "시장, 전망대, 짧은 산책 등 엄선된 스톱으로 지도를 당일 플랜으로 바꿉니다."
+  },
+  "复盘并沉淀成果": {
+    "en_US": "View itinerary",
+    "ja_JP": "詳しく見る",
+    "ko_KR": "자세히 보기"
+  },
+  "结合作业和资料总结重点，形成自己后续可继续使用的内容资产。": {
+    "en_US": "Save maps, tickets, and notes into a mini-guide you can share or reuse on the next trip.",
+    "ja_JP": "地図、チケット、メモをまとめてミニガイドに。次の旅でも使える資産に。",
+    "ko_KR": "지도, 티켓, 메모를 모아 미니 가이드로 남기고 다음 여행에도 활용하세요."
+  },
+  "诚邀加入": {
+    "en_US": "You’re invited — book now",
+    "ja_JP": "ご案内 — 旅行を予約",
+    "ko_KR": "초대합니다 — 여행 예약"
+  },
+  "\" alt=\"二维码\" data-cp-qrcode-img=\"1\" style=\"width: 140px; height: 140px; min-width: 140px; min-height: 140px; max-width: 140px; max-height: 140px; aspect-ratio: 1; object-fit: contain; flex-shrink: 0; display: block; margin: 0 auto;\"/>": {
+    "en_US": "\" alt=\"QR code\" data-cp-qrcode-img=\"1\" style=\"width: 140px; height: 140px; min-width: 140px; min-height: 140px; max-width: 140px; max-height: 140px; aspect-ratio: 1; object-fit: contain; flex-shrink: 0; display: block; margin: 0 auto;\"/>",
+    "ja_JP": "\" alt=\"QRコード\" data-cp-qrcode-img=\"1\" style=\"width: 140px; height: 140px; min-width: 140px; min-height: 140px; max-width: 140px; max-height: 140px; aspect-ratio: 1; object-fit: contain; flex-shrink: 0; display: block; margin: 0 auto;\"/>",
+    "ko_KR": "\" alt=\"QR 코드\" data-cp-qrcode-img=\"1\" style=\"width: 140px; height: 140px; min-width: 140px; min-height: 140px; max-width: 140px; max-height: 140px; aspect-ratio: 1; object-fit: contain; flex-shrink: 0; display: block; margin: 0 auto;\"/>"
+  },
+  "长按扫码 · 席位有限": {
+    "en_US": "Press to scan · limited spots",
+    "ja_JP": "長押しでスキャン・席数限定",
+    "ko_KR": "길게 눌러 스캔·한정석"
+  },
+  "二维码": {
+    "en_US": "QR code",
+    "ja_JP": "QRコード",
+    "ko_KR": "QR 코드"
+  }
+}

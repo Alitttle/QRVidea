@@ -1,0 +1,9 @@
+{
+  "name": "qrveo-custom-page",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {"build": "node build.mjs"},
+  "dependencies": {"grapesjs": "0.21.13", "vue": "2.7.16"},
+  "devDependencies": {"esbuild": "0.25.8"}
+}

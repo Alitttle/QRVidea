@@ -1,0 +1,202 @@
+{
+  "品牌案例展示": {
+    "en_US": "Brand case studies",
+    "ja_JP": "ブランド事例ギャラリー",
+    "ko_KR": "브랜드 사례 쇼케이스"
+  },
+  "把项目背景、执行过程、成果数据和商务联系做成可转化的案例剧场，而不是泛品牌官网。": {
+    "en_US": "Turn the BRIEF, execution, RESULT metrics, and business contact into a conversion-ready CASE THEATER—not a generic brand site.",
+    "ja_JP": "ブリーフ・実行・成果指標・商談導線を、汎用ブランドサイトではなく、コンバージョンに効く事例シアター（CASE THEATER）へ。",
+    "ko_KR": "BRIEF, 실행, RESULT 지표, 비즈니스 연락을 일반 브랜드 사이트가 아닌 전환 중심 CASE THEATER로 만듭니다."
+  },
+  "预约案例沟通": {
+    "en_US": "Talk to us",
+    "ja_JP": "お問い合わせ",
+    "ko_KR": "문의하기"
+  },
+  "查看项目过程": {
+    "en_US": "Read the case",
+    "ja_JP": "事例を見る",
+    "ko_KR": "사례 보기"
+  },
+  "项目过程": {
+    "en_US": "Execution",
+    "ja_JP": "実行プロセス",
+    "ko_KR": "프로젝트 진행"
+  },
+  "项目背景": {
+    "en_US": "BRIEF",
+    "ja_JP": "ブリーフ（背景）",
+    "ko_KR": "BRIEF"
+  },
+  "客户问题、目标和约束。": {
+    "en_US": "Client problems, goals, and constraints.",
+    "ja_JP": "課題・目標・制約条件。",
+    "ko_KR": "고객 이슈, 목표, 제약 조건."
+  },
+  "成果数据": {
+    "en_US": "RESULT",
+    "ja_JP": "成果（RESULT）",
+    "ko_KR": "RESULT"
+  },
+  "曝光、线索、转化和商务联系。": {
+    "en_US": "Exposure, leads, conversion, and business contact.",
+    "ja_JP": "リーチ、リード、CV、商談導線。",
+    "ko_KR": "노출, 리드, 전환, 비즈니스 연락."
+  },
+  "线索增长": {
+    "en_US": "Lead growth",
+    "ja_JP": "リード増",
+    "ko_KR": "리드 성장"
+  },
+  "项目节点": {
+    "en_US": "Milestones",
+    "ja_JP": "プロジェクト節目",
+    "ko_KR": "마일스톤"
+  },
+  "复用方法": {
+    "en_US": "Playbook",
+    "ja_JP": "再現手順",
+    "ko_KR": "재사용 방법"
+  },
+  "想做类似项目？": {
+    "en_US": "Planning something similar?",
+    "ja_JP": "同様の案件をご検討ですか？",
+    "ko_KR": "비슷한 프로젝트를 계획 중이신가요?"
+  },
+  "发送行业、目标和预算范围，我们会给你一份案例拆解建议。": {
+    "en_US": "Send industry, goals, and budget band—we’ll share a case teardown brief.",
+    "ja_JP": "業界・目的・予算帯を送付いただければ、事例の分解提案をお返しします。",
+    "ko_KR": "산업, 목표, 예산 범위를 보내 주시면 사례 분해 제안을 드립니다."
+  },
+  "商务联系": {
+    "en_US": "Business contact",
+    "ja_JP": "ビジネス連絡先",
+    "ko_KR": "비즈니스 연락"
+  },
+  "案例内容列表": {
+    "en_US": "Case library",
+    "ja_JP": "事例コンテンツ一覧",
+    "ko_KR": "사례 콘텐츠 목록"
+  },
+  "按客户、行业、阶段组织案例内容。": {
+    "en_US": "Group cases by client, industry, and stage.",
+    "ja_JP": "顧客・業界・フェーズで事例を整理。",
+    "ko_KR": "고객, 업종, 단계별로 사례를 구성합니다."
+  },
+  "复盘结论": {
+    "en_US": "Retro takeaways",
+    "ja_JP": "振り返りの結論",
+    "ko_KR": "회고 인사이트"
+  },
+  "策略": {
+    "en_US": "Strategy",
+    "ja_JP": "戦略",
+    "ko_KR": "전략"
+  },
+  "先确定业务目标，再设计内容路径。": {
+    "en_US": "Define business goals first, then design the content path.",
+    "ja_JP": "まず事業目標を確定し、コンテンツ導線を設計。",
+    "ko_KR": "비즈니스 목표를 먼저 정한 뒤 콘텐츠 경로를 설계합니다."
+  },
+  "执行": {
+    "en_US": "Execution",
+    "ja_JP": "実行",
+    "ko_KR": "실행"
+  },
+  "把过程、成果和商务入口放在同一链路。": {
+    "en_US": "Keep process, RESULT, and contact on one journey.",
+    "ja_JP": "プロセス・成果・商談導線を同一ジャーニーに。",
+    "ko_KR": "과정, RESULT, 연락처를 한 흐름에 둡니다."
+  },
+  "项目资料下载": {
+    "en_US": "Download project kit",
+    "ja_JP": "プロジェクト資料ダウンロード",
+    "ko_KR": "프로젝트 자료 다운로드"
+  },
+  "项目过程拆解": {
+    "en_US": "Case teardown",
+    "ja_JP": "プロセス分解",
+    "ko_KR": "프로세스 분해"
+  },
+  "可替换为文件、链接、视频或专栏资料": {
+    "en_US": "Replace with files, links, video, or column assets.",
+    "ja_JP": "ファイル・リンク・動画・コラム資料に差し替え可能。",
+    "ko_KR": "파일, 링크, 영상, 칼럼 자료로 교체할 수 있습니다."
+  },
+  "领取": {
+    "en_US": "Claim",
+    "ja_JP": "受け取る",
+    "ko_KR": "받기"
+  },
+  "案例资料包": {
+    "en_US": "Case study pack",
+    "ja_JP": "事例資料パック",
+    "ko_KR": "사례 자료 패키지"
+  },
+  "商务介绍 PDF": {
+    "en_US": "Business overview PDF",
+    "ja_JP": "ビジネス紹介PDF",
+    "ko_KR": "비즈니스 소개 PDF"
+  },
+  "保存案例入口 QR": {
+    "en_US": "Save case-entry QR",
+    "ja_JP": "事例入口QRを保存",
+    "ko_KR": "사례 진입 QR 저장"
+  },
+  "用于招商、展会和商务物料。": {
+    "en_US": "For partner outreach, events, and sales collateral.",
+    "ja_JP": "パートナー開拓、展示会、営業ツール向け。",
+    "ko_KR": "제휴, 전시, 영업 자료에 활용."
+  },
+  "\" alt=\"二维码\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>": {
+    "en_US": "\" alt=\"QR code\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>",
+    "ja_JP": "\" alt=\"QRコード\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>",
+    "ko_KR": "\" alt=\"QR 코드\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>"
+  },
+  "商务联系表单": {
+    "en_US": "Business contact form",
+    "ja_JP": "ビジネスお問い合わせフォーム",
+    "ko_KR": "비즈니스 문의 양식"
+  },
+  "收集行业、目标、预算范围和联系方式。": {
+    "en_US": "Collect industry, goals, budget band, and contact details.",
+    "ja_JP": "業界・目的・予算帯・連絡先を収集。",
+    "ko_KR": "업종, 목표, 예산 범위, 연락처를 수집합니다."
+  },
+  "商务联系二维码": {
+    "en_US": "Business contact QR",
+    "ja_JP": "ビジネス連絡先QR",
+    "ko_KR": "비즈니스 연락 QR"
+  },
+  "扫码联系商务顾问。": {
+    "en_US": "Scan to reach a business advisor.",
+    "ja_JP": "スキャンでビジネス担当へ。",
+    "ko_KR": "스캔해 비즈니스 담당자와 연결."
+  },
+  "首页": {
+    "en_US": "Home",
+    "ja_JP": "ホーム",
+    "ko_KR": "홈"
+  },
+  "内容": {
+    "en_US": "Content",
+    "ja_JP": "コンテンツ",
+    "ko_KR": "콘텐츠"
+  },
+  "资料": {
+    "en_US": "Resources",
+    "ja_JP": "資料",
+    "ko_KR": "자료"
+  },
+  "咨询": {
+    "en_US": "Contact",
+    "ja_JP": "相談",
+    "ko_KR": "상담"
+  },
+  "二维码": {
+    "en_US": "QR code",
+    "ja_JP": "QRコード",
+    "ko_KR": "QR 코드"
+  }
+}

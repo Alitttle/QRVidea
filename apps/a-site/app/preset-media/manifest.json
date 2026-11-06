@@ -1,0 +1,24 @@
+{
+  "reference_version": "vod-private-0.0.60",
+  "reference_file": "cuplayer-admin/src/intl/locales/custom_page_presets/packs/zh_CN.json",
+  "reference_preset": "custom_page_presets.items.image_12",
+  "authorization": "User confirmed commercial reuse of the internal reference package in this conversation.",
+  "purpose": "Locally bundled example photos for editable tea product and workshop presets; not customer business records.",
+  "assets": [
+    {
+      "file": "tea-product.webp",
+      "source_url": "https://static.kingswayvideo.com/system/uploadmaterial/20260414/chaye1.png?x-oss-process=image/format,webp,image/resize,w_750",
+      "sha256": "f3f67b5046d3fcc0cd5b3d8fe0770b43aacf57786bf2fdf2de40acf919bb84fa"
+    },
+    {
+      "file": "tea-workshop.webp",
+      "source_url": "https://static.kingswayvideo.com/system/uploadmaterial/20260414/chaye2.png?x-oss-process=image/format,webp,image/resize,w_750",
+      "sha256": "5929e3fdf5202cc1b7c83b2d8ab726da443f26017b5d14673fd0d92d969c9242"
+    },
+    {
+      "file": "tea-practice.webp",
+      "source_url": "https://cuplayer-material.oss-cn-shenzhen.aliyuncs.com/system/uploadmaterial/20260423/chaye3.png?x-oss-process=image/format,webp,image/resize,w_750",
+      "sha256": "348ca8a61718d06fb89def202e5c4a9df566cc14e740ff091b69bbc182192ad2"
+    }
+  ]
+}

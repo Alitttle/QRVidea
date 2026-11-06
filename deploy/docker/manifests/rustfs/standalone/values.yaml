@@ -1,0 +1,56 @@
+# RustFS Helm values — 单机 standalone
+# chart: charts/rustfs（values 模型对齐官方 rustfs/helm）
+# 版本覆盖见 ../versions/1.0.1.yaml
+
+mode: standalone
+replicas: 1
+
+persistence:
+  enabled: true
+  size: 100Gi
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 512Mi
+  limits:
+    cpu: "2"
+    memory: 2Gi
+
+service:
+  type: ClusterIP
+  endpoint:
+    port: 9000
+  console:
+    port: 9001
+
+config:
+  rustfs:
+    # 单卷 /data（SNSD）—— 多卷必须跨物理盘，同盘多卷启动即 FATAL
+    volumes: "/data"
+    address: ":9000"
+    console_enable: "true"
+    console_address: ":9001"
+    region: "us-east-1"
+    # S3 端点 CORS 默认关闭，必须显式开，否则浏览器直传全挂
+    cors_allowed_origins: "http://127.0.0.1:8765,http://127.0.0.1:8090,http://127.0.0.1:30112"
+    console_cors_allowed_origins: "http://127.0.0.1:8765,http://127.0.0.1:8090,http://127.0.0.1:30112"
+
+# 凭证由 install.sh 注入；勿提交真实密钥
+secret:
+  rustfs:
+    access_key: rustfsadmin
+    secret_key: "CHANGE_ME_RUSTFS"
+
+# 桶名保持不变；策略：私有桶用 AK/SK SigV4 拉流，素材桶需匿名可读
+buckets:
+  - name: vod-upload
+    policy: none
+  - name: vod-mp4
+    policy: none
+  - name: vod-material
+    policy: download
+
+# 集群内 Service 名约定：rustfs.vod-private.svc:9000
+fullnameOverride: rustfs
+namespaceOverride: vod-private

@@ -1,0 +1,117 @@
+{
+  "3 分钟学会安装": {
+    "en_US": "Install in 3 Minutes",
+    "ja_JP": "3分で取り付けマスター",
+    "ko_KR": "3분 만에 설치 익히기"
+  },
+  "像工作台工单一样组织准备工具、耗时、步骤视频和失败排查。": {
+    "en_US": "Organize prep tools, time on task, step videos, and failure troubleshooting like a workbench ticket.",
+    "ja_JP": "作業台チケットのように、準備工具・所要時間・手順動画・不具合対処を整理。",
+    "ko_KR": "작업대 작업지시처럼 준비 도구, 소요 시간, 단계 영상, 실패 조치를 정리합니다."
+  },
+  "开始第一步": {
+    "en_US": "Start the first step",
+    "ja_JP": "最初のステップを始める",
+    "ko_KR": "첫 단계 시작하기"
+  },
+  "查看准备工具": {
+    "en_US": "See prep tools",
+    "ja_JP": "準備工具を見る",
+    "ko_KR": "준비 도구 확인하기"
+  },
+  "安装工单": {
+    "en_US": "Installation Ticket",
+    "ja_JP": "取り付け作業票",
+    "ko_KR": "설치 작업지시"
+  },
+  "第 1 步": {
+    "en_US": "Step 1",
+    "ja_JP": "第1ステップ",
+    "ko_KR": "1단계"
+  },
+  "准备工具": {
+    "en_US": "Prep Tools",
+    "ja_JP": "準備工具",
+    "ko_KR": "준비 도구"
+  },
+  "核对配件、工具、环境与安全注意事项。": {
+    "en_US": "Check parts, tools, environment, and safety notes.",
+    "ja_JP": "部品・工具・環境・安全上の注意を確認。",
+    "ko_KR": "부품, 도구, 환경, 안전 주의를 확인하세요."
+  },
+  "对准安装位": {
+    "en_US": "Align the mount",
+    "ja_JP": "取り付け位置合わせ",
+    "ko_KR": "설치 위치 맞추기"
+  },
+  "跟随视频完成固定、卡扣、连接动作。": {
+    "en_US": "Follow the video to fasten, clip, and connect.",
+    "ja_JP": "動画に沿って固定・カシメ・接続。",
+    "ko_KR": "영상에 따라 고정, 걸이, 연결 동작을 완료하세요."
+  },
+  "失败排查": {
+    "en_US": "Troubleshooting",
+    "ja_JP": "不具合トラブルシュート",
+    "ko_KR": "실패 점검"
+  },
+  "装不上、松动、无法启动时给出对应处理办法。": {
+    "en_US": "When it won’t fit, is loose, or won’t start — clear fixes.",
+    "ja_JP": "取り付け不可・ガタつき・起動不可時の対処。",
+    "ko_KR": "장착 불가, 헐거움, 기동 불가일 때 대응 방법."
+  },
+  "步骤视频导览": {
+    "en_US": "Step Video Walkthrough",
+    "ja_JP": "手順動画ガイド",
+    "ko_KR": "단계별 영상 안내"
+  },
+  "每一步可以替换为视频或图文说明，用户按工单顺序完成。": {
+    "en_US": "Each step can be video or rich text; users follow the ticket order.",
+    "ja_JP": "各ステップは動画または図文に差し替え可。作業票順に完了。",
+    "ko_KR": "각 단계는 영상 또는 이미지·텍스트로 바꿀 수 있고, 작업지시 순서대로 완료합니다."
+  },
+  "注意事项": {
+    "en_US": "Important Notes",
+    "ja_JP": "注意事項",
+    "ko_KR": "주의사항"
+  },
+  "安装前": {
+    "en_US": "Before Install",
+    "ja_JP": "取り付け前",
+    "ko_KR": "설치 전"
+  },
+  "确认工具、配件、环境和安全边界。": {
+    "en_US": "Confirm tools, parts, environment, and safety boundaries.",
+    "ja_JP": "工具・部品・環境・安全境界の確認。",
+    "ko_KR": "도구, 부품, 환경, 안전 한계를 확인하세요."
+  },
+  "安装后": {
+    "en_US": "After Install",
+    "ja_JP": "取り付け後",
+    "ko_KR": "설치 후"
+  },
+  "复查牢固度、运行状态和常见错误。": {
+    "en_US": "Recheck firmness, run state, and common errors.",
+    "ja_JP": "締め付け・稼働・よくある異常の再確認。",
+    "ko_KR": "고정 상태, 동작 상태, 흔한 오류를 재점검하세요."
+  },
+  "扫码保存步骤": {
+    "en_US": "Scan to save steps",
+    "ja_JP": "スキャンで手順を保存",
+    "ko_KR": "스캔해 단계 저장"
+  },
+  "适合贴在包装、门店、设备旁，方便再次查看。": {
+    "en_US": "Great on packaging, in stores, or by the device — easy to reopen.",
+    "ja_JP": "梱包・店頭・機器横に貼り再確認しやすい。",
+    "ko_KR": "포장, 매장, 기기 옆에 붙여 다시 보기 좋습니다."
+  },
+  "\" alt=\"二维码\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>": {
+    "en_US": "\" alt=\"QR code\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>",
+    "ja_JP": "\" alt=\"QRコード\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>",
+    "ko_KR": "\" alt=\"QR 코드\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>"
+  },
+  "二维码": {
+    "en_US": "QR code",
+    "ja_JP": "QRコード",
+    "ko_KR": "QR 코드"
+  }
+}

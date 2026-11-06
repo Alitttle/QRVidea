@@ -1,0 +1,11 @@
+{
+	"compilerOptions": {
+		"composite": true,
+		"skipLibCheck": true,
+		"target": "ESNext",
+		"module": "ESNext",
+		"moduleResolution": "bundler",
+		"strict": true
+	},
+	"include": ["vite.config.ts", "vite.extras.config.ts", "vite.hls.config.ts", "vite.shop.config.ts", "build/**/*.ts"]
+}

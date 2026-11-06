@@ -1,0 +1,62 @@
+{
+  "盛典邀请函主视觉": {
+    "en_US": "Gala invitation hero — dark serif, gold line art",
+    "ja_JP": "ガラ招待状ヒーロー・ダークセリフと金の線画",
+    "ko_KR": "갈라 초대장 히어로 — 다크 세리프와 골드 라인 아트"
+  },
+  "虚线票据风表单": {
+    "en_US": "RSVP form · dashed ticket-stroke frame",
+    "ja_JP": "RSVPフォーム・破線チケット風枠",
+    "ko_KR": "RSVP 폼 · 점선 티켓 스트로크 프레임"
+  },
+  "致 · 最特别的": {
+    "en_US": "To our most distinguished",
+    "ja_JP": "謹んでご招待 · かけがえのない",
+    "ko_KR": "가장 특별한 분께"
+  },
+  "您": {
+    "en_US": "guest of honour",
+    "ja_JP": "皆様へ",
+    "ko_KR": "귀하"
+  },
+  "诚邀您出席本年度品牌之夜": {
+    "en_US": "We cordially invite you to this year’s Brand Night Gala",
+    "ja_JP": "本年のブランドナイト・ガラに謹んでご招待申し上げます",
+    "ko_KR": "올해 브랜드 나잇 갈라에 정중히 초대합니다"
+  },
+  "一杯清酿 · 一段故事 · 一场相逢": {
+    "en_US": "A fine pour · a story shared · an evening to remember",
+    "ja_JP": "一杯の歓待・一話の余韻・一夜の邂逅",
+    "ko_KR": "한 잔의 정성 · 한 편의 이야기 · 한밤의 만남"
+  },
+  "留下您的信息，我们为您保留席位": {
+    "en_US": "Kindly share your details — we will hold your seat pending RSVP confirmation",
+    "ja_JP": "ご連絡先をお知らせください。ご出席を確認のうえ、お席をお取り置きいたします",
+    "ko_KR": "정보를 남겨 주시면 참석 확정 후 좌석을 보존해 드립니다"
+  },
+  "2026 年 5 月 18 日 · 周六 19:30": {
+    "en_US": "Saturday, 18 May 2026 · 19:30",
+    "ja_JP": "2026年5月18日（土）19:30",
+    "ko_KR": "2026년 5월 18일(토) 19:30"
+  },
+  "上海 · 外滩 W 酒店 · 空中宴会厅": {
+    "en_US": "Shanghai · W Hotel on the Bund · Great Room (sky ballroom)",
+    "ja_JP": "上海・バンド W ホテル・グレートルーム（スカイバンケット）",
+    "ko_KR": "상하이 · 와이탄 W 호텔 · 그레이트룸(스카이 볼룸)"
+  },
+  "Black Tie · 正装或盛装": {
+    "en_US": "Black Tie · formal or full evening dress",
+    "ja_JP": "ブラックタイ・正装またはイブニングドレス",
+    "ko_KR": "블랙 타이 · 정장 또는 이브닝 드레스"
+  },
+  "信息采集 · 虚线票据": {
+    "en_US": "Guest details · dashed ticket frame",
+    "ja_JP": "ご来場情報のご登録・破線チケット",
+    "ko_KR": "정보 수집 · 점선 티켓"
+  },
+  "请双击模块或插入后在弹窗中选择已创建的采集模板；虚线边框呼应活动票据/邀请函": {
+    "en_US": "Double-click the module or insert it, then pick an existing form template in the dialog; the dashed border echoes event tickets and invitations.",
+    "ja_JP": "モジュールをダブルクリックするか挿入後、ダイアログで作成済みのフォームテンプレートをお選びください。破線枠はイベントチケット／招待状の趣きに合わせています。",
+    "ko_KR": "모듈을 두 번 클릭하거나 삽입한 뒤 대화상자에서 만들어 둔 수집 템플릿을 선택하세요. 점선 테두리는 행사 티켓·초대장과 호응합니다."
+  }
+}

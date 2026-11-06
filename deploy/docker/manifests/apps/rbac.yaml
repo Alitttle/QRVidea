@@ -1,0 +1,39 @@
+# api/worker 创建编码 Job 时使用 in-cluster 凭据（无需挂载 .kube/config）
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: vod-app
+  namespace: vod-private
+  labels:
+    app.kubernetes.io/part-of: vod-private
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: vod-encoder-jobs
+  namespace: vod-private
+  labels:
+    app.kubernetes.io/part-of: vod-private
+rules:
+  - apiGroups: ["batch"]
+    resources: ["jobs"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  - apiGroups: [""]
+    resources: ["pods", "pods/log"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: vod-app-encoder-jobs
+  namespace: vod-private
+  labels:
+    app.kubernetes.io/part-of: vod-private
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: vod-encoder-jobs
+subjects:
+  - kind: ServiceAccount
+    name: vod-app
+    namespace: vod-private

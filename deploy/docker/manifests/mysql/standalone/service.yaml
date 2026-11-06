@@ -1,0 +1,37 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: mysql
+  namespace: vod-private
+  labels:
+    app: mysql
+    app.kubernetes.io/part-of: vod-private
+spec:
+  type: ClusterIP
+  ports:
+    - name: mysql
+      port: 3306
+      targetPort: 3306
+      protocol: TCP
+  selector:
+    app: mysql
+    role: standalone
+---
+# Headless，供 StatefulSet DNS
+apiVersion: v1
+kind: Service
+metadata:
+  name: mysql-headless
+  namespace: vod-private
+  labels:
+    app: mysql
+    app.kubernetes.io/part-of: vod-private
+spec:
+  clusterIP: None
+  ports:
+    - name: mysql
+      port: 3306
+      targetPort: 3306
+  selector:
+    app: mysql
+    role: standalone

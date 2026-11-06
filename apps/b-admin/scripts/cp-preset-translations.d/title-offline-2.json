@@ -1,0 +1,262 @@
+{
+  "左对齐极简文字，正文开头与小节分隔": {
+    "en_US": "Left-aligned minimal text — body intro & section breaks",
+    "ko_KR": "좌측 정렬 미니멀 텍스트 — 본문·절 구분",
+    "ja_JP": "左寄せミニマル — 本文と小見出し"
+  },
+  "居中双语主副标，品牌理念与宣传首屏": {
+    "en_US": "Centered bilingual headline & sub — brand hero",
+    "ko_KR": "가운데 이중언어 제·부제 — 브랜드 히어로",
+    "ja_JP": "中央バイリンガル — ブランドヒーロー"
+  },
+  "左折角极简色块，操作指南与步骤模块": {
+    "en_US": "Left folded-corner block — how-to & steps",
+    "ko_KR": "좌측 접는 모서리 블록 — 가이드·단계",
+    "ja_JP": "左折角ブロック — 手順ガイド"
+  },
+  "左折角极简色块，操作说明与教程栏目": {
+    "en_US": "Folded-corner block — tutorials",
+    "ko_KR": "접는 모서리 — 튜토리얼",
+    "ja_JP": "折角ブロック — チュートリアル"
+  },
+  "文字底部渐变色条，通用栏目与简洁分隔": {
+    "en_US": "Gradient bar under text — simple section divider",
+    "ko_KR": "하단 그라데이션 바 — 섹션 구분",
+    "ja_JP": "下線グラデ — 区切り"
+  },
+  "渐变实心胶囊标题，企业介绍与模块开场": {
+    "en_US": "Gradient pill title — intro opener",
+    "ko_KR": "그라데이션 캡슐 제목 — 소개 오프닝",
+    "ja_JP": "グラデカプセル見出し — イントロ"
+  },
+  "标题底部圆滑高光，企业介绍与模块分隔": {
+    "en_US": "Rounded highlight under title — section split",
+    "ko_KR": "제목 하단 하이라이트 — 섹션 분리",
+    "ja_JP": "見出し下ハイライト — セクション"
+  },
+  "极简无装饰主副标，科技产品与亮点宣示": {
+    "en_US": "Plain headline & sub — tech highlights",
+    "ko_KR": "장식 없는 제·부제 — 기술 강조",
+    "ja_JP": "飾りなし主副 — 技術訴求"
+  },
+  "副标在上主标在下，家居生活与品牌卖点": {
+    "en_US": "Sub over main — lifestyle selling points",
+    "ko_KR": "부제 위·본제 아래 — 라이프스타일",
+    "ja_JP": "副題上・本題下 — ライフスタイル"
+  },
+  "黑底主色斜切编号，企业文化与宣传栏目": {
+    "en_US": "Dark base + angled number — culture column",
+    "ko_KR": "다크 배경 + 사선 번호 — 문화",
+    "ja_JP": "黒地斜め番号 — 文化欄"
+  },
+  "左折角主色底居中，企业介绍与品牌栏目": {
+    "en_US": "Folded corner on brand tint — company column",
+    "ko_KR": "접는 모서리 브랜드 틴트 — 기업",
+    "ja_JP": "折角ブランド色 — 企業欄"
+  },
+  "居中主色圆角实心，项目说明与通用模块": {
+    "en_US": "Centered solid rounded — project module",
+    "ko_KR": "가운데 둥근 솔리드 — 프로젝트",
+    "ja_JP": "中央角丸ソリッド — プロジェクト"
+  },
+  "居中描边断线标题，商品标题与详情模块": {
+    "en_US": "Outlined broken-line title — product detail",
+    "ko_KR": "윤곽 끊긴 선 제목 — 상품 상세",
+    "ja_JP": "アウトライン途切れ線 — 商品詳細"
+  },
+  "居中横线装饰标题，商品参数与规格模块": {
+    "en_US": "Centered rules title — specs module",
+    "ko_KR": "가운데 가로선 장식 — 사양",
+    "ja_JP": "中央罫線装飾 — スペック"
+  },
+  "居中主色圆角实心，项目名称与内容卡片": {
+    "en_US": "Solid rounded — project name card",
+    "ko_KR": "둥근 솔리드 — 프로젝트 카드",
+    "ja_JP": "角丸ソリッド — プロジェクトカード"
+  },
+  "红色庄重居中标题，党员活动与宣传模块": {
+    "en_US": "Solemn red centered — party activities",
+    "ko_KR": "정중한 레드 가운데 — 당 활동",
+    "ja_JP": "厳かな赤中央 — 党員活動"
+  },
+  "童趣彩色圆角标题，儿童节目表与活动页": {
+    "en_US": "Playful rounded — kids schedule",
+    "ko_KR": "컬러풀 둥근 — 어린이 시간표",
+    "ja_JP": "カラフル角丸 — 子ども番組"
+  },
+  "居中节庆横幅标题，中秋晚会与节庆栏目": {
+    "en_US": "Festive banner — Mid-Autumn gala",
+    "ko_KR": "축제 배너 — 중추절",
+    "ja_JP": "イベントバナー — 中秋"
+  },
+  "居中节日横幅标题，节日活动与专题宣传": {
+    "en_US": "Holiday banner — seasonal promo",
+    "ko_KR": "명절 배너 — 시즌 홍보",
+    "ja_JP": "祝日バナー — 季節プロモ"
+  },
+  "中式国风装饰标题，国风专题与活动栏目": {
+    "en_US": "Chinese-style decorative — heritage topic",
+    "ko_KR": "차이나 장식 — 전통 주제",
+    "ja_JP": "国風装飾 — 特集"
+  },
+  "圆角教育主题标题，课程介绍与教学栏目": {
+    "en_US": "Rounded education title — course column",
+    "ko_KR": "교육 테마 둥근 — 강좌",
+    "ja_JP": "教育角丸 — コース欄"
+  },
+  "居中横线装饰标题，活动介绍与流程模块": {
+    "en_US": "Centered rules — event flow",
+    "ko_KR": "가운데 가로선 — 행사 흐름",
+    "ja_JP": "中央罫線 — イベント流れ"
+  },
+  "一杯清酿 · 一段故事 · 一场相逢": {
+    "en_US": "A pour · a story · a meeting",
+    "ko_KR": "한 잔 · 이야기 · 만남",
+    "ja_JP": "一杯の酒 · 物語 · 出会い"
+  },
+  "双侧短线夹居中数字，步骤说明与项目分节": {
+    "en_US": "Short lines around centered number — steps",
+    "ko_KR": "양쪽 짧은 선·가운데 숫자 — 단계",
+    "ja_JP": "両側短線と中央数字 — 手順"
+  },
+  "横向主色编号宽描边，序号标题与步骤说明": {
+    "en_US": "Wide-outlined horizontal number — steps",
+    "ko_KR": "가로 넓은 윤곽 번호 — 단계",
+    "ja_JP": "横並び太アウトライン番号 — 手順"
+  },
+  "左折角主色底短标题，品质生活与品牌栏目": {
+    "en_US": "Short title on brand fold — lifestyle",
+    "ko_KR": "짧은 제목 접는 모서리 — 라이프",
+    "ja_JP": "短見出し折角 — ライフ"
+  },
+  "左对齐细线下划标题，产品说明与参数模块": {
+    "en_US": "Left fine underline — product specs",
+    "ko_KR": "좌측 가는 밑줄 — 사양",
+    "ja_JP": "左細下線 — スペック"
+  },
+  "右对齐细线下划标题，产品说明与补充模块": {
+    "en_US": "Right fine underline — extra info",
+    "ko_KR": "우측 가는 밑줄 — 부가",
+    "ja_JP": "右細下線 — 補足"
+  },
+  "左折角主色底短标题，景区介绍与旅游栏目": {
+    "en_US": "Folded short title — travel intro",
+    "ko_KR": "접는 짧은 제목 — 여행",
+    "ja_JP": "折角短見出し — 旅行"
+  },
+  "左折角主色横向编号，产品信息与分节介绍": {
+    "en_US": "Horizontal numbered fold — product sections",
+    "ko_KR": "가로 번호 접기 — 제품 절",
+    "ja_JP": "横番号折角 — 製品節"
+  },
+  "居中双线夹装饰标题，景点介绍与旅游模块": {
+    "en_US": "Double-line framed title — attractions",
+    "ko_KR": "이중선 장식 — 명소",
+    "ja_JP": "二重線装飾 — スポット"
+  },
+  "对称圆点夹线条标题，产品介绍与栏目分区": {
+    "en_US": "Dots & lines symmetry — product zones",
+    "ko_KR": "대칭 점·선 — 제품 구역",
+    "ja_JP": "対称ドットと線 — 製品ゾーン"
+  },
+  "左折角主色横向标题，商品介绍与卖点说明": {
+    "en_US": "Folded horizontal — selling points",
+    "ko_KR": "접는 가로 — 셀링 포인트",
+    "ja_JP": "折角横 — 訴求"
+  },
+  "上下双横线居中标题，商品参数与配置说明": {
+    "en_US": "Double rules centered — configuration",
+    "ko_KR": "상하 이중선 — 설정",
+    "ja_JP": "上下二重線 — 構成"
+  },
+  "圆角徽章党建风标题，党员会议与党建栏目": {
+    "en_US": "Badge-style rounded — party meeting",
+    "ko_KR": "뱃지 스타일 — 당 회의",
+    "ja_JP": "バッジ風角丸 — 党会議"
+  },
+  "圆角童趣渐变标题，幼儿园招生与园所介绍": {
+    "en_US": "Playful gradient — kindergarten",
+    "ko_KR": "그라데이션 유치원 — 모집",
+    "ja_JP": "グラデ角丸 — 幼稚園募集"
+  },
+  "竖排数字 × 主色块，项目说明与清单分项": {
+    "en_US": "Vertical number × brand block — checklist",
+    "ko_KR": "세로 숫자×컬러 블록 — 체크리스트",
+    "ja_JP": "縦数字×色ブロック — リスト"
+  },
+  "白底主色圆角数字尾标，项目名称与卡片模块": {
+    "en_US": "White card + numbered tail — project",
+    "ko_KR": "흰 카드+번호 꼬리표 — 프로젝트",
+    "ja_JP": "白カード番号尾 — プロジェクト"
+  },
+  "主色描边圆角居中标题，产品介绍与通用分区": {
+    "en_US": "Outlined rounded centered — product zone",
+    "ko_KR": "윤곽 둥근 가운데 — 제품",
+    "ja_JP": "アウトライン角丸中央 — 製品"
+  },
+  "主色实心圆角居中标题，项目说明与通用内容": {
+    "en_US": "Solid rounded centered — general content",
+    "ko_KR": "솔리드 둥근 — 일반",
+    "ja_JP": "ソリッド角丸中央 — 汎用"
+  },
+  "偏移双框 × 主色线条，工作汇报与会议纪要": {
+    "en_US": "Offset double frame × brand lines — minutes",
+    "ko_KR": "이중 프레임 오프셋 — 회의록",
+    "ja_JP": "二重枠オフセット — 議事録"
+  },
+  "主色软底 × 中英双语，产品介绍与技术文档": {
+    "en_US": "Soft tint × bilingual — tech doc",
+    "ko_KR": "소프트 틴트 이중언어 — 기술 문서",
+    "ja_JP": "淡色バイリンガル — 技術資料"
+  },
+  "渐变胶囊 + 尾部光带，企业文化与栏目强调": {
+    "en_US": "Gradient pill + tail glow — culture emphasis",
+    "ko_KR": "캡슐+빛 테일 — 문화 강조",
+    "ja_JP": "カプセル+光テール — 文化強調"
+  },
+  "描边胶囊 + 填色编号，企业介绍与分节说明": {
+    "en_US": "Outlined pill + filled number — sections",
+    "ko_KR": "윤곽 캡슐+채움 번호 — 절",
+    "ja_JP": "アウトラインカプセル+塗番号 — 節"
+  },
+  "黄色错位块 × 主色编号，宣传页与纪念模块": {
+    "en_US": "Yellow offset block × number — promo",
+    "ko_KR": "옐로 오프셋 — 홍보",
+    "ja_JP": "黄オフセット — プロモ"
+  },
+  "左渐变条 + 主副并列，工艺卖点与品牌宣言": {
+    "en_US": "Left gradient bar + dual lines — craft claim",
+    "ko_KR": "좌 그라데이션+병렬 — 장인",
+    "ja_JP": "左グラデ+並列 — 匠訴求"
+  },
+  "黑细条 + 主色粗编号，项目名称与章节小节": {
+    "en_US": "Black hairline + bold number — chapter",
+    "ko_KR": "블랙 헤어라인+굵은 번호",
+    "ja_JP": "黒細線+太番号 — 章"
+  },
+  "左侧色块 + 细线标题，其他信息与补充说明": {
+    "en_US": "Left color block + fine title — extras",
+    "ko_KR": "좌 컬러+가는 제목 — 부가",
+    "ja_JP": "左色ブロック+細見出し — 補足"
+  },
+  "右侧色块 + 细线标题，补充说明与备注模块": {
+    "en_US": "Right color block + fine title — notes",
+    "ko_KR": "우 컬러+가는 제목 — 비고",
+    "ja_JP": "右色ブロック+細見出し — 注記"
+  },
+  "主色背景 × 图片横线，景点介绍与图文内容": {
+    "en_US": "Brand bg × photo rule — scenic story",
+    "ko_KR": "브랜드 배경×사진선 — 명소",
+    "ja_JP": "ブランド地+写真線 — 観光"
+  },
+  "渐变圆点组 × 中英标题，公司介绍与企业首屏": {
+    "en_US": "Gradient dots × bilingual — company hero",
+    "ko_KR": "점 그라데이션 이중언어 — 회사",
+    "ja_JP": "ドットグラデバイリンガル — 会社"
+  },
+  "渐变左色条 × 中英双行，产品特点与卖点陈列": {
+    "en_US": "Left gradient bar × bilingual — selling points",
+    "ko_KR": "좌 색띠 이중언어 — USP",
+    "ja_JP": "左色帯バイリンガル — 訴求"
+  }
+}

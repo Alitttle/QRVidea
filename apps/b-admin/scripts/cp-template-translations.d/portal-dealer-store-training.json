@@ -1,0 +1,192 @@
+{
+  "让每家门店都讲同一套卖点": {
+    "en_US": "Get every store on the same selling story",
+    "ja_JP": "すべての店舗で同じセールストークにそろえる",
+    "ko_KR": "모든 매장이 같은 셀링 스토리로 말하도록"
+  },
+  "统一产品卖点、销售话术、陈列标准、安装视频和考核资料。": {
+    "en_US": "One RETAIL PLAYBOOK for selling points, talk tracks, merchandising standards, install videos, and assessment assets.",
+    "ja_JP": "商品の強み・販売トーク・陳列基準・設置動画・評価資料を一元化します。",
+    "ko_KR": "제품 셀링포인트·판매 멘트·매대 기준·설치 영상·평가 자료를 한곳에서 통일합니다."
+  },
+  "开始门店培训": {
+    "en_US": "Start store training",
+    "ja_JP": "店舗トレーニングを実施する",
+    "ko_KR": "매장 교육 시작하기"
+  },
+  "查看考核资料": {
+    "en_US": "View assessment assets",
+    "ja_JP": "評価資料を確認する",
+    "ko_KR": "평가 자료 확인하기"
+  },
+  "销售话术与陈列标准": {
+    "en_US": "Talk tracks & merchandising standards",
+    "ja_JP": "販売トークと陳列基準",
+    "ko_KR": "판매 멘트·매대 기준"
+  },
+  "产品卖点": {
+    "en_US": "Product selling points",
+    "ja_JP": "商品の強み",
+    "ko_KR": "제품 셀링포인트"
+  },
+  "优势、适用人群和对比话术。": {
+    "en_US": "Strengths, ideal buyers, and competitive talk tracks.",
+    "ja_JP": "強み・対象顧客・比較トークを整理します。",
+    "ko_KR": "장점·타깃·비교 멘트를 정리합니다."
+  },
+  "陈列标准": {
+    "en_US": "Merchandising standards",
+    "ja_JP": "陳列基準",
+    "ko_KR": "매대 기준"
+  },
+  "物料摆放、安装视频和检查表。": {
+    "en_US": "Fixture placement, install videos, and checklists.",
+    "ja_JP": "備品配置・設置動画・チェックリスト。",
+    "ko_KR": "자재 배치·설치 영상·체크리스트."
+  },
+  "门店培训专栏": {
+    "en_US": "Store training hub",
+    "ja_JP": "店舗トレーニングコーナー",
+    "ko_KR": "매장 교육 코너"
+  },
+  "产品卖点、话术、陈列和安装视频统一培训。": {
+    "en_US": "Train once on selling points, scripts, displays, and install clips.",
+    "ja_JP": "強み・トーク・陳列・設置動画をまとめて学びます。",
+    "ko_KR": "셀링포인트·멘트·진열·설치 영상을 한번에 학습합니다."
+  },
+  "考核资料": {
+    "en_US": "Assessments",
+    "ja_JP": "評価資料",
+    "ko_KR": "평가 자료"
+  },
+  "销售话术卡": {
+    "en_US": "Sales script cards",
+    "ja_JP": "販売トークカード",
+    "ko_KR": "판매 멘트 카드"
+  },
+  "可替换为文件、链接、视频或专栏资料": {
+    "en_US": "Swap in files, links, videos, or hub assets.",
+    "ja_JP": "ファイル・リンク・動画・コーナー資料に差し替え可能。",
+    "ko_KR": "파일·링크·영상·코너 자료로 교체할 수 있습니다."
+  },
+  "领取": {
+    "en_US": "Get",
+    "ja_JP": "受取",
+    "ko_KR": "받기"
+  },
+  "陈列检查表": {
+    "en_US": "Display checklist",
+    "ja_JP": "陳列チェック表",
+    "ko_KR": "진열 체크리스트"
+  },
+  "培训题库": {
+    "en_US": "Training question bank",
+    "ja_JP": "トレーニング問題集",
+    "ko_KR": "교육 문제은행"
+  },
+  "内容训练": {
+    "en_US": "Content drills",
+    "ja_JP": "コンテンツで学ぶ",
+    "ko_KR": "콘텐츠 학습하기"
+  },
+  "适合导购、经销商和销售团队按岗位学习。": {
+    "en_US": "Built for floor staff, dealers, and sales teams to learn by role.",
+    "ja_JP": "店舗スタッフ・代理店・営業が役割別に学べます。",
+    "ko_KR": "매장 직원·대리점·영업팀이 직무별로 학습하기에 적합합니다."
+  },
+  "考核资料下载": {
+    "en_US": "Download assessments",
+    "ja_JP": "評価資料をダウンロード",
+    "ko_KR": "평가 자료 다운로드"
+  },
+  "题库": {
+    "en_US": "Q bank",
+    "ja_JP": "問題集",
+    "ko_KR": "문제"
+  },
+  "打卡表": {
+    "en_US": "Check-in sheet",
+    "ja_JP": "チェックイン表",
+    "ko_KR": "출석표"
+  },
+  "门店物料": {
+    "en_US": "Store kits",
+    "ja_JP": "店舗備品",
+    "ko_KR": "매장 자료"
+  },
+  "保存培训入口 QR": {
+    "en_US": "Save training entry QR",
+    "ja_JP": "研修入口のQRを保存",
+    "ko_KR": "교육 입구 QR 저장"
+  },
+  "用于门店海报、培训群和经销商资料。": {
+    "en_US": "For store posters, training chats, and partner packs.",
+    "ja_JP": "店頭ポスター・研修グループ・代理店資料向け。",
+    "ko_KR": "매장 포스터·교육 단톡·대리점 자료에 사용."
+  },
+  "\" alt=\"二维码\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>": {
+    "en_US": "\" alt=\"QR code\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>",
+    "ja_JP": "\" alt=\"QRコード\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>",
+    "ko_KR": "\" alt=\"QR 코드\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>"
+  },
+  "需要门店培训支持？": {
+    "en_US": "Need store training support?",
+    "ja_JP": "店舗トレーニングのサポートが必要ですか？",
+    "ko_KR": "매장 교육 지원이 필요하신가요?"
+  },
+  "提交门店城市、培训人数和咨询方向，品牌培训顾问会跟进。": {
+    "en_US": "Share city, headcount, and topic — a brand training advisor will follow up.",
+    "ja_JP": "都市・人数・相談内容を送信すると、ブランド研修アドバイザーがフォローします。",
+    "ko_KR": "매장 도시·교육 인원·문의 방향을 보내 주시면 브랜드 교육 담당이 연락드립니다."
+  },
+  "预约培训顾问": {
+    "en_US": "Book an advisor",
+    "ja_JP": "研修アドバイザーを予約",
+    "ko_KR": "교육 담당 예약"
+  },
+  "培训咨询表单": {
+    "en_US": "Training request form",
+    "ja_JP": "研修相談フォーム",
+    "ko_KR": "교육 문의 양식"
+  },
+  "收集城市、人数、岗位和咨询方向。": {
+    "en_US": "Captures city, headcount, roles, and topics.",
+    "ja_JP": "都市・人数・役職・相談内容を収集します。",
+    "ko_KR": "도시·인원·직무·문의 방향을 수집합니다."
+  },
+  "培训顾问二维码": {
+    "en_US": "Advisor QR",
+    "ja_JP": "アドバイザーQR",
+    "ko_KR": "담당 QR"
+  },
+  "扫码联系培训顾问。": {
+    "en_US": "Scan to reach your training advisor.",
+    "ja_JP": "スキャンで研修アドバイザーに連絡。",
+    "ko_KR": "스캔하면 교육 담당과 연결됩니다."
+  },
+  "首页": {
+    "en_US": "Home",
+    "ja_JP": "ホーム",
+    "ko_KR": "홈"
+  },
+  "内容": {
+    "en_US": "Learn",
+    "ja_JP": "学ぶ",
+    "ko_KR": "학습"
+  },
+  "资料": {
+    "en_US": "Assets",
+    "ja_JP": "資料",
+    "ko_KR": "자료"
+  },
+  "咨询": {
+    "en_US": "Contact",
+    "ja_JP": "相談",
+    "ko_KR": "문의"
+  },
+  "二维码": {
+    "en_US": "QR code",
+    "ja_JP": "QRコード",
+    "ko_KR": "QR 코드"
+  }
+}

@@ -1,0 +1,69 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-vod
+  namespace: vod-private
+  labels:
+    app: nginx-vod
+    app.kubernetes.io/part-of: vod-private
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nginx-vod
+  template:
+    metadata:
+      labels:
+        app: nginx-vod
+    spec:
+      containers:
+        - name: nginx-vod
+          image: vod-private/nginx-vod:0.1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+              name: http
+          env:
+            - name: RUSTFS_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: rustfs-credentials
+                  key: RUSTFS_ACCESS_KEY
+            - name: RUSTFS_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: rustfs-credentials
+                  key: RUSTFS_SECRET_KEY
+            - name: RUSTFS_ENDPOINT_HOST
+              value: rustfs.vod-private.svc:9000
+            - name: RUSTFS_REGION
+              value: us-east-1
+            - name: NGINX_CONF_MOUNTED
+              value: /etc/nginx/nginx.conf
+          volumeMounts:
+            - name: config
+              mountPath: /etc/nginx/nginx.conf
+              subPath: nginx.conf
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: "1"
+              memory: 512Mi
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 10
+      volumes:
+        - name: config
+          configMap:
+            name: nginx-vod-config

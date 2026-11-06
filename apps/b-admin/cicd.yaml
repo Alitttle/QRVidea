@@ -1,0 +1,26 @@
+data:
+  # 测试环境
+  test:
+    # 核心层（前端项目只需要写一个就行）
+    cuplayer-admin:
+      buildMethods:
+        - 'pnpm install --frozen-lockfile --unsafe-perm'
+        - 'npm run build:test'
+      publishMethods:
+        - 'npm run publish:test'
+  # 预发布环境
+  pre:
+    cuplayer-admin:
+      buildMethods:
+        - 'pnpm install --frozen-lockfile --unsafe-perm'
+        - 'npm run build:pre'
+      publishMethods:
+        - 'npm run publish:pre'
+  # 生产环境
+  prod:
+    cuplayer-admin:
+      buildMethods:
+        - 'pnpm install --frozen-lockfile --unsafe-perm'
+        - 'npm run build:prod'
+      publishMethods:
+        - 'npm run publish:prod'

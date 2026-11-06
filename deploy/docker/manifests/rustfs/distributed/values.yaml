@@ -1,0 +1,67 @@
+# RustFS Helm values — 分布式 distributed（纠删码）
+# 与 detect-infra-mode=cluster 配套；replicas 必须 >= 4
+#
+# ⚠️ 每 Pod 一个独立 PV（StatefulSet volumeClaimTemplates），
+#    且各 Pod 的 PV 必须落在不同物理盘：RustFS 拒绝在同一物理盘上放多个卷
+#    （local erasure endpoints must use distinct physical disks）。详见安装手册。
+
+mode: distributed
+replicas: 4
+
+storageclass:
+  # 留空用集群默认 StorageClass
+  name: ""
+  # 每个 Pod 的数据盘大小
+  dataStorageSize: 200Gi
+
+# 保留字段：distributed 不用 Deployment PVC，仅避免 values 缺键
+persistence:
+  enabled: true
+  size: 200Gi
+
+resources:
+  requests:
+    cpu: 500m
+    memory: 1Gi
+  limits:
+    cpu: "4"
+    memory: 4Gi
+
+service:
+  type: ClusterIP
+  endpoint:
+    port: 9000
+  console:
+    port: 9001
+
+config:
+  rustfs:
+    # 留空 → chart 生成 http://rustfs-{0...N-1}.rustfs-headless.vod-private.svc:9000/data
+    volumes: ""
+    address: ":9000"
+    console_enable: "true"
+    console_address: ":9001"
+    region: "us-east-1"
+    cors_allowed_origins: "http://127.0.0.1:8765,http://127.0.0.1:8090,http://127.0.0.1:30112"
+    console_cors_allowed_origins: "http://127.0.0.1:8765,http://127.0.0.1:8090,http://127.0.0.1:30112"
+
+secret:
+  rustfs:
+    access_key: rustfsadmin
+    secret_key: "CHANGE_ME_RUSTFS"
+
+buckets:
+  - name: vod-upload
+    policy: none
+  - name: vod-mp4
+    policy: none
+  - name: vod-material
+    policy: download
+
+fullnameOverride: rustfs
+namespaceOverride: vod-private
+
+# 分布式需稳定 DNS；StatefulSet + headless 由 chart 提供
+podDisruptionBudget:
+  enabled: true
+  minAvailable: 2

@@ -1,0 +1,28 @@
+.kd-dialog {
+  border-radius: 8px !important;
+
+  .el-dialog__header {
+    padding: 0 !important;
+    height: 88px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    margin: 0 !important;
+  }
+
+  .el-dialog__body {
+    padding: 0 8px 8px;
+    font-size: 16px;
+  }
+}
+
+.el-overlay {
+  background-color: var(--el-overlay-color-lighter);
+  inset: 0;
+  height: 100%;
+  overflow: auto;
+  position: fixed;
+  z-index: 2000;
+}

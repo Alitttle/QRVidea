@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>QRveo · Gestión de contenido</title>
+  <link rel="icon" href="/logo.png" type="image/png">
+  <link rel="stylesheet" href="/app.css">
+  <link rel="stylesheet" href="/library.css">
+  <link rel="stylesheet" href="/security.css">
+  <link rel="stylesheet" href="/folders.css">
+  <link rel="stylesheet" href="/page-editor.css">
+  <link rel="stylesheet" href="/albums.css">
+  <link rel="stylesheet" href="/columns.css">
+  <link rel="stylesheet" href="/response-manager.css">
+  <script src="/response-manager.js" defer></script>
+  <link rel="stylesheet" href="/analytics.css">
+  <link rel="stylesheet" href="/usage.css">
+  <link rel="stylesheet" href="/viewer.css">
+  <link rel="stylesheet" href="/audience.css">
+  <link rel="stylesheet" href="/management.css">
+  <link rel="stylesheet" href="/content-categories.css">
+  <link rel="stylesheet" href="/console-v3.css">
+  <link rel="stylesheet" href="/dashboard.css">
+  <link rel="stylesheet" href="/builder-content.css">
+  <link rel="stylesheet" href="/builder.css">
+  <script src="/i18n.js" defer></script>
+  <script src="/ui-v3-i18n.js" defer></script>
+  <script src="/builder-i18n.js" defer></script>
+  <script src="/uploads.js" defer></script>
+  <script src="/app.js" defer></script>
+  <script src="/team.js" defer></script>
+  <script src="/password-controls.js" defer></script>
+  <script src="/security.js" defer></script>
+  <script src="/folders.js" defer></script>
+  <script src="/console-v3.js" defer></script>
+  <script src="/dashboard-charts.js" defer></script>
+  <script src="/dashboard.js" defer></script>
+  <script src="/qr-center.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="site-header">
+      <a href="/" class="brand"><img src="/logo.png" alt="QRveo"></a>
+      <button type="button" id="console-menu" class="text-button" aria-expanded="false" aria-controls="console-navigation" data-i18n="menu">Menú</button>
+      <nav id="console-navigation" class="workspace-nav" aria-label="Principal" data-i18n-aria-label="primaryNavigation">
+        <ul class="nav-groups">
+          <li><a href="/dashboard" data-nav-route="dashboard" data-i18n="dashboard">Resumen</a></li>
+          <li class="nav-group">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="nav-pages"><span data-i18n="navPages">Páginas</span><span class="nav-chevron" aria-hidden="true"></span></button>
+            <ul id="nav-pages" class="nav-dropdown" hidden>
+              <li><a href="/pages?create=1" data-nav-route="page-create" data-nav-permission="edit" data-i18n="navCreatePage" hidden>Crear página</a></li>
+              <li><a href="/pages" data-nav-route="pages" data-i18n="navManagePages">Gestionar páginas</a></li>
+            </ul>
+          </li>
+          <li class="nav-group">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="nav-video"><span data-i18n="navVideo">Video y QR</span><span class="nav-chevron" aria-hidden="true"></span></button>
+            <ul id="nav-video" class="nav-dropdown" hidden>
+              <li><a href="/assets?kind=video" data-nav-route="videos" data-i18n="navManageVideos">Gestionar videos</a></li>
+              <li><a href="/columns" data-nav-route="columns" data-i18n="columns">Columnas</a></li>
+              <li><a href="/albums" data-nav-route="albums" data-i18n="albums">Álbumes</a></li>
+              <li><a href="/categories" data-nav-route="categories" data-nav-registered data-i18n="catTitle" hidden>Categorías de contenido</a></li>
+              <li><a href="/column-manager" data-nav-route="column-manager" data-nav-registered data-i18n="navBulkColumns" hidden>Gestión de columnas en lote</a></li>
+            </ul>
+          </li>
+          <li class="nav-group">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="nav-audience"><span data-i18n="audience">Audiencia</span><span class="nav-chevron" aria-hidden="true"></span></button>
+            <ul id="nav-audience" class="nav-dropdown" hidden>
+              <li><a href="/audience" data-nav-route="audience" data-i18n="navManageAudience">Gestionar audiencia</a></li>
+              <li><a href="/audience?responses=1" data-nav-route="audience-responses" data-nav-permission="manage_content" data-i18n="responseInbox" hidden>Bandeja de respuestas</a></li>
+              <li><a href="/audience?pane=tags" data-nav-route="audience-tags" data-nav-permission="manage_content" data-i18n="aoTagManager" hidden>Etiquetas de audiencia</a></li>
+              <li><a href="/audience?pane=review" data-nav-route="audience-review" data-nav-permission="manage_content" data-i18n="navReviewRequests" hidden>Revisar solicitudes</a></li>
+              <li><a href="/templates" data-nav-route="templates" data-nav-permission="manage_content" data-i18n="tuTitle" hidden>Uso de plantillas</a></li>
+            </ul>
+          </li>
+          <li><a href="/assets" data-nav-route="assets" data-i18n="assets">Archivos</a></li>
+          <li><a href="/qr" data-nav-route="qr" data-i18n="v3QrTitle">Códigos QR</a></li>
+          <li class="nav-group">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="nav-data"><span data-i18n="navData">Datos</span><span class="nav-chevron" aria-hidden="true"></span></button>
+            <ul id="nav-data" class="nav-dropdown" hidden>
+              <li><a href="/analytics" data-nav-route="analytics" data-i18n="navAnalytics">Estadísticas</a></li>
+              <li><a href="/usage" data-nav-route="usage" data-i18n="usage">Uso</a></li>
+            </ul>
+          </li>
+          <li><a href="/team" data-nav-route="team" data-i18n="team" class="team-nav-link">Equipo</a></li>
+          <li><a href="/account" data-nav-route="account" data-i18n="account">Cuenta</a></li>
+          <li><a href="/faq" data-i18n="v3Help">Ayuda</a></li>
+        </ul>
+      </nav>
+      <label class="language-control"><span class="sr-only" data-i18n="language">Idioma</span><select data-language-select aria-label="Idioma"><option value="es-MX">Español</option><option value="en">English</option><option value="zh-CN">简体中文</option></select></label>
+      <p class="header-note" data-i18n="localVersion">Versión local de desarrollo</p>
+    </header>
+    <main class="content">
+      <div class="topline"><span id="breadcrumb" data-i18n="breadcrumb">Contenido / Páginas y QR</span><span data-i18n="developmentView">Vista de desarrollo</span></div>
+      <p id="role-notice" class="library-note"></p>
+      <div id="console-load-error" class="console-alert" role="alert" hidden><p id="console-load-message"></p><button id="console-load-retry" type="button" class="text-button" data-i18n="retry">Reintentar</button></div>
+      <section id="upload-queue" class="upload-queue" hidden aria-labelledby="upload-queue-title"><h2 id="upload-queue-title" data-i18n="uploadQueue">Subidas</h2><p class="library-note" data-i18n="resumeHint">Si cierras la página, vuelve a elegir el mismo archivo para continuar.</p><div id="upload-tasks"></div></section>
+      <input id="resume-upload-file" type="file" hidden>
+      <section id="view-dashboard" class="view" hidden>
+        <header class="page-head"><div><h1 data-i18n="dbTitle">Resumen de actividad</h1><p data-i18n="dbIntro">El alcance de tu contenido y lo que necesita atención.</p></div><div class="db-head-actions"><button id="db-refresh" type="button" class="text-button" data-i18n="refresh">Actualizar</button><a class="primary link-button" href="/custom-page" data-permission="edit" data-i18n="navCreatePage">Crear página</a></div></header>
+        <div class="db-freshness"><span id="db-updated"></span><span data-i18n="dbUtc">Fechas y días en UTC</span></div>
+        <p id="db-status" role="status" aria-live="polite"></p>
+        <section class="db-kpis" id="db-kpis" aria-label="Indicadores de hoy" data-i18n-aria-label="dbToday" aria-busy="true"></section>
+        <div class="db-main-grid">
+          <section class="console-panel db-trend" aria-labelledby="db-trend-title">
+            <div class="section-heading"><h2 id="db-trend-title" data-i18n="dbTrend">Tendencia de actividad</h2><a href="/analytics" data-i18n="dbReport">Ver informe</a></div>
+            <form id="db-filters" class="db-filters">
+              <div><label for="db-range" data-i18n="dbRange">Periodo</label><select id="db-range"><option value="7" data-i18n="db7">Últimos 7 días</option><option value="30" data-i18n="db30">Últimos 30 días</option><option value="custom" data-i18n="dbCustom">Personalizado</option></select></div>
+              <div><label for="db-metric" data-i18n="dbMetric">Métrica</label><select id="db-metric"><option value="plays" data-i18n="analyticsPlays">Reproducciones</option><option value="opens" data-i18n="analyticsOpens">Aperturas</option><option value="completion" data-i18n="analyticsCompletionRate">Finalización</option></select></div>
+              <fieldset id="db-custom" hidden><legend class="sr-only" data-i18n="dbCustom">Personalizado</legend><div><label for="db-start" data-i18n="dbStart">Desde</label><input id="db-start" type="date" required></div><div><label for="db-end" data-i18n="dbEnd">Hasta</label><input id="db-end" type="date" required></div><button type="submit" data-i18n="dbApply">Aplicar</button></fieldset>
+            </form>
+            <div class="db-chart-heading"><strong id="db-chart-total">—</strong><span id="db-period"></span></div>
+            <div id="db-chart" class="db-chart"></div>
+            <p id="db-chart-note" class="library-note"></p>
+            <details class="db-data"><summary data-i18n="dbDaily">Ver datos diarios</summary><div class="db-table-scroll"><table><thead><tr><th data-i18n="dbDate">Fecha UTC</th><th data-i18n="analyticsOpens">Aperturas</th><th data-i18n="analyticsPlays">Reproducciones</th><th data-i18n="dbCompleted">Finalizaciones</th></tr></thead><tbody id="db-daily"></tbody></table></div></details>
+          </section>
+          <section class="console-panel db-interactions" aria-labelledby="db-interaction-title">
+            <div class="section-heading"><h2 id="db-interaction-title" data-i18n="dbInteractions">Visitas y reproducción</h2></div><p id="db-events-period" class="library-note"></p>
+            <div id="db-journey"></div>
+            <dl class="db-retained" id="db-retained"></dl><details class="db-data"><summary data-i18n="dbDefinitions">Criterios del recuento</summary><p class="library-note" data-i18n="dbJourneyNote"></p><p class="library-note" data-i18n="dbOpenNote"></p><p class="library-note" data-i18n="dbRetainedNote"></p><p class="library-note" data-i18n="dbTodayNote"></p></details>
+          </section>
+        </div>
+        <section class="console-panel db-ranking"><div class="section-heading"><h2 data-i18n="dbTop">Contenido más visto del periodo</h2><a href="/analytics" data-i18n="dbReport">Ver informe</a></div><div id="db-ranking"></div></section>
+        <section id="dashboard-onboarding" class="console-panel onboarding" hidden><h2 data-i18n="v3StartTitle">Tu primer contenido empieza aquí.</h2><p data-i18n="v3StartIntro">Sube un archivo, prepara tu página y comparte un código QR.</p><ol><li data-i18n="welcomeStepOne"></li><li data-i18n="welcomeStepTwo"></li><li data-i18n="welcomeStepThree"></li></ol><a href="/assets" class="outline-button link-button" data-i18n="v3OpenLibrary">Abrir biblioteca</a></section>
+        <div class="db-inventory-title"><h2 data-i18n="dbInventory">Contenido del espacio</h2><a href="/qr" data-i18n="dbQr">Gestionar códigos QR</a></div><div id="summary" class="summary-grid"></div>
+        <div class="dashboard-columns"><section class="console-panel"><div class="section-heading"><h2 data-i18n="recentPages">Páginas recientes</h2><a href="/pages" data-i18n="allPages">Ver todas</a></div><div id="recent-pages" class="page-list"></div></section>
+        <section class="console-panel" id="dashboard-usage" aria-busy="true"><div class="section-heading"><h2 data-i18n="v3StorageTitle">Espacio y subidas</h2><button id="dashboard-refresh" type="button" class="text-button" data-i18n="refresh">Actualizar</button></div><p id="dashboard-usage-status" role="status" data-i18n="loading">Cargando…</p><div id="dashboard-usage-body" hidden></div><a href="/usage" data-i18n="usage">Uso</a></section></div>
+        <section class="console-panel" id="dashboard-processing" hidden><div class="section-heading"><h2 data-i18n="v3NeedsAttention">Contenido que necesita atención</h2><a href="/assets" data-i18n="v3OpenLibrary">Abrir biblioteca</a></div><div id="dashboard-processing-list"></div></section>
+      </section>
+      <section id="view-qr" class="view" hidden>
+        <header class="page-head"><div><h1 data-i18n="v3QrTitle">Códigos QR</h1><p data-i18n="v3QrIntro">Encuentra tus códigos, descarga archivos nítidos y prepara una hoja para imprimir.</p></div><a href="/pages?create=1" class="primary link-button" data-permission="edit" data-i18n="createQr">Crear QR</a></header>
+        <div class="qr-center-filters"><div><label for="qr-search" data-i18n="search"></label><input id="qr-search" type="search" maxlength="120" data-i18n-placeholder="v3QrSearch"></div><div><label for="qr-state" data-i18n="status"></label><select id="qr-state"><option value="" data-i18n="v3AllStates"></option><option value="published" data-i18n="published"></option><option value="paused" data-i18n="paused"></option><option value="draft" data-i18n="draft"></option></select></div><div><label for="qr-kind" data-i18n="v3ContentKind"></label><select id="qr-kind"><option value="" data-i18n="v3AllKinds"></option><option value="page" data-i18n="navPages"></option><option value="album" data-i18n="albums"></option><option value="column" data-i18n="columns"></option></select></div><button id="qr-refresh" type="button" class="text-button" data-i18n="refresh"></button></div>
+        <p class="library-note" data-i18n="v3QrStableHint"></p><p id="qr-center-status" role="status" aria-live="polite"></p>
+        <div class="qr-center-layout"><section class="console-panel qr-center-list-panel"><div class="section-heading"><label class="qr-select-all"><input id="qr-select-all" type="checkbox"><span data-i18n="v3SelectVisible"></span></label><span id="qr-count"></span></div><div id="qr-center-list"></div><div class="qr-batch-actions"><button type="button" id="qr-zip" class="outline-button" data-i18n="v3DownloadZip"></button><button type="button" id="qr-csv" class="text-button" data-i18n="v3ExportCsv"></button><button type="button" id="qr-batch-pdf" class="text-button" data-i18n="v3BatchPdf"></button></div></section>
+        <aside class="console-panel qr-workbench" aria-labelledby="qr-workbench-title"><h2 id="qr-workbench-title" data-i18n="v3QrPreview"></h2><p id="qr-preview-name"></p><div id="qr-real-preview" class="qr-real-preview"><p data-i18n="v3ChooseQr"></p></div><p id="qr-preview-state" class="library-note"></p><form id="qr-style-form"><div class="qr-color-grid"><div><label for="qr-color" data-i18n="v3Foreground"></label><input type="color" id="qr-color" value="#064e3b"></div><div><label for="qr-background" data-i18n="v3Background"></label><input type="color" id="qr-background" value="#ffffff"></div></div><label for="qr-resolution" data-i18n="v3Resolution"></label><select id="qr-resolution"><option value="1024">1024 × 1024 px</option><option value="2048">2048 × 2048 px</option></select><details class="qr-print-settings"><summary data-i18n="v3PrintSettings"></summary><label for="qr-paper" data-i18n="v3Paper"></label><select id="qr-paper"><option value="Carta">Carta / Letter</option><option value="A4">A4</option></select><label for="qr-mm" data-i18n="v3PrintSize"></label><input id="qr-mm" type="number" min="20" max="120" value="50"><label for="qr-copies" data-i18n="v3Copies"></label><select id="qr-copies"><option value="1">1</option><option value="4">4</option><option value="9">9</option></select></details><p class="library-note" data-i18n="v3QrSafety"></p><p id="qr-style-status" role="status"></p><div class="qr-download-actions"><button type="button" data-qr-download="png" class="primary">PNG</button><button type="button" data-qr-download="svg" class="outline-button">SVG</button><button type="button" data-qr-download="pdf" class="outline-button" data-i18n="v3PrintPdf"></button></div></form><a id="qr-open-page" target="_blank" rel="noopener" hidden data-i18n="v3TestPage"></a></aside></div>
+      </section>
+      <section id="view-pages" class="view" hidden>
+      <header class="page-head">
+        <div><p class="eyebrow" data-i18n="shareKicker">CONTENIDO PARA COMPARTIR</p><h1 data-i18n="headline">Convierte tus archivos en una página con QR.</h1><p data-i18n="intro">Crea una página, sube videos y otros archivos, y publica un enlace que puedes imprimir.</p></div>
+        <button id="new-page" class="primary"><span data-i18n="newPage">Nueva página</span> <span aria-hidden="true">＋</span></button>
+      </header>
+      <p id="album-guest" class="library-note" hidden><span data-i18n="albumGuestHint">Crea una cuenta para organizar varios videos en álbumes.</span> <a href="/register" data-i18n="createAccount">Crear cuenta</a></p>
+      <div id="album-tools" hidden><div class="library-tabs"><button type="button" id="albums-active" aria-pressed="true" data-i18n="activeAlbums">Activos</button><button type="button" id="albums-archived" aria-pressed="false" data-i18n="archivedAlbums">Archivados</button></div><label for="album-search" class="sr-only" data-i18n="searchAlbums">Buscar álbumes</label><input id="album-search" type="search" data-i18n-placeholder="searchAlbums" placeholder="Buscar álbumes"></div>
+      <section id="editor" class="editor" hidden>
+        <div class="section-heading"><div><p class="eyebrow" data-i18n="stepContent">PASO 01 / CONTENIDO</p><h2 data-i18n="preparePage">Preparar página</h2></div><button id="close-editor" class="text-button" data-i18n="close">Cerrar</button></div>
+        <form id="create-form">
+          <label for="title" data-i18n="pageTitle">Título de la página</label><input id="title" name="title" maxlength="120" required data-i18n-placeholder="titlePlaceholder" placeholder="Ej. Catálogo de productos de octubre">
+          <label for="description" data-i18n="description">Descripción</label><textarea id="description" name="description" maxlength="1000" rows="3" data-i18n-placeholder="descriptionPlaceholder" placeholder="Cuéntale a tus clientes qué encontrarán aquí"></textarea>
+          <details class="translations"><summary data-i18n="optionalTranslations">English / 简体中文 (opcional)</summary><p data-i18n="translationHint">Añade traducciones para el título y la descripción. Si faltan, se mostrará la versión en español.</p>
+            <div class="translation-grid">
+              <div><h3>English</h3><label for="title-en" data-i18n="pageTitle">Título de la página</label><input id="title-en" maxlength="120"><label for="description-en" data-i18n="description">Descripción</label><textarea id="description-en" maxlength="1000" rows="2"></textarea></div>
+              <div><h3>简体中文</h3><label for="title-zh" data-i18n="pageTitle">Título de la página</label><input id="title-zh" maxlength="120"><label for="description-zh" data-i18n="description">Descripción</label><textarea id="description-zh" maxlength="1000" rows="2"></textarea></div>
+            </div>
+          </details>
+          <button class="primary" type="submit" data-i18n="createDraft">Crear borrador</button>
+        </form>
+        <div id="upload-step" hidden>
+          <section id="album-editor-tools" hidden aria-labelledby="album-groups-heading">
+            <div class="section-heading"><h2 id="album-groups-heading" data-i18n="albumGroups">Grupos</h2><button type="button" id="new-album-group" class="text-button" data-i18n="newAlbumGroup">Nuevo grupo</button></div>
+            <p class="library-note" data-i18n="albumDraftHint">Los grupos y ajustes se guardan en el borrador. Publica para actualizar el QR.</p><div id="album-group-list"></div>
+            <details class="album-display-settings"><summary data-i18n="albumDisplay">Presentación del álbum</summary>
+              <form id="album-settings-form">
+                <label for="album-intro" data-i18n="albumIntro">Portada de apertura</label><select id="album-intro"></select>
+                <p class="library-note" data-i18n="albumIntroHint">Elige una imagen o un video de la biblioteca. Se conserva la versión elegida hasta que la cambies y publiques.</p>
+                <label for="album-intro-button" data-i18n="albumIntroButton">Texto del botón</label><input id="album-intro-button" maxlength="60" data-i18n-placeholder="albumStartWatching" aria-describedby="album-button-hint">
+                <p id="album-button-hint" class="library-note" data-i18n="albumButtonHint">Opcional, hasta 60 caracteres. Si está vacío, el botón se adapta al idioma del visitante.</p>
+                <label for="album-theme" data-i18n="albumTheme">Fondo</label><select id="album-theme"><option value="light" data-i18n="albumLight">Claro</option><option value="dark" data-i18n="albumDark">Oscuro</option><option value="transparent" data-i18n="albumTransparent">Transparente</option></select>
+                <p class="library-note" data-i18n="albumTransparentHint">El fondo transparente deja ver el color de la página que lo contiene.</p>
+                <label class="album-check"><input id="album-custom-color" type="checkbox"><span data-i18n="albumCustomColor">Usar un color de marca</span></label>
+                <div id="album-color-fields" hidden><label for="album-accent" data-i18n="albumAccent">Color del botón y los bordes activos</label><div class="album-color-input"><input id="album-accent-picker" type="color" value="#064e3b" data-i18n-aria-label="albumAccent"><input id="album-accent" value="#064e3b" pattern="#[0-9a-fA-F]{6}" maxlength="7" spellcheck="false" aria-label="HEX" aria-describedby="album-color-hint"></div><p id="album-color-hint" class="library-note" data-i18n="albumColorHint">El texto del botón se ajusta para mantener el contraste. El QR sigue en blanco y negro.</p></div>
+                <label for="album-alignment" data-i18n="albumAlignment">Alineación del encabezado</label><select id="album-alignment"><option value="left" data-i18n="albumLeft">Izquierda</option><option value="center" data-i18n="albumCenter">Centro</option><option value="right" data-i18n="albumRight">Derecha</option></select>
+                <label class="album-check"><input id="album-show-title" type="checkbox" checked><span data-i18n="albumShowTitle">Mostrar título</span></label>
+                <p class="album-preview-label" data-i18n="albumDraftPreview">Vista previa del borrador</p><div id="album-appearance-preview" class="album-appearance-preview"></div>
+                <button type="submit" class="text-button" data-i18n="saveChanges">Guardar cambios</button><p id="album-appearance-status" role="status"></p>
+              </form>
+            </details>
+            <p id="album-status" role="status"></p>
+          </section>
+          <section id="column-editor-tools" hidden>
+            <details class="album-display-settings"><summary data-i18n="viewerSettingsTitle">Condiciones de acceso</summary>
+              <p class="library-note" data-i18n="viewerSettingsNote"></p><p class="library-note" data-i18n="viewerSharedWarning"></p>
+              <form id="viewer-mode-form"><label for="viewer-mode" data-i18n="viewerModeLabel">Quién puede ver</label><select id="viewer-mode"><option value="public" data-i18n="viewerMode_public">Público</option><option value="registered" data-i18n="viewerMode_registered">Cuenta de espectador</option><option value="approval" data-i18n="viewerMode_approval">Con aprobación</option></select><button class="text-button" type="submit" data-i18n="saveChanges">Guardar cambios</button></form><p id="viewer-settings-status" role="status"></p>
+              <button id="viewer-open-requests" type="button" class="text-button" data-i18n="viewerReviewTitle">Solicitudes de acceso</button>
+            </details>
+            <details class="album-display-settings"><summary data-i18n="columnContactSettings">Formulario de contacto</summary>
+              <p class="library-note" data-i18n="columnSettingsHint">Opcional. No limita el acceso a los videos. Guarda y publica para mostrar los cambios.</p>
+              <div id="column-template-tools" class="column-extra">
+                <p id="form-binding-current" class="library-note"></p><p class="library-note" data-i18n="formBindingHint"></p>
+                <div class="column-extra-actions"><button id="manage-form-templates" type="button" class="text-button" data-i18n="formManage">Plantillas de formulario</button><button id="form-binding-refresh" type="button" class="text-button" data-i18n="formRefresh">Actualizar plantillas</button></div>
+                <form id="form-binding-form"><label for="form-binding-purpose" data-i18n="formPurpose"></label><select id="form-binding-purpose"><option value="contact" data-i18n="formContact"></option><option value="application" data-i18n="formApplication"></option></select><label for="form-binding-select" data-i18n="formTemplate"></label><select id="form-binding-select"></select><label for="form-binding-version" data-i18n="formVersion"></label><select id="form-binding-version"></select><button id="form-binding-older" type="button" class="text-button" data-i18n="formOlder" hidden></button><label class="column-check"><input id="form-binding-enabled" type="checkbox" checked><span data-i18n="formEnabled"></span></label><button type="submit" class="text-button" data-i18n="formApply"></button><button id="form-binding-reset" type="button" class="text-button" data-i18n="formReset"></button></form><p id="form-binding-status" role="status"></p>
+              </div>
+              <form id="column-settings-form">
+                <label class="column-check"><input id="column-form-enabled" type="checkbox"><span data-i18n="columnEnableForm">Mostrar formulario de contacto</span></label>
+                <div id="column-form-options" hidden>
+                  <label for="column-form-title" data-i18n="columnFormTitle">Título opcional</label><input id="column-form-title" maxlength="120" data-i18n-placeholder="columnContactTitle">
+                  <fieldset id="column-form-fields"><legend data-i18n="columnFields">Campos a solicitar</legend></fieldset>
+                  <label for="column-form-notice" data-i18n="columnNotice">Explicación de la recogida de datos</label><textarea id="column-form-notice" rows="4" maxlength="1000" aria-describedby="column-notice-hint"></textarea>
+                  <p id="column-notice-hint" class="library-note" data-i18n="columnNoticeHint">Explica quién recibe los datos, para qué los usará y cómo puede contactarte la persona. Este texto se mostrará antes de enviar.</p>
+                  <p class="library-note" data-i18n="columnCustomTextHint">El título y la explicación personalizados se muestran tal como los escribes; no se traducen automáticamente.</p>
+                </div>
+                <button type="submit" class="text-button" data-i18n="saveChanges">Guardar cambios</button><p id="column-settings-status" role="status"></p>
+              </form>
+            </details>
+          </section>
+          <details id="column-learning-tools" class="column-extra" hidden><summary data-i18n="learningTitle">Material de apoyo</summary><p class="library-note" data-i18n="learningHint"></p><form id="learning-form"><label class="column-check"><input id="learning-enabled" type="checkbox"><span data-i18n="learningEnabled"></span></label><div id="learning-items"></div><label for="learning-pick" data-i18n="learningPick"></label><select id="learning-pick"></select><button id="learning-add" type="button" class="text-button" data-i18n="learningAdd"></button><p class="library-note"><a href="/assets" data-i18n="learningLibrary"></a></p><div class="column-extra-actions"><button type="submit" class="text-button" data-i18n="saveChanges"></button><button id="learning-reload" type="button" class="text-button" data-i18n="learningReload"></button></div></form><p id="learning-status" role="status"></p></details>
+          <div class="section-heading"><div><p class="eyebrow" data-i18n="stepFiles">PASO 02 / ARCHIVOS</p><h2 data-i18n="uploadContent">Subir contenido</h2></div></div>
+          <button type="button" id="choose-page-files" class="dropzone"><strong data-i18n="chooseFiles">Elegir archivos</strong><span id="file-hint" data-i18n="fileHint">Video MP4/WebM, imagen PNG/JPG/WebP, audio MP3/WAV/OGG o PDF · hasta 100 MB cada uno</span></button>
+          <input id="files" type="file" hidden multiple accept="video/mp4,video/webm,image/png,image/jpeg,image/webp,audio/mpeg,audio/wav,audio/ogg,application/pdf">
+          <button type="button" id="pick-library" class="text-button" data-i18n="pickFromLibrary">Elegir de la biblioteca</button>
+          <p id="upload-status" role="status"></p><ul id="uploaded-files" class="file-list"></ul>
+          <p id="page-edit-status" role="status"></p>
+          <div class="publish-row"><p id="page-publish-hint" data-i18n="privateUntilPublish">La página seguirá privada hasta que selecciones Publicar.</p><button id="publish" class="primary" data-i18n="publishQr">Publicar y generar QR</button></div>
+          <p id="publish-not-ready" class="library-note" role="status"></p>
+        </div>
+      </section>
+      <section class="pages-section"><div class="section-heading"><div><p class="eyebrow" data-i18n="library">TU BIBLIOTECA</p><h2 data-i18n="pages">Páginas</h2></div><span id="page-count">0 páginas</span></div><div id="pages" class="page-list"></div></section>
+      </section>
+      <section id="view-assets" class="view" hidden>
+        <header class="page-head library-head"><div><h1 data-i18n="assetsTitle">Tus videos y archivos.</h1><p data-i18n="libraryIntro">Organiza tus archivos y consulta dónde se utilizan.</p></div><button id="library-upload" class="primary" data-i18n="uploadFiles">Subir archivos</button></header>
+        <input id="library-files" type="file" multiple hidden accept="video/mp4,video/webm,image/png,image/jpeg,image/webp,audio/mpeg,audio/wav,audio/ogg,application/pdf">
+        <input id="replacement-file" type="file" hidden>
+        <div class="library-tabs" aria-label="Estado" data-i18n-aria-label="assetState"><button type="button" id="active-assets" aria-pressed="true"></button><button type="button" id="trash-assets" aria-pressed="false"></button></div>
+        <div class="folder-toolbar"><label for="folder-filter"><span class="sr-only" data-i18n="folder">Carpeta</span><select id="folder-filter"></select></label><button type="button" id="new-folder" class="text-button" data-i18n="newFolder">Nueva carpeta</button><button type="button" id="edit-folder" class="text-button" data-i18n="editFolder" disabled>Editar carpeta</button><label id="folder-descendants-label" class="folder-checkbox" hidden><input id="folder-descendants" type="checkbox"><span data-i18n="includeSubfolders">Incluir subcarpetas</span></label></div>
+        <nav id="folder-breadcrumb" class="folder-breadcrumb" aria-label="Ruta" data-i18n-aria-label="folderPath" hidden></nav>
+        <div id="folder-children" class="folder-children"></div>
+        <div class="library-toolbar">
+          <label class="library-search"><span class="sr-only" data-i18n="assetSearch">Buscar archivos</span><input id="asset-search" type="search" data-i18n-placeholder="assetSearchPlaceholder" placeholder="Buscar por nombre, categoría o etiqueta"></label>
+          <label><span class="sr-only" data-i18n="fileType">Tipo</span><select id="asset-kind"><option value="" data-i18n="allTypes">Todos los tipos</option><option value="video" data-i18n="videoKind">Videos</option><option value="image" data-i18n="imageKind">Imágenes</option><option value="audio" data-i18n="audioKind">Audio</option><option value="pdf">PDF</option></select></label>
+        </div>
+        <details class="extra-filters"><summary data-i18n="moreFilters">Más filtros</summary><div class="library-toolbar"><label><span data-i18n="category">Categoría</span><select id="asset-category"></select></label><label><span data-i18n="tags">Etiquetas</span><select id="asset-tag"></select></label></div></details>
+        <p id="library-upload-hint" class="library-note"></p><p id="library-status" role="status"></p>
+        <div class="library-results"><span id="asset-count"></span><button type="button" id="clear-filters" class="text-button" data-i18n="clearFilters">Limpiar filtros</button></div>
+        <div id="bulk-toolbar" class="bulk-toolbar" hidden><label class="folder-checkbox"><input id="select-visible" type="checkbox"><span data-i18n="selectVisible">Seleccionar visibles</span></label><span id="selection-count" role="status"></span><button type="button" id="clear-selection" class="text-button" data-i18n="clearSelection" hidden>Quitar selección</button><div id="bulk-actions" hidden><label><span class="sr-only" data-i18n="batchAction">Acción</span><select id="batch-action"></select></label><button type="button" id="open-batch" class="text-button" data-i18n="applyBatch">Continuar</button></div><p id="selection-protected" class="library-note" hidden></p></div>
+        <div id="assets-list" class="asset-list"></div>
+      </section>
+      <section id="view-categories" class="view" hidden>
+        <header class="page-head"><div><h1 data-i18n="catTitle"></h1><p data-i18n="catIntro"></p></div><button id="cat-refresh" type="button" class="text-button" data-i18n="refresh"></button></header>
+        <p id="cat-denied" data-i18n="errorColumnRegister" hidden></p>
+        <div id="cat-content" hidden>
+          <p class="library-note" data-i18n="catNote"></p><p id="cat-status" role="status" aria-live="polite"></p>
+          <div class="cat-layout">
+            <aside class="cat-panel"><div class="cat-actions"><button id="cat-new" class="text-button" type="button" data-i18n="catNew"></button><button id="cat-child" class="text-button" type="button" data-i18n="catChild"></button></div><nav id="cat-tree" data-i18n-aria-label="catTitle"></nav></aside>
+            <section class="cat-panel" aria-labelledby="cat-editor-title"><h2 id="cat-editor-title"></h2>
+              <form id="cat-form" class="cat-form">
+                <label><span data-i18n="catName"></span><input id="cat-name" maxlength="60" required></label>
+                <label><span data-i18n="catParent"></span><select id="cat-parent"></select></label>
+                <label class="cat-wide"><span data-i18n="catDescription"></span><textarea id="cat-description" maxlength="1000" rows="3"></textarea></label>
+                <label class="cat-wide"><span data-i18n="catCover"></span><select id="cat-cover"></select></label>
+                <div class="cat-actions cat-wide"><button type="submit" data-i18n="catSave"></button></div>
+              </form>
+              <div class="cat-actions"><button id="cat-up" class="text-button" type="button" data-i18n="catUp"></button><button id="cat-down" class="text-button" type="button" data-i18n="catDown"></button><button id="cat-delete" class="text-button" type="button" data-i18n="catDelete"></button></div>
+              <section id="cat-relations" class="cat-relations"><h2 data-i18n="catContents"></h2><div class="cat-actions"><label class="sr-only" for="cat-target" data-i18n="catChoose"></label><select id="cat-target"></select><button id="cat-add" class="text-button" type="button" data-i18n="catAdd"></button></div><div id="cat-items"></div><nav id="cat-pagination" class="cat-pagination" data-i18n-aria-label="catContents" hidden><button id="cat-previous" type="button" class="text-button" data-i18n="catPrevious"></button><p id="cat-page-status" role="status" tabindex="-1"></p><button id="cat-next" type="button" class="text-button" data-i18n="catNext"></button></nav></section>
+            </section>
+          </div>
+        </div>
+      </section>
+      <section id="view-column-manager" class="view management-view" hidden>
+        <header class="page-head"><div><h1 data-i18n="cmTitle"></h1><p data-i18n="cmIntro"></p></div></header>
+        <nav class="management-links"><a href="/columns" data-i18n="columns"></a><a href="/templates" data-i18n="tuTitle"></a></nav>
+        <p id="cm-denied" data-i18n="errorColumnRegister" hidden></p><div id="cm-content" hidden>
+        <details id="cm-filter-disclosure"><summary data-i18n="queueFilters"></summary><form id="cm-filters" class="audience-filters"><label><span data-i18n="search"></span><input name="search" type="search" maxlength="100"></label><label><span data-i18n="cmCategory"></span><select name="category"></select></label><label><span data-i18n="cmVideoCategory"></span><select name="video_category"></select></label><label><span data-i18n="status"></span><select name="state"><option value="all" data-i18n="viewerAllStates"></option><option value="draft" data-i18n="draft"></option><option value="published" data-i18n="published"></option><option value="paused" data-i18n="paused"></option></select></label><button type="submit" class="text-button" data-i18n="columnApplyFilters"></button></form></details>
+        <div class="management-toolbar"><p id="cm-count" class="audience-count"></p><button id="cm-refresh" type="button" class="text-button" data-i18n="audienceRefresh"></button></div>
+        <div id="cm-bulk" class="management-toolbar"><label class="management-check"><input id="cm-select-visible" type="checkbox"><span data-i18n="selectVisible"></span></label><span id="cm-selected"></span><button id="cm-clear" type="button" class="text-button" data-i18n="clearSelection"></button><label><span class="sr-only" data-i18n="batchAction"></span><select id="cm-action"></select></label><label id="cm-category-label"><span data-i18n="cmCategory"></span><input id="cm-category" maxlength="60" list="cm-categories"></label><datalist id="cm-categories"></datalist><button id="cm-preview" type="button" class="text-button" data-i18n="cmPreview"></button></div>
+        <p id="cm-status" role="status" aria-live="polite"></p><div id="cm-list"></div><button id="cm-more" type="button" class="text-button" data-i18n="columnLoadMore" hidden></button></div>
+      </section>
+      <section id="view-templates" class="view management-view" hidden>
+        <header class="page-head"><div><h1 data-i18n="tuTitle"></h1><p data-i18n="tuIntro"></p></div></header>
+        <nav class="management-links"><a href="/columns" data-i18n="columns"></a><a href="/column-manager" data-i18n="cmTitle"></a></nav>
+        <p id="tu-denied" data-i18n="audienceDenied" hidden></p><div id="tu-content" hidden>
+        <label class="management-label"><span data-i18n="tuChoose"></span><select id="tu-template"></select></label><p id="tu-current"></p><button id="tu-refresh" class="text-button" type="button" data-i18n="audienceRefresh"></button><p id="tu-status" role="status" aria-live="polite"></p>
+        <section aria-labelledby="tu-columns-title"><h2 id="tu-columns-title" data-i18n="tuColumns"></h2><p class="library-note" data-i18n="tuBindingNote"></p><p id="tu-column-count"></p><div id="tu-columns"></div><button id="tu-columns-more" class="text-button" type="button" data-i18n="columnLoadMore" hidden></button></section>
+        <section aria-labelledby="tu-records-title"><h2 id="tu-records-title" data-i18n="tuRecords"></h2><form id="tu-record-filters" class="audience-filters"><label><span data-i18n="tuPurpose"></span><select name="purpose"><option value="application" data-i18n="queueTitle"></option><option value="contact" data-i18n="tuContact"></option><option value="attempt" data-i18n="tuAttempts"></option></select></label><label><span data-i18n="search"></span><input type="search" name="search" maxlength="100"></label><label><span data-i18n="queueVersion"></span><input name="template_version" type="number" min="1" max="2147483647"></label><label><span data-i18n="status"></span><select name="state"></select></label><button type="submit" class="text-button" data-i18n="columnApplyFilters"></button></form><p class="library-note" data-i18n="tuRecordNote"></p><p id="tu-record-count"></p><div id="tu-records"></div><button id="tu-records-more" class="text-button" type="button" data-i18n="columnLoadMore" hidden></button></section>
+        </div>
+      </section>
+      <section id="view-audience" class="view" hidden>
+        <header class="page-head"><div><h1 data-i18n="audience"></h1><p data-i18n="audienceIntro"></p></div><button type="button" id="workspace-response-open" class="text-button" data-i18n="responseInbox" hidden>Bandeja de respuestas</button></header>
+        <p id="audience-denied" data-i18n="audienceDenied" hidden></p>
+        <div id="audience-content" hidden>
+          <nav class="audience-tabs" aria-label="Audiencia" data-i18n-aria-label="audience"><a href="/audience" id="audience-people-tab" data-i18n="queuePeople"></a><a href="/audience?pane=tags" id="audience-tags-tab" data-i18n="aoTagManager"></a><a href="/audience?pane=review" id="audience-review-tab" data-i18n="queueTitle"></a></nav>
+          <div id="audience-people-panel">
+          <p class="library-note" data-i18n="audiencePrivacy"></p>
+          <details id="audience-filter-disclosure" open><summary data-i18n="aoFilters"></summary><form id="audience-filters" class="audience-filters"><label><span data-i18n="aoSearch"></span><input id="audience-search" type="search" maxlength="100"></label><label><span data-i18n="audienceTagFilter"></span><input id="audience-tag-filter" maxlength="40"></label><label><span data-i18n="status"></span><select id="audience-access-filter"><option value="all" data-i18n="viewerAllStates"></option><option value="active" data-i18n="audienceActive"></option><option value="blocked" data-i18n="audienceBlocked"></option></select></label><button type="submit" class="text-button" data-i18n="columnApplyFilters"></button></form></details>
+          <div class="audience-toolbar"><p id="audience-count" class="audience-count"></p><button type="button" id="audience-create" class="primary" data-i18n="aoCreate"></button><button type="button" id="audience-refresh" class="text-button" data-i18n="audienceRefresh"></button><button type="button" id="audience-export" class="text-button" data-i18n="columnExport"></button></div>
+          <div class="audience-toolbar audience-selection"><label><input type="checkbox" id="audience-select-visible"><span data-i18n="aoSelectVisible"></span></label><span id="audience-selected-count" aria-live="polite"></span><button type="button" id="audience-selection-clear" class="text-button" data-i18n="clearSelection"></button><button type="button" data-audience-batch="block" class="text-button" data-i18n="aoBatchBlock"></button><button type="button" data-audience-batch="unblock" class="text-button" data-i18n="aoBatchUnblock"></button><button type="button" data-audience-batch="add-tags" class="text-button" data-i18n="aoBatchAdd"></button><button type="button" data-audience-batch="remove-tags" class="text-button" data-i18n="aoBatchRemove"></button></div>
+          <p id="audience-status" role="status" aria-live="polite"></p><div id="audience-list"></div><button id="audience-more" type="button" class="text-button" data-i18n="columnLoadMore" hidden></button>
+          </div>
+          <section id="audience-tag-panel" hidden><h2 data-i18n="aoTagManager"></h2><p class="library-note" data-i18n="aoTagHint"></p><form id="audience-tag-create" class="audience-toolbar"><label><span data-i18n="aoTagName"></span><input name="name" maxlength="40" required></label><button type="submit" class="primary" data-i18n="aoTagCreate"></button><button type="button" id="audience-tag-refresh" class="text-button" data-i18n="audienceRefresh"></button></form><p id="audience-tag-status" role="status"></p><div id="audience-tag-list"></div></section>
+          <section id="request-queue-panel" hidden aria-labelledby="queue-title">
+            <h2 id="queue-title" data-i18n="queueTitle"></h2><p class="library-note" data-i18n="queueIntro"></p>
+            <details id="queue-filter-disclosure" open><summary data-i18n="queueFilters"></summary><form id="queue-filters" class="audience-filters queue-filters">
+              <label><span data-i18n="email"></span><input name="search" type="search" maxlength="100"></label>
+              <label><span data-i18n="queueColumn"></span><input name="column" type="search" maxlength="100"></label>
+              <label><span data-i18n="queueTemplate"></span><input name="template" type="search" maxlength="100"></label>
+              <label><span data-i18n="tuChoose"></span><select name="template_id"><option value="" data-i18n="tuAll"></option></select></label><input type="hidden" name="page_id">
+              <label><span data-i18n="queueVersion"></span><input name="template_version" type="number" min="1" max="2147483647" step="1"></label>
+              <label><span data-i18n="status"></span><select name="state"><option value="pending" data-i18n="viewerState_pending"></option><option value="all" data-i18n="viewerAllStates"></option><option value="approved" data-i18n="viewerState_approved"></option><option value="rejected" data-i18n="viewerState_rejected"></option><option value="revoked" data-i18n="viewerState_revoked"></option><option value="withdrawn" data-i18n="viewerState_withdrawn"></option></select></label>
+              <button type="submit" class="text-button" data-i18n="columnApplyFilters"></button>
+              <button type="button" id="queue-clear-filters" class="text-button" data-i18n="clearFilters"></button>
+            </form></details>
+            <div class="audience-toolbar"><p id="queue-count" class="audience-count"></p><button id="queue-refresh" type="button" class="text-button" data-i18n="audienceRefresh"></button></div>
+            <div class="audience-toolbar queue-selection"><label><input id="queue-select-visible" type="checkbox"><span data-i18n="queueSelectVisible"></span></label><span id="queue-selected" class="audience-count"></span><button id="queue-clear" type="button" class="text-button" data-i18n="clearSelection"></button><button id="queue-approve" type="button" class="text-button" data-i18n="viewerAction_approve"></button><button id="queue-reject" type="button" class="text-button" data-i18n="viewerAction_reject"></button></div>
+            <p id="queue-status" role="status" aria-live="polite"></p><div id="queue-list" aria-busy="false"></div><button id="queue-more" type="button" class="text-button" data-i18n="columnLoadMore" hidden></button>
+          </section>
+        </div>
+      </section>
+      <section id="view-analytics" class="view" hidden>
+        <header class="page-head"><div><h1 data-i18n="analyticsTitle">Actividad de tu contenido</h1><p data-i18n="analyticsIntro">Aperturas y reproducciones de tus páginas, álbumes y canales.</p></div></header>
+        <form id="analytics-filters" class="analytics-filters">
+          <label><span data-i18n="analyticsFrom">Desde</span><input id="analytics-start" type="date" required></label>
+          <label><span data-i18n="analyticsTo">Hasta</span><input id="analytics-end" type="date" required></label>
+          <label><span data-i18n="analyticsContent">Contenido</span><select id="analytics-page"><option value="" data-i18n="analyticsAllContent">Todo el contenido</option></select></label>
+          <label><span data-i18n="analyticsSort">Ordenar por</span><select id="analytics-sort"><option value="plays" data-i18n="analyticsPlays">Reproducciones</option><option value="opens" data-i18n="analyticsOpens">Aperturas</option><option value="watched_ms" data-i18n="analyticsMinutes">Minutos vistos</option><option value="completions" data-i18n="analyticsCompletions">Completadas</option><option value="errors" data-i18n="analyticsErrors">Sesiones con error</option></select></label>
+          <button type="submit" class="primary" data-i18n="analyticsApply">Actualizar</button><button id="analytics-export" type="button" class="text-button" data-i18n="analyticsExport" disabled>Exportar CSV</button>
+        </form>
+        <p id="analytics-status" role="status" aria-live="polite"></p>
+        <div id="analytics-results" hidden>
+          <p id="analytics-period" class="analytics-period"></p><div id="analytics-summary" class="analytics-summary"></div>
+          <div class="analytics-panels">
+            <section class="analytics-panel" aria-labelledby="analytics-trend-title"><h2 id="analytics-trend-title" data-i18n="analyticsTrend">Reproducciones por día</h2><p id="analytics-no-plays" class="analytics-empty" data-i18n="analyticsNoPlays">Aún no hay reproducciones en este periodo.</p><div class="analytics-chart"><div class="analytics-chart-axis" aria-hidden="true"><span id="analytics-chart-max"></span><span>0</span></div><div id="analytics-bars" class="analytics-bars" role="group" data-i18n-aria-label="analyticsTrend"></div></div><div id="analytics-chart-dates" class="analytics-chart-dates" aria-hidden="true"></div><p id="analytics-chart-value" class="analytics-chart-value"></p></section>
+            <section class="analytics-panel" aria-labelledby="analytics-ranking-title"><h2 id="analytics-ranking-title" data-i18n="analyticsRanking">Contenido destacado</h2><p id="analytics-ranking-count" class="analytics-note"></p><div id="analytics-ranking"></div><button id="analytics-more" class="text-button" type="button" data-i18n="analyticsMore" hidden>Cargar más</button></section>
+          </div>
+          <p id="analytics-errors" class="analytics-note"></p><p id="analytics-since" class="analytics-note"></p>
+          <details class="analytics-details"><summary data-i18n="analyticsDefinitions">Cómo se cuentan los datos</summary><p class="analytics-note" data-i18n="analyticsDefinitionsText"></p><p class="analytics-note" data-i18n="analyticsPrivacy"></p></details>
+          <details class="analytics-details"><summary data-i18n="analyticsDaily">Datos diarios</summary><div class="analytics-table-wrap" role="region" tabindex="0" data-i18n-aria-label="analyticsDaily"><table class="analytics-table"><caption data-i18n="analyticsDailyCaption">Totales por día, en UTC</caption><thead><tr><th scope="col" data-i18n="analyticsDate">Fecha</th><th scope="col" data-i18n="analyticsOpens">Aperturas</th><th scope="col" data-i18n="analyticsPlays">Reproducciones</th><th scope="col" data-i18n="analyticsMinutes">Minutos vistos</th><th scope="col" data-i18n="analyticsCompletions">Completadas</th><th scope="col" data-i18n="analyticsErrors">Sesiones con error</th></tr></thead><tbody id="analytics-daily-rows"></tbody></table></div></details>
+        </div>
+      </section>
+      <section id="view-usage" class="view" hidden>
+        <header class="page-head"><div><h1 data-i18n="usageTitle">Uso y límites</h1><p data-i18n="usageIntro">Espacio, contenido y miembros de esta empresa.</p></div><button id="usage-refresh" class="text-button" type="button" data-i18n="usageRefresh">Actualizar uso</button></header>
+        <p id="usage-access" class="usage-note"></p><p id="usage-status" role="status" aria-live="polite"></p>
+        <div id="usage-results" hidden>
+          <div class="usage-layout"><div id="usage-resources" class="usage-resources"></div><aside>
+            <section class="usage-panel"><h2 data-i18n="usageStorageDetail">Detalle del almacenamiento</h2><dl id="usage-breakdown"></dl><p class="usage-note" data-i18n="usageStorageNote"></p><p id="usage-file-limit" class="usage-note"></p></section>
+            <section class="usage-panel"><h2 data-i18n="usageReservations">Cómo se reserva la capacidad</h2><p class="usage-note" data-i18n="usageReservationsNote"></p></section>
+          </aside></div>
+          <section class="usage-upload-section"><h2 data-i18n="usageUploads">Tus cargas pendientes</h2><p class="usage-note" data-i18n="usageUploadsNote"></p><div id="usage-uploads"></div></section>
+          <details id="usage-owner-settings" hidden><summary data-i18n="usageConfigure">Configurar límites de esta empresa</summary><p class="usage-note" data-i18n="usageSettingsNote"></p>
+            <form id="usage-form"><div class="usage-inputs">
+              <label><span data-i18n="usageStorageInput">Originales (MB)</span><input id="quota-original_bytes" type="number" min="0" step="any" inputmode="decimal" data-i18n-placeholder="usageUnlimited" placeholder="Sin límite"></label>
+              <label><span data-i18n="usage_pages">Páginas</span><input id="quota-pages" type="number" min="0" max="1000000" step="1" inputmode="numeric" data-i18n-placeholder="usageUnlimited"></label>
+              <label><span data-i18n="usage_albums">Álbumes</span><input id="quota-albums" type="number" min="0" max="1000000" step="1" inputmode="numeric" data-i18n-placeholder="usageUnlimited"></label>
+              <label><span data-i18n="usage_columns">Canales</span><input id="quota-columns" type="number" min="0" max="1000000" step="1" inputmode="numeric" data-i18n-placeholder="usageUnlimited"></label>
+              <label><span data-i18n="usage_members">Miembros</span><input id="quota-members" type="number" min="1" max="1000000" step="1" inputmode="numeric" data-i18n-placeholder="usageUnlimited"></label>
+            </div><button class="primary" type="submit" data-i18n="usageSave">Guardar límites</button></form>
+          </details><p id="usage-updated" class="usage-note"></p>
+        </div>
+      </section>
+      <section id="view-team" class="view" hidden>
+        <header class="page-head library-head"><div><h1 data-i18n="teamTitle">Tu equipo y sus permisos.</h1><p data-i18n="teamIntro">Comparte archivos y páginas dentro de tu empresa.</p></div></header>
+        <section id="team-invitation" class="team-invitation" hidden><h2 data-i18n="invitationTitle">Invitación a un equipo</h2><p id="invitation-description"></p><button type="button" id="accept-invitation" class="primary" data-i18n="acceptInvitation">Aceptar invitación</button><a id="invitation-register" href="/register" data-i18n="createAccount" hidden></a></section>
+        <p id="team-status" role="status" aria-live="polite"></p>
+        <div id="team-guest" hidden><p data-i18n="errorTeamGuest">Crea una cuenta para trabajar en equipo.</p><a href="/register" data-i18n="createAccount">Crear cuenta</a></div>
+        <div id="team-content" class="team-grid" hidden>
+          <div><section class="team-section"><h2 data-i18n="teamMembers">Miembros</h2><p data-i18n="teamPermissions" class="library-note">Los editores preparan contenido; propietarios y administradores publican. Los lectores solo consultan.</p><div id="team-members"></div></section>
+            <section class="team-section" id="team-pending"><h2 data-i18n="pendingInvitations">Invitaciones pendientes</h2><div id="team-invites"></div></section>
+            <section class="team-section" id="team-events-section"><h2 data-i18n="teamActivity">Actividad del equipo</h2><p data-i18n="teamActivityHint" class="library-note">Últimos 50 cambios de acceso y configuración.</p><div id="team-events"></div></section></div>
+          <div><section class="team-section" id="team-invite-section"><h2 data-i18n="inviteMember">Invitar a una persona</h2><form id="team-invite-form"><label for="team-email" data-i18n="email">Correo electrónico</label><input id="team-email" type="email" required maxlength="254" autocomplete="email"><label for="team-role" data-i18n="memberRole">Rol</label><select id="team-role"></select><button type="submit" class="primary" data-i18n="createInvitation">Crear invitación</button></form><p class="library-note" data-i18n="invitationHint">Comparte el enlace de forma privada. Caduca en 48 horas y requiere una cuenta con el correo invitado. No se envía correo automáticamente.</p><div id="invitation-result" hidden><label for="invitation-link" data-i18n="invitationLink">Enlace de invitación</label><input id="invitation-link" readonly><button type="button" id="copy-invitation" class="text-button" data-i18n="copyInvitation">Copiar enlace</button></div></section>
+            <section class="team-section" id="team-settings"><h2 data-i18n="workspaceSettings">Nombre de la empresa</h2><form id="workspace-name-form"><label for="workspace-name" data-i18n="workspaceName">Nombre</label><input id="workspace-name" maxlength="80" required><button type="submit" class="text-button" data-i18n="saveChanges">Guardar cambios</button></form></section>
+            <section class="team-section"><h2 data-i18n="createWorkspace">Crear otro espacio</h2><p class="library-note" data-i18n="newWorkspaceHint">Los archivos y permisos se mantienen separados entre empresas.</p><form id="workspace-create-form"><label for="new-workspace-name" data-i18n="workspaceName">Nombre</label><input id="new-workspace-name" maxlength="80" required><button type="submit" class="text-button" data-i18n="createWorkspace">Crear otro espacio</button></form></section></div>
+        </div>
+      </section>
+      <section id="view-account" class="view" hidden>
+        <header class="page-head library-head"><div><p class="eyebrow" data-i18n="accountKicker">CUENTA</p><h1 data-i18n="accountTitle">Tu cuenta, bajo control.</h1><p data-i18n="accountIntro">Administra tu contraseña, recuperación y sesiones.</p></div></header>
+        <div class="account-panel"><div><p id="identity"></p><p id="account-limit"></p></div><a id="upgrade-link" class="primary link-button" href="/register" data-i18n="registerToKeep">Crear cuenta para conservar tu trabajo</a><button id="logout" class="text-button" data-i18n="logout">Cerrar sesión</button></div>
+        <p id="security-guest" class="library-note" data-i18n="securityGuest" hidden>Crea una cuenta para configurar la seguridad y conservar tu contenido.</p>
+        <p id="security-status" role="status" aria-live="polite"></p>
+        <div id="security-content" hidden>
+          <div class="security-grid">
+            <section class="security-section" aria-labelledby="password-heading">
+              <h2 id="password-heading" data-i18n="changePassword">Cambiar contraseña</h2><p class="library-note" data-i18n="passwordChangeHint">Las demás sesiones se cerrarán. Seguirás conectado aquí.</p>
+              <button type="button" id="open-password-form" class="outline-button" aria-expanded="false" aria-controls="password-form" data-i18n="changePassword">Cambiar contraseña</button>
+              <form id="password-form" hidden>
+                <label for="current-password" data-i18n="currentPassword">Contraseña actual</label><div class="password-field"><input id="current-password" type="password" autocomplete="current-password" maxlength="128" required><button type="button" class="text-button" data-toggle-password="current-password" aria-controls="current-password" aria-pressed="false" data-i18n="showPassword">Mostrar</button></div>
+                <label for="new-password" data-i18n="newPassword">Nueva contraseña</label><div class="password-field"><input id="new-password" type="password" autocomplete="new-password" minlength="8" maxlength="20" aria-describedby="password-policy" required><button type="button" class="text-button" data-toggle-password="new-password" aria-controls="new-password" aria-pressed="false" data-i18n="showPassword">Mostrar</button></div><p id="password-policy" class="library-note" data-i18n="passwordPolicy">Entre 8 y 20 caracteres.</p>
+                <label for="confirm-password" data-i18n="confirmPassword">Confirma la contraseña</label><input id="confirm-password" type="password" autocomplete="new-password" minlength="8" maxlength="20" required>
+                <div class="security-form-actions"><button type="submit" class="primary" data-i18n="savePassword">Guardar contraseña</button><button type="button" id="cancel-password" class="text-button" data-i18n="cancelAction">Cancelar</button></div>
+              </form>
+              <p id="password-status" role="status"></p>
+            </section>
+            <section class="security-section" aria-labelledby="recovery-heading">
+              <h2 id="recovery-heading" data-i18n="recoveryCodes">Códigos de recuperación</h2><p class="library-note" data-i18n="recoveryHint">Recupera tu cuenta sin correo usando uno de estos códigos. Guárdalos fuera de este navegador.</p><p id="recovery-count"></p><button type="button" id="generate-recovery" class="outline-button" data-i18n="generateRecovery">Generar códigos</button><p class="library-note" data-i18n="recoveryReplaceHint">Generar un nuevo juego invalida los códigos anteriores. Cada código sirve una sola vez.</p>
+              <a href="/recover" class="security-link" data-i18n="recoveryHow">Ir a recuperación de cuenta</a>
+            </section>
+          </div>
+          <section class="security-section" aria-labelledby="sessions-heading"><div class="security-heading"><div><h2 id="sessions-heading" data-i18n="activeSessions">Sesiones activas</h2><p class="library-note" data-i18n="sessionsHint">Máximo 30 días, o 12 horas sin actividad. Los navegadores son aproximados; no representan dispositivos verificados.</p></div><button type="button" id="refresh-security" class="text-button" data-i18n="refreshSessions">Actualizar</button><button type="button" id="revoke-others" class="text-button danger" data-i18n="revokeOtherSessions">Cerrar otras sesiones</button></div><div id="session-list" aria-live="polite"></div></section>
+          <details class="security-section"><summary data-i18n="securityActivity">Actividad de seguridad</summary><p class="library-note" data-i18n="securityActivityHint">Últimos 20 inicios de sesión y cambios de seguridad de tu cuenta.</p><div id="security-events"></div></details>
+        </div>
+      </section>
+      <p id="global-status" role="status" class="status"></p>
+    </main>
+  </div>
+  <dialog id="asset-details" class="library-dialog" aria-labelledby="asset-details-title">
+    <div class="dialog-heading"><h2 id="asset-details-title" data-i18n="detailsTitle">Gestionar archivo</h2><button type="button" class="text-button" data-close-dialog="asset-details" data-i18n="close">Cerrar</button></div>
+    <p id="asset-version" class="library-note"></p>
+    <div id="asset-processing"></div><a id="asset-original" class="original-download" data-i18n="downloadOriginal">Descargar original</a>
+    <form id="asset-metadata-form"><label for="asset-name" data-i18n="fileName">Nombre</label><input id="asset-name" required maxlength="160"><label for="asset-folder" data-i18n="folder">Carpeta</label><select id="asset-folder"></select><label for="asset-group" data-i18n="category">Categoría</label><input id="asset-group" list="library-categories" maxlength="60"><datalist id="library-categories"></datalist><label for="asset-tags" data-i18n="tags">Etiquetas</label><input id="asset-tags" maxlength="410" aria-describedby="tags-hint"><p id="tags-hint" class="library-note" data-i18n="tagsHint">Separa las etiquetas con comas. Máximo 10.</p><button type="submit" class="primary" data-i18n="saveMetadata">Guardar cambios</button></form>
+    <p class="library-note" data-i18n="replacementHint">Los cambios de nombre y archivo se muestran al volver a publicar las páginas. El QR conserva su dirección.</p>
+    <section class="asset-references"><h3 data-i18n="usedBy">Páginas que utilizan este archivo</h3><div id="asset-references"></div></section>
+    <div class="dialog-actions"><button type="button" id="replace-asset" class="text-button" data-i18n="replaceFile">Reemplazar archivo</button><button type="button" id="trash-asset" class="text-button danger" data-i18n="moveToTrash">Mover a la papelera</button></div>
+    <p id="trash-block-note" class="library-note"></p><p id="asset-details-status" role="status"></p>
+  </dialog>
+  <dialog id="asset-preview" class="library-dialog preview-dialog" aria-labelledby="asset-preview-title"><div class="dialog-heading"><h2 id="asset-preview-title"></h2><button type="button" class="text-button" data-close-dialog="asset-preview" data-i18n="close">Cerrar</button></div><div id="preview-content"></div><div id="preview-processing"></div></dialog>
+  <dialog id="asset-picker" class="library-dialog" aria-labelledby="asset-picker-title"><div class="dialog-heading"><h2 id="asset-picker-title" data-i18n="pickerTitle">Elegir archivos</h2><button type="button" class="text-button" data-close-dialog="asset-picker" data-i18n="close">Cerrar</button></div><form id="asset-picker-form"><div id="asset-picker-list"></div><button type="submit" class="primary" id="attach-assets" data-i18n="attachSelected">Añadir a la página</button></form><p id="picker-status" role="status"></p></dialog>
+  <dialog id="team-confirm" class="library-dialog" aria-labelledby="team-confirm-title"><h2 id="team-confirm-title" data-i18n="confirmAccessChange">Confirmar cambio de acceso</h2><p id="team-confirm-text"></p><div class="dialog-actions"><button type="button" class="text-button" data-close-dialog="team-confirm" data-i18n="cancelAction">Cancelar</button><button type="button" class="primary" id="team-confirm-action" data-i18n="confirmAction">Confirmar</button></div><p id="team-confirm-status" role="status"></p></dialog>
+  <dialog id="security-confirm" class="library-dialog" aria-labelledby="security-confirm-title"><h2 id="security-confirm-title"></h2><p id="security-confirm-text" class="library-note"></p><form id="security-confirm-form"><div id="security-reauth"><label for="security-current-password" data-i18n="currentPassword">Contraseña actual</label><input id="security-current-password" type="password" autocomplete="current-password" maxlength="128"></div><div class="dialog-actions"><button type="button" class="text-button" data-close-dialog="security-confirm" data-i18n="cancelAction">Cancelar</button><button type="submit" class="primary" data-i18n="confirmAction">Confirmar</button></div><p id="security-confirm-status" role="status"></p></form></dialog>
+  <dialog id="recovery-result" class="library-dialog" aria-labelledby="recovery-result-title"><h2 id="recovery-result-title" data-i18n="saveRecoveryCodes">Guarda tus códigos</h2><p class="library-note" data-i18n="recoveryOnce">Solo se muestran ahora. Quien tenga un código y tu correo podrá cambiar tu contraseña.</p><pre id="recovery-code-list"></pre><div class="dialog-actions"><button type="button" id="download-recovery" class="primary" data-i18n="downloadRecovery">Descargar códigos</button><button type="button" class="text-button" data-close-dialog="recovery-result" data-i18n="close">Cerrar</button></div></dialog>
+  <dialog id="folder-dialog" class="library-dialog" aria-labelledby="folder-dialog-title"><div class="dialog-heading"><h2 id="folder-dialog-title"></h2><button type="button" class="text-button" data-close-dialog="folder-dialog" data-i18n="close">Cerrar</button></div><form id="folder-form"><label for="folder-name" data-i18n="folderName">Nombre</label><input id="folder-name" maxlength="80" required><label for="folder-parent" data-i18n="parentFolder">Carpeta superior</label><select id="folder-parent"></select><p class="library-note" data-i18n="folderHint">Hasta 8 niveles. Las carpetas no cambian tus códigos QR.</p><button type="submit" class="primary" data-i18n="saveChanges">Guardar cambios</button></form><button type="button" id="delete-folder" class="text-button danger" data-i18n="deleteFolder">Eliminar carpeta</button><p id="folder-dialog-status" role="status"></p></dialog>
+  <dialog id="folder-delete-confirm" class="library-dialog" aria-labelledby="folder-delete-title"><h2 id="folder-delete-title" data-i18n="deleteFolder">Eliminar carpeta</h2><p id="folder-delete-text"></p><div class="dialog-actions"><button type="button" class="text-button" data-close-dialog="folder-delete-confirm" data-i18n="cancelAction">Cancelar</button><button type="button" id="folder-delete-action" class="primary danger" data-i18n="confirmAction">Confirmar</button></div><p id="folder-delete-status" role="status"></p></dialog>
+  <dialog id="batch-dialog" class="library-dialog" aria-labelledby="batch-dialog-title"><div class="dialog-heading"><h2 id="batch-dialog-title"></h2><button type="button" class="text-button" data-close-dialog="batch-dialog" data-i18n="close">Cerrar</button></div><p id="batch-description" class="library-note"></p><ul id="batch-names"></ul><form id="batch-form"><div id="batch-folder-fields"><label for="batch-folder" data-i18n="destinationFolder">Carpeta de destino</label><select id="batch-folder"></select></div><div id="batch-tags-fields"><label for="batch-tags" data-i18n="tags">Etiquetas</label><input id="batch-tags" maxlength="410" data-i18n-placeholder="tagsPlaceholder"><p class="library-note" data-i18n="tagsHint">Separa las etiquetas con comas. Máximo 10.</p></div><div class="dialog-actions"><button type="button" class="text-button" data-close-dialog="batch-dialog" data-i18n="cancelAction">Cancelar</button><button type="submit" class="primary" data-i18n="confirmAction">Confirmar</button></div></form><p id="batch-status" role="status"></p></dialog>
+  <dialog id="page-cover-dialog" class="library-dialog" aria-labelledby="page-cover-title"><div class="dialog-heading"><h2 id="page-cover-title" data-i18n="chooseVideoCover">Elegir portada</h2><button type="button" class="text-button" data-close-dialog="page-cover-dialog" data-i18n="close">Cerrar</button></div><p class="library-note" data-i18n="coverHint">Elige una imagen de la biblioteca. La portada cambiará al volver a publicar la página.</p><div id="page-cover-options"></div><p id="page-cover-status" role="status"></p></dialog>
+  <dialog id="page-history-dialog" class="library-dialog" aria-labelledby="page-history-title"><div class="dialog-heading"><h2 id="page-history-title" data-i18n="publicationHistory">Historial de publicación</h2><button type="button" class="text-button" data-close-dialog="page-history-dialog" data-i18n="close">Cerrar</button></div><p id="page-history-name"></p><p class="library-note" data-i18n="historyHint">Cada publicación conserva sus archivos, orden y portadas. Recuperar una versión no cambia el enlace QR ni el borrador actual.</p><div id="page-history-list"></div><button type="button" id="page-history-more" class="text-button" hidden data-i18n="loadOlderVersions">Cargar versiones anteriores</button><p id="page-history-status" role="status"></p></dialog>
+  <dialog id="page-rollback-dialog" class="library-dialog" aria-labelledby="page-rollback-title"><h2 id="page-rollback-title" data-i18n="restorePublishedVersion">Recuperar versión publicada</h2><p id="page-rollback-description"></p><p class="library-note" data-i18n="rollbackHint">Se recuperará el contenido publicado elegido. El borrador y el enlace QR se conservan; una página pausada seguirá pausada.</p><div class="dialog-actions"><button type="button" class="text-button" data-close-dialog="page-rollback-dialog" data-i18n="cancelAction">Cancelar</button><button type="button" id="page-rollback-confirm" class="primary" data-i18n="confirmAction">Confirmar</button></div><p id="page-rollback-status" role="status"></p></dialog>
+  <script src="/page-editor.js" defer></script>
+  <dialog id="album-group-dialog" class="library-dialog" aria-labelledby="album-group-dialog-title"><div class="dialog-heading"><h2 id="album-group-dialog-title" data-i18n="albumGroupName">Nombre del grupo</h2><button type="button" class="text-button" data-close-dialog="album-group-dialog" data-i18n="close">Cerrar</button></div><form id="album-group-form"><label for="album-group-title" data-i18n="albumGroupName">Nombre del grupo</label><input id="album-group-title" maxlength="80" required><button type="submit" class="primary" data-i18n="saveChanges">Guardar cambios</button></form><p id="album-group-status" role="status"></p></dialog>
+  <dialog id="album-confirm-dialog" class="library-dialog" aria-labelledby="album-confirm-title"><h2 id="album-confirm-title" data-i18n="confirmAction">Confirmar</h2><p id="album-confirm-description"></p><div class="dialog-actions"><button type="button" class="text-button" data-close-dialog="album-confirm-dialog" data-i18n="cancelAction">Cancelar</button><button type="button" class="primary" id="album-confirm-action" data-i18n="confirmAction">Confirmar</button></div><p id="album-confirm-status" role="status"></p></dialog>
+  <dialog id="album-copy-dialog" class="library-dialog" aria-labelledby="album-copy-title" aria-describedby="album-copy-hint">
+    <div class="dialog-heading"><h2 id="album-copy-title" data-i18n="albumAddToGroups">Añadir a otros grupos</h2><button type="button" class="text-button" data-close-dialog="album-copy-dialog" data-i18n="close">Cerrar</button></div>
+    <p id="album-copy-name"></p><p id="album-copy-hint" class="library-note" data-i18n="albumCopyHint">Reutiliza el mismo archivo. Cada grupo conserva su propio orden. Publica para actualizar el QR.</p>
+    <form id="album-copy-form"><fieldset id="album-copy-options"><legend data-i18n="albumGroups">Grupos del álbum</legend></fieldset><button id="album-copy-submit" type="submit" class="primary" data-i18n="albumAddSelected" disabled>Añadir a los grupos elegidos</button></form>
+    <p id="album-copy-status" role="status"></p>
+  </dialog>
+  <script src="/albums.js" defer></script>
+  <script src="/columns.js" defer></script>
+  <script src="/analytics.js" defer></script>
+  <script src="/usage.js" defer></script>
+  <dialog id="viewer-requests-dialog" class="library-dialog viewer-review-dialog" aria-labelledby="viewer-review-title"><div class="dialog-heading"><h2 id="viewer-review-title" data-i18n="viewerReviewTitle">Solicitudes de acceso</h2><button type="button" class="text-button" data-close-dialog="viewer-requests-dialog" data-i18n="close">Cerrar</button></div><p id="viewer-review-name"></p><p class="viewer-note" data-i18n="viewerReviewNote"></p><form id="viewer-review-filters"><label><span data-i18n="email">Correo</span><input id="viewer-review-search" type="search" maxlength="100"></label><label><span data-i18n="status">Estado</span><select id="viewer-review-state"><option value="pending" data-i18n="viewerState_pending">Pendiente</option><option value="all" data-i18n="viewerAllStates">Todos</option><option value="approved" data-i18n="viewerState_approved">Aprobada</option><option value="rejected" data-i18n="viewerState_rejected">Rechazada</option><option value="revoked" data-i18n="viewerState_revoked">Revocada</option><option value="withdrawn" data-i18n="viewerState_withdrawn">Retirada</option></select></label><button class="text-button" type="submit" data-i18n="columnApplyFilters">Aplicar filtros</button></form><p id="viewer-review-count"></p><div id="viewer-request-list"></div><button id="viewer-review-more" type="button" class="text-button" data-i18n="columnLoadMore" hidden>Cargar más</button><p id="viewer-admin-status" role="status" aria-live="polite"></p></dialog>
+  <dialog id="viewer-review-confirm" class="library-dialog viewer-review-dialog" aria-labelledby="viewer-confirm-title"><h2 id="viewer-confirm-title"></h2><p id="viewer-confirm-description"></p><form id="viewer-confirm-form"><label for="viewer-review-reason" data-i18n="viewerReviewReason">Motivo</label><textarea id="viewer-review-reason" maxlength="500" rows="3"></textarea><div class="dialog-actions"><button type="button" class="text-button" data-close-dialog="viewer-review-confirm" data-i18n="cancelAction">Cancelar</button><button class="primary" type="submit" data-i18n="confirmAction">Confirmar</button></div></form><p id="viewer-confirm-status" role="status"></p></dialog>
+  <script src="/viewer-admin.js" defer></script>
+<dialog id="form-template-dialog" class="library-dialog form-template-dialog" aria-labelledby="form-template-heading"><div class="dialog-heading"><h2 id="form-template-heading" data-i18n="formManage"></h2><button type="button" class="text-button" data-close-dialog="form-template-dialog" data-i18n="close"></button></div><p class="library-note" data-i18n="formVersionHint"></p><label for="form-template-select" data-i18n="formTemplate"></label><select id="form-template-select"></select><button id="form-template-new" type="button" class="text-button" data-i18n="formNew"></button>
+<form id="form-template-editor"><label for="form-template-name" data-i18n="formName"></label><input id="form-template-name" maxlength="80" required><label for="form-template-title" data-i18n="formTitle"></label><input id="form-template-title" maxlength="120" required><label for="form-template-notice" data-i18n="columnNotice"></label><textarea id="form-template-notice" maxlength="1000" rows="3" required></textarea><div id="form-template-fields"></div><button id="form-field-add" type="button" class="text-button" data-i18n="formAddField"></button><button type="submit" class="primary" data-i18n="formSaveVersion"></button></form><p id="form-template-status" role="status"></p>
+<details id="form-template-history"><summary data-i18n="formHistory"></summary><label for="form-history-select" data-i18n="formVersion"></label><select id="form-history-select"></select><button id="form-history-more" type="button" class="text-button" data-i18n="formOlder" hidden></button><section id="form-history-preview"></section></details></dialog>
+<script src="/forms-public.js" defer></script><script src="/column-extras.js" defer></script><script src="/form-templates.js" defer></script>
+<dialog id="audience-detail-dialog" class="library-dialog audience-dialog" aria-labelledby="audience-detail-name"><div class="dialog-heading"><h2 id="audience-detail-name"></h2><button type="button" class="text-button" data-close-dialog="audience-detail-dialog" data-i18n="close"></button></div><p id="audience-detail-state"></p><p class="library-note" data-i18n="audienceAccessHint"></p><p id="audience-last-reason"></p><button id="audience-detail-reload" type="button" class="text-button" data-i18n="audienceReload"></button>
+<form id="audience-name-form"><label for="audience-name" data-i18n="aoName"></label><input id="audience-name" maxlength="80"><button type="submit" class="text-button" data-i18n="saveChanges"></button></form>
+<form id="audience-tags-form"><label for="audience-tags" data-i18n="tags"></label><input id="audience-tags" maxlength="420" aria-describedby="audience-tags-hint"><p id="audience-tags-hint" class="library-note" data-i18n="audienceTagsHint"></p><button type="submit" class="text-button" data-i18n="saveChanges"></button></form>
+<form id="audience-access-form"><label for="audience-access-reason" data-i18n="audienceReason"></label><textarea id="audience-access-reason" maxlength="500" rows="3" required></textarea><button id="audience-access-action" type="submit" class="text-button"></button></form><p id="audience-detail-status" role="status" aria-live="polite"></p>
+<button id="audience-remove" type="button" class="text-button danger" data-i18n="aoRemove"></button><p class="library-note" data-i18n="aoRemoveHint"></p><h3 data-i18n="audienceApplications"></h3><ul id="audience-request-list"></ul><button id="audience-requests-more" type="button" class="text-button" data-i18n="columnLoadMore" hidden></button><h3 data-i18n="audienceEvents"></h3><ul id="audience-event-list"></ul><button id="audience-events-more" type="button" class="text-button" data-i18n="columnLoadMore" hidden></button></dialog>
+<dialog id="audience-create-dialog" class="library-dialog audience-dialog" aria-labelledby="audience-create-title"><div class="dialog-heading"><h2 id="audience-create-title" data-i18n="aoCreate"></h2><button type="button" class="text-button" data-close-dialog="audience-create-dialog" data-i18n="close"></button></div><p class="library-note" data-i18n="aoCreateHint"></p><form id="audience-create-form"><label for="audience-create-email" data-i18n="email"></label><input id="audience-create-email" type="email" maxlength="254" autocomplete="off" required><label for="audience-create-name" data-i18n="aoName"></label><input id="audience-create-name" maxlength="80"><button type="submit" class="primary" data-i18n="aoCreate"></button></form><p id="audience-create-status" role="status"></p></dialog>
+<dialog id="audience-batch-dialog" class="library-dialog audience-dialog" aria-labelledby="audience-batch-title"><div class="dialog-heading"><h2 id="audience-batch-title"></h2><button type="button" class="text-button" data-close-dialog="audience-batch-dialog" data-i18n="cancelAction"></button></div><p data-i18n="aoAtomic"></p><ul id="audience-batch-list"></ul><form id="audience-batch-form"><label for="audience-batch-reason" data-i18n="audienceReason"></label><textarea id="audience-batch-reason" maxlength="500" rows="3"></textarea><label for="audience-batch-tags" data-i18n="tags"></label><input id="audience-batch-tags" maxlength="420"><p class="library-note" data-i18n="audienceTagsHint"></p><button type="submit" class="primary" data-i18n="confirmAction"></button></form><p id="audience-batch-status" role="status"></p></dialog>
+<dialog id="audience-tag-dialog" class="library-dialog audience-dialog" aria-labelledby="audience-tag-title"><div class="dialog-heading"><h2 id="audience-tag-title" data-i18n="aoTagRename"></h2><button type="button" class="text-button" data-close-dialog="audience-tag-dialog" data-i18n="close"></button></div><form id="audience-tag-form"><label for="audience-tag-name" data-i18n="aoTagName"></label><input id="audience-tag-name" maxlength="40" required><button type="submit" class="primary" data-i18n="saveChanges"></button></form><p id="audience-tag-edit-status" role="status"></p></dialog><script src="/audience.js" defer></script>
+<dialog id="queue-detail-dialog" class="library-dialog audience-dialog" aria-labelledby="queue-detail-title"><div class="dialog-heading"><h2 id="queue-detail-title" data-i18n="queueDetail"></h2><button type="button" class="text-button" data-close-dialog="queue-detail-dialog" data-i18n="close"></button></div><div id="queue-detail-body"></div><div id="queue-detail-actions" class="audience-actions"></div><button id="queue-detail-reload" type="button" class="text-button" data-i18n="audienceRefresh"></button><p id="queue-detail-status" role="status" aria-live="polite"></p></dialog>
+<dialog id="queue-confirm-dialog" class="library-dialog audience-dialog" aria-labelledby="queue-confirm-title"><h2 id="queue-confirm-title"></h2><p data-i18n="queueAtomicNote"></p><ul id="queue-confirm-list"></ul><form id="queue-confirm-form"><label for="queue-reason" data-i18n="viewerReviewReason"></label><textarea id="queue-reason" maxlength="500" rows="3" aria-describedby="queue-reason-note"></textarea><p id="queue-reason-note" class="library-note" data-i18n="queueReasonNote"></p><div class="dialog-actions"><button type="button" class="text-button" data-close-dialog="queue-confirm-dialog" data-i18n="cancelAction"></button><button id="queue-confirm-submit" type="submit" class="primary" data-i18n="confirmAction"></button></div></form><p id="queue-confirm-status" role="status" aria-live="polite"></p></dialog>
+<script src="/request-queue.js" defer></script>
+<script src="/workspace-responses.js" defer></script>
+<dialog id="cm-confirm-dialog" class="library-dialog audience-dialog" aria-labelledby="cm-confirm-title"><div class="dialog-heading"><h2 id="cm-confirm-title" data-i18n="cmPreview"></h2><button type="button" class="text-button" data-close-dialog="cm-confirm-dialog" data-i18n="cancelAction"></button></div><p data-i18n="cmConfirmNote"></p><p id="cm-publish-note" class="library-note" data-i18n="cmPublishNote"></p><div id="cm-confirm-list"></div><button id="cm-apply" type="button" class="primary" data-i18n="confirmAction"></button><p id="cm-confirm-status" role="status" aria-live="polite"></p></dialog>
+<script src="/template-usage.js" defer></script><script src="/column-manager.js" defer></script>
+<dialog id="builder-dialog" aria-labelledby="builder-heading">
+  <header class="builder-header"><div><h2 id="builder-heading" data-i18n="builderTitle"></h2><p id="builder-save-state" role="status" aria-live="polite"></p></div><div class="builder-actions"><button type="button" id="builder-preview" class="text-button" data-i18n="builderPreview"></button><button type="button" id="builder-save" class="text-button" data-i18n="builderSave"></button><button type="button" id="builder-publish" class="primary" data-i18n="builderPublish"></button><button type="button" id="builder-close" class="text-button" data-i18n="close"></button></div></header>
+  <div id="builder-status" role="status" aria-live="polite"></div><p id="builder-conflict-note" hidden><span data-i18n="builderConflictHelp"></span> <button type="button" id="builder-reload" class="text-button" data-i18n="builderReload"></button></p>
+  <div class="builder-toolbar"><div class="builder-actions"><button type="button" id="builder-undo" class="text-button" data-i18n="builderUndo"></button><button type="button" id="builder-redo" class="text-button" data-i18n="builderRedo"></button></div><div><label for="builder-device" data-i18n="builderDevice"></label><select id="builder-device"><option value="mobile" data-i18n="builderMobile"></option><option value="tablet" data-i18n="builderTablet"></option><option value="desktop" data-i18n="builderDesktop"></option></select></div><div><label for="builder-content-language" data-i18n="builderCopyLanguage"></label><select id="builder-content-language"><option value="es-MX">Español</option><option value="en">English</option><option value="zh-CN">简体中文</option></select></div></div>
+  <div class="builder-mobile-tabs" role="group" data-i18n-aria-label="builderPanels"><button type="button" class="text-button" data-builder-pane="palette" data-i18n="builderComponents"></button><button type="button" class="text-button" data-builder-pane="stage" data-i18n="builderCanvas"></button><button type="button" class="text-button" data-builder-pane="inspector" data-i18n="builderProperties"></button></div>
+  <div class="builder-grid" data-pane="stage">
+    <aside class="builder-palette" aria-labelledby="builder-components-heading"><h3 id="builder-components-heading" data-i18n="presetTitle"></h3><div id="preset-tabs" role="tablist" data-i18n-aria-label="presetCategories"></div><div id="preset-list" role="tabpanel"></div><p id="preset-status" role="status"></p><button type="button" id="preset-retry" class="text-button" data-i18n="presetReload"></button><details><summary data-i18n="builderComponents"></summary><p class="library-note" data-i18n="builderAddHint"></p><div id="builder-components"></div></details><button type="button" id="builder-templates" class="text-button" data-i18n="builderTemplates"></button><details open><summary data-i18n="builderOutline"></summary><div id="builder-outline"></div></details></aside>
+    <section class="builder-stage" aria-label="Canvas"><div id="builder-canvas" data-device="mobile"></div><p class="library-note" data-i18n="builderDraftNote"></p></section>
+    <aside class="builder-inspector"><h3 data-i18n="builderProperties"></h3><div id="builder-properties"></div><details class="builder-page-settings" open><summary data-i18n="builderPageSettings"></summary><label for="builder-page-title" data-i18n="pageTitle"></label><input id="builder-page-title" maxlength="120" required><label for="builder-page-description" data-i18n="description"></label><textarea id="builder-page-description" maxlength="1000" rows="3"></textarea><label for="builder-surface" data-i18n="builderSurface"></label><select id="builder-surface"><option value="cream" data-i18n="builderCream"></option><option value="white" data-i18n="builderWhite"></option><option value="mint" data-i18n="builderMint"></option><option value="dark" data-i18n="builderDark"></option></select><label for="builder-accent" data-i18n="builderAccent"></label><select id="builder-accent"><option value="forest" data-i18n="builderForest"></option><option value="teal" data-i18n="builderTeal"></option><option value="blue" data-i18n="builderBlue"></option></select><label for="builder-width" data-i18n="builderWidth"></label><select id="builder-width"><option value="narrow" data-i18n="builderNarrow"></option><option value="wide" data-i18n="builderWide"></option></select><p class="library-note" data-i18n="builderTranslationHint"></p></details></aside>
+  </div>
+</dialog>
+<dialog id="builder-preview-dialog" aria-labelledby="builder-preview-heading"><header class="builder-header"><h2 id="builder-preview-heading" data-i18n="builderPreviewTitle"></h2><button type="button" class="text-button" data-close-dialog="builder-preview-dialog" data-i18n="close"></button></header><p class="library-note" data-i18n="builderPreviewNote"></p><div id="builder-preview-content"></div></dialog>
+<dialog id="builder-media-dialog" class="library-dialog" aria-labelledby="builder-media-heading"><div class="dialog-heading"><h2 id="builder-media-heading" data-i18n="builderChooseMedia"></h2><button type="button" class="text-button" data-close-dialog="builder-media-dialog" data-i18n="close"></button></div><label for="builder-media-search" data-i18n="search"></label><input id="builder-media-search" type="search" maxlength="120"><div id="builder-media-list"></div><label class="builder-upload-label"><span data-i18n="builderUpload"></span><input id="builder-upload" type="file" accept="image/png,image/jpeg,image/webp,video/mp4,video/webm,audio/mpeg,audio/wav,audio/ogg,application/pdf"></label><p id="builder-media-status" role="status"></p></dialog>
+<dialog id="builder-confirm-dialog" class="library-dialog" aria-labelledby="builder-confirm-heading"><h2 id="builder-confirm-heading" data-i18n="confirmAction"></h2><p id="builder-confirm-copy"></p><div class="dialog-actions"><button type="button" class="text-button" data-close-dialog="builder-confirm-dialog" data-i18n="cancelAction"></button><button type="button" id="builder-confirm-yes" class="primary" data-i18n="confirmAction"></button></div></dialog>
+<dialog id="builder-template-dialog" aria-labelledby="builder-template-heading"><header class="builder-header"><h2 id="builder-template-heading" data-i18n="builderTemplates"></h2><button type="button" class="text-button" data-close-dialog="builder-template-dialog" data-i18n="close"></button></header><p class="library-note" data-i18n="builderTemplateHint"></p><div id="builder-template-list"></div></dialog>
+<script src="/presets.js" defer></script><script src="/builder.js" defer></script><script src="/content-categories.js" defer></script>
+<link rel="stylesheet" href="/video-options.css"><script src="/video-options.js" defer></script>
+</body>
+</html>

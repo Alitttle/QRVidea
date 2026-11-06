@@ -1,0 +1,107 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# Vue 组件开发规则
+
+## 组件结构规范
+
+### 基本结构
+Vue 组件应遵循以下结构顺序：
+1. Template
+2. Script setup
+3. Style
+
+```vue
+<template>
+  <!-- 模板内容 -->
+</template>
+
+<script setup lang="ts">
+// 脚本内容
+</script>
+
+<style lang="scss">
+/* 样式内容 */
+</style>
+```
+
+### Script Setup 内容顺序
+1. 导入语句
+2. Props 定义
+3. Emits 定义
+4. 响应式数据
+5. 计算属性
+6. 监听器
+7. 生命周期钩子
+8. 方法定义
+
+参考示例：[components/common/button/index.vue](mdc:components/common/button/index.vue)
+
+## Props 和 Emits 定义
+
+### Props 定义
+- 使用独立的 hook 文件定义 props
+- Props 应该有明确的类型和默认值
+- 复杂的 props 验证逻辑抽离到 hook 中
+
+```typescript
+// use-component.ts
+export const componentProps = () => ({
+  type: {
+    type: String as PropType<'primary' | 'secondary'>,
+    default: 'primary'
+  },
+  disabled: {
+    type: Boolean,
+    default: false
+  }
+});
+```
+
+### Emits 定义
+- 使用 emitFunc 工具函数定义事件类型
+- 所有事件都应该有明确的类型定义
+
+```typescript
+const emit = defineEmits({
+  click: emitFunc<Event>(),
+  change: emitFunc<string>(),
+});
+```
+
+参考文件：
+- [components/common/button/use-button.ts](mdc:components/common/button/use-button.ts)
+- [utils/vue-utils/emit-utils.ts](mdc:utils/vue-utils/emit-utils.ts)
+
+## 组件复用性
+
+### Composable Hooks
+- 复杂的业务逻辑应该抽离为 hooks
+- Hooks 文件以 use- 前缀命名
+- 每个 hook 都应该有清晰的职责边界
+
+### 组件拆分原则
+1. 单一职责原则
+2. 可复用性优先
+3. 移动端和PC端分离（如需要）
+
+参考目录：
+- [hooks/](mdc:hooks)
+- [components/video/video-card/](mdc:components/video/video-card)
+
+## 响应式布局
+
+### 移动端适配
+- 使用响应式设计，支持移动端和PC端
+- 复杂组件按平台分离：mobile-xxx.vue 和 pc-xxx.vue
+- 使用统一的入口组件进行平台判断
+
+### 布局容器
+- 使用 `g-page-container` 作为页面容器
+- 支持不同屏幕尺寸的 padding 调整
+
+参考文件：
+- [components/common/page-container/index.vue](mdc:components/common/page-container/index.vue)
+- [assets/styles/main.scss](mdc:assets/styles/main.scss)

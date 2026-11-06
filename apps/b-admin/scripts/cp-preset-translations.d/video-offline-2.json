@@ -1,0 +1,282 @@
+{
+  "悬浮说明视频卡，中段转化与咨询引导": {
+    "en_US": "Floating explainer video — mid-funnel consult",
+    "ko_KR": "플로팅 설명 영상",
+    "ja_JP": "浮遊説明動画"
+  },
+  "授课经验": {
+    "en_US": "Teaching experience",
+    "ko_KR": "강의 경력",
+    "ja_JP": "講義経験"
+  },
+  "推荐模块": {
+    "en_US": "Recommended module",
+    "ko_KR": "추천 모듈",
+    "ja_JP": "おすすめモジュール"
+  },
+  "支持替换封面与视频": {
+    "en_US": "Swap cover & video",
+    "ko_KR": "커버·영상 교체",
+    "ja_JP": "表紙と動画を差替え"
+  },
+  "改造前": { "en_US": "Before", "ko_KR": "개조 전", "ja_JP": "ビフォア" },
+  "改造后": { "en_US": "After", "ko_KR": "개조 후", "ja_JP": "アフター" },
+  "数据清洗": {
+    "en_US": "Data cleaning",
+    "ko_KR": "데이터 클렌징",
+    "ja_JP": "データクレンジング"
+  },
+  "李明": { "en_US": "Li Ming", "ko_KR": "리밍", "ja_JP": "李明" },
+  "求职就业": { "en_US": "Job hunting", "ko_KR": "취업", "ja_JP": "就職活動" },
+  "活动回顾胶囊卡": {
+    "en_US": "Event recap pill card",
+    "ko_KR": "이벤트 복기 캡슐",
+    "ja_JP": "イベント振返カプセル"
+  },
+  "活动精彩回顾": {
+    "en_US": "Event highlights reel",
+    "ko_KR": "이벤트 하이라이트",
+    "ja_JP": "イベントハイライト"
+  },
+  "深色定价转化卡，课程促销与下单引导": {
+    "en_US": "Dark pricing CTA — promo & checkout",
+    "ko_KR": "다크 가격 전환 카드",
+    "ja_JP": "ダーク価格CTA"
+  },
+  "深色胶囊回顾卡，活动直播回放汇总": {
+    "en_US": "Dark pill recap — live replay digest",
+    "ko_KR": "다크 캡슐 복기",
+    "ja_JP": "ダークカプセル録画まとめ"
+  },
+  "王芳": { "en_US": "Wang Fang", "ko_KR": "왕팡", "ja_JP": "王芳" },
+  "环境搭建": {
+    "en_US": "Environment setup",
+    "ko_KR": "환경 구축",
+    "ja_JP": "環境構築"
+  },
+  "画质展示": {
+    "en_US": "Picture quality demo",
+    "ko_KR": "화질 시연",
+    "ja_JP": "画質デモ"
+  },
+  "直播回放、课程录播、发布会留档": {
+    "en_US": "Live replay, class VOD, launch archives",
+    "ko_KR": "라이브·녹화·아카이브",
+    "ja_JP": "ライブ・録画・アーカイブ"
+  },
+  "直播回放与会议信息": {
+    "en_US": "Replay + meeting info",
+    "ko_KR": "다시보기·회의 정보",
+    "ja_JP": "録画と会議情報"
+  },
+  "直播回放信息栏": {
+    "en_US": "Replay info rail",
+    "ko_KR": "다시보기 정보 바",
+    "ja_JP": "録画情報バー"
+  },
+  "看完视频，再决定是否立即咨询": {
+    "en_US": "Watch first, then decide to chat.",
+    "ko_KR": "영상 후 상담 결정",
+    "ja_JP": "視聴後に相談判断"
+  },
+  "真实学员案例": {
+    "en_US": "Real student cases",
+    "ko_KR": "실제 수강 사례",
+    "ja_JP": "実受講事例"
+  },
+  "短视频种草专区": {
+    "en_US": "Short-video discovery zone",
+    "ko_KR": "숏폼 추천 존",
+    "ja_JP": "ショート動画コーナー"
+  },
+  "立即抢购，开启学习之旅": {
+    "en_US": "Grab the deal & start learning",
+    "ko_KR": "지금 구매·학습 시작",
+    "ja_JP": "今すぐ購入して学習へ"
+  },
+  "立即试看": {
+    "en_US": "Watch preview",
+    "ko_KR": "바로 체험",
+    "ja_JP": "今すぐ試聴"
+  },
+  "竖版短视频": {
+    "en_US": "Vertical short video",
+    "ko_KR": "세로 숏폼",
+    "ja_JP": "縦型ショート"
+  },
+  "竖版短视频专区，种草内容与移动端停留": {
+    "en_US": "Vertical shorts zone — mobile-friendly discovery",
+    "ko_KR": "세로 숏폼 존",
+    "ja_JP": "縦ショートゾーン"
+  },
+  "精华时长": {
+    "en_US": "Highlight runtime",
+    "ko_KR": "하이라이트 길이",
+    "ja_JP": "ハイライト尺"
+  },
+  "系统课程": {
+    "en_US": "Structured curriculum",
+    "ko_KR": "체계적 강좌",
+    "ja_JP": "体系化コース"
+  },
+  "结营答疑与回看资料": {
+    "en_US": "Closing Q&A & replay pack",
+    "ko_KR": "종강 Q&A·자료",
+    "ja_JP": "終了Q&Aと資料"
+  },
+  "腾讯 · 算法工程师": {
+    "en_US": "Tencent · algorithm engineer",
+    "ko_KR": "텐센트·알고리즘",
+    "ja_JP": "テンセント・アルゴリズム"
+  },
+  "观众反馈": {
+    "en_US": "Audience reactions",
+    "ko_KR": "관객 반응",
+    "ja_JP": "観客の声"
+  },
+  "视频 + 数据亮点卡，宣传片卖点展示": {
+    "en_US": "Video + stats highlights — promo proof",
+    "ko_KR": "영상+수치 하이라이트",
+    "ja_JP": "動画＋数値ハイライト"
+  },
+  "视频卡片数据亮点": {
+    "en_US": "Video card data highlights",
+    "ko_KR": "영상 카드 데이터",
+    "ja_JP": "動画カードの数値"
+  },
+  "讲师介绍": {
+    "en_US": "Instructor bio",
+    "ko_KR": "강사 소개",
+    "ja_JP": "講師紹介"
+  },
+  "讲师权威背书": {
+    "en_US": "Instructor authority proof",
+    "ko_KR": "강사 권위 증빙",
+    "ja_JP": "講師の権威づけ"
+  },
+  "讲师背书竖视频卡，师资资历与信任感": {
+    "en_US": "Vertical creds video — trust building",
+    "ko_KR": "세로 강사 증빙",
+    "ja_JP": "縦型講師実績動画"
+  },
+  "讲师自述": {
+    "en_US": "Instructor monologue",
+    "ko_KR": "강사 모놀로그",
+    "ja_JP": "講師自己紹介"
+  },
+  "访谈引言 + 主视频，专家访谈与案例复盘": {
+    "en_US": "Intro + main interview — expert & case recap",
+    "ko_KR": "인트로+본 인터뷰",
+    "ja_JP": "導入＋本編インタビュー"
+  },
+  "访谈精选": {
+    "en_US": "Interview picks",
+    "ko_KR": "인터뷰 하이라이트",
+    "ja_JP": "インタビュー厳選"
+  },
+  "访谈视频": {
+    "en_US": "Interview video",
+    "ko_KR": "인터뷰 영상",
+    "ja_JP": "インタビュー動画"
+  },
+  "试看 + 章节导览，课程介绍与学习路径": {
+    "en_US": "Preview + chapter map — intro & path",
+    "ko_KR": "체험+챕터 맵",
+    "ja_JP": "試聴＋章ガイド"
+  },
+  "试看视频": {
+    "en_US": "Preview clip",
+    "ko_KR": "체험 영상",
+    "ja_JP": "試聴動画"
+  },
+  "课程内容预览": {
+    "en_US": "Course content preview",
+    "ko_KR": "강의 내용 미리보기",
+    "ja_JP": "カリキュラムプレビュー"
+  },
+  "课程大纲导学": {
+    "en_US": "Syllabus primer",
+    "ko_KR": "강의 개요 가이드",
+    "ja_JP": "シラバスガイド"
+  },
+  "课程定价转化": {
+    "en_US": "Pricing & conversion",
+    "ko_KR": "가격·전환",
+    "ja_JP": "価格とCV"
+  },
+  "课程导学视频页，知识付费课程试看转化": {
+    "en_US": "Course primer page — paid preview funnel",
+    "ko_KR": "유료 체험 전환 페이지",
+    "ja_JP": "有料試聴LP"
+  },
+  "课程章节导览": {
+    "en_US": "Chapter navigator",
+    "ko_KR": "챕터 내비",
+    "ja_JP": "チャプターナビ"
+  },
+  "课程评分": {
+    "en_US": "Course rating",
+    "ko_KR": "강좌 평점",
+    "ja_JP": "コース評価"
+  },
+  "课程试看与章节导览": {
+    "en_US": "Preview & chapter tour",
+    "ko_KR": "체험·챕터 투어",
+    "ja_JP": "試聴と章案内"
+  },
+  "适合场景": {
+    "en_US": "Best-use scenarios",
+    "ko_KR": "적합 시나리오",
+    "ja_JP": "適したシーン"
+  },
+  "适合挂载 reels、剧情短片、达人混剪或竖版直播切片。": {
+    "en_US": "Great for Reels, shorts, creator mashups, or vertical live clips.",
+    "ko_KR": "릴스·쇼츠·라이브 클립",
+    "ja_JP": "リール・縦ライブ切り抜き向け"
+  },
+  "适合方案对比、老师双机位、产品前后效果": {
+    "en_US": "Ideal for A/B demos, dual-teacher, or before/after.",
+    "ko_KR": "비교·듀얼 카메라",
+    "ja_JP": "比較・双カメ・前後"
+  },
+  "配套源码": {
+    "en_US": "Bundled source code",
+    "ko_KR": "소스 코드 포함",
+    "ja_JP": "ソースコード同梱"
+  },
+  "配置竖版视频": {
+    "en_US": "Set vertical video",
+    "ko_KR": "세로 영상 설정",
+    "ja_JP": "縦動画を設定"
+  },
+  "配置视频": {
+    "en_US": "Configure video",
+    "ko_KR": "영상 설정",
+    "ja_JP": "動画を設定"
+  },
+  "阿里 · 数据分析师": {
+    "en_US": "Alibaba · data analyst",
+    "ko_KR": "알리바바·데이터 분석",
+    "ja_JP": "アリババ・データアナリスト"
+  },
+  "限时优惠": {
+    "en_US": "Limited-time offer",
+    "ko_KR": "한정 할인",
+    "ja_JP": "期間限定オファー"
+  },
+  "随时回看": {
+    "en_US": "Watch anytime",
+    "ko_KR": "언제든 다시보기",
+    "ja_JP": "いつでも再生"
+  },
+  "零基础到精通训练营": {
+    "en_US": "Zero-to-pro bootcamp",
+    "ko_KR": "제로투프로 캠프",
+    "ja_JP": "ゼロから熟達合宿"
+  },
+  "面试技巧指导": {
+    "en_US": "Interview coaching",
+    "ko_KR": "면접 코칭",
+    "ja_JP": "面接コーチング"
+  }
+}

@@ -1,0 +1,187 @@
+/**
+ * 从 test/tools-example/*.html 提取各 tab 的 <li> 组件，
+ * 生成 content-presets.generated.js（contentPresets、titlePresets、imagePresets、routePresets、linePresets）。
+ *
+ * 使用：node scripts/generate-content-presets.js
+ */
+
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.resolve(__dirname, '..');
+const EXAMPLES = path.join(ROOT, 'test/tools-example');
+const OUT_JS = path.join(
+  ROOT,
+  'src/pages/custom-page/content-presets.generated-bak.js'
+);
+
+const PRESET_CONFIGS = [
+  {
+    source: path.join(EXAMPLES, 'content.html'),
+    exportName: 'contentPresets',
+    idPrefix: 'content',
+    namePrefix: '正文块',
+    stylePrefix: '样式'
+  },
+  {
+    source: path.join(EXAMPLES, 'title.html'),
+    exportName: 'titlePresets',
+    idPrefix: 'title',
+    namePrefix: '标题块',
+    stylePrefix: '样式'
+  },
+  {
+    source: path.join(EXAMPLES, 'image.html'),
+    exportName: 'imagePresets',
+    idPrefix: 'image',
+    namePrefix: '图片块',
+    stylePrefix: '样式'
+  },
+  {
+    source: path.join(EXAMPLES, 'route.html'),
+    exportName: 'routePresets',
+    idPrefix: 'route',
+    namePrefix: '导航块',
+    stylePrefix: '样式'
+  },
+  {
+    source: path.join(EXAMPLES, 'lines.html'),
+    exportName: 'linePresets',
+    idPrefix: 'line',
+    namePrefix: '分割线',
+    stylePrefix: '样式'
+  },
+  {
+    source: path.join(EXAMPLES, 'video.html'),
+    exportName: 'videoPresets',
+    idPrefix: 'video',
+    namePrefix: '视频块',
+    stylePrefix: '样式'
+  }
+];
+
+// 主题色替换：将示例中的蓝色系统一为 CSS 变量
+const THEME_REPLACEMENTS = [
+  [/rgb\(20,\s*97,\s*179\)/g, 'var(--cp-theme-primary)'],
+  [/rgb\(31,\s*117,\s*197\)/g, 'var(--cp-theme-primary)'],
+  [/rgb\(56,\s*96,\s*147\)/g, 'var(--cp-theme-primary)'],
+  [/rgb\(55,\s*95,\s*147\)/g, 'var(--cp-theme-primary)'],
+  [/rgb\(23,\s*109,\s*201\)/g, 'var(--cp-theme-primary)'],
+  [/rgb\(35,\s*115,\s*234\)/g, 'var(--cp-theme-primary)'],
+  [/rgb\(16,\s*112,\s*243\)/g, 'var(--cp-theme-primary)'],
+  [/rgb\(3,\s*44,\s*100\)/g, 'var(--cp-theme-text-strong)'],
+  [/rgb\(20,\s*97,\s*179\)/g, 'var(--cp-theme-primary)'],
+  [
+    /color-mix\(in srgb,\s*rgb\(31,\s*117,\s*197\)\s*10%,\s*white\)/g,
+    'var(--cp-theme-primary-soft)'
+  ],
+  [
+    /color-mix\(in srgb,\s*rgb\(55,\s*95,\s*147\)\s*6%,\s*white\)/g,
+    'var(--cp-theme-primary-soft)'
+  ],
+  [
+    /color-mix\(in srgb,\s*rgb\(255,\s*255,\s*255\)\s*10%,\s*white\)/g,
+    'var(--cp-theme-surface)'
+  ],
+  [/rgba\(56,\s*96,\s*147,\s*0\.05\)/g, 'var(--cp-theme-primary-soft)']
+];
+
+function extractTitleFromHtml(html) {
+  const m =
+    html.match(/title-index[^>]*>([^<]+)</) ||
+    html.match(/title-content[^>]*>([^<]{1,30})/);
+  if (m) return m[1].trim().replace(/\s+/g, ' ').slice(0, 20);
+  const titleEdit = html.match(
+    /class="[^"]*title-edit[^"]*"[^>]*>([^<]{1,40})/
+  );
+  if (titleEdit) return titleEdit[1].trim().replace(/\s+/g, ' ').slice(0, 20);
+  const strong = html.match(/<strong>([^<]{1,30})<\/strong>/);
+  if (strong) return strong[1].trim().replace(/\s+/g, ' ').slice(0, 20);
+  const text = html
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (text.length > 2) return text.slice(0, 20);
+  return null;
+}
+
+function applyThemeVars(html) {
+  let out = html;
+  THEME_REPLACEMENTS.forEach(([regex, replacement]) => {
+    out = out.replace(regex, replacement);
+  });
+  return out;
+}
+
+function escapeForTemplateLiteral(str) {
+  return str.replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$/g, '\\$');
+}
+
+function extractLiItems(htmlPath) {
+  const raw = fs.readFileSync(htmlPath, 'utf8');
+  const ulMatch = raw.match(/<ul[^>]*>([\s\S]*?)<\/ul>/);
+  if (!ulMatch) {
+    return null;
+  }
+  const ulContent = ulMatch[1];
+  const parts = ulContent.split(/<\/li>\s*<li(?:[^>]*)?>/);
+  return parts
+    .map((p, i) => {
+      let inner = p;
+      if (i === 0) inner = inner.replace(/^<li(?:[^>]*)?>/, '');
+      if (i === parts.length - 1) inner = inner.replace(/<\/li>$/, '');
+      return inner.trim();
+    })
+    .filter(Boolean);
+}
+
+function buildPresets(config) {
+  const items = extractLiItems(config.source);
+  if (!items || items.length === 0) {
+    console.warn(`No <li> items in ${path.relative(ROOT, config.source)}`);
+    return [];
+  }
+  return items.map((html, index) => {
+    const oneBased = index + 1;
+    const title =
+      extractTitleFromHtml(html) || `${config.namePrefix} ${oneBased}`;
+    const themedHtml = applyThemeVars(html);
+    const escaped = escapeForTemplateLiteral(themedHtml);
+    return {
+      id: `${config.idPrefix}-${String(oneBased).padStart(2, '0')}`,
+      name: title.length > 8 ? `${title.slice(0, 8)}…` : title,
+      previewTitle: title,
+      previewText: `${config.stylePrefix} ${oneBased}`,
+      html: escaped
+    };
+  });
+}
+
+function formatPresetEntry(p) {
+  return `  {\n    id: '${p.id}',\n    name: ${JSON.stringify(p.name)},\n    previewTitle: ${JSON.stringify(p.previewTitle)},\n    previewText: ${JSON.stringify(p.previewText)},\n    html: \`${p.html}\`\n  }`;
+}
+
+function main() {
+  const outParts = [
+    '// Auto-generated by scripts/generate-content-presets.js — do not edit by hand.',
+    '// Sources: test/tools-example/content.html, title.html, image.html, route.html, lines.html',
+    ''
+  ];
+
+  for (const config of PRESET_CONFIGS) {
+    const presets = buildPresets(config);
+    const entries = presets.map(formatPresetEntry);
+    outParts.push(`export const ${config.exportName} = [`);
+    outParts.push(entries.join(',\n'));
+    outParts.push('];');
+    outParts.push('');
+    console.log(
+      `Generated ${presets.length} ${config.exportName} <- ${path.relative(ROOT, config.source)}`
+    );
+  }
+
+  fs.writeFileSync(OUT_JS, outParts.join('\n'), 'utf8');
+  console.log(`Written ${path.relative(ROOT, OUT_JS)}`);
+}
+
+main();

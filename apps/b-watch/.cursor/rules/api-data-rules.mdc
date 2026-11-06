@@ -1,0 +1,192 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# API 和数据管理规则
+
+## API 请求规范
+
+### Hooks 模式
+使用 `useRequestApi` hook 处理API请求，提供统一的错误处理和加载状态：
+
+```typescript
+const { loading, request: fetchVideoList } = useRequestApi(
+  async (params: VideoListParams) => {
+    return await $fetch('/api/videos', { 
+      method: 'POST', 
+      body: params 
+    });
+  },
+  {
+    onSuccess: (data) => {
+      // 成功处理逻辑
+    },
+    onFail: (error) => {
+      // 错误处理逻辑
+    }
+  }
+);
+```
+
+参考实现：[hooks/use-request-api/index.ts](mdc:hooks/use-request-api/index.ts)
+
+### Axios 配置
+项目使用自定义的 axios 配置：
+- 统一的请求拦截器
+- 统一的响应处理
+- 错误处理机制
+
+参考文件：[hooks/use-request-api/use-axios.ts](mdc:hooks/use-request-api/use-axios.ts)
+
+## 状态管理（Pinia）
+
+### Store 组织结构
+按功能模块划分 Store：
+- [stores/use-brand-store.ts](mdc:stores/use-brand-store.ts) - 品牌信息管理
+- [stores/use-channel-store.ts](mdc:stores/use-channel-store.ts) - 频道数据管理
+- [stores/use-video-store.ts](mdc:stores/use-video-store.ts) - 视频数据管理
+- [stores/use-player-store.ts](mdc:stores/use-player-store.ts) - 播放器状态管理
+
+### Store 模式
+```typescript
+export const useExampleStore = defineStore('example', () => {
+  // 1. 状态定义
+  const data = ref<DataType>(initialData);
+  const loading = ref(false);
+  
+  // 2. 计算属性
+  const processedData = computed(() => {
+    return processData(data.value);
+  });
+  
+  // 3. 异步方法
+  const { loading: fetchLoading, request: fetchData } = useRequestApi(
+    async (params: Params) => {
+      return await api.getData(params);
+    },
+    {
+      onSuccess: (result) => {
+        data.value = result;
+      }
+    }
+  );
+  
+  // 4. 同步方法
+  function updateData(newData: Partial<DataType>) {
+    data.value = { ...data.value, ...newData };
+  }
+  
+  return {
+    // 只导出需要的状态（使用 readonly 保护）
+    data: readonly(data),
+    loading: computed(() => loading.value || fetchLoading.value),
+    processedData,
+    // 方法
+    fetchData,
+    updateData,
+  };
+});
+```
+
+## 数据流管理
+
+### 业务 Hooks
+复杂业务逻辑应该抽离为业务 hooks：
+- [hooks/business/use-home-page/](mdc:hooks/business/use-home-page) - 首页数据管理
+- [hooks/business/use-category-video/](mdc:hooks/business/use-category-video) - 分类视频管理
+- [hooks/business/use-player-loader/](mdc:hooks/business/use-player-loader) - 播放器加载管理
+
+### 数据缓存策略
+- 使用 Pinia 进行全局状态缓存
+- 页面级数据在页面卸载时清理
+- 用户相关数据持久化存储
+
+## 分页数据处理
+
+### 偏移分页
+使用 `use-offset-list` hook 处理偏移分页：
+```typescript
+const {
+  list,
+  loading,
+  hasMore,
+  loadMore,
+  refresh
+} = useOffsetList(
+  async (offset, limit) => {
+    return await fetchDataList({ offset, limit });
+  },
+  {
+    pageSize: 20,
+    initialLoad: true
+  }
+);
+```
+
+参考文件：[hooks/use-pagination/use-offset-list.ts](mdc:hooks/use-pagination/use-offset-list.ts)
+
+## 错误处理机制
+
+### 统一错误处理
+- API 错误自动捕获和处理
+- 用户友好的错误提示
+- 错误日志记录
+
+### 错误 Store
+使用错误 Store 管理全局错误状态：
+```typescript
+const errorStore = useErrorStore();
+
+// 设置错误
+errorStore.setError('网络请求失败');
+
+// 清除错误
+errorStore.clearError();
+```
+
+参考文件：[stores/use-error-store.ts](mdc:stores/use-error-store.ts)
+
+## 数据验证
+
+### 接口数据验证
+- 使用 TypeScript 接口约束数据结构
+- 运行时数据验证（必要时）
+- 数据转换和格式化
+
+### 表单数据验证
+- 使用 Element Plus 验证规则
+- 自定义验证器
+- 异步验证支持
+
+## 性能优化
+
+### 数据懒加载
+- 列表数据分页加载
+- 图片懒加载
+- 组件按需加载
+
+### 缓存策略
+- 接口数据缓存
+- 计算结果缓存
+- 静态资源缓存
+
+## 国际化数据
+
+### 多语言支持
+使用 `@nuxtjs/i18n` 进行国际化：
+- [i18n/locales/en.ts](mdc:i18n/locales/en.ts) - 英语
+- [i18n/locales/zh_CN.ts](mdc:i18n/locales/zh_CN.ts) - 简体中文
+
+### 国际化 Hook
+```typescript
+const { t, locale } = useI18n();
+
+// 使用翻译
+const title = t('video.title');
+
+// 切换语言
+locale.value = 'zh_CN';
+```
+
+参考文件：[i18n/use-locale.ts](mdc:i18n/use-locale.ts)

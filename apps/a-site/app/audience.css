@@ -1,0 +1,59 @@
+/* The list uses the existing canvas; details become one column below 600px. */
+.audience-filters {display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:16px;align-items:end;margin:24px 0;}
+.audience-filters label {display:grid;gap:8px;min-width:0;}
+.audience-filters input,.audience-filters select {border:1px solid var(--line);border-radius:7px;padding:10px 12px;background:#fff;font:inherit;}
+.audience-filters input,.audience-filters select,.audience-dialog input,.audience-dialog textarea {width:100%;min-height:44px;box-sizing:border-box;}
+.audience-toolbar,.audience-actions {display:flex;flex-wrap:wrap;gap:12px;align-items:center;}
+.audience-row {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:20px;align-items:center;padding:20px 0;border-top:1px solid var(--line);}
+.audience-row h2 {font-size:16px;margin:0 0 8px;overflow-wrap:anywhere;}
+.audience-row p {margin:4px 0;font-size:14px;line-height:1.6;overflow-wrap:anywhere;}
+.audience-count {font-variant-numeric:tabular-nums;}
+.audience-dialog {width:min(720px,calc(100% - 32px));box-sizing:border-box;}
+.audience-dialog h2 {font-size:20px;overflow-wrap:anywhere;}
+.audience-dialog textarea {border:1px solid var(--line);border-radius:7px;padding:12px;font:inherit;}
+.audience-dialog h3 {font-size:16px;margin:24px 0 12px;}
+.audience-dialog p,.audience-dialog li {overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.6;}
+.audience-dialog ul {padding:0;list-style:none;}
+.audience-dialog li {padding:16px 0;border-top:1px solid var(--line);font-size:14px;}
+.audience-dialog form {margin:20px 0;}
+.audience-dialog form label {display:block;margin:12px 0 8px;}
+.audience-dialog [hidden],#view-audience[hidden] {display:none!important;}
+.audience-tabs {display:flex;gap:24px;border-bottom:1px solid var(--line);margin-bottom:24px;}
+.audience-tabs a {display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none;}
+.audience-tabs a[aria-current] {border-bottom:2px solid var(--green);font-weight:600;}
+#request-queue-panel h2 {font-size:24px;}
+.queue-filters {grid-template-columns:repeat(3,minmax(0,1fr));}
+.queue-selection {margin:16px 0;}
+.queue-selection label,.queue-check {display:flex;align-items:center;min-height:44px;gap:8px;}
+.queue-row {grid-template-columns:28px minmax(0,2fr) minmax(0,1fr) auto;}
+.queue-row h3 {font-size:16px;margin:0 0 8px;overflow-wrap:anywhere;}
+.queue-row input,.queue-selection input {width:20px;height:20px;accent-color:var(--green);}
+#queue-detail-body dd {margin:4px 0 16px;white-space:pre-wrap;overflow-wrap:anywhere;}
+#queue-detail-body h3 {overflow-wrap:anywhere;}
+.queue-active .text-button,#queue-detail-dialog button,#queue-confirm-dialog button {min-height:44px;}
+.queue-active .page-head {padding:24px 0;margin:0 0 20px;}
+.queue-active .page-head h1 {font-size:28px;}
+.queue-active .page-head p {max-width:85ch;}
+.queue-active #request-queue-panel>h2,.queue-active #request-queue-panel>p.library-note {display:none;}
+#queue-filter-disclosure summary {min-height:44px;cursor:pointer;align-content:center;}
+.queue-selection [hidden] {display:none!important;}
+@media(max-width:600px){.queue-filters{grid-template-columns:minmax(0,1fr);}.queue-row{grid-template-columns:28px minmax(0,1fr);gap:12px;}.queue-row>div,.queue-row>button{grid-column:2;}.queue-row>.queue-check{grid-column:1;grid-row:1;}.audience-tabs{gap:20px;}}
+@media(max-width:600px){.audience-filters,.audience-row{grid-template-columns:minmax(0,1fr);gap:12px;}.audience-filters input,.audience-filters select,.audience-dialog input,.audience-dialog textarea{font-size:16px;}.audience-row button{justify-self:start;}}
+.queue-active #queue-status:empty {display:none;}
+.audience-managed-row{grid-template-columns:28px minmax(0,2fr) minmax(0,1fr) auto}
+.audience-workspace .page-head{padding:24px 0;margin-bottom:20px}.audience-workspace .page-head h1{font-size:28px}.audience-workspace .page-head p{max-width:85ch}
+#audience-filter-disclosure summary{min-height:44px;align-content:center;cursor:pointer}
+#audience-status:empty,#audience-tag-status:empty{display:none}
+@media(max-width:600px){.audience-workspace .page-head{padding:12px 0;margin-bottom:12px}.audience-workspace .page-head p{display:none}.audience-workspace .audience-toolbar p{margin:8px 0}.audience-workspace .audience-selection{padding:4px 0;margin:12px 0;gap:8px}}
+.audience-check,.audience-selection label{display:flex;align-items:center;gap:8px;min-height:44px}
+.audience-check input,.audience-selection input{width:20px;height:20px;accent-color:var(--green)}
+.audience-selection{margin:16px 0;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#audience-tag-create label{display:grid;gap:8px;flex:1;max-width:360px}
+.audience-dialog input,#audience-tag-create input{border:1px solid var(--line);border-radius:7px;padding:11px 12px;font:inherit;min-height:44px;min-width:0;max-width:100%}
+#audience-tag-list h3{font-size:16px;margin:0}
+.audience-dialog button,#audience-tag-panel button,.audience-selection button,.audience-managed-row button{min-height:44px}
+.audience-tabs{flex-wrap:wrap;gap:12px 24px}
+@media(max-width:600px){.audience-managed-row{grid-template-columns:28px minmax(0,1fr)}.audience-managed-row>div,.audience-managed-row>button{grid-column:2}.audience-managed-row>.audience-check{grid-column:1;grid-row:1;align-self:start}.audience-selection{gap:8px}.audience-dialog input,#audience-tag-create input{font-size:16px}.audience-tabs{gap:8px 16px}}
+.queue-active .audience-toolbar p {margin:8px 0;}
+@media(max-width:600px){.audience-row.queue-row{grid-template-columns:28px minmax(0,1fr);}.queue-row>div{min-width:0;}.queue-row>.queue-check{align-self:start;}.queue-active .page-head{padding:16px 0;margin-bottom:12px;}.queue-active .page-head p{margin-top:12px;}.queue-active .audience-tabs{margin-bottom:12px;}}
+@media(max-width:600px){.queue-active .page-head p{display:none;}.queue-active .audience-toolbar{gap:8px;}.queue-active #queue-count{font-size:14px;}.queue-active .queue-selection{margin:8px 0;}.queue-active .page-head{padding:8px 0;margin-bottom:8px;}}

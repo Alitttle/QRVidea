@@ -1,0 +1,53 @@
+/**
+ * 专栏主题令牌（PQYO-22908 需求1，决策 D5 / D6）。
+ * 色值一字不改取自根 CONTEXT.md D6；white-slide 不定义任何令牌（旧版页面 CSS 零改动）。
+ * 作用面（D5）：强调色 = tab 下划线 / 当前播放项描边与标题 / 链接 / 订阅按钮；
+ * page-bg / card-bg 微染；hero 区封面图之外的垫底留白 = hero-pad。hero 不整块换色。
+ * 令牌挂在专栏页根节点 [data-theme] 上，SSR 直出，无客户端闪烁。
+ */
+
+[data-theme='white'] {
+  --col-accent: #1890FF;
+  --col-accent-strong: #096DD9;
+  --col-accent-soft: #F0F7FF;
+  --col-hero-pad: #F0F2F5;
+  --col-page-bg: #FFFFFF;
+  --col-card-bg: #FFFFFF;
+  --col-text-1: #111111;
+  --col-text-2: #666666;
+}
+
+[data-theme='deep-blue'] {
+  --col-accent: #2275DD;
+  --col-accent-strong: #1A5CA8;
+  --col-accent-soft: #EAF2FC;
+  --col-hero-pad: #2275DD;
+  --col-page-bg: #F4F8FD;
+  --col-card-bg: #FFFFFF;
+  --col-text-1: #14243C;
+  --col-text-2: #5A6B85;
+}
+
+[data-theme='red'] {
+  --col-accent: #C7263C;
+  --col-accent-strong: #A20A1F;
+  --col-accent-soft: #FCECEE;
+  --col-hero-pad: #A20A1F;
+  --col-page-bg: #FDF6F7;
+  --col-card-bg: #FFFFFF;
+  --col-text-1: #241012;
+  --col-text-2: #7A5A5E;
+}
+
+[data-theme='gold'] {
+  --col-accent: #B08A2E;
+  --col-accent-strong: #7A5C13;
+  --col-accent-soft: #F7EED8;
+  --col-hero-pad: #FAF3E2;
+  --col-page-bg: #FBF8F0;
+  --col-card-bg: #FFFFFF;
+  --col-text-1: #241F12;
+  --col-text-2: #6E6350;
+}
+
+/* white-slide（旧版滑动切换模版）刻意不定义令牌：旧版三页 CSS 零改动 */

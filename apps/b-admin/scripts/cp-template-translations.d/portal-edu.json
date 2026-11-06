@@ -1,0 +1,422 @@
+{
+  "三列学习模块入口": {
+    "en_US": "Three-column learning module entry",
+    "ja_JP": "3列学習モジュール入口",
+    "ko_KR": "3열 학습 모듈 진입"
+  },
+  "课程分区标题": {
+    "en_US": "Course section title",
+    "ja_JP": "コースセクション見出し",
+    "ko_KR": "강의 섹션 제목"
+  },
+  "大师课主视觉": {
+    "en_US": "Masterclass hero visual",
+    "ja_JP": "マスタークラスのメインビジュアル",
+    "ko_KR": "마스터클래스 메인 비주얼"
+  },
+  "讲师权威视频": {
+    "en_US": "Instructor authority video",
+    "ja_JP": "講師の信頼動画",
+    "ko_KR": "강사 신뢰도 영상"
+  },
+  "课程亮点编号卡": {
+    "en_US": "Numbered course highlight cards",
+    "ja_JP": "番号付きコースハイライトカード",
+    "ko_KR": "번호형 강의 하이라이트 카드"
+  },
+  "学员反馈三列": {
+    "en_US": "Three-column student voices",
+    "ja_JP": "3列の受講者の声",
+    "ko_KR": "3열 수강생 후기"
+  },
+  "适合谁学": {
+    "en_US": "Who this course is for",
+    "ja_JP": "この講座に向いている方",
+    "ko_KR": "이 강의가 맞는 분"
+  },
+  "常见问题折叠": {
+    "en_US": "Collapsible FAQs",
+    "ja_JP": "折りたたみ式FAQ",
+    "ko_KR": "접이식 FAQ"
+  },
+  "报名咨询双卡 CTA": {
+    "en_US": "Enrollment consultation dual-card CTA",
+    "ja_JP": "申込・相談の2カードCTA",
+    "ko_KR": "수강 신청 상담 듀얼 카드 CTA"
+  },
+  "课程咨询表单": {
+    "en_US": "Course consultation form",
+    "ja_JP": "講座相談フォーム",
+    "ko_KR": "강의 상담 양식"
+  },
+  "课程顾问二维码": {
+    "en_US": "Course advisor QR code",
+    "ja_JP": "講座アドバイザーQRコード",
+    "ko_KR": "강의 상담사 QR 코드"
+  },
+  "持续学习 · 稳步精进": {
+    "en_US": "Keep learning · keep growing",
+    "ja_JP": "学びを続けて、着実に成長",
+    "ko_KR": "꾸준히 배우고 탄탄히 성장"
+  },
+  "把每一堂课都变成你的成长": {
+    "en_US": "Turn every lesson into real growth",
+    "ja_JP": "一つひとつの授業を成長につなげる",
+    "ko_KR": "모든 수업을 나의 성장으로"
+  },
+  "从导学规划到实战复盘，跟随讲师和学员社群，把知识沉淀成可以复用的方法。": {
+    "en_US": "From guided study plans to hands-on reviews, learn with instructors and peers so knowledge becomes a method you can reuse.",
+    "ja_JP": "学習プランから実践の振り返りまで、講師と受講者コミュニティと一緒に、知識を再現できる方法へ定着させます。",
+    "ko_KR": "학습 설계부터 실전 복습까지, 강사와 수강생 커뮤니티와 함께 지식을 다시 쓸 수 있는 방법으로 쌓아 갑니다."
+  },
+  "立即报名": {
+    "en_US": "Enroll now",
+    "ja_JP": "申し込む",
+    "ko_KR": "수강 신청"
+  },
+  "先试听一节": {
+    "en_US": "Try a free lesson",
+    "ja_JP": "無料体験",
+    "ko_KR": "무료 체험"
+  },
+  "新手入门": {
+    "en_US": "Beginner basics",
+    "ja_JP": "初心者入門",
+    "ko_KR": "입문 과정"
+  },
+  "实操案例": {
+    "en_US": "Hands-on cases",
+    "ja_JP": "実践ケース",
+    "ko_KR": "실습 사례"
+  },
+  "答疑资料": {
+    "en_US": "Q&A materials",
+    "ja_JP": "質問対応資料",
+    "ko_KR": "질의응답 자료"
+  },
+  "企业介绍": {
+    "en_US": "School overview",
+    "ja_JP": "スクール紹介",
+    "ko_KR": "교육기관 소개"
+  },
+  "大师课精选": {
+    "en_US": "Featured masterclasses",
+    "ja_JP": "厳選マスタークラス",
+    "ko_KR": "추천 마스터클래스"
+  },
+  "讲师介绍": {
+    "en_US": "Meet the instructor",
+    "ja_JP": "講師紹介",
+    "ko_KR": "강사 소개"
+  },
+  "张教授 · 清华大学计算机系": {
+    "en_US": "Professor Zhang · Department of Computer Science, Tsinghua University",
+    "ja_JP": "張教授・清華大学コンピューターサイエンス学部",
+    "ko_KR": "장 교수 · 칭화대학교 컴퓨터공학과"
+  },
+  "15 年算法研究经验，前 Google 高级工程师，曾主导多个亿级用户产品推荐系统架构设计。": {
+    "en_US": "15 years of algorithm research, former senior engineer at Google, and lead architect for recommendation systems serving hundreds of millions of users.",
+    "ja_JP": "15年のアルゴリズム研究経験。元Googleシニアエンジニアとして、億単位ユーザー向け推薦システムの設計をリード。",
+    "ko_KR": "15년의 알고리즘 연구 경험을 갖춘 전 Google 시니어 엔지니어로, 억 단위 사용자 제품의 추천 시스템 설계를 이끌었습니다."
+  },
+  "50万+": {
+    "en_US": "500K+",
+    "ja_JP": "50万+",
+    "ko_KR": "50만+"
+  },
+  "学员人数": {
+    "en_US": "Students taught",
+    "ja_JP": "受講者数",
+    "ko_KR": "누적 수강생"
+  },
+  "课程评分": {
+    "en_US": "Course rating",
+    "ja_JP": "講座評価",
+    "ko_KR": "강의 평점"
+  },
+  "12年": {
+    "en_US": "12 years",
+    "ja_JP": "12年",
+    "ko_KR": "12년"
+  },
+  "授课经验": {
+    "en_US": "Teaching experience",
+    "ja_JP": "指導経験",
+    "ko_KR": "강의 경력"
+  },
+  "讲师自述": {
+    "en_US": "Instructor's note",
+    "ja_JP": "講師メッセージ",
+    "ko_KR": "강사 메시지"
+  },
+  "内容结构清晰": {
+    "en_US": "Clear content structure",
+    "ja_JP": "内容構成がわかりやすい",
+    "ko_KR": "명확한 콘텐츠 구조"
+  },
+  "从导语、亮点、适合人群到报名转化，帮助你快速搭建一套更适合课程与专题页的内容表达节奏。": {
+    "en_US": "From the intro and highlights to audience fit and enrollment conversion, quickly build a content rhythm made for course and campaign pages.",
+    "ja_JP": "導入、特長、対象者、申込導線まで、講座ページや特集ページに合う内容表現の流れをすばやく作れます。",
+    "ko_KR": "도입부, 핵심 포인트, 대상자, 수강 전환까지 강의와 기획 페이지에 맞는 콘텐츠 흐름을 빠르게 만들 수 있습니다."
+  },
+  "实战案例可复用": {
+    "en_US": "Reusable hands-on cases",
+    "ja_JP": "実践ケースを再利用できる",
+    "ko_KR": "재사용 가능한 실전 사례"
+  },
+  "每个模块都可以直接替换成你的课程介绍、活动主题、专题说明或资料领取场景，复制后就能继续编辑。": {
+    "en_US": "Each module can be swapped with your course intro, event theme, campaign copy, or resource-download scenario, then copied and edited right away.",
+    "ja_JP": "各モジュールは、講座紹介、イベントテーマ、特集説明、資料請求シーンにそのまま差し替え、コピー後すぐ編集できます。",
+    "ko_KR": "각 모듈은 강의 소개, 이벤트 주제, 기획 설명, 자료 신청 장면으로 바로 바꿔 복사 후 계속 편집할 수 있습니다."
+  },
+  "转化信息更自然": {
+    "en_US": "More natural conversion messaging",
+    "ja_JP": "自然な申込導線",
+    "ko_KR": "더 자연스러운 전환 메시지"
+  },
+  "弱化硬性售卖感，把报名、咨询、领取资料等动作放进内容链路中，让页面更像专题内容而不是商品详情。": {
+    "en_US": "Soften the sales pitch by placing enrollment, consultation, and material requests inside the content flow, making the page feel like a feature story instead of a product listing.",
+    "ja_JP": "強い売り込み感を抑え、申込、相談、資料請求を内容の流れに組み込み、商品詳細ではなく特集コンテンツのように見せます。",
+    "ko_KR": "강한 판매 느낌을 줄이고 수강 신청, 상담, 자료 신청을 콘텐츠 흐름에 자연스럽게 배치해 상품 상세보다 기획 콘텐츠처럼 보이게 합니다."
+  },
+  "内容结构一下就清楚了": {
+    "en_US": "The content structure became clear at a glance",
+    "ja_JP": "内容構成がひと目でわかりました",
+    "ko_KR": "콘텐츠 구조가 한눈에 보였어요"
+  },
+  "这套版式适合放反馈、评价、复盘摘要，也适合用来承接课程后的学习成果。": {
+    "en_US": "This layout works well for feedback, reviews, recap highlights, and showing learning outcomes after the course.",
+    "ja_JP": "このレイアウトは、感想、評価、振り返り要約、受講後の学習成果の掲載に適しています。",
+    "ko_KR": "이 레이아웃은 피드백, 평가, 복습 요약은 물론 강의 후 학습 성과를 보여 주기에 좋습니다."
+  },
+  "讲解过程很适合培训展示": {
+    "en_US": "The teaching flow is perfect for training showcases",
+    "ja_JP": "解説の流れが研修紹介にぴったりです",
+    "ko_KR": "설명 흐름이 교육 소개에 잘 맞아요"
+  },
+  "可以替换为学员感受、活动评价、项目复盘摘要，增强内容页的可信度。": {
+    "en_US": "Replace it with student reflections, event reviews, or project recap notes to add credibility to the page.",
+    "ja_JP": "受講者の感想、イベント評価、プロジェクトの振り返り要約に差し替えることで、ページの信頼感を高められます。",
+    "ko_KR": "수강생 소감, 이벤트 평가, 프로젝트 회고 요약으로 바꾸면 콘텐츠 페이지의 신뢰도를 높일 수 있습니다."
+  },
+  "页面整体更像内容专题而不是商品页": {
+    "en_US": "The whole page feels more like a learning feature than a sales page",
+    "ja_JP": "ページ全体が商品ページではなく学習特集のように見えます",
+    "ko_KR": "전체 페이지가 상품 페이지보다 학습 기획 콘텐츠처럼 느껴져요"
+  },
+  "适合作为专题页末尾的补充模块，也能和课程介绍卡、讲师介绍卡组合使用。": {
+    "en_US": "Great as a supporting module near the end of a campaign page, or combined with course and instructor cards.",
+    "ja_JP": "特集ページ末尾の補足モジュールとして、また講座紹介カードや講師紹介カードとの組み合わせにも適しています。",
+    "ko_KR": "기획 페이지 하단의 보조 모듈로 좋고, 강의 소개 카드나 강사 소개 카드와 함께 사용할 수도 있습니다."
+  },
+  "适合正在准备课程落地页、活动专题页、社群训练营招募页的运营、讲师与内容团队使用，也适合想优化现有专题表达方式的设计与产品同学。": {
+    "en_US": "Built for operators, instructors, and content teams preparing course landing pages, event campaign pages, or cohort recruitment pages, and for design and product teams improving existing content pages.",
+    "ja_JP": "講座ランディングページ、イベント特集ページ、コミュニティ型講座の募集ページを準備する運営、講師、コンテンツチームに適しています。既存特集の表現を改善したいデザイン・プロダクト担当にもおすすめです。",
+    "ko_KR": "강의 랜딩 페이지, 이벤트 기획 페이지, 커뮤니티형 트레이닝 모집 페이지를 준비하는 운영자, 강사, 콘텐츠 팀에 적합하며 기존 기획 페이지 표현을 개선하려는 디자인 및 제품 담당자에게도 좋습니다."
+  },
+  "1、没有设计基础，也能学会搭建内容页吗？": {
+    "en_US": "1. Can I learn to build content pages without a design background?",
+    "ja_JP": "1. デザイン経験がなくてもコンテンツページを作れるようになりますか？",
+    "ko_KR": "1. 디자인 기초가 없어도 콘텐츠 페이지를 만들 수 있나요?"
+  },
+  "可以。课程会优先讲内容组织和页面结构，只要你能判断信息的重要程度，就能做出更清楚、更容易被阅读的页面。": {
+    "en_US": "Yes. The course starts with content organization and page structure. If you can judge what information matters most, you can create pages that are clearer and easier to read.",
+    "ja_JP": "はい。講座ではまず内容整理とページ構成を学びます。情報の重要度を判断できれば、よりわかりやすく読みやすいページを作れます。",
+    "ko_KR": "네. 강의는 콘텐츠 구성과 페이지 구조를 먼저 다룹니다. 정보의 중요도를 판단할 수 있다면 더 명확하고 읽기 쉬운 페이지를 만들 수 있습니다."
+  },
+  "2、课程更适合课程页还是活动页？": {
+    "en_US": "2. Is the course better for course pages or event pages?",
+    "ja_JP": "2. 講座ページとイベントページのどちらに向いていますか？",
+    "ko_KR": "2. 강의 페이지와 이벤트 페이지 중 어디에 더 적합한가요?"
+  },
+  "两类场景都适合。课程页更强调收获与服务，活动页更强调时间、流程和报名理由，核心方法是一致的。": {
+    "en_US": "Both work well. Course pages focus more on outcomes and support, while event pages focus on timing, flow, and reasons to sign up. The core method is the same.",
+    "ja_JP": "どちらにも適しています。講座ページは成果とサポートを、イベントページは日時、流れ、申込理由をより重視しますが、基本の考え方は同じです。",
+    "ko_KR": "두 가지 모두에 적합합니다. 강의 페이지는 성과와 지원을, 이벤트 페이지는 시간, 절차, 신청 이유를 더 강조하지만 핵심 방법은 같습니다."
+  },
+  "3、学完之后可以直接套用到现有页面吗？": {
+    "en_US": "3. Can I apply it directly to my existing pages after the course?",
+    "ja_JP": "3. 受講後、既存ページにそのまま活用できますか？",
+    "ko_KR": "3. 수강 후 기존 페이지에 바로 적용할 수 있나요?"
+  },
+  "可以，课程中的很多模块都能直接替换成你的业务内容，尤其适合拿来优化已有的专题页和招募页。": {
+    "en_US": "Yes. Many course modules can be replaced directly with your business content, especially for improving existing campaign and recruitment pages.",
+    "ja_JP": "はい。講座内の多くのモジュールは自社の内容にそのまま差し替えられ、既存の特集ページや募集ページの改善に特に役立ちます。",
+    "ko_KR": "네. 강의의 많은 모듈은 비즈니스 콘텐츠로 바로 바꿀 수 있으며, 특히 기존 기획 페이지와 모집 페이지를 개선하는 데 적합합니다."
+  },
+  "适合已了解课程、准备直接加入的用户。": {
+    "en_US": "For learners who already know the course and are ready to join.",
+    "ja_JP": "講座内容を理解し、すぐに参加したい方に適しています。",
+    "ko_KR": "강의를 이미 이해하고 바로 참여하려는 사용자에게 적합합니다."
+  },
+  "去报名": {
+    "en_US": "Enroll now",
+    "ja_JP": "申し込む",
+    "ko_KR": "수강 신청"
+  },
+  "先咨询顾问": {
+    "en_US": "Talk to advisor first",
+    "ja_JP": "まず相談する",
+    "ko_KR": "먼저 상담하기"
+  },
+  "适合还想进一步确认课程节奏、适合人群或学习方式的用户。": {
+    "en_US": "For learners who want to confirm the course pace, audience fit, or learning format before enrolling.",
+    "ja_JP": "申込前に、講座のペース、対象者、学習形式をさらに確認したい方に適しています。",
+    "ko_KR": "수강 전 강의 속도, 대상자, 학습 방식을 더 확인하고 싶은 사용자에게 적합합니다."
+  },
+  "去咨询": {
+    "en_US": "Talk to advisor",
+    "ja_JP": "資料請求",
+    "ko_KR": "상담하기"
+  },
+  "企业培训": {
+    "en_US": "Corporate training",
+    "ja_JP": "企業研修",
+    "ko_KR": "기업 교육"
+  },
+  "企业文化": {
+    "en_US": "School culture",
+    "ja_JP": "スクール文化",
+    "ko_KR": "교육 문화"
+  },
+  "企业成果": {
+    "en_US": "Learning outcomes",
+    "ja_JP": "学習成果",
+    "ko_KR": "학습 성과"
+  },
+  "培训视频第一集": {
+    "en_US": "Training video episode 1",
+    "ja_JP": "研修動画 第1回",
+    "ko_KR": "교육 영상 1편"
+  },
+  "时长 15:30 · 2026-03-20": {
+    "en_US": "Duration 15:30 · 2026-03-20",
+    "ja_JP": "時間 15:30・2026-03-20",
+    "ko_KR": "길이 15:30 · 2026-03-20"
+  },
+  "培训视频第二集": {
+    "en_US": "Training video episode 2",
+    "ja_JP": "研修動画 第2回",
+    "ko_KR": "교육 영상 2편"
+  },
+  "时长 12:45 · 2026-03-18": {
+    "en_US": "Duration 12:45 · 2026-03-18",
+    "ja_JP": "時間 12:45・2026-03-18",
+    "ko_KR": "길이 12:45 · 2026-03-18"
+  },
+  "文化理念宣导": {
+    "en_US": "Learning philosophy introduction",
+    "ja_JP": "学習理念の紹介",
+    "ko_KR": "교육 철학 소개"
+  },
+  "时长 10:20 · 2026-02-10": {
+    "en_US": "Duration 10:20 · 2026-02-10",
+    "ja_JP": "時間 10:20・2026-02-10",
+    "ko_KR": "길이 10:20 · 2026-02-10"
+  },
+  "团队建设回顾": {
+    "en_US": "Cohort building recap",
+    "ja_JP": "チーム学習の振り返り",
+    "ko_KR": "팀 학습 회고"
+  },
+  "时长 18:05 · 2026-01-22": {
+    "en_US": "Duration 18:05 · 2026-01-22",
+    "ja_JP": "時間 18:05・2026-01-22",
+    "ko_KR": "길이 18:05 · 2026-01-22"
+  },
+  "年度成果发布": {
+    "en_US": "Annual outcomes showcase",
+    "ja_JP": "年間成果発表",
+    "ko_KR": "연간 성과 발표"
+  },
+  "时长 22:00 · 2025-12-28": {
+    "en_US": "Duration 22:00 · 2025-12-28",
+    "ja_JP": "時間 22:00・2025-12-28",
+    "ko_KR": "길이 22:00 · 2025-12-28"
+  },
+  "成果案例专栏": {
+    "en_US": "Outcome case series",
+    "ja_JP": "成果事例シリーズ",
+    "ko_KR": "성과 사례 시리즈"
+  },
+  "专栏 · 共 8 节": {
+    "en_US": "Series · 8 lessons",
+    "ja_JP": "シリーズ・全8回",
+    "ko_KR": "시리즈 · 총 8강"
+  },
+  "想了解课程方案？": {
+    "en_US": "Want to explore the course plan?",
+    "ja_JP": "講座プランを知りたいですか？",
+    "ko_KR": "강의 플랜이 궁금하신가요?"
+  },
+  "留下学习目标和联系方式，课程顾问会帮你匹配合适内容。": {
+    "en_US": "Share your learning goals and contact details, and a course advisor will match you with the right content.",
+    "ja_JP": "学習目標と連絡先を残してください。講座アドバイザーが最適な内容をご提案します。",
+    "ko_KR": "학습 목표와 연락처를 남기면 강의 상담사가 알맞은 콘텐츠를 추천해 드립니다."
+  },
+  "咨询课程顾问": {
+    "en_US": "Talk to a course advisor",
+    "ja_JP": "講座アドバイザーに相談",
+    "ko_KR": "강의 상담사에게 문의"
+  },
+  "信息采集 · 顶部色带": {
+    "en_US": "Lead form · top color band",
+    "ja_JP": "情報収集・上部カラーバンド",
+    "ko_KR": "정보 수집 · 상단 컬러 띠"
+  },
+  "请双击模块或插入后在弹窗中选择已创建的采集模板；顶部色带承接主题色": {
+    "en_US": "Double-click the module, or choose a saved collection template in the popup after insertion; the top band inherits the theme color.",
+    "ja_JP": "モジュールをダブルクリックするか、挿入後のポップアップで作成済みの収集テンプレートを選択してください。上部の帯はテーマカラーを引き継ぎます。",
+    "ko_KR": "모듈을 더블 클릭하거나 삽입 후 팝업에서 생성된 수집 템플릿을 선택하세요. 상단 컬러 띠는 테마 색상을 이어받습니다."
+  },
+  "扫码咨询": {
+    "en_US": "Scan to consult",
+    "ja_JP": "スキャンで相談",
+    "ko_KR": "스캔 상담"
+  },
+  "专属顾问": {
+    "en_US": "Dedicated advisor",
+    "ja_JP": "専属アドバイザー",
+    "ko_KR": "전담 상담사"
+  },
+  "• 1 对 1 答疑": {
+    "en_US": "• 1:1 Q&A",
+    "ja_JP": "・1対1Q&A",
+    "ko_KR": "• 1:1 질의응답"
+  },
+  "• 课程资料领取": {
+    "en_US": "• Course materials pickup",
+    "ja_JP": "・教材受取",
+    "ko_KR": "• 강의 자료 수령"
+  },
+  "• 学员内部交流": {
+    "en_US": "• Peer community chat",
+    "ja_JP": "・受講者交流",
+    "ko_KR": "• 수강생 교류"
+  },
+  "\" alt=\"二维码\" data-cp-qrcode-img=\"1\" style=\"width: 108px; height: 108px; min-width: 108px; min-height: 108px; max-width: 108px; max-height: 108px; aspect-ratio: 1; object-fit: contain; flex-shrink: 0; display: block;\"/>": {
+    "en_US": "\" alt=\"QR code\" data-cp-qrcode-img=\"1\" style=\"width: 108px; height: 108px; min-width: 108px; min-height: 108px; max-width: 108px; max-height: 108px; aspect-ratio: 1; object-fit: contain; flex-shrink: 0; display: block;\"/>",
+    "ja_JP": "\" alt=\"QRコード\" data-cp-qrcode-img=\"1\" style=\"width: 108px; height: 108px; min-width: 108px; min-height: 108px; max-width: 108px; max-height: 108px; aspect-ratio: 1; object-fit: contain; flex-shrink: 0; display: block;\"/>",
+    "ko_KR": "\" alt=\"QR 코드\" data-cp-qrcode-img=\"1\" style=\"width: 108px; height: 108px; min-width: 108px; min-height: 108px; max-width: 108px; max-height: 108px; aspect-ratio: 1; object-fit: contain; flex-shrink: 0; display: block;\"/>"
+  },
+  "首页": {
+    "en_US": "Home",
+    "ja_JP": "ホーム",
+    "ko_KR": "홈"
+  },
+  "内容": {
+    "en_US": "Courses",
+    "ja_JP": "講座",
+    "ko_KR": "강의"
+  },
+  "咨询": {
+    "en_US": "Contact",
+    "ja_JP": "相談",
+    "ko_KR": "상담"
+  },
+  "二维码": {
+    "en_US": "QR",
+    "ja_JP": "QR",
+    "ko_KR": "QR"
+  }
+}

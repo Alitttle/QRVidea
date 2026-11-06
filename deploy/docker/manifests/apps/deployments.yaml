@@ -1,0 +1,675 @@
+# 业务应用 Deployment 模板（占位镜像，发版时钉死 tag）
+# 公共环境：DEPLOY_MODE=private NODE_ENV=production
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+  namespace: vod-private
+  labels:
+    app: api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: api
+  template:
+    metadata:
+      labels:
+        app: api
+    spec:
+      serviceAccountName: vod-app
+      containers:
+        - name: api
+          image: vod-private/polyv-cuplayer-node:0.1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+              name: http
+          env:
+            - name: NODE_ENV
+              value: production
+            - name: DEPLOY_MODE
+              value: private
+            - name: VOD_DEPLOY_TARGET
+              value: k8s
+            - name: NODE_SERVER_TYPE
+              value: app
+            - name: PORT
+              value: "3000"
+            - name: MYSQL_HOST
+              value: mysql.vod-private.svc
+            - name: MYSQL_PORT
+              value: "3306"
+            - name: MYSQL_USER
+              valueFrom:
+                secretKeyRef:
+                  name: mysql-credentials
+                  key: MYSQL_USER
+            - name: MYSQL_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mysql-credentials
+                  key: MYSQL_PASSWORD
+            - name: REDIS_HOST
+              value: redis.vod-private.svc
+            - name: REDIS_PORT
+              value: "6379"
+            - name: REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: redis-credentials
+                  key: REDIS_PASSWORD
+            - name: RUSTFS_INTERNAL_ENDPOINT
+              value: http://rustfs.vod-private.svc:9000
+            - name: RUSTFS_PUBLIC_ENDPOINT
+              valueFrom:
+                configMapKeyRef:
+                  name: vod-private-config
+                  key: rustfsPublicEndpoint
+            - name: RUSTFS_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: rustfs-credentials
+                  key: RUSTFS_ACCESS_KEY
+            - name: RUSTFS_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: rustfs-credentials
+                  key: RUSTFS_SECRET_KEY
+            - name: VOD_HLS_DOMAIN
+              valueFrom:
+                configMapKeyRef:
+                  name: vod-private-config
+                  key: vodHlsDomain
+            - name: VOD_HLS_INTERNAL_DOMAIN
+              valueFrom:
+                configMapKeyRef:
+                  name: vod-private-config
+                  key: vodHlsInternalDomain
+                  optional: true
+            - name: WATCH_DOMAIN
+              valueFrom:
+                configMapKeyRef:
+                  name: vod-private-config
+                  key: watchDomain
+                  optional: true
+            - name: LICENSE_PATH
+              value: /etc/vod-private/license.json
+            - name: LICENSE_SIG_PATH
+              value: /etc/vod-private/license.sig
+            - name: STORAGE_PROVIDER
+              value: rustfs
+            - name: ENCODER_K8S_NAMESPACE
+              value: vod-private
+            - name: VOD_ENCODER_IMAGE
+              value: vod-private/global-vod-encoder:0.1.0
+            - name: VOD_MAX_CONCURRENT_ENCODES
+              valueFrom:
+                configMapKeyRef:
+                  name: vod-private-config
+                  key: encoder.maxConcurrentJobs
+                  optional: true
+            - name: VOD_ENCODER_CPU
+              valueFrom:
+                configMapKeyRef:
+                  name: vod-private-config
+                  key: encoder.cpuRequest
+                  optional: true
+            - name: VOD_ENCODER_MEMORY
+              valueFrom:
+                configMapKeyRef:
+                  name: vod-private-config
+                  key: encoder.memoryRequest
+                  optional: true
+          # subPath 挂载，避免覆盖镜像内 /etc/vod-private/keys/license-public.pem
+          volumeMounts:
+            - name: license
+              mountPath: /etc/vod-private/license.json
+              subPath: license.json
+              readOnly: true
+            - name: license
+              mountPath: /etc/vod-private/license.sig
+              subPath: license.sig
+              readOnly: true
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              cpu: "2"
+              memory: 2Gi
+          readinessProbe:
+            httpGet:
+              # Nest 无全局 prefix；DeployInfoController @Controller('deploy-info')
+              path: /deploy-info
+              port: 3000
+            initialDelaySeconds: 20
+            periodSeconds: 10
+      volumes:
+        - name: license
+          secret:
+            secretName: vod-license
+            optional: false
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api
+  namespace: vod-private
+  labels:
+    app: api
+spec:
+  type: ClusterIP
+  ports:
+    - port: 80
+      targetPort: 3000
+      name: http
+  selector:
+    app: api
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker
+  namespace: vod-private
+  labels:
+    app: worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: worker
+  template:
+    metadata:
+      labels:
+        app: worker
+    spec:
+      serviceAccountName: vod-app
+      containers:
+        - name: worker
+          image: vod-private/polyv-cuplayer-node:0.1.0
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: NODE_ENV
+              value: production
+            - name: DEPLOY_MODE
+              value: private
+            - name: VOD_DEPLOY_TARGET
+              value: k8s
+            - name: NODE_SERVER_TYPE
+              value: worker
+            - name: LICENSE_PATH
+              value: /etc/vod-private/license.json
+            - name: LICENSE_SIG_PATH
+              value: /etc/vod-private/license.sig
+            - name: MYSQL_HOST
+              value: mysql.vod-private.svc
+            - name: MYSQL_PORT
+              value: "3306"
+            - name: MYSQL_USER
+              valueFrom:
+                secretKeyRef:
+                  name: mysql-credentials
+                  key: MYSQL_USER
+            - name: MYSQL_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mysql-credentials
+                  key: MYSQL_PASSWORD
+            - name: REDIS_HOST
+              value: redis.vod-private.svc
+            - name: REDIS_PORT
+              value: "6379"
+            - name: REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: redis-credentials
+                  key: REDIS_PASSWORD
+            - name: RUSTFS_INTERNAL_ENDPOINT
+              value: http://rustfs.vod-private.svc:9000
+            - name: RUSTFS_ENDPOINT
+              value: http://rustfs.vod-private.svc:9000
+            # 编码 Job 回调里的 cosUrl / 播放地址；缺省会落成 private.ts 的 127.0.0.1:9000
+            - name: RUSTFS_PUBLIC_ENDPOINT
+              valueFrom:
+                configMapKeyRef:
+                  name: vod-private-config
+                  key: rustfsPublicEndpoint
+            # 编码写入 ext 的封面/切片 URL 须为浏览器可达的对外 HLS 域（非 127.0.0.1）
+            - name: VOD_HLS_DOMAIN
+              valueFrom:
+                configMapKeyRef:
+                  name: vod-private-config
+                  key: vodHlsDomain
+                  optional: true
+            - name: VOD_HLS_INTERNAL_DOMAIN
+              valueFrom:
+                configMapKeyRef:
+                  name: vod-private-config
+                  key: vodHlsInternalDomain
+                  optional: true
+            - name: RUSTFS_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: rustfs-credentials
+                  key: RUSTFS_ACCESS_KEY
+            - name: RUSTFS_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: rustfs-credentials
+                  key: RUSTFS_SECRET_KEY
+            - name: STORAGE_PROVIDER
+              value: rustfs
+            - name: ENCODER_K8S_NAMESPACE
+              value: vod-private
+            - name: VOD_ENCODER_IMAGE
+              value: vod-private/global-vod-encoder:0.1.0
+            # 传给编码 Job：覆盖镜像内 api.cuplayer.com 回调地址
+            - name: CALLBACK_BASE_URL
+              value: http://api.vod-private.svc
+            - name: VOD_MAX_CONCURRENT_ENCODES
+              valueFrom:
+                configMapKeyRef:
+                  name: vod-private-config
+                  key: encoder.maxConcurrentJobs
+                  optional: true
+            - name: VOD_ENCODER_CPU
+              valueFrom:
+                configMapKeyRef:
+                  name: vod-private-config
+                  key: encoder.cpuRequest
+                  optional: true
+            - name: VOD_ENCODER_MEMORY
+              valueFrom:
+                configMapKeyRef:
+                  name: vod-private-config
+                  key: encoder.memoryRequest
+                  optional: true
+          volumeMounts:
+            - name: license
+              mountPath: /etc/vod-private/license.json
+              subPath: license.json
+              readOnly: true
+            - name: license
+              mountPath: /etc/vod-private/license.sig
+              subPath: license.sig
+              readOnly: true
+          resources:
+            requests:
+              cpu: 200m
+              memory: 512Mi
+            limits:
+              cpu: "2"
+              memory: 2Gi
+      volumes:
+        - name: license
+          secret:
+            secretName: vod-license
+            optional: false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: admin
+  namespace: vod-private
+  labels:
+    app: admin
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: admin
+  template:
+    metadata:
+      labels:
+        app: admin
+    spec:
+      containers:
+        - name: admin
+          image: vod-private/cuplayer-admin:0.1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
+              name: http
+          env:
+            - name: DEPLOY_MODE
+              value: private
+            # 启动时注入 index.html / window.__VOD_PRIVATE__（见 cuplayer-admin docker-entrypoint.d）
+            - name: VOD_API_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: vod-private-config
+                  key: apiHost
+                  optional: true
+            - name: VOD_PLAYER_SCRIPT_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: vod-private-config
+                  key: playerScriptUrl
+                  optional: true
+            - name: VOD_WATCH_DOMAIN
+              valueFrom:
+                configMapKeyRef:
+                  name: vod-private-config
+                  key: watchDomain
+                  optional: true
+            - name: VOD_ADMIN_DOMAIN
+              valueFrom:
+                configMapKeyRef:
+                  name: vod-private-config
+                  key: adminDomain
+                  optional: true
+            - name: VOD_HLS_DOMAIN
+              valueFrom:
+                configMapKeyRef:
+                  name: vod-private-config
+                  key: vodHlsDomain
+                  optional: true
+            - name: VOD_RUSTFS_PUBLIC_ENDPOINT
+              valueFrom:
+                configMapKeyRef:
+                  name: vod-private-config
+                  key: rustfsPublicEndpoint
+                  optional: true
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: admin
+  namespace: vod-private
+  labels:
+    app: admin
+spec:
+  type: ClusterIP
+  ports:
+    - port: 80
+      targetPort: 80
+      name: http
+  selector:
+    app: admin
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: official
+  namespace: vod-private
+  labels:
+    app: official
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: official
+  template:
+    metadata:
+      labels:
+        app: official
+    spec:
+      containers:
+        - name: official
+          image: vod-private/mexico-official:0.1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
+              name: http
+          env:
+            - name: DEPLOY_MODE
+              value: private
+            - name: VOD_API_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: vod-private-config
+                  key: apiHost
+                  optional: true
+            - name: VOD_ADMIN_DOMAIN
+              valueFrom:
+                configMapKeyRef:
+                  name: vod-private-config
+                  key: adminDomain
+                  optional: true
+            - name: VOD_WATCH_DOMAIN
+              valueFrom:
+                configMapKeyRef:
+                  name: vod-private-config
+                  key: watchDomain
+                  optional: true
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: official
+  namespace: vod-private
+  labels:
+    app: official
+spec:
+  type: ClusterIP
+  ports:
+    - port: 80
+      targetPort: 80
+      name: http
+  selector:
+    app: official
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: front
+  namespace: vod-private
+  labels:
+    app: front
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: front
+  template:
+    metadata:
+      labels:
+        app: front
+    spec:
+      containers:
+        - name: front
+          image: vod-private/kingsway-front:0.1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 10400
+              name: http
+          env:
+            - name: DEPLOY_MODE
+              value: private
+            - name: NUXT_HOST
+              value: "0.0.0.0"
+            - name: NUXT_PORT
+              value: "10400"
+            - name: NUXT_PUBLIC_API_BASE_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: vod-private-config
+                  key: apiHost
+                  optional: true
+            - name: NUXT_SERVICE_API_DOMAIN
+              value: http://api.vod-private.svc
+            - name: NUXT_PUBLIC_PLAYER_SCRIPT_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: vod-private-config
+                  key: playerScriptUrl
+                  optional: true
+            - name: NUXT_PUBLIC_VOD_HLS_DOMAIN
+              valueFrom:
+                configMapKeyRef:
+                  name: vod-private-config
+                  key: vodHlsDomain
+                  optional: true
+            - name: NUXT_PUBLIC_MATERIAL_CDN_BASE
+              valueFrom:
+                configMapKeyRef:
+                  name: vod-private-config
+                  key: materialCdnBase
+                  optional: true
+            - name: NUXT_SERVICE_MATERIAL_CDN_BASE
+              value: http://rustfs.vod-private.svc:9000/vod-material
+            - name: NUXT_PUBLIC_WATCH_DOMAIN
+              valueFrom:
+                configMapKeyRef:
+                  name: vod-private-config
+                  key: watchDomain
+                  optional: true
+            - name: NUXT_PUBLIC_PLAYER_WATCH_DOMAIN
+              valueFrom:
+                configMapKeyRef:
+                  name: vod-private-config
+                  key: watchDomain
+                  optional: true
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: "1"
+              memory: 1Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: front
+  namespace: vod-private
+  labels:
+    app: front
+spec:
+  type: ClusterIP
+  ports:
+    - port: 80
+      targetPort: 10400
+      name: http
+  selector:
+    app: front
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: player
+  namespace: vod-private
+  labels:
+    app: player
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: player
+  template:
+    metadata:
+      labels:
+        app: player
+    spec:
+      containers:
+        - name: player
+          image: vod-private/kingsway-player:0.1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
+              name: http
+          env:
+            - name: DEPLOY_MODE
+              value: private
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: player
+  namespace: vod-private
+  labels:
+    app: player
+spec:
+  type: ClusterIP
+  ports:
+    - port: 80
+      targetPort: 80
+      name: http
+  selector:
+    app: player
+---
+# Compose 路径用常驻 worker；K8s 路径主要由 Job 出队，此 Deployment 可选
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: encoder-worker
+  namespace: vod-private
+  labels:
+    app: encoder-worker
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: encoder-worker
+  template:
+    metadata:
+      labels:
+        app: encoder-worker
+    spec:
+      containers:
+        - name: encoder-worker
+          image: vod-private/global-vod-encoder:0.1.0
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: NODE_ENV
+              value: production
+            - name: DEPLOY_MODE
+              value: private
+            - name: VOD_DEPLOY_TARGET
+              value: k8s
+            - name: QUEUE_CONSUMER
+              value: "1"
+            - name: ENCODER_MODE
+              value: queue-worker
+            - name: platform
+              value: cuplayer
+            - name: REDIS_HOST
+              value: redis.vod-private.svc
+            - name: STORAGE_PROVIDER
+              value: rustfs
+            - name: CALLBACK_BASE_URL
+              value: http://api.vod-private.svc
+            - name: RUSTFS_ENDPOINT
+              value: http://rustfs.vod-private.svc:9000
+            - name: RUSTFS_INTERNAL_ENDPOINT
+              value: http://rustfs.vod-private.svc:9000
+            - name: RUSTFS_BUCKET_MP4
+              value: vod-mp4
+            - name: RUSTFS_BUCKET_IMAGE
+              value: vod-material
+            - name: VOD_MAX_CONCURRENT_ENCODES
+              valueFrom:
+                configMapKeyRef:
+                  name: vod-private-config
+                  key: encoder.maxConcurrentJobs
+                  optional: true
+          resources:
+            requests:
+              cpu: "1"
+              memory: 2Gi
+            limits:
+              cpu: "4"
+              memory: 8Gi

@@ -1,0 +1,205 @@
+---
+description:
+globs:
+alwaysApply: false
+---
+# TypeScript 开发规则
+
+## 类型定义规范
+
+### 接口定义
+所有接口定义应该放在 `interface/` 目录下，按模块分类：
+- [interface/video.ts](mdc:interface/video.ts) - 视频相关类型
+- [interface/brand.ts](mdc:interface/brand.ts) - 品牌相关类型
+- [interface/navigation.ts](mdc:interface/navigation.ts) - 导航相关类型
+
+### 类型命名规范
+- 接口使用 PascalCase：`VideoDetail`, `BrandInfo`
+- 类型别名使用 PascalCase：`RequestFunction`
+- 枚举使用 PascalCase：`CssVarKey`
+
+### 接口设计原则
+```typescript
+// ✅ 好的接口设计
+export interface VideoBasicInfo {
+  /** 视频 id */
+  videoId: string;
+  /** 视频标题 */
+  title: string;
+  /** 视频时长 */
+  duration: string;
+  /** 缩略图 */
+  thumbnailUrl: string;
+  /** 链接名 */
+  linkName?: string;
+}
+
+// ✅ 使用泛型提高复用性
+export interface RequestOptions<R, P extends any[]> {
+  loading?: Ref<boolean>;
+  onSuccess?: (res: R, ...params: P) => unknown;
+  onFail?: (error: Error, ...params: P) => unknown;
+}
+```
+
+## Hooks 类型安全
+
+### 返回值类型
+Hooks 应该明确定义返回值类型：
+```typescript
+export const useRequestApi = <R, P extends any[] = any>(
+  fn: RequestFunction<R, P>, 
+  options: RequestOptions<R, P> = {}
+) => {
+  const loading = ref(false);
+  
+  async function request(...params: P): Promise<R | undefined> {
+    // 实现逻辑
+  }
+
+  return {
+    loading: readonly(loading),
+    request,
+  };
+};
+```
+
+### 参数类型约束
+使用适当的泛型约束：
+```typescript
+// 参数类型约束
+export type RequestFunction<R, P extends any[] = any> = (...params: P) => Promise<R>;
+
+// 联合类型约束
+export interface ButtonProps {
+  type: 'primary' | 'secondary' | 'danger';
+  size: 'small' | 'medium' | 'large';
+}
+```
+
+参考文件：[hooks/use-request-api/index.ts](mdc:hooks/use-request-api/index.ts)
+
+## Store 类型定义
+
+### Pinia Store 类型
+```typescript
+export const useBrandStore = defineStore('brand', () => {
+  // 状态定义要有明确类型
+  const brandInfo = ref<BrandInfo>(defaultBrand);
+  
+  // 计算属性要有明确返回类型
+  const brandColor = computed((): string => {
+    return brandInfo.value?.buttonColor || defaultBrand.buttonColor;
+  });
+  
+  // 方法要有明确参数和返回类型
+  function setBrandInfo(info?: BrandInfo): void {
+    brandInfo.value = {
+      ...defaultBrand,
+      ...info,
+    };
+  }
+
+  return {
+    brandInfo: readonly(brandInfo),
+    brandColor,
+    setBrandInfo,
+  };
+});
+```
+
+参考文件：[stores/use-brand-store.ts](mdc:stores/use-brand-store.ts)
+
+## Vue 组件类型
+
+### Props 类型定义
+```typescript
+import { PropType } from 'vue';
+
+export const buttonProps = () => ({
+  type: {
+    type: String as PropType<'primary' | 'secondary'>,
+    default: 'primary'
+  },
+  disabled: {
+    type: Boolean,
+    default: false
+  },
+  onClick: {
+    type: Function as PropType<(event: Event) => void>,
+    required: false
+  }
+});
+```
+
+### Emit 事件类型
+```typescript
+import { emitFunc } from '@/utils/vue-utils/emit-utils';
+
+const emit = defineEmits({
+  /** 点击事件，带事件对象 */
+  click: emitFunc<Event>(),
+  /** 值变化事件 */
+  change: emitFunc<string>(),
+  /** 自定义事件，带多个参数 */
+  custom: emitFunc<[string, number]>(),
+});
+```
+
+## 工具函数类型
+
+### 泛型工具函数
+```typescript
+// 数组工具函数
+export function arrayToMap<T, K extends keyof T>(
+  array: T[], 
+  key: K
+): Map<T[K], T> {
+  return new Map(array.map(item => [item[key], item]));
+}
+
+// 异步工具函数
+export async function retryAsync<T>(
+  fn: () => Promise<T>,
+  maxRetries: number = 3
+): Promise<T> {
+  // 实现逻辑
+}
+```
+
+## 类型导出和引入
+
+### 统一导出
+在 `interface/index.ts` 中统一导出所有类型：
+```typescript
+export * from './video';
+export * from './brand';
+export * from './navigation';
+```
+
+### 类型引入
+```typescript
+// ✅ 使用 type 关键字引入类型
+import type { VideoDetail, BrandInfo } from '~/interface';
+
+// ✅ 混合引入
+import { computed, type Ref } from 'vue';
+```
+
+## 严格模式配置
+
+项目启用 TypeScript 严格模式，配置在 [tsconfig.json](mdc:tsconfig.json)：
+```json
+{
+  "compilerOptions": {
+    "strict": true,
+    "skipLibCheck": true
+  }
+}
+```
+
+### 严格模式要求
+- 所有变量必须有明确类型
+- 不允许 `any` 类型（除非必要）
+- 函数参数和返回值必须有类型
+- null 和 undefined 检查

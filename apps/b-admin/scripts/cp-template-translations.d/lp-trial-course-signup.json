@@ -1,0 +1,142 @@
+{
+  "课程试看报名页": {
+    "en_US": "Course Trial Signup Page",
+    "ja_JP": "講座体験・申込LP",
+    "ko_KR": "강의 체험 신청 페이지"
+  },
+  "先让用户试听一节，再用讲师、课程亮点和报名表完成转化。": {
+    "en_US": "Let learners preview one lesson first—then convert with instructor proof, highlights, and a lean signup form.",
+    "ja_JP": "まず1講座を試聴させ、講師・コース魅力・申込フォームでコンバージョンへ。",
+    "ko_KR": "먼저 1강을 체험하게 한 뒤, 강사·과정 하이라이트·신청 폼으로 전환을 완성합니다."
+  },
+  "试听名额": {
+    "en_US": "Trial seats",
+    "ja_JP": "体験枠",
+    "ko_KR": "체험 정원"
+  },
+  "先试听一节": {
+    "en_US": "Try the lesson",
+    "ja_JP": "視聴する",
+    "ko_KR": "체험하기"
+  },
+  "立即报名": {
+    "en_US": "Sign up now",
+    "ja_JP": "申し込む",
+    "ko_KR": "신청하기"
+  },
+  "适合人群": {
+    "en_US": "Who It’s For",
+    "ja_JP": "対象者",
+    "ko_KR": "이런 분께"
+  },
+  "想先判断课程质量": {
+    "en_US": "Want to judge quality first",
+    "ja_JP": "講座の質を先に見極めたい方",
+    "ko_KR": "수업 품질을 먼저 확인하고 싶은 분"
+  },
+  "试看课、讲师介绍、学员反馈一起建立信任。": {
+    "en_US": "Trial lessons, instructor bios, and learner feedback build trust together.",
+    "ja_JP": "試聴講座・講師紹介・受講者の声で信頼形成。",
+    "ko_KR": "체험 강의·강사 소개·수강 후기가 함께 신뢰를 쌓습니다."
+  },
+  "需要报名咨询": {
+    "en_US": "Needs enrollment guidance",
+    "ja_JP": "受講相談が必要な方",
+    "ko_KR": "수강 상담이 필요한 경우"
+  },
+  "姓名、手机号、意向课程，表单字段保持克制。": {
+    "en_US": "Name, phone, and target course—keep form fields lean.",
+    "ja_JP": "氏名・電話・希望コース。フォームは必要最小限に。",
+    "ko_KR": "이름, 휴대전화, 희망 과정—필드는 최소한으로 유지합니다."
+  },
+  "试看课程": {
+    "en_US": "Trial lessons",
+    "ja_JP": "試聴講座",
+    "ko_KR": "체험 강의"
+  },
+  "默认放 1 到 3 节试看，让用户先判断课程质量。": {
+    "en_US": "Default to 1–3 trial lessons so learners can judge quality first.",
+    "ja_JP": "デフォルトで試聴1～3回。まず品質を判断。",
+    "ko_KR": "기본 1~3회 체험으로 품질을 먼저 판단하게 합니다."
+  },
+  "讲师与课程背书": {
+    "en_US": "Instructor & Course Proof",
+    "ja_JP": "講師・コースの裏付け",
+    "ko_KR": "강사·과정 신뢰 요소"
+  },
+  "章节": {
+    "en_US": "Chapter",
+    "ja_JP": "章",
+    "ko_KR": "챕터"
+  },
+  "课时": {
+    "en_US": "Class hours",
+    "ja_JP": "講義時間",
+    "ko_KR": "시수"
+  },
+  "评分": {
+    "en_US": "Rating",
+    "ja_JP": "評価",
+    "ko_KR": "평점"
+  },
+  "讲师介绍": {
+    "en_US": "Meet Your Instructor",
+    "ja_JP": "講師紹介",
+    "ko_KR": "강사 소개"
+  },
+  "讲师资历": {
+    "en_US": "Instructor credentials",
+    "ja_JP": "講師プロフィール",
+    "ko_KR": "강사 이력"
+  },
+  "可替换为文件、链接、视频或专栏资料": {
+    "en_US": "Replace with a file, link, video, or series asset.",
+    "ja_JP": "ファイル・リンク・動画・コラム資料に差し替え可。",
+    "ko_KR": "파일·링크·영상·시리즈 자료로 교체할 수 있습니다."
+  },
+  "领取": {
+    "en_US": "Claim",
+    "ja_JP": "受け取る",
+    "ko_KR": "받기"
+  },
+  "代表课程": {
+    "en_US": "Featured courses",
+    "ja_JP": "代表講座",
+    "ko_KR": "대표 과정"
+  },
+  "试看答疑": {
+    "en_US": "Trial Q&A",
+    "ja_JP": "試聴Q&A",
+    "ko_KR": "체험 Q&A"
+  },
+  "报名表单": {
+    "en_US": "Signup form",
+    "ja_JP": "申込フォーム",
+    "ko_KR": "신청 폼"
+  },
+  "姓名、手机号、意向课程，字段保持克制。": {
+    "en_US": "Name, phone, course interest—keep fields minimal.",
+    "ja_JP": "氏名・電話・希望講座。フィールド最小限。",
+    "ko_KR": "이름, 연락처, 희망 과정—필드는 최소로 유지합니다."
+  },
+  "保存课程入口 QR": {
+    "en_US": "Save course entry QR",
+    "ja_JP": "講座入口QRを保存",
+    "ko_KR": "과정 입장 QR 저장"
+  },
+  "适合海报、社群和招生物料投放。": {
+    "en_US": "Great for posters, communities, and enrollment creatives.",
+    "ja_JP": "ポスター・コミュニティ・募集素材向け。",
+    "ko_KR": "포스터·커뮤니티·모집 소재 배포에 적합합니다."
+  },
+  "\" alt=\"二维码\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>": {
+    "en_US": "\" alt=\"QR code\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>",
+    "ja_JP": "\" alt=\"QRコード\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>",
+    "ko_KR": "\" alt=\"QR 코드\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>"
+  },
+  "二维码": {
+    "en_US": "QR code",
+    "ja_JP": "QRコード",
+    "ko_KR": "QR 코드"
+  }
+}

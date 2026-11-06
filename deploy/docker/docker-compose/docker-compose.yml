@@ -1,0 +1,317 @@
+# vod-private Docker Compose 全栈（演示 / macOS / 无 K8s 环境）
+# 用法：cp .env.template .env && docker compose up -d
+# 端口与 K8s NodePort 规划对齐，便于同一套验收清单
+
+name: vod-private
+
+services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-changeme_root}
+      MYSQL_USER: ${MYSQL_USER:-vod}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-changeme_app}
+      MYSQL_DATABASE: cuplayer
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ../manifests/mysql/standalone/configmap-init.yaml:/tmp/init-ref.yaml:ro
+      - ./init-mysql:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "${MYSQL_HOST_PORT:-3306}:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p${MYSQL_ROOT_PASSWORD:-changeme_root}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD:-changeme_redis}", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    ports:
+      - "${REDIS_HOST_PORT:-6379}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD:-changeme_redis}", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  rustfs:
+    image: rustfs/rustfs:1.0.1
+    restart: unless-stopped
+    # 单卷 /data（SNSD）：多卷必须跨物理盘，同盘多卷启动即 FATAL
+    environment:
+      RUSTFS_ACCESS_KEY: ${RUSTFS_ACCESS_KEY:-rustfsadmin}
+      RUSTFS_SECRET_KEY: ${RUSTFS_SECRET_KEY:-changeme_rustfs}
+      RUSTFS_VOLUMES: /data
+      RUSTFS_ADDRESS: ":9000"
+      RUSTFS_CONSOLE_ENABLE: "true"
+      RUSTFS_CONSOLE_ADDRESS: ":9001"
+      RUSTFS_REGION: ${RUSTFS_REGION:-us-east-1}
+      # S3 端点 CORS 默认关闭（不发任何 CORS 头）：不设则管理端/观看页浏览器直传全挂
+      RUSTFS_CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://127.0.0.1:8765,http://127.0.0.1:8090,http://127.0.0.1:30112}
+      RUSTFS_CONSOLE_CORS_ALLOWED_ORIGINS: ${RUSTFS_CONSOLE_CORS_ALLOWED_ORIGINS:-http://127.0.0.1:8765,http://127.0.0.1:8090,http://127.0.0.1:30112}
+    volumes:
+      - rustfs-data:/data
+    ports:
+      - "30900:9000"
+      - "30901:9001"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  rustfs-init:
+    # 自建客户端镜像（官方 minio/mc 已不能匿名拉取）
+    image: vod-private/s3mc:${IMAGE_TAG:-0.1.0}
+    depends_on:
+      rustfs:
+        condition: service_healthy
+    # 用 list + block scalar：折叠标量里的 `#` 会把后续命令整行吞掉（注释跑到行尾）
+    # 注意：mc 镜像 ENTRYPOINT 已是 mc，必须覆盖成 sh
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        mc alias set local http://rustfs:9000 "$${RUSTFS_ACCESS_KEY}" "$${RUSTFS_SECRET_KEY}" || exit 1;
+        mc mb -p local/vod-upload || true;
+        mc mb -p local/vod-mp4 || true;
+        mc mb -p local/vod-material || true;
+        mc anonymous set none local/vod-upload || true;
+        mc anonymous set none local/vod-mp4 || true;
+        mc anonymous set download local/vod-material || true;
+        exit 0;
+    environment:
+      RUSTFS_ACCESS_KEY: ${RUSTFS_ACCESS_KEY:-rustfsadmin}
+      RUSTFS_SECRET_KEY: ${RUSTFS_SECRET_KEY:-changeme_rustfs}
+    restart: "no"
+
+  nginx-vod:
+    image: vod-private/nginx-vod:${IMAGE_TAG:-0.1.0}
+    restart: unless-stopped
+    depends_on:
+      rustfs:
+        condition: service_healthy
+    environment:
+      RUSTFS_ACCESS_KEY: ${RUSTFS_ACCESS_KEY:-rustfsadmin}
+      RUSTFS_SECRET_KEY: ${RUSTFS_SECRET_KEY:-changeme_rustfs}
+      RUSTFS_ENDPOINT_HOST: rustfs:9000
+      RUSTFS_REGION: ${RUSTFS_REGION:-us-east-1}
+      NGINX_CONF_MOUNTED: /etc/nginx/nginx.conf
+    ports:
+      - "30090:8080"
+    volumes:
+      - ./nginx-vod.conf:/etc/nginx/nginx.conf:ro
+
+  api:
+    image: vod-private/polyv-cuplayer-node:${IMAGE_TAG:-0.1.0}
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rustfs:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      DEPLOY_MODE: private
+      VOD_DEPLOY_TARGET: compose
+      NODE_SERVER_TYPE: app
+      # 与 ports 30015:3000、front NUXT_SERVICE_API_DOMAIN=http://api:3000 对齐（默认 main 为 3015）
+      PORT: "3000"
+      MYSQL_HOST: mysql
+      MYSQL_PORT: "3306"
+      MYSQL_USER: ${MYSQL_USER:-vod}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-changeme_app}
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-changeme_redis}
+      RUSTFS_INTERNAL_ENDPOINT: http://rustfs:9000
+      RUSTFS_PUBLIC_ENDPOINT: ${RUSTFS_PUBLIC_ENDPOINT:-http://127.0.0.1:30900}
+      RUSTFS_ACCESS_KEY: ${RUSTFS_ACCESS_KEY:-rustfsadmin}
+      RUSTFS_SECRET_KEY: ${RUSTFS_SECRET_KEY:-changeme_rustfs}
+      VOD_HLS_DOMAIN: ${VOD_HLS_DOMAIN:-http://127.0.0.1:30090}
+      VOD_HLS_INTERNAL_DOMAIN: ${VOD_HLS_INTERNAL_DOMAIN:-http://nginx-vod:8080}
+      WATCH_DOMAIN: ${FRONT_END_URL:-http://127.0.0.1:30112}
+      ADMIN_URL: ${ADMIN_URL:-http://127.0.0.1:30081}
+      OFFICIAL_SITE_URL: ${OFFICIAL_SITE_URL:-}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-}
+      CDN_ENABLED: ${CDN_ENABLED:-false}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET must be set for production}
+      EMAIL_VERIFICATION_REQUIRED: ${EMAIL_VERIFICATION_REQUIRED:-false}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_SECURE: ${SMTP_SECURE:-false}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      EMAIL_IMAP: ${EMAIL_IMAP:-}
+      EMAIL_FROM_NAME: ${EMAIL_FROM_NAME:-QRVeo}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      GOOGLE_REDIRECT_URI: ${GOOGLE_REDIRECT_URI:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      PLAYER_WATCH_DOMAIN: ${PLAYER_WATCH_DOMAIN:-}
+      MATERIAL_CDN_DOMAIN: ${MATERIAL_CDN_DOMAIN:-}
+      RUSTFS_BUCKET_VIDEO: ${RUSTFS_BUCKET_VIDEO:-vod-upload}
+      RUSTFS_BUCKET_MP4: ${RUSTFS_BUCKET_MP4:-vod-mp4}
+      RUSTFS_BUCKET_MATERIAL: ${RUSTFS_BUCKET_MATERIAL:-vod-material}
+      LICENSE_PATH: /etc/vod-private/license.json
+      LICENSE_SIG_PATH: /etc/vod-private/license.sig
+      STORAGE_PROVIDER: rustfs
+      VOD_MAX_CONCURRENT_ENCODES: ${VOD_MAX_CONCURRENT_ENCODES:-${ENCODER_MAX_CONCURRENT_JOBS:-1}}
+      VOD_ENCODER_CPU: ${VOD_ENCODER_CPU:-${ENCODER_CPU_REQUEST:-1000m}}
+      VOD_ENCODER_MEMORY: ${VOD_ENCODER_MEMORY:-${ENCODER_MEMORY_REQUEST:-2048Mi}}
+    ports:
+      - "30015:3000"
+    volumes:
+      - ${LICENSE_FILE:-./license.json}:/etc/vod-private/license.json:ro
+      - ${LICENSE_SIG_FILE:-./license.sig}:/etc/vod-private/license.sig:ro
+
+  worker:
+    image: vod-private/polyv-cuplayer-node:${IMAGE_TAG:-0.1.0}
+    restart: unless-stopped
+    depends_on:
+      - api
+    environment:
+      NODE_ENV: production
+      DEPLOY_MODE: private
+      VOD_DEPLOY_TARGET: compose
+      NODE_SERVER_TYPE: worker
+      MYSQL_HOST: mysql
+      MYSQL_USER: ${MYSQL_USER:-vod}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-changeme_app}
+      REDIS_HOST: redis
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-changeme_redis}
+      RUSTFS_INTERNAL_ENDPOINT: http://rustfs:9000
+      RUSTFS_PUBLIC_ENDPOINT: ${RUSTFS_PUBLIC_ENDPOINT:-http://127.0.0.1:30900}
+      RUSTFS_ACCESS_KEY: ${RUSTFS_ACCESS_KEY:-rustfsadmin}
+      RUSTFS_SECRET_KEY: ${RUSTFS_SECRET_KEY:-changeme_rustfs}
+      VOD_HLS_DOMAIN: ${VOD_HLS_DOMAIN:-http://127.0.0.1:30090}
+      VOD_HLS_INTERNAL_DOMAIN: ${VOD_HLS_INTERNAL_DOMAIN:-http://nginx-vod:8080}
+      WATCH_DOMAIN: ${FRONT_END_URL:-http://127.0.0.1:30112}
+      LICENSE_PATH: /etc/vod-private/license.json
+      LICENSE_SIG_PATH: /etc/vod-private/license.sig
+      STORAGE_PROVIDER: rustfs
+      VOD_MAX_CONCURRENT_ENCODES: ${VOD_MAX_CONCURRENT_ENCODES:-${ENCODER_MAX_CONCURRENT_JOBS:-1}}
+      VOD_ENCODER_CPU: ${VOD_ENCODER_CPU:-${ENCODER_CPU_REQUEST:-1000m}}
+      VOD_ENCODER_MEMORY: ${VOD_ENCODER_MEMORY:-${ENCODER_MEMORY_REQUEST:-2048Mi}}
+    volumes:
+      - ${LICENSE_FILE:-./license.json}:/etc/vod-private/license.json:ro
+      - ${LICENSE_SIG_FILE:-./license.sig}:/etc/vod-private/license.sig:ro
+
+  admin:
+    image: vod-private/cuplayer-admin:${IMAGE_TAG:-0.1.0}
+    restart: unless-stopped
+    depends_on:
+      - api
+      - player
+    environment:
+      DEPLOY_MODE: private
+      VOD_API_HOST: ${API_HOST:-http://127.0.0.1:30015}
+      VOD_PLAYER_SCRIPT_URL: ${PLAYER_SCRIPT_URL:-http://127.0.0.1:30088/vod-player.min.js}
+      VOD_WATCH_DOMAIN: ${FRONT_END_URL:-http://127.0.0.1:30112}
+      VOD_ADMIN_DOMAIN: ${ADMIN_URL:-http://127.0.0.1:30081}
+      VOD_HLS_DOMAIN: ${VOD_HLS_DOMAIN:-http://127.0.0.1:30090}
+      VOD_RUSTFS_PUBLIC_ENDPOINT: ${RUSTFS_PUBLIC_ENDPOINT:-http://127.0.0.1:30900}
+      VOD_AUTH_COOKIE_DOMAIN: ${AUTH_COOKIE_DOMAIN:-}
+      VOD_AUTH_COOKIE_SAME_SITE: ${AUTH_COOKIE_SAME_SITE:-Lax}
+      VOD_OFFICIAL_SITE_URL: ${OFFICIAL_SITE_URL:-}
+    ports:
+      - "30081:80"
+
+  official:
+    image: vod-private/mexico-official:${IMAGE_TAG:-0.1.0}
+    restart: unless-stopped
+    environment:
+      DEPLOY_MODE: private
+      VOD_API_HOST: ${API_HOST:-http://127.0.0.1:30015}
+      VOD_ADMIN_DOMAIN: ${ADMIN_URL:-http://127.0.0.1:30081}
+      VOD_WATCH_DOMAIN: ${FRONT_END_URL:-http://127.0.0.1:30112}
+    ports:
+      - "30082:80"
+
+  front:
+    image: vod-private/kingsway-front:${IMAGE_TAG:-0.1.0}
+    restart: unless-stopped
+    depends_on:
+      - api
+      - player
+    environment:
+      DEPLOY_MODE: private
+      NUXT_HOST: "0.0.0.0"
+      NUXT_PORT: "10400"
+      # Browser: empty = same-origin → Nitro proxies /vod /brand-channel to api
+      NUXT_CLIENT_API_DOMAIN: ""
+      NUXT_PUBLIC_API_BASE_URL: ${API_HOST:-http://127.0.0.1:30015}
+      # SSR inside container must reach API by service name (not 127.0.0.1)
+      NUXT_SERVICE_API_DOMAIN: http://api:3000
+      NUXT_SERVICE_API_REFEER: ${FRONT_END_URL:-http://127.0.0.1:30112}
+      NUXT_PUBLIC_PLAYER_SCRIPT_URL: ${PLAYER_SCRIPT_URL:-http://127.0.0.1:30113/vod-player.min.js}
+      NUXT_PUBLIC_VOD_HLS_DOMAIN: ${VOD_HLS_DOMAIN:-http://127.0.0.1:30090}
+      # 私有化观看页：素材 CDN = RustFS 公网端点 + 桶前缀；观看/分享域 = FRONT_END_URL
+      NUXT_PUBLIC_MATERIAL_CDN_BASE: ${MATERIAL_CDN_BASE:-${RUSTFS_PUBLIC_ENDPOINT:-http://127.0.0.1:30900}/vod-material}
+      # 容器内 custom-page 反代必须走 compose 服务名，不能使用浏览器侧 127.0.0.1
+      NUXT_SERVICE_MATERIAL_CDN_BASE: http://rustfs:9000/vod-material
+      NUXT_PUBLIC_WATCH_DOMAIN: ${FRONT_END_URL:-http://127.0.0.1:30112}
+      NUXT_PUBLIC_PLAYER_WATCH_DOMAIN: ${FRONT_END_URL:-http://127.0.0.1:30112}
+    ports:
+      - "30112:10400"
+
+  player:
+    image: vod-private/kingsway-player:${IMAGE_TAG:-0.1.0}
+    restart: unless-stopped
+    environment:
+      DEPLOY_MODE: private
+    ports:
+      - "30113:80"
+      # 与 .env.private.example / NodePort 30088 对齐时可改映射
+      - "30088:80"
+
+  encoder-worker:
+    image: vod-private/global-vod-encoder:${IMAGE_TAG:-0.1.0}
+    restart: unless-stopped
+    depends_on:
+      - redis
+      - rustfs
+      - api
+    environment:
+      NODE_ENV: production
+      DEPLOY_MODE: private
+      VOD_DEPLOY_TARGET: compose
+      QUEUE_CONSUMER: "1"
+      ENCODER_MODE: queue-worker
+      platform: cuplayer
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-changeme_redis}
+      STORAGE_PROVIDER: rustfs
+      RUSTFS_ENDPOINT: http://rustfs:9000
+      RUSTFS_INTERNAL_ENDPOINT: http://rustfs:9000
+      RUSTFS_PUBLIC_ENDPOINT: ${RUSTFS_PUBLIC_ENDPOINT:-http://127.0.0.1:30900}
+      RUSTFS_ACCESS_KEY: ${RUSTFS_ACCESS_KEY:-rustfsadmin}
+      RUSTFS_SECRET_KEY: ${RUSTFS_SECRET_KEY:-changeme_rustfs}
+      RUSTFS_BUCKET_MP4: vod-mp4
+      RUSTFS_BUCKET_IMAGE: vod-material
+      # 编码写入 ext 的封面/切片 URL 须为浏览器可达的对外 HLS 域（非 127.0.0.1）
+      VOD_HLS_DOMAIN: ${VOD_HLS_DOMAIN:-http://127.0.0.1:30090}
+      VOD_HLS_INTERNAL_DOMAIN: ${VOD_HLS_INTERNAL_DOMAIN:-http://nginx-vod:8080}
+      CALLBACK_BASE_URL: http://api:3000
+      VOD_MAX_CONCURRENT_ENCODES: ${VOD_MAX_CONCURRENT_ENCODES:-${ENCODER_MAX_CONCURRENT_JOBS:-1}}
+    # Compose 无 docker.sock；QUEUE_CONSUMER=1 时 BLPOP cuplayer:encode:queue
+    # 并发由 VOD_MAX_CONCURRENT_ENCODES 控制（queue-consumer Promise pool，默认 1）
+    # 亦可横向扩展：docker compose up -d --scale encoder-worker=N（每副本仍受自身并发上限约束）
+
+volumes:
+  mysql-data:
+  redis-data:
+  rustfs-data:

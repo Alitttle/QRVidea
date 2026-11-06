@@ -1,0 +1,73 @@
+@import '../../styles/tokens.scss';
+
+.kwplayer-single-text {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.kingsway-video-title {
+	display: none;
+}
+
+.kwplayer-top-right-pendant {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	z-index: 70;
+	display: flex;
+
+	& > div {
+		margin-left: 12px;
+	}
+}
+
+.kwplayer-bottom-left-card {
+	transition: bottom 0.3s;
+}
+
+// 在PC端，当播放器宽度小于200px时，隐藏播放器的部分挂件
+.kwplayer-player:not(.kplayer--mobile) {
+	&.kwplayer-player--width-small {
+		.kwplayer-card-layer,
+		.kwplayer-card-layer--normal,
+		.kwplayer-card-layer--center,
+		.kwplayer-control__mask,
+		.kwplayer-control__top,
+		.kwplayer-control__pendant,
+		.kwplayer-top-right-pendant,
+		.kwplayer-widget,
+		.kwplayer-inquiry-form,
+		.kwplayer-shoppable,
+		.kwplayer-control__progress,
+		.kwplayer-control__bottom,
+		.kwplayer-control__bottom__left,
+		.kwplayer-control__bottom__right,
+		.kwplayer-control__time,
+		.kwplayer-video-fullscreen,
+		.kwplayer-mobile-popup,
+		.kwplayer-subtitle-text,
+		.kwplayer-player-layer {
+			display: none !important;
+		}
+	}
+}
+
+[data-subtitle-preview='true'] {
+	.kwplayer-top-right-pendant,
+	.kwplayer-control__pendant,
+	.kwplayer-control__pendant__content.kwplayer-append-root-wrap,
+	.kwplayer-widget,
+	.kwplayer-email,
+	.kwplayer-telephone,
+	.kwplayer-whats-app-trigger-button,
+	.kwplayer-switch-language-mobile,
+	.kwplayer-control-switch-language-mobile,
+	.kwplayer-social-share-mobile,
+	.kwplayer-control-social-share,
+	.kwplayer-video-fullscreen,
+	.kwplayer-mobile-popup,
+	.kwplayer-social-share-mobile-popup {
+		display: none !important;
+	}
+}

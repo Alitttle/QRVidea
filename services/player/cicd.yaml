@@ -1,0 +1,51 @@
+data:
+  test:
+    kingsway-vod-player:
+      buildMethods:
+        - 'pnpm install'
+        - 'pnpm build:test'
+      publishMethods:
+        - 'pnpm --filter @kingsway/vod-player publish:test'
+
+    video-list-extend:
+      buildMethods:
+        - 'pnpm install'
+        - 'pnpm build:test'
+        - 'pnpm --filter @kingsway/vod-player build:test'
+        - 'pnpm --filter @kingsway/video-list-extend build:test'
+      publishMethods:
+        - 'pnpm --filter @kingsway/video-list-extend publish:test'
+
+  pre:
+    kingsway-vod-player:
+      buildMethods:
+        - 'pnpm install'
+        - 'pnpm build:pre'
+      publishMethods:
+        - 'pnpm --filter @kingsway/vod-player publish:pre'
+
+    video-list-extend:
+      buildMethods:
+        - 'pnpm install'
+        - 'pnpm --filter @kingsway/player build:pre'
+        - 'pnpm --filter @kingsway/vod-player build:pre'
+        - 'pnpm --filter @kingsway/video-list-extend build:pre'
+      publishMethods:
+        - 'pnpm --filter @kingsway/video-list-extend publish:pre'
+
+  prod:
+    kingsway-vod-player:
+      buildMethods:
+        - 'pnpm install'
+        - 'pnpm build:prod'
+      publishMethods:
+        - 'pnpm --filter @kingsway/vod-player publish:prod'
+
+    video-list-extend:
+      buildMethods:
+        - 'pnpm install'
+        - 'pnpm --filter @kingsway/player build:prod'
+        - 'pnpm --filter @kingsway/vod-player build:prod'
+        - 'pnpm --filter @kingsway/video-list-extend build:prod'
+      publishMethods:
+        - 'pnpm --filter @kingsway/video-list-extend publish:prod'

@@ -1,0 +1,77 @@
+# Dependencies and build output
+node_modules/
+.pnpm-store/
+.npm/
+dist/
+.output/
+coverage/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+vendor/
+
+# Local binaries and generated media tools
+apps/a-site/app/tools/ffmpeg/
+apps/a-site/app/data/*
+apps/a-site/app/uploads/*
+
+!apps/a-site/app/data/README.md
+!apps/a-site/app/uploads/README.md
+
+# Secrets and machine-specific configuration
+.env
+.env.local
+.env.private
+.env.production
+.env.*.local
+license.json
+license.sig
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Runtime data and large binaries
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+*.sql
+*.vhdx
+*.vhd
+*.iso
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.7z
+*.rar
+*.mp4
+*.mov
+*.avi
+*.mkv
+
+# Logs and local diagnostics
+*.log
+*.tmp
+*.bak
+*.old
+.DS_Store
+Thumbs.db
+
+# Editors and test profiles
+.idea/
+.vscode/
+.chrome*/
+.edge*/
+chrome-*.log
+
+# Keep explicitly distributable templates
+!.env.example
+!*.env.example
+!*.env.private.example
+!*.env.local.example
+!*.env.production.example
+!*.env.template

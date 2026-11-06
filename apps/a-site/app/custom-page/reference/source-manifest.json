@@ -1,0 +1,258 @@
+{
+  "source_version": "vod-private-0.0.60",
+  "authorization": "Internal package commercial reuse confirmed by the user",
+  "files": [
+    {
+      "path": "pages/custom-page/column.ts.ts",
+      "sha256": "f821b09899300a512f051fadfcc7acbdaaf2f05fcd4484c734bf811270de454d"
+    },
+    {
+      "path": "pages/custom-page/content-presets-manifest.json",
+      "sha256": "71192fcc1fbb7e39408ec4b52b08846918e498e26da88e561ce509a699cb1a8f"
+    },
+    {
+      "path": "pages/custom-page/content-presets.d.ts",
+      "sha256": "2a8540ecfac40f55d191977027c8fbc5e72a83608e26de3542e3d108025fd844"
+    },
+    {
+      "path": "pages/custom-page/content-presets.ts",
+      "sha256": "42cf526a88ef351941e3059fbcbccbac09c10ea4c997e7392491a440777d1eb3"
+    },
+    {
+      "path": "pages/custom-page/editor-presets.ts",
+      "sha256": "f2723be138e8a52084ecf46970f60f2489d387ba31d06eeb16dde7771630a59b"
+    },
+    {
+      "path": "pages/custom-page/editor.scss",
+      "sha256": "25390da0092001f0494d48c76099e9523b0a34c6b05b5c431d8441cc31edae55"
+    },
+    {
+      "path": "pages/custom-page/editor.vue",
+      "sha256": "6601709fbb3d11820ac4466718b1b9ccd52e526163c7f71b18865077db25aa5d"
+    },
+    {
+      "path": "pages/custom-page/index.vue",
+      "sha256": "1a2376bd5dcd5974340714a3ea44dc19443aa2867c4e37b1f38e95d84e9b989e"
+    },
+    {
+      "path": "pages/custom-page/leave-guard.ts",
+      "sha256": "32ac6468b82416b657746673553263bd3bed016e1088be1666e5c03bf68e2729"
+    },
+    {
+      "path": "pages/custom-page/page-templates.ts",
+      "sha256": "825fc734718233ef09c5b667b582b11e7745b817acc5bc76287107d7e2d85e17"
+    },
+    {
+      "path": "pages/custom-page/PLUGINS.md",
+      "sha256": "8a380dbcdb4c48f5848954f9b140dacee51232ae827e68672cc08b9f079cc035"
+    },
+    {
+      "path": "pages/custom-page/README.md",
+      "sha256": "98fe42391cdab809442cf9f779a729f14e347c530c0717ba21f2d207dcca4439"
+    },
+    {
+      "path": "pages/custom-page/components/ai-chat-sidebar.vue",
+      "sha256": "92a28a5dba65d735ad7467309c5f5754c669538939fab70a2a5f48fda8be54b9"
+    },
+    {
+      "path": "pages/custom-page/components/category-selector-dialog.vue",
+      "sha256": "da0c7258095aa209d98ee875b0491e9ca144954333018ee2035d2585bc642b80"
+    },
+    {
+      "path": "pages/custom-page/components/category-tree-node.vue",
+      "sha256": "bc954b2787d84521d7f919fd614aba2e8845706b3f2aea1577b36413a066bdaf"
+    },
+    {
+      "path": "pages/custom-page/components/column-selector-dialog.vue",
+      "sha256": "c031007f6003a668739542cde0ed9e9f3be58cd6afdfa36888e5909cb61649dd"
+    },
+    {
+      "path": "pages/custom-page/components/form-template-selector-dialog.vue",
+      "sha256": "256935be30023758a9e8910eb5e53643d7015596b5638b0004eafcbe0ed6515c"
+    },
+    {
+      "path": "pages/custom-page/components/rte-toolbar.vue",
+      "sha256": "8ea714f17c3098c28d6de8d561c2cee039e9d8c96b0b7cdf24ab2373658a74e8"
+    },
+    {
+      "path": "pages/custom-page/components/template-selector-dialog.vue",
+      "sha256": "3aaa7a5322a158ab176149d08735522ccc2adea9403281d914c80d6d88722b24"
+    },
+    {
+      "path": "pages/custom-page/plugins/audio.ts",
+      "sha256": "db39139d9675681e863284d16674c6ca9badeedca6e309c6feb6396432282b3b"
+    },
+    {
+      "path": "pages/custom-page/plugins/buttom-nav-templates.ts",
+      "sha256": "9d950a3792a8cd332a644d958957bb35036d578d3b3b99ace06142c1eb3e498f"
+    },
+    {
+      "path": "pages/custom-page/plugins/carousel.ts",
+      "sha256": "c71799a7d5a73618eaf0e2d96309695ebfc0c035fca7b77bb5292b9c921ae944"
+    },
+    {
+      "path": "pages/custom-page/plugins/category-card-templates.ts",
+      "sha256": "54e73a4fe7a46426ffa67086786319f61f3c1d2e8754704059f12e0279588ff7"
+    },
+    {
+      "path": "pages/custom-page/plugins/category-grid-detail.ts",
+      "sha256": "312d80cdf8273223a966fb02c0383936d1f8e79244eacc9bdf93a2849a6dffdd"
+    },
+    {
+      "path": "pages/custom-page/plugins/category.ts",
+      "sha256": "2bf15a22634fadc42079fd956e4d9797d6c2ceda5042e54809d61d3b87dd3110"
+    },
+    {
+      "path": "pages/custom-page/plugins/column-preset-apply.ts",
+      "sha256": "d59fbc4369aec78d62ba70f8f628eecf9c35479291293a2ba759d174a0022278"
+    },
+    {
+      "path": "pages/custom-page/plugins/column-vod-player.ts",
+      "sha256": "bb6e018c6a08b4d3304678909b2a7972ad31f74d677b42056f13cac843baaeae"
+    },
+    {
+      "path": "pages/custom-page/plugins/column.ts",
+      "sha256": "193a9b9f9be5aa48c9ce841edeb095909fa6a04c07105d5f38739ce4ba380ff8"
+    },
+    {
+      "path": "pages/custom-page/plugins/material-select-handler.ts",
+      "sha256": "a646343e90c9a94977f4c3013cab7071c551b81eba5d4bc7809bc6552ac6f01a"
+    },
+    {
+      "path": "pages/custom-page/plugins/multi-page-nav.ts",
+      "sha256": "81e74a0f6378a93105f4ff71d7b6a0bcaebb3acfa02281b90103002a8699af7e"
+    },
+    {
+      "path": "pages/custom-page/plugins/pdf-items.ts",
+      "sha256": "648a0b8ce91591b80021ec28de8a9e546c51a4a1c1eb21bd43ddb3f16b0fb8b6"
+    },
+    {
+      "path": "pages/custom-page/plugins/pdf.ts",
+      "sha256": "edd8f7872cb126d6bf625ba1f128bfbad1c2fa2b66c34998d84f9cc2901f92c0"
+    },
+    {
+      "path": "pages/custom-page/plugins/preset-route-link.ts",
+      "sha256": "a713d39b8d61b6adffdac29435c6cc11f8da09b3662edc75c48756cde41ab4e8"
+    },
+    {
+      "path": "pages/custom-page/plugins/preset-section-interaction.ts",
+      "sha256": "a54b829bcf536ab581f6897acc460f29264c71e0e3286fc13a01df0a140c0820"
+    },
+    {
+      "path": "pages/custom-page/plugins/rich-text-editor.ts",
+      "sha256": "30a219f461e46fb79c279d1b52ef0c8b559fe57ae6dbb54e8edacd788a421293"
+    },
+    {
+      "path": "pages/custom-page/plugins/route-hover-actions.ts",
+      "sha256": "7cb90d3a4d35bb582a4e4e7f175e45f300445a6d266c52cab29bf0e112359c89"
+    },
+    {
+      "path": "pages/custom-page/plugins/video-widgets.ts",
+      "sha256": "2a92192c6a044819a1fdc855e0564a2a6a1dd094b95399263276bf5cdadcbdcc"
+    },
+    {
+      "path": "pages/custom-page/plugins/video.ts",
+      "sha256": "1c77f7832637d2a87a08a927ca7f9b92f483e2f397a3273f891e0e57e3be9e10"
+    },
+    {
+      "path": "pages/custom-page/plugins/viewer-form-copy.ts",
+      "sha256": "536ed29714e393af24bd1d88ea7384fbbcfcf704c6620a5bea6cf46a4edd7156"
+    },
+    {
+      "path": "pages/custom-page/plugins/viewer-form.ts",
+      "sha256": "4182e2a1670123e9ca5bc6799a758cbe566e020cf682eeccf069a7ae67df3f0a"
+    },
+    {
+      "path": "pages/custom-page/tools/bottom-nav-default-tab-icons.ts",
+      "sha256": "b6286ac91b16fd6d0f273197862396926a336b97f18a97dbc0e7e43f268ca71c"
+    },
+    {
+      "path": "pages/custom-page/tools/bottom-nav-layout-css.ts",
+      "sha256": "544b69f0145a83966ba97f88f709dd1475baca577fea9c7764a1af6963800e16"
+    },
+    {
+      "path": "pages/custom-page/tools/bottom-nav-llm-guide.ts",
+      "sha256": "f00dd76b2eba067e2387661a6b51a2cca9952436e7774f18c6de0171899088de"
+    },
+    {
+      "path": "pages/custom-page/tools/build-full-html.ts",
+      "sha256": "7dcc685a6f0ed46e10bc229f97799033024c8a39b8b07c675855514d9b78dfef"
+    },
+    {
+      "path": "pages/custom-page/tools/canvas-body-background.ts",
+      "sha256": "fcb972f13631ca1c277cec19b887ee02b3d31597d432861ad5556cb3d9f55e68"
+    },
+    {
+      "path": "pages/custom-page/tools/category-level.ts",
+      "sha256": "49e16b2ae77bfd1e05f18f866abe6319159979f5cc7cd60fe4f6c8c28db5b5af"
+    },
+    {
+      "path": "pages/custom-page/tools/custom-page-oss.ts",
+      "sha256": "190d53c65b5d3c1dc197d25669d2b67d94e05bd325da8aaa7bdaf2b20ae40cc5"
+    },
+    {
+      "path": "pages/custom-page/tools/expand-content-preset-placeholders.ts",
+      "sha256": "1183b34f2d80f3d75087045f9aab3f78b9def3e9eb1e1e7375cb01babac9b01b"
+    },
+    {
+      "path": "pages/custom-page/tools/guest-template-from-query.ts",
+      "sha256": "54e290a16bca4973c2e290a4f039bae475b602994d51f4a4b72bb7223bb92573"
+    },
+    {
+      "path": "pages/custom-page/tools/is-component-under-ancestor.ts",
+      "sha256": "1dd39a667c4db5ac7c698a7a0e6736a45496456e93a37db326ca791a2591797f"
+    },
+    {
+      "path": "pages/custom-page/tools/is-text-component-empty.ts",
+      "sha256": "e9f1b1363c5926d22038a099040c4ab29e3435726ac156f11d02a749b29344b6"
+    },
+    {
+      "path": "pages/custom-page/tools/normalize-llm-bottom-nav-html.ts",
+      "sha256": "984bf7dfb9941042d5aa23afadfdc581ce31fddc64131e021f05b4526303a1c9"
+    },
+    {
+      "path": "pages/custom-page/tools/preset-llm-design-guide.ts",
+      "sha256": "d494d69959127302fd48ce2617d11fd1794ac93d54071757ae12d0cc4c3384ba"
+    },
+    {
+      "path": "pages/custom-page/tools/preset-route-watch-urls.ts",
+      "sha256": "c7cafe20499794b328fde5fc2e0d7a63387065b68ecb36b1791f8bb9befb2430"
+    },
+    {
+      "path": "pages/custom-page/tools/sanitize-gjs-project-data.ts",
+      "sha256": "34c93ffe92c2624692356263858bf218a88ebbede8615db0ed0877771e47830e"
+    },
+    {
+      "path": "pages/custom-page/tools/share-page-footer.ts",
+      "sha256": "2de1c4c1159fd0dcf6ffb3d0ee4df38124aa6a74890992b0dd4563ca717f5caf"
+    },
+    {
+      "path": "pages/custom-page/utils/rte-llm-open-guard.ts",
+      "sha256": "0839bc24c799106b1ab74b7edd86e3b90d35b0af913591dc993ebb6fba2e2be4"
+    },
+    {
+      "path": "intl/locales/custom_page_presets/packs/en_US.json",
+      "sha256": "8616a9ffc1109d15299b11671bb0672157415061fd4406e4b85f2d8c5a14a085"
+    },
+    {
+      "path": "intl/locales/custom_page_presets/packs/es_ES.json",
+      "sha256": "e4e964d2f00a2ec364e3beb14d15f09f9f27028a6c8ff0a5ab774694ffd4f710"
+    },
+    {
+      "path": "intl/locales/custom_page_presets/packs/zh_CN.json",
+      "sha256": "fb0d3027f4266c51141f87b6cd330acae6885b154d2bba30a71952a15a7e348b"
+    },
+    {
+      "path": "intl/locales/custom_page_templates/packs/en_US.json",
+      "sha256": "5e779d14745a99e2f917c2e0c59c6e32a6f88cf9e3ad6cf1bf2d1a8f823316cc"
+    },
+    {
+      "path": "intl/locales/custom_page_templates/packs/es_ES.json",
+      "sha256": "5e779d14745a99e2f917c2e0c59c6e32a6f88cf9e3ad6cf1bf2d1a8f823316cc"
+    },
+    {
+      "path": "intl/locales/custom_page_templates/packs/zh_CN.json",
+      "sha256": "005aa803b09876321e20d660e02bde359ca9475237913cc0b85751566eb5d81d"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+**/node_modules
+**/dist
+**/logs
+test
+test/**
+**/*.md
+.git
+.gitignore
+.vscode
+.idea

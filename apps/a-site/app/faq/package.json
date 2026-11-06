@@ -1,0 +1,9 @@
+{
+  "name": "qrveo-faq",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "node ../partners/node_modules/typescript/bin/tsc -p tsconfig.json",
+    "build": "node build.mjs"
+  }
+}

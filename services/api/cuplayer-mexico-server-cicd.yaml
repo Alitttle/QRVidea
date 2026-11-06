@@ -1,0 +1,114 @@
+
+info:
+  projectName: cuplayer-mexico-server
+  port: 3015
+  jarName: ""
+  serviceDiscoverTimeout: 30
+  filebeatIndex: ""
+  sideCarFilebeat: {}
+data:
+  # 测试环境
+  test:
+    cicd:
+      baseImage: ""
+      multiVersion: "Y"
+      namespace: "polyv-test"
+      registry: "registry.cn-shenzhen.aliyuncs.com"
+      replicas: 1
+      delay: 30
+      javaXms: ""
+      javaXmx: ""
+      javaOthersParams:
+        # debug
+        - ""
+        # jacoco
+        - ""
+    resources:
+      limits:
+        cpu: 1000m
+        memory: 1024Mi
+      requests:
+        cpu: 250m
+        memory: 256Mi
+    host:
+    env:
+      - name: NODE_ENV
+        value: development
+      - name: NODE_SERVER_TYPE
+        value: app
+    skywalking:
+      swUse: Y
+      swAgentName: domain-service
+      swAgentCollectorBackendServices: skywalking-oap.comp-tools.svc.cluster.local:11800
+    file: # 按需修改(这里需要SRE配合修改,自行准备Dockerfile给SRE即可,SRE会给配置再改上去)
+      k8sDeployment: "test-cuplayer-mexico-server-default-noprobe.yaml"
+      k8sService: "test-svc-default.yaml"
+      dockerFile: "Dockerfile-cuplayer-mexico-server"
+  # 预发布环境
+  pre:
+    cicd:
+      baseImage: ""
+      multiVersion: "Y"
+      namespace: "polyv-pre"
+      registry: "registry.cn-shenzhen.aliyuncs.com"
+      replicas: 2
+      delay: 0
+      javaXms: ""
+      javaXmx: ""
+      javaOthersParams:
+        - ""
+    resources:
+      limits: 
+        cpu: 500m
+        memory: 1024Mi
+      requests: 
+        cpu: 250m
+        memory: 256Mi
+    host: []
+    env: 
+      - name: NODE_ENV
+        value: preRelease
+      - name: NODE_SERVER_TYPE
+        value: app
+    skywalking:
+      swUse: Y
+      swAgentName: domain-service
+      swAgentCollectorBackendServices: skywalking-oap.comp-tools.svc.cluster.local:11800
+    file: # 按需修改
+      k8sDeployment: "pre-cuplayer-mexico-server-default.yaml"
+      k8sService: "pre-svc-default.yaml"
+      dockerFile: "Dockerfile-cuplayer-mexico-server"
+  # 生产环境
+  prod:
+    cicd:
+      baseImage: ""
+      multiVersion: "N"
+      namespace: "cuplayer-mexico-server" 
+      registry: "registry.cn-shenzhen.aliyuncs.com"
+      replicas: 2 
+      delay: 0
+      javaXms: ""
+      javaXmx: ""
+      javaOthersParams:
+        - ""
+    resources:
+      limits: 
+        cpu: 500m
+        memory: 1024Mi
+      requests: 
+        cpu: 250m
+        memory: 256Mi
+    host: []
+    env: 
+      - name: NODE_ENV
+        value: production
+      - name: NODE_SERVER_TYPE
+        value: app
+    skywalking:
+      swUse: Y
+      swAgentName: domain-service
+      swAgentCollectorBackendServices: skywalking-oap.comp-tools.svc.cluster.local:11800
+    file: # 按需修改
+      k8sDeployment: "prod-cuplayer-mexico-server-default.yaml"
+      k8sService: "prod-svc-default.yaml"
+      dockerFile: "Dockerfile-cuplayer-mexico-server"

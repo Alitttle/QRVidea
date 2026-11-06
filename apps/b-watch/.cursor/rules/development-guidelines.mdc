@@ -1,0 +1,224 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# 开发指南和最佳实践
+
+## 代码质量标准
+
+### 代码格式化
+- 使用 ESLint + Prettier 进行代码格式化
+- 配置文件：[.eslintrc.js](mdc:.eslintrc.js)
+- 提交前自动格式化代码
+
+### 代码审查要求
+- 所有功能开发必须经过 Code Review
+- 确保 TypeScript 类型安全
+- 遵循项目命名和架构规范
+- 测试覆盖率要求
+
+## 性能优化指南
+
+### 组件性能
+```vue
+<script setup lang="ts">
+// ✅ 使用 computed 缓存计算结果
+const expensiveValue = computed(() => {
+  return heavyCalculation(props.data);
+});
+
+// ✅ 使用 watchEffect 进行副作用管理
+watchEffect(() => {
+  if (props.visible) {
+    initializeFeature();
+  }
+});
+
+// ✅ 组件懒加载
+const LazyComponent = defineAsyncComponent(() => 
+  import('./LazyComponent.vue')
+);
+</script>
+```
+
+### 图片优化
+- 使用 [components/common/image/image-render.vue](mdc:components/common/image/image-render.vue) 进行图片懒加载
+- 支持多种图片格式和尺寸
+- 自动优化图片质量
+
+### 列表渲染优化
+```vue
+<template>
+  <!-- ✅ 使用 key 优化列表渲染 -->
+  <div 
+    v-for="item in list" 
+    :key="item.id"
+    class="list-item"
+  >
+    {{ item.title }}
+  </div>
+  
+  <!-- ✅ 虚拟滚动（大列表） -->
+  <virtual-list
+    :data-sources="largeList"
+    :estimate-size="60"
+  />
+</template>
+```
+
+## 移动端优化
+
+### 触摸事件处理
+```vue
+<script setup lang="ts">
+// ✅ 移动端触摸优化
+const isMobile = computed(() => {
+  return window.innerWidth <= 768;
+});
+
+function handleTouch(event: TouchEvent) {
+  if (isMobile.value) {
+    // 移动端特殊处理
+    event.preventDefault();
+  }
+}
+</script>
+
+<style lang="scss">
+/* ✅ 移动端样式优化 */
+.mobile-optimized {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+</style>
+```
+
+### 响应式断点
+参考 [assets/styles/variables.scss](mdc:assets/styles/variables.scss) 中的断点定义：
+```scss
+$breakpoint-mobile: 768px;
+$breakpoint-tablet: 1024px;
+$breakpoint-desktop: 1440px;
+```
+
+## 安全最佳实践
+
+### XSS 防护
+```vue
+<template>
+  <!-- ✅ 自动转义用户输入 -->
+  <div>{{ userInput }}</div>
+  
+  <!-- ❌ 避免使用 v-html，除非必要 -->
+  <div v-html="trustedContent"></div>
+</template>
+```
+
+### 敏感信息保护
+- 不在前端存储敏感信息
+- 使用环境变量管理配置
+- API 请求添加必要的安全头
+
+## 测试策略
+
+### 单元测试
+- 组件逻辑测试
+- Hooks 功能测试
+- 工具函数测试
+
+### 集成测试
+- 页面交互测试
+- API 集成测试
+- 用户流程测试
+
+### E2E 测试
+- 关键业务流程
+- 跨浏览器兼容性
+- 性能回归测试
+
+## 部署和监控
+
+### 构建优化
+- 代码分割和懒加载
+- Tree shaking 消除死代码
+- 压缩和混淆
+
+### 监控指标
+- 页面加载性能
+- 错误日志监控
+- 用户行为分析
+
+参考配置：[nuxt.config.ts](mdc:nuxt.config.ts)
+
+## 版本管理
+
+### Git 工作流
+- 功能分支开发
+- 代码审查流程
+- 自动化测试集成
+
+### 版本发布
+- 语义化版本管理
+- 变更日志维护
+- 回滚策略
+
+## 文档维护
+
+### 代码文档
+- 组件 Props 和 Events 说明
+- Hooks 使用示例
+- API 接口文档
+
+### 项目文档
+- 项目架构说明
+- 开发环境搭建
+- 部署流程文档
+
+参考：[README.md](mdc:README.md)
+
+## 错误处理策略
+
+### 全局错误处理
+```typescript
+// 全局错误捕获
+window.addEventListener('error', (event) => {
+  console.error('全局错误:', event.error);
+  // 发送错误报告
+  reportError(event.error);
+});
+
+// Promise 错误捕获
+window.addEventListener('unhandledrejection', (event) => {
+  console.error('未处理的 Promise 错误:', event.reason);
+  reportError(event.reason);
+});
+```
+
+### 用户友好的错误页面
+使用 [components/common/page-container/error-page.vue](mdc:components/common/page-container/error-page.vue) 显示错误状态。
+
+## 国际化最佳实践
+
+### 文本国际化
+```typescript
+// ✅ 使用国际化 key
+const { t } = useI18n();
+const title = t('video.player.title');
+
+// ❌ 避免硬编码文本
+const title = '视频播放器';
+```
+
+### 日期和数字格式化
+```typescript
+// 使用 dayjs 进行日期格式化
+import dayjs from 'dayjs';
+const formattedDate = dayjs().format('YYYY-MM-DD');
+
+// 数字格式化
+const formatter = new Intl.NumberFormat(locale.value);
+const formattedNumber = formatter.format(1234567);
+```
+
+参考文件：[i18n/](mdc:i18n)

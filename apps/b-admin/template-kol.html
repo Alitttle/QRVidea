@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>个人IP/大V主页 - 模板</title>
+    <style>
+      /* Base typography */
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+          'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica,
+          Arial, sans-serif;
+        --cp-theme-primary: #2f80ed;
+        --cp-theme-primary-soft: #ebf3fe;
+        --cp-theme-text-strong: #1e3a5f;
+        --cp-theme-text-muted: #687e96;
+        --cp-theme-border: #d0e1f9;
+        --cp-theme-surface: #ffffff;
+        --cp-theme-canvas-bg: #f2f7fd;
+        background-color: var(--cp-theme-canvas-bg);
+        padding: 30px 20px 30px 20px;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      p {
+        margin: 8px 0;
+        line-height: 1.6;
+      }
+      img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 4px;
+        margin: 8px 0;
+      }
+      a {
+        color: #4864f8;
+        text-decoration: none;
+      }
+      .custom-page-preset-section {
+        margin: 0 0 24px;
+      }
+      .custom-page-preset-section.cp-preset-nav-grid {
+        display: flex !important;
+        height: auto !important;
+        min-height: min-content !important;
+        max-height: none !important;
+      }
+      .cp-bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        min-height: 60px;
+        background: #fff;
+        border-top: 1px solid #e8e8e8;
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: stretch;
+        z-index: 100;
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+      }
+      .cp-bottom-nav .cp-nav-item {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        padding: 8px 0;
+      }
+      .cp-bottom-nav .cp-nav-item.active {
+        color: var(--cp-theme-primary);
+      }
+    </style>
+  </head>
+  <body class="custom-page-standalone-preview">
+    <section data-gjs-type="page-container" style="display: block">
+      <section
+        class="custom-page-preset-section cp-theme-block cp-profile-stats"
+        data-gjs-type="polyv-profile-stats"
+        style="
+          padding: 16px;
+          background: var(--cp-theme-surface);
+          border-radius: 12px;
+          margin-bottom: 16px;
+          display: flex;
+          justify-content: space-around;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+        "
+      >
+        <div
+          style="
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+          "
+        >
+          <div
+            style="
+              font-size: 20px;
+              font-weight: 600;
+              color: var(--cp-theme-text-strong);
+              margin-bottom: 4px;
+            "
+          >
+            0
+          </div>
+          <div style="font-size: 12px; color: var(--cp-theme-text-muted)">
+            学习时长(分)
+          </div>
+        </div>
+        <div
+          style="
+            width: 1px;
+            height: 32px;
+            background: #f0f0f0;
+            align-self: center;
+          "
+        ></div>
+        <div
+          style="
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+          "
+        >
+          <div
+            style="
+              font-size: 20px;
+              font-weight: 600;
+              color: var(--cp-theme-text-strong);
+              margin-bottom: 4px;
+            "
+          >
+            0
+          </div>
+          <div style="font-size: 12px; color: var(--cp-theme-text-muted)">
+            在学课程
+          </div>
+        </div>
+        <div
+          style="
+            width: 1px;
+            height: 32px;
+            background: #f0f0f0;
+            align-self: center;
+          "
+        ></div>
+        <div
+          style="
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+          "
+        >
+          <div
+            style="
+              font-size: 20px;
+              font-weight: 600;
+              color: var(--cp-theme-text-strong);
+              margin-bottom: 4px;
+            "
+          >
+            0
+          </div>
+          <div style="font-size: 12px; color: var(--cp-theme-text-muted)">
+            获得证书
+          </div>
+        </div>
+      </section>
+      <!-- KOL Profile -->
+      <section
+        class="custom-page-preset-section cp-theme-block"
+        style="
+          display: block;
+          background: linear-gradient(
+            135deg,
+            color-mix(in srgb, var(--cp-theme-primary) 1%, white),
+            var(--cp-theme-surface)
+          );
+          box-shadow: rgba(32, 63, 103, 0.08) 0px 2px 12px 0px;
+          border-radius: 10px;
+          padding: 0px 0px 4px;
+        "
+      >
+        <section
+          data-name="btn1"
+          class="btn-edit btn1 bg-border-color bg-font"
+          style="
+            font-size: 17px;
+            font-weight: 600;
+            color: rgb(17, 17, 17);
+            line-height: 26px;
+            text-align: left;
+            padding: 16px 16px 14px;
+            border-bottom: 1px solid rgb(238, 238, 238);
+          "
+        >
+          核心能力
+        </section>
+        <div class="nav-list" style="display: block; padding: 0px 16px">
+          <section
+            class="bg-border-color"
+            style="
+              display: flex;
+              align-items: center;
+              gap: 12px;
+              border-bottom: 1px solid rgb(238, 238, 238);
+            "
+          >
+            <section
+              class="link-img-box"
+              style="width: 58px; height: 58px; flex-shrink: 0"
+            >
+              <img
+                src="https://static.kingswayvideo.com/system/uploadmaterial/20260414/img-zdh.png?x-oss-process=image/format,webp,image/resize,w_750"
+                alt="流程自动化"
+                style="
+                  width: 58px;
+                  height: 58px;
+                  object-fit: cover;
+                  border-radius: 6px;
+                "
+              />
+            </section>
+            <section
+              style="
+                padding: 16px 0px;
+                flex-grow: 1;
+                min-width: 0;
+                color: rgb(17, 17, 17);
+              "
+            >
+              <section
+                data-name="title1"
+                class="title-edit bg-font title1"
+                style="font-size: 16px; font-weight: 600; line-height: 24px"
+              >
+                流程自动化
+              </section>
+              <section
+                data-name="desc1"
+                class="desc-edit bg-font2 desc1"
+                style="
+                  margin-top: 4px;
+                  font-size: 14px;
+                  color: rgb(102, 102, 102);
+                  line-height: 1.55;
+                "
+              >
+                用规则与模板接手重复操作：审批、同步与定时报表自动跑完，减少漏单与反复确认。
+              </section>
+            </section>
+          </section>
+        </div>
+        <div class="nav-list" style="display: block; padding: 0px 16px">
+          <section
+            class="bg-border-color"
+            style="
+              display: flex;
+              align-items: center;
+              gap: 12px;
+              border-bottom: 1px solid rgb(238, 238, 238);
+            "
+          >
+            <section
+              class="link-img-box"
+              style="width: 58px; height: 58px; flex-shrink: 0"
+            >
+              <img
+                src="https://static.kingswayvideo.com/system/uploadmaterial/20260414/img-sjzh.png?x-oss-process=image/format,webp,image/resize,w_750"
+                alt="数据洞察"
+                style="
+                  width: 58px;
+                  height: 58px;
+                  object-fit: cover;
+                  border-radius: 6px;
+                "
+              />
+            </section>
+            <section
+              style="
+                padding: 16px 0px;
+                flex-grow: 1;
+                min-width: 0;
+                color: rgb(17, 17, 17);
+              "
+            >
+              <section
+                data-name="title2"
+                class="title-edit bg-font title2"
+                style="font-size: 16px; font-weight: 600; line-height: 24px"
+              >
+                数据洞察
+              </section>
+              <section
+                data-name="desc2"
+                class="desc-edit bg-font2 desc2"
+                style="
+                  margin-top: 4px;
+                  font-size: 14px;
+                  color: rgb(102, 102, 102);
+                  line-height: 1.55;
+                "
+              >
+                把分散指标汇总到同一视图，支持按时间、渠道下钻对比，用趋势说话而不是凭感觉拍板。
+              </section>
+            </section>
+          </section>
+        </div>
+        <div class="nav-list only-delete" style="padding: 0px 16px">
+          <section
+            class="bg-border-color"
+            style="
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              gap: 8px;
+              border-bottom: none;
+            "
+          >
+            <section
+              data-name="btn2"
+              class="btn-edit btn2 bg-link-f"
+              style="
+                flex: 1 1 0%;
+                min-width: 0;
+                font-size: 15px;
+                color: var(--cp-theme-primary);
+                line-height: 22px;
+                text-align: left;
+                padding: 14px 0px;
+                font-weight: 500;
+              "
+            >
+              查看能力清单与案例
+            </section>
+            <section
+              class="bg-border-origin-white"
+              style="
+                font-size: 15px;
+                border-color: rgb(153, 153, 153);
+                width: 8px;
+                height: 8px;
+                display: inline-block;
+                flex-shrink: 0;
+                border-top-width: 1px;
+                border-top-style: solid;
+                border-right-width: 1px;
+                border-right-style: solid;
+                transform: rotate(45deg);
+              "
+            ></section>
+          </section>
+        </div>
+      </section>
+      <!-- Social Links -->
+      <section
+        class="custom-page-preset-section cp-theme-block"
+        style="text-align: left"
+      >
+        <section style="position: relative; display: inline-block">
+          <section
+            class="title-index style-font style-background"
+            style="
+              padding: 10px 20px;
+              background-color: var(--cp-theme-primary);
+              color: rgb(255, 255, 255);
+              font-size: 17px;
+              line-height: 18px;
+            "
+          >
+            课程简介
+          </section>
+          <section
+            class="style-border-left"
+            style="
+              position: absolute;
+              left: 3px;
+              bottom: -7px;
+              width: 0px;
+              height: 0px;
+              border-width: 7px;
+              border-style: solid;
+              border-color: transparent transparent transparent
+                var(--cp-theme-primary);
+              border-image: initial;
+              transform: rotate(-45deg);
+            "
+          ></section>
+          <section
+            style="
+              position: absolute;
+              left: 3px;
+              bottom: -7px;
+              width: 0px;
+              height: 0px;
+              border-width: 7px;
+              border-style: solid;
+              border-color: transparent transparent transparent
+                rgba(0, 0, 0, 0.18);
+              border-image: initial;
+              transform: rotate(-45deg);
+              z-index: 2;
+            "
+          ></section>
+        </section>
+        <section style="padding-left: 10px; position: relative">
+          <section
+            class="style-background"
+            style="
+              position: absolute;
+              z-index: 1;
+              inset: 0px;
+              background: var(--cp-theme-primary);
+              opacity: 0.08;
+            "
+          ></section>
+          <section
+            class="title-content style-font2"
+            style="
+              position: relative;
+              z-index: 3;
+              padding: 12px 18px;
+              font-size: 15px;
+              color: rgb(51, 51, 51);
+              line-height: 30px;
+              text-align: justify;
+            "
+          >
+            这是一套围绕专题内容页搭建思路展开的实战课程，你将从页面结构、信息层级与转化表达三个维度，快速建立一套清晰、耐看的内容页表达方式。
+          </section>
+        </section>
+      </section>
+      <!-- Intro -->
+      <section class="custom-page-preset-section cp-theme-block">
+        <section
+          style="
+            display: flex;
+            position: relative;
+            width: 100%;
+            min-height: 36px;
+            justify-content: flex-start;
+            align-items: center;
+          "
+        >
+          <section style="position: relative; height: 100%">
+            <section
+              class="style-background"
+              style="
+                position: absolute;
+                left: 0px;
+                top: 50%;
+                transform: translate(0px, -50%);
+                width: 12px;
+                height: 12px;
+                border-radius: 50%;
+                background-color: var(--cp-theme-primary);
+              "
+            ></section>
+            <section
+              class="style-background"
+              style="
+                position: absolute;
+                left: 8px;
+                top: 50%;
+                transform: translate(0px, -50%);
+                width: 12px;
+                height: 12px;
+                border-radius: 50%;
+                background-color: var(--cp-theme-primary);
+                opacity: 0.35;
+              "
+            ></section>
+          </section>
+          <section
+            class="title-content style-font2"
+            style="
+              margin-left: 28px;
+              color: rgb(34, 34, 34);
+              font-weight: bold;
+              font-size: 18px;
+              line-height: 1.2;
+            "
+          >
+            公司简介
+          </section>
+          <section
+            class="style-color"
+            style="
+              margin-left: 10px;
+              color: var(--cp-theme-primary);
+              font-size: 16px;
+              font-weight: bold;
+              opacity: 0.35;
+            "
+          >
+            <section class="title-index" style="position: relative; z-index: 9">
+              Company Profile
+            </section>
+          </section>
+        </section>
+      </section>
+      <!-- Title -->
+      <section
+        data-require-auth="1"
+        data-column-rid=""
+        class="custom-page-preset-section cp-theme-block"
+        style="
+          padding: 20px;
+          border-radius: 12px;
+          background: var(--cp-theme-surface);
+          border: 1px solid var(--cp-theme-border);
+        "
+      >
+        <div
+          class="polyv-column-root"
+          data-gjs-type="polyv-column"
+          data-column-id=""
+          data-videos="[]"
+          data-current-index="0"
+          style="display: block; width: 100%"
+        >
+          <section
+            style="
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              margin-bottom: 16px;
+              padding-bottom: 14px;
+              border-bottom: 1px solid var(--cp-theme-border);
+            "
+          >
+            <section style="display: flex; align-items: center; gap: 12px">
+              <section
+                class="polyv-column-name btn-edit btn1"
+                data-name="btn1"
+                style="
+                  padding: 5px 12px;
+                  border-radius: 6px;
+                  background: var(--cp-theme-primary);
+                  color: rgb(255, 255, 255);
+                  font-size: 12px;
+                  font-weight: 600;
+                "
+              >
+                内部培训
+              </section>
+              <section
+                class="polyv-column-video-title title-edit title1"
+                data-name="title1"
+                style="
+                  font-size: 17px;
+                  font-weight: 600;
+                  color: var(--cp-theme-text-strong);
+                "
+              >
+                新员工入职培训课程
+              </section>
+            </section>
+            <section style="font-size: 12px; color: var(--cp-theme-text-muted)">
+              共
+              <span class="polyv-column-total" style="font-weight: 600">0</span>
+              节
+            </section>
+          </section>
+          <div
+            class="polyv-video-wrapper polyv-column-video"
+            data-gjs-type="polyv-video"
+            data-resolution="1920x1080"
+            style="
+              width: 100%;
+              border-radius: 10px;
+              overflow: hidden;
+              border: 1px solid var(--cp-theme-border);
+            "
+          >
+            <div
+              style="
+                position: relative;
+                width: 100%;
+                padding-top: 56.25%;
+                background: color-mix(
+                  in srgb,
+                  var(--cp-theme-primary) 40%,
+                  black
+                );
+              "
+            >
+              <div
+                style="
+                  position: absolute;
+                  inset: 0px;
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  justify-content: center;
+                  color: rgb(255, 255, 255);
+                "
+              >
+                <div style="font-size: 20px" data-gjs-editable="false">▶</div>
+                <div
+                  style="margin-top: 8px; font-size: 13px"
+                  data-gjs-editable="false"
+                >
+                  双击选择培训专栏
+                </div>
+              </div>
+            </div>
+          </div>
+          <section
+            style="
+              margin-top: 14px;
+              display: flex;
+              align-items: flex-start;
+              gap: 12px;
+              padding: 14px;
+              border-radius: 10px;
+              background: color-mix(in srgb, var(--cp-theme-primary) 3%, white);
+            "
+          >
+            <section
+              style="
+                width: 24px;
+                height: 24px;
+                border-radius: 6px;
+                background: var(--cp-theme-primary);
+                color: rgb(255, 255, 255);
+                font-size: 13px;
+                line-height: 24px;
+                text-align: center;
+                flex-shrink: 0;
+              "
+            >
+              📋
+            </section>
+            <section style="flex: 1">
+              <section
+                class="desc-edit desc1"
+                data-name="desc1"
+                style="
+                  font-size: 13px;
+                  font-weight: 600;
+                  color: var(--cp-theme-text-strong);
+                  margin-bottom: 4px;
+                "
+              >
+                本节培训要点
+              </section>
+              <section
+                class="polyv-column-video-desc desc-edit desc2"
+                data-name="desc2"
+                style="
+                  font-size: 12px;
+                  line-height: 1.7;
+                  color: var(--cp-theme-text-muted);
+                "
+              >
+                选择培训专栏后，此处将显示当前培训视频的讲解要点和学习目标...
+              </section>
+            </section>
+          </section>
+          <section
+            style="
+              margin-top: 14px;
+              display: flex;
+              align-items: center;
+              gap: 12px;
+            "
+          >
+            <section
+              class="polyv-column-pre btn-edit btn2"
+              data-name="btn2"
+              style="
+                padding: 8px 14px;
+                border-radius: 8px;
+                background: color-mix(
+                  in srgb,
+                  var(--cp-theme-primary) 10%,
+                  white
+                );
+                color: var(--cp-theme-primary);
+                font-size: 12px;
+                font-weight: 500;
+                cursor: pointer;
+              "
+            >
+              ← 上一节
+            </section>
+            <section style="flex: 1; text-align: center">
+              <section
+                style="font-size: 13px; color: var(--cp-theme-text-muted)"
+              >
+                当前
+                <span
+                  class="polyv-column-index"
+                  style="font-weight: 600; color: var(--cp-theme-text-strong)"
+                >
+                  0
+                </span>
+                /
+                <span
+                  class="polyv-column-total"
+                  style="font-weight: 600; color: var(--cp-theme-text-strong)"
+                >
+                  0
+                </span>
+              </section>
+            </section>
+            <section
+              class="polyv-column-next btn-edit btn3"
+              data-name="btn3"
+              style="
+                padding: 8px 14px;
+                border-radius: 8px;
+                background: var(--cp-theme-primary);
+                color: rgb(255, 255, 255);
+                font-size: 12px;
+                font-weight: 500;
+                cursor: pointer;
+              "
+            >
+              下一节 →
+            </section>
+          </section>
+        </div>
+      </section>
+      <!-- Video Column -->
+      <nav
+        class="cp-bottom-nav"
+        data-gjs-type="bottom-nav"
+        data-pages="page-home,page-product,page-service,page-profile"
+        style="
+          position: fixed;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          height: 80px;
+          background: #fff;
+          border-top: 1px solid #e8e8e8;
+          display: flex;
+          z-index: 100;
+          box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+        "
+      >
+        <div
+          class="cp-nav-item active nav-list not-link"
+          data-target-page="page-home"
+          style="
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--cp-theme-primary, #3f76fc);
+            padding: 8px 0 28px 0;
+          "
+        >
+          <img
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cpath d='M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/%3E%3Cpolyline points='9 22 9 12 15 12 15 22'/%3E%3C/svg%3E"
+            width="22"
+            height="22"
+            alt="首页"
+          />
+          <span style="font-size: 11px; margin-top: 2px">首页</span>
+        </div>
+        <div
+          class="cp-nav-item nav-list not-link"
+          data-target-page="page-product"
+          style="
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #999;
+            padding: 8px 0 28px 0;
+          "
+        >
+          <img
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Crect x='2' y='7' width='20' height='14' rx='2'/%3E%3Cpath d='M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16'/%3E%3C/svg%3E"
+            width="22"
+            height="22"
+            alt="产品"
+          />
+          <span style="font-size: 11px; margin-top: 2px">产品</span>
+        </div>
+        <div
+          class="cp-nav-item nav-list not-link"
+          data-target-page="page-service"
+          style="
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #999;
+            padding: 8px 0 28px 0;
+          "
+        >
+          <img
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='12' y1='16' x2='12' y2='12'/%3E%3Cline x1='12' y1='8' x2='12.01' y2='8'/%3E%3C/svg%3E"
+            width="22"
+            height="22"
+            alt="服务"
+          />
+          <span style="font-size: 11px; margin-top: 2px">服务</span>
+        </div>
+        <div
+          class="cp-nav-item nav-list not-link"
+          data-target-page="page-profile"
+          style="
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #999;
+            padding: 8px 0 28px 0;
+          "
+        >
+          <img
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cpath d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E"
+            width="22"
+            height="22"
+            alt="我的"
+          />
+          <span style="font-size: 11px; margin-top: 2px">我的</span>
+        </div>
+      </nav>
+      <!-- Bottom Nav -->
+    </section>
+  </body>
+</html>

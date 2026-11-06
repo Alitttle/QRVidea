@@ -1,0 +1,324 @@
+{
+  "双引号 SVG + 浅主色底，学习建议与阅读引导": {
+    "en_US": "Quote SVG + light brand tint — study tips & reading guide",
+    "ko_KR": "SVG 인용+연한 배경 — 학습 안내",
+    "ja_JP": "引用SVG＋淡色地 — 学習ガイド"
+  },
+  "双框描边内嵌清单，课程安排与章节预览": {
+    "en_US": "Double outline frame + embedded list — schedule & chapter preview",
+    "ko_KR": "이중 테두리+목록 — 일정 미리보기",
+    "ja_JP": "二重枠＋リスト — 日程プレビュー"
+  },
+  "反向偏移双框正文块，实操说明与方法提示": {
+    "en_US": "Offset twin frames — how-to notes & method tips",
+    "ko_KR": "오프셋 쌍 프레임 — 실습 팁",
+    "ja_JP": "ずらし二枠 — 実践ヒント"
+  },
+  "叠层居中标题 + 编号步骤，学习安排与课程流程": {
+    "en_US": "Stacked centered title + numbered steps — study plan & flow",
+    "ko_KR": "중첩 제목+번호 단계 — 학습 흐름",
+    "ja_JP": "重ね見出し＋番号手順"
+  },
+  "叶面正反两侧": {
+    "en_US": "Front & back of the leaf",
+    "ko_KR": "잎의 앞뒤",
+    "ja_JP": "葉の表裏"
+  },
+  "同心圆图标 × 主色软底，关键提醒与注意事项": {
+    "en_US": "Concentric icon × soft brand tint — key reminders & cautions",
+    "ko_KR": "동심원+소프트 배경 — 주의",
+    "ja_JP": "同心円＋ソフト地 — 注意"
+  },
+  "咨询助教：": {
+    "en_US": "Contact the TA:",
+    "ko_KR": "조교 문의:",
+    "ja_JP": "TAに問い合わせ："
+  },
+  "喷雾均匀": {
+    "en_US": "Spray evenly",
+    "ko_KR": "고르게 분무",
+    "ja_JP": "均一に噴霧"
+  },
+  "四步操作流程": {
+    "en_US": "Four-step workflow",
+    "ko_KR": "4단계 작업",
+    "ja_JP": "4ステップ手順"
+  },
+  "图标信息列表": {
+    "en_US": "Icon info list",
+    "ko_KR": "아이콘 정보 목록",
+    "ja_JP": "アイコン情報リスト"
+  },
+  "圆形寄语标 × 渐变柔底卡，讲师导语与专题寄语": {
+    "en_US": "Round message mark × gradient soft card — instructor intro & dedication",
+    "ko_KR": "원형 메시지+그라데이션 — 강사 인사",
+    "ja_JP": "円形メッセージ＋グラデ"
+  },
+  "圆形编号 + 渐变流程卡，内容拆解与转化路径": {
+    "en_US": "Circular numbers + gradient flow — content split & conversion path",
+    "ko_KR": "원형 번호+흐름 카드 — 전환 경로",
+    "ja_JP": "円番号＋フロー — CV導線"
+  },
+  "圆点中英小节标题": {
+    "en_US": "Dot bullet CN/EN section title",
+    "ko_KR": "점 목록 중영 소제목",
+    "ja_JP": "ドット中英小見出し"
+  },
+  "圆点清单 × 分段下划线，任务步骤与执行清单": {
+    "en_US": "Dot list × segmented underlines — tasks & checklists",
+    "ko_KR": "점 목록+구분 밑줄 — 체크리스트",
+    "ja_JP": "点リスト＋区切り下線"
+  },
+  "圆角方块编号 × 柔底卡，操作流程与方法拆解": {
+    "en_US": "Rounded square numbers × soft cards — steps & method breakdown",
+    "ko_KR": "둥근 번호 카드 — 절차",
+    "ja_JP": "角丸番号×ソフトカード"
+  },
+  "填色编号搭描边标题，课程亮点分点展示": {
+    "en_US": "Filled numbers + outlined titles — bullet highlights",
+    "ko_KR": "채움 번호+윤곽 제목 — 하이라이트",
+    "ja_JP": "塗番号＋アウトライン見出し"
+  },
+  "复盘并沉淀成果": {
+    "en_US": "Review and capture outcomes",
+    "ko_KR": "복기하고 성과를 정리",
+    "ja_JP": "振り返りと成果の定着"
+  },
+  "复盘沉淀": {
+    "en_US": "Review & distill",
+    "ko_KR": "복기·정리",
+    "ja_JP": "振り返り・蓄積"
+  },
+  "存在多人扫码，扫码状态存疑，请联系官方客服进一步核实": {
+    "en_US": "Multiple scans detected—status unclear. Please contact official support to verify.",
+    "ko_KR": "다중 스캔으로 상태 불명—공식 고객센터로 확인하세요.",
+    "ja_JP": "複数スキャンで状態不明—公式サポートへ。"
+  },
+  "学习安排": {
+    "en_US": "Study schedule",
+    "ko_KR": "학습 일정",
+    "ja_JP": "学習スケジュール"
+  },
+  "学习建议": {
+    "en_US": "Study tips",
+    "ko_KR": "학습 제안",
+    "ja_JP": "学習のすすめ"
+  },
+  "学习形式": {
+    "en_US": "Learning format",
+    "ko_KR": "학습 형식",
+    "ja_JP": "学習形式"
+  },
+  "学习提醒": {
+    "en_US": "Study reminder",
+    "ko_KR": "학습 알림",
+    "ja_JP": "学習リマインダー"
+  },
+  "学习支持": {
+    "en_US": "Learning support",
+    "ko_KR": "학습 지원",
+    "ja_JP": "学習サポート"
+  },
+  "学习收获": {
+    "en_US": "What you’ll gain",
+    "ko_KR": "학습 성과",
+    "ja_JP": "学びの成果"
+  },
+  "学习方式": {
+    "en_US": "How you’ll learn",
+    "ko_KR": "학습 방식",
+    "ja_JP": "学び方"
+  },
+  "学习旅程": {
+    "en_US": "Learning journey",
+    "ko_KR": "학습 여정",
+    "ja_JP": "学習の旅"
+  },
+  "学习流程": {
+    "en_US": "Learning flow",
+    "ko_KR": "학습 흐름",
+    "ja_JP": "学習フロー"
+  },
+  "学习阶段": {
+    "en_US": "Learning phases",
+    "ko_KR": "학습 단계",
+    "ja_JP": "学習フェーズ"
+  },
+  "学完能做什么": {
+    "en_US": "What you can do after",
+    "ko_KR": "수료 후 할 수 있는 것",
+    "ja_JP": "修了後にできること"
+  },
+  "完善转化信息、服务说明与行动入口": {
+    "en_US": "Polish conversion copy, service notes, and CTAs",
+    "ko_KR": "전환 카피·서비스·CTA 보완",
+    "ja_JP": "CV・サービス・CTAを磨く"
+  },
+  "完成案例实操": {
+    "en_US": "Hands-on case practice",
+    "ko_KR": "사례 실습 완료",
+    "ja_JP": "ケース実習を完了"
+  },
+  "完成案例页与专题页练习": {
+    "en_US": "Finish case & topic page exercises",
+    "ko_KR": "사례·특집 페이지 연습 완료",
+    "ja_JP": "事例・特集ページ演習"
+  },
+  "完成课程理解与结构搭建": {
+    "en_US": "Complete understanding and page scaffolding",
+    "ko_KR": "이해와 구조 완성",
+    "ja_JP": "理解と骨組み完成"
+  },
+  "实战案例可复用": {
+    "en_US": "Reusable real-world cases",
+    "ko_KR": "재사용 가능한 실전 사례",
+    "ja_JP": "再利用できる実例"
+  },
+  "实操训练": {
+    "en_US": "Hands-on drills",
+    "ko_KR": "실습 훈련",
+    "ja_JP": "実践トレーニング"
+  },
+  "实操说明": {
+    "en_US": "Hands-on instructions",
+    "ko_KR": "실습 안내",
+    "ja_JP": "実践手順"
+  },
+  "寄语": { "en_US": "Message", "ko_KR": "한마디", "ja_JP": "メッセージ" },
+  "导学认知": {
+    "en_US": "Intro orientation",
+    "ko_KR": "오리엔테이션",
+    "ja_JP": "ガイド理解"
+  },
+  "小圆点时间线 × 阶段卡，学习阶段与项目进度": {
+    "en_US": "Dot timeline × phase cards — study phases & project progress",
+    "ko_KR": "점 타임라인+단계 카드",
+    "ja_JP": "ドットタイムライン×段階"
+  },
+  "小提示": { "en_US": "Quick tip", "ko_KR": "작은 팁", "ja_JP": "小ヒント" },
+  "山顶开阔视野，预定帐篷营地与篝火晚餐": {
+    "en_US": "Summit views—book tents & campfire dinner",
+    "ko_KR": "정상 전망·텐트·모닥불 식사",
+    "ja_JP": "山頂ビュー・テント・焚火夕食"
+  },
+  "左渐变色条 × 目录列表，模块安排与章节梳理": {
+    "en_US": "Left gradient bar × outline list — modules & chapters",
+    "ko_KR": "왼쪽 그라데이션+목차",
+    "ja_JP": "左グラデ＋目次"
+  },
+  "左色条 + 要点清单，学习收获与能力提升": {
+    "en_US": "Left color stripe + bullet list — takeaways & skills",
+    "ko_KR": "색띠+요점 — 성과",
+    "ja_JP": "左色帯＋要点"
+  },
+  "左色条搭浅灰底大段文，课程理念与方法陈述": {
+    "en_US": "Left stripe on grey body — course philosophy & methods",
+    "ko_KR": "색띠+회색 본문 — 철학",
+    "ja_JP": "左帯＋灰本文 — 理念"
+  },
+  "帮助用户快速建立理解框架。": {
+    "en_US": "Helps users build a mental model fast.",
+    "ko_KR": "사용자가 빠르게 이해 틀을 잡도록 돕습니다.",
+    "ja_JP": "理解の枠組みを素早く作る。"
+  },
+  "常见问题": {
+    "en_US": "FAQ",
+    "ko_KR": "자주 묻는 질문",
+    "ja_JP": "よくある質問"
+  },
+  "建立更清楚的内容模块与标题层级": {
+    "en_US": "Build clearer modules and heading hierarchy",
+    "ko_KR": "모듈과 제목 단계를 명확히",
+    "ja_JP": "モジュールと見出し階層を明確に"
+  },
+  "建议提前进群，避免错过直播通知": {
+    "en_US": "Join the group early so you don’t miss live alerts",
+    "ko_KR": "미리 단톡방 입장—라이브 알림 놓치지 마세요.",
+    "ja_JP": "事前にグループへ—ライブ通知を逃さない"
+  },
+  "开课提醒：": {
+    "en_US": "Class reminder:",
+    "ko_KR": "개강 알림:",
+    "ja_JP": "開講リマインダー："
+  },
+  "开课时间": {
+    "en_US": "Class start time",
+    "ko_KR": "개강 시간",
+    "ja_JP": "開講時間"
+  },
+  "开课通知": {
+    "en_US": "Class announcement",
+    "ko_KR": "개강 공지",
+    "ja_JP": "開講のお知らせ"
+  },
+  "异常警示横条": {
+    "en_US": "Alert banner",
+    "ko_KR": "경고 배너",
+    "ja_JP": "警告バー"
+  },
+  "引号装饰 × 竖渐变色条，理念观点与金句引述": {
+    "en_US": "Quote decor × vertical gradient — beliefs & pull quotes",
+    "ko_KR": "인용+세로 그라데이션",
+    "ja_JP": "引用×縦グラデ"
+  },
+  "形成完整作品页和后续复用模板。": {
+    "en_US": "Produce a finished page and a reusable template.",
+    "ko_KR": "완성 페이지와 재사용 템플릿을 만듭니다.",
+    "ja_JP": "完成ページと再利用テンプレート。"
+  },
+  "悬浮 pill 标题搭柔和卡片，开篇课程简介与专题导读": {
+    "en_US": "Floating pill title + soft card — course intro & topic primer",
+    "ko_KR": "떠 있는 필+카드 — 도입",
+    "ja_JP": "浮遊ピル＋ソフトカード"
+  },
+  "悬浮 pill 标题配柔边描边卡，学习提醒与注意事项": {
+    "en_US": "Floating pill + soft outlined card — reminders & cautions",
+    "ko_KR": "필+연한 테두리 카드",
+    "ja_JP": "ピル＋柔らか枠カード"
+  },
+  "扫码状态异常": {
+    "en_US": "Scan status abnormal",
+    "ko_KR": "스캔 상태 이상",
+    "ja_JP": "スキャン状態異常"
+  },
+  "扫码记录": {
+    "en_US": "Scan history",
+    "ko_KR": "스캔 기록",
+    "ja_JP": "スキャン履歴"
+  },
+  "把课程亮点、适合人群、案例收益放在用户最容易看见的位置。": {
+    "en_US": "Place highlights, audience fit, and proof where users look first.",
+    "ko_KR": "하이라이트·대상·사례를 눈에 띄게 배치합니다.",
+    "ja_JP": "強み・対象・実証を最も見える位置に。"
+  },
+  "折叠问答列表带箭头开合，FAQ 与疑问解答": {
+    "en_US": "Collapsible Q&A with arrows — FAQs",
+    "ko_KR": "접이식 Q&A",
+    "ja_JP": "開閉式FAQ"
+  },
+  "折角箭头标签 × 金色描边，专题背景与问题引入": {
+    "en_US": "Folded arrow tag × gold outline — topic setup & hook",
+    "ko_KR": "접힌 화살표+금 테두리",
+    "ja_JP": "折角矢印×金枠"
+  },
+  "报名后可获取模板与案例包": {
+    "en_US": "Templates & case pack after signup",
+    "ko_KR": "신청 후 템플릿·사례 제공",
+    "ja_JP": "申込後にテンプレ＆事例"
+  },
+  "报名方式": {
+    "en_US": "How to register",
+    "ko_KR": "신청 방법",
+    "ja_JP": "申込方法"
+  },
+  "按比例稀释": {
+    "en_US": "Dilute to ratio",
+    "ko_KR": "비율에 맞게 희석",
+    "ja_JP": "指定倍率で希釈"
+  },
+  "按阅读顺序把标题、正文、图卡与行动入口有层次地排开。": {
+    "en_US": "Layer headings, body, cards, and CTAs in reading order.",
+    "ko_KR": "읽는 순서로 제목·본문·카드·CTA를 배치합니다.",
+    "ja_JP": "読み順で見出し・本文・カード・CTAを配置。"
+  }
+}

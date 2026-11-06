@@ -1,0 +1,342 @@
+.kplayer {
+	position: relative;
+	width: 640px;
+	height: 360px;
+	background: #000;
+	overflow: hidden;
+	isolation: isolate;
+	border-radius: inherit;
+	/* overflow:hidden 在部分机型裁不住 filter/圆角抗锯齿，用 clip 把封面毛边挡住 */
+	clip-path: inset(0);
+}
+
+/* 嵌入宿主：百分比宽先占满，避免空 div 被父级按 640px 内容收缩 */
+[data-kingsway-player] {
+	box-sizing: border-box;
+	display: block;
+}
+
+[data-kingsway-player][data-width='100%'] {
+	width: 100%;
+}
+
+/* 嵌入内的播放器不要先用 640×360，否则会先小后大 */
+[data-kingsway-player] .kplayer {
+	width: 100%;
+	height: 100%;
+}
+
+.kplayer-popover-placeholder {
+	cursor: pointer;
+	position: relative;
+	overflow: hidden;
+}
+
+.kplayer-popover-placeholder__poster-bg {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	filter: blur(18px);
+	z-index: 1;
+	background-size: cover;
+	background-repeat: no-repeat;
+	background-position: center;
+	pointer-events: none;
+	transform: scale(1.2);
+}
+
+.kplayer-popover-placeholder__poster {
+	width: 100%;
+	height: 100% !important;
+	vertical-align: top;
+	object-fit: contain;
+	z-index: 2;
+	position: relative;
+}
+
+.kplayer-popover-placeholder__icon {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 60px;
+	height: 60px;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: unset !important;
+	border: 3px solid rgba(255, 255, 255, 0.16);
+	backdrop-filter: blur(40px);
+	cursor: pointer;
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+	filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+	transform: translate(-50%, -50%);
+	z-index: 11;
+	font-family: iconfont !important;
+	color: white !important;
+	margin-left: 3px;
+	font-size: 1.8rem;
+	pointer-events: auto;
+	text-shadow: none;
+	opacity: 1;
+	padding: unset !important;
+
+	&:hover {
+		transform: translate(-50%, -50%) scale(1.3);
+		background: rgba(0, 0, 0, 0.2);
+		border: 3px solid rgba(255, 255, 255, 0.3);
+		color: white;
+	}
+}
+
+.kplayer-popover-bg {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background-color: rgba(0, 0, 0, 0.8);
+	z-index: 1000000000; // 提高 z-index，确保在 iframe 之上
+	display: none;
+	pointer-events: none;
+	transition: opacity 0.3s ease-in-out;
+
+	.kplayer {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+	}
+
+	&[data-visible='true'] {
+		display: block;
+		display: block;
+		pointer-events: initial;
+	}
+
+	.kplayer-popover-bg__close {
+		position: absolute;
+		top: 24px;
+		right: 24px;
+		color: #fff;
+		font-size: 50px;
+		cursor: pointer;
+		z-index: 20;
+	}
+
+	&.kplayer-popover-bg--mobile {
+		// 移动端 popover 占满整个屏幕
+		width: 100vw;
+		height: 100vh;
+		background-color: rgba(0, 0, 0, 1); // 移动端使用完全不透明的背景
+
+		.kplayer {
+			// 移动端播放器占满整个屏幕
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100vw;
+			height: 100vh;
+			transform: none;
+		}
+
+		.kplayer-popover-bg__close {
+			top: 12px;
+			left: 16px;
+			right: auto;
+			font-size: 36px;
+			z-index: 100000; // 确保关闭按钮在最上层
+		}
+	}
+}
+
+.kplayer--hidden {
+	display: none !important;
+}
+
+.kplayer-video-wrap {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	isolation: isolate;
+	border-radius: inherit;
+	z-index: 10;
+
+	.kplayer-video-wrap__bg {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		filter: blur(18px);
+		z-index: 1;
+		background-size: cover;
+		background-repeat: no-repeat;
+		background-position: center;
+		pointer-events: none;
+		transform: scale(1.2);
+	}
+
+	video {
+		position: relative;
+		z-index: 2;
+		display: block;
+		width: 100%;
+		max-width: none;
+		height: 100%;
+		object-fit: contain;
+		object-position: center;
+		// touch-action: none;
+		user-select: none;
+
+		&::-webkit-media-controls-enclosure {
+			display: none;
+		}
+	}
+}
+
+.kplayer-poster {
+	position: absolute;
+	inset: -1px;
+	width: calc(100% + 2px);
+	height: calc(100% + 2px) !important;
+	cursor: pointer;
+	object-fit: contain;
+	object-position: center;
+	-webkit-tap-highlight-color: rgb(0 0 0 / 0%);
+	z-index: 20;
+	border-radius: inherit;
+}
+
+/* 覆盖 WP / Elementor 的 img{max-width:100%}，否则封面外扩 2px 被裁掉、右侧露缝 */
+.kplayer .kplayer-poster,
+.kplayer .kplayer-video-wrap video {
+	max-width: none;
+}
+
+// 状态图标
+.kplayer-state-wrap {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	z-index: 50;
+	width: 60px;
+	height: 60px;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: rgba(0, 0, 0, 0.1);
+	border: 3px solid rgba(255, 255, 255, 0.16);
+	backdrop-filter: blur(40px);
+	cursor: pointer;
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+	filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+	transform: translate(-50%, -50%);
+	pointer-events: auto;
+	opacity: 1;
+
+	.kplayer-state__icon {
+		font-family: iconfont !important;
+		color: white !important;
+		margin-left: 3px;
+		font-size: 1.8rem;
+		transition: all 0.3s ease;
+		text-shadow: none;
+		height: auto;
+		line-height: 1;
+		transform: none;
+		padding: unset !important;
+	}
+
+	&:hover {
+		transform: translate(-50%, -50%) scale(1.3);
+		background: rgba(0, 0, 0, 0.2);
+		border: 3px solid rgba(255, 255, 255, 0.3);
+	}
+
+	&:hover .kplayer-state__icon {
+		color: white;
+	}
+
+	&.kplayer-state-wrap--small {
+		width: 50px;
+		height: 50px;
+
+		.kplayer-state__icon {
+			font-size: 1.4rem;
+		}
+	}
+
+	// loading状态下去掉边框
+	&.kplayer-state-wrap--loading {
+		border: none;
+		background: transparent;
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
+		filter: none;
+
+		&:hover {
+			border: none;
+			background: transparent;
+			-webkit-backdrop-filter: none;
+			backdrop-filter: none;
+			filter: none;
+		}
+	}
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+	.kplayer-state-wrap {
+		width: 50px;
+		height: 50px;
+
+		.kplayer-state__icon {
+			font-size: 1.4rem;
+		}
+	}
+
+	.kplayer-popover-placeholder__icon {
+		width: 50px;
+		height: 50px;
+		font-size: 1.4rem;
+	}
+}
+
+@media (max-width: 480px) {
+	.kplayer-state-wrap {
+		width: 45px;
+		height: 45px;
+
+		.kplayer-state__icon {
+			font-size: 1.2rem;
+		}
+	}
+
+	.kplayer-popover-placeholder__icon {
+		width: 45px;
+		height: 45px;
+		font-size: 1.2rem;
+	}
+}
+
+.kplayer-state-loading {
+	width: 50px;
+	aspect-ratio: 1;
+	background:
+		radial-gradient(farthest-side, #fff 94%, #0000) top/8px 8px no-repeat,
+		conic-gradient(#0000 30%, #fff);
+	border-radius: 50%;
+	mask: radial-gradient(farthest-side, #0000 calc(100% - 8px), #000 0);
+	animation: spin 1s infinite linear;
+}
+
+@keyframes spin {
+	100% {
+		transform: rotate(1turn);
+	}
+}

@@ -1,0 +1,207 @@
+.plv-menu-group__inner {
+  padding-left: 16px !important;
+}
+
+.plv-dialog__container__header {
+  height: 66px !important;
+  min-height: 66px !important; // Be more insistent
+  flex-shrink: 0; // Prevent the header from shrinking
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+
+  // Font styles from design
+  .plv-dialog__container__header__text {
+    color: #475569 !important;
+    font-size: 18px !important;
+    font-weight: 600 !important;
+  }
+
+  .plv-admin-icon-close {
+    top: 50% !important;
+    transform: translateY(-50%);
+  }
+}
+
+.add-album-prompt {
+  width: 700px !important;
+
+  // Take control of the main content area by making it a flex container
+  .plv-dialog__content {
+    display: flex;
+    flex-direction: column;
+    padding: 0; // Reset padding to allow children to control it
+  }
+
+  // --- Header ---
+  .plv-dialog__container__header {
+    height: 66px !important;
+    min-height: 66px !important; // Be more insistent
+    flex-shrink: 0; // Prevent the header from shrinking
+    padding: 0 37px !important;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    border-bottom: 1px solid #E2E8F0;
+
+    // Font styles from design
+    .plv-dialog__container__header__text {
+      color: #475569 !important;
+      font-size: 18px !important;
+      font-weight: 600 !important;
+    }
+
+    .plv-admin-icon-close {
+      top: 50% !important;
+      transform: translateY(-50%);
+    }
+  }
+
+  // --- Body ---
+  // This is the wrapper for the body content
+  .plv-dialog__container__body__wrap {
+    height: 155px !important;
+    min-height: 155px !important; // Use min-height as well for robustness
+    flex: 1 1 auto; // Allow body to take up remaining space
+    padding: 0 37px !important;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    overflow: hidden; // Hide any overflow from the body
+
+    // This is the actual content area
+    .plv-dialog__container__body {
+      padding: 0 !important;
+      width: 100%;
+
+      .plv-prompt__label {
+        font-size: 14px;
+        font-weight: 600;
+        color: #64748B;
+        text-align: left;
+      }
+
+      .plv-input__inner {
+        background-color: #FFF7ED;
+        border-color: #E2E8F0;
+      }
+
+      .plv-prompt__input {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+    }
+  }
+
+  // --- Footer ---
+  .plv-dialog__container__footer {
+    height: 119px !important;
+    min-height: 119px !important; // Be more insistent
+    flex-shrink: 0; // Prevent the footer from shrinking
+    padding: 0 37px !important;
+    border-top: 1px solid #E2E8F0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    box-sizing: border-box;
+
+    .plv-button--primary {
+      background-color: #C2410C !important;
+      border-color: #C2410C !important;
+    }
+
+    .plv-dialog__container__footer__btns {
+      .plv-button--square {
+        width: 144px;
+        height: 36px;
+        background-color: #0F766E !important;
+        border-color: #0F766E !important;
+        border-radius: 3px !important;
+        color: #FFFFFF !important;
+      }
+    }
+  }
+}
+
+.green-button {
+  width: 144px;
+  height: 36px;
+  background-color: #0F766E !important;
+  border-color: #0F766E !important;
+  border-radius: 3px !important;
+  color: #FFFFFF !important;
+}
+
+// Styles based on rendered DOM and user suggestion
+.plv-tabs-header {
+  // Set the bottom border for the entire tab header area
+  border-bottom: 1px solid #E2E8F0 !important;
+  background: transparent !important;
+  height: 45px !important;
+
+  // Allow pseudo-elements to be visible outside the container's bounds
+  overflow: visible !important;
+
+  .plv-tabs-header__item {
+    font-family: 'Alibaba PuHuiTi 2.0', sans-serif;
+    font-size: 18px !important;
+    font-weight: 500;
+    color: #475569 !important;
+    padding: 0 20px !important;
+
+    // Match height from inline styles to prevent misalignment
+    height: 45px !important;
+    line-height: 45px !important;
+
+    // Use transparent border to keep space, but no color
+    border: 1px solid transparent;
+    position: relative;
+
+    // Hide the component's default line on all tabs
+    .plv-tabs-header__item__line {
+      display: none !important;
+    }
+
+    // Styles for the active tab
+    &.plv-tabs-header__item--active {
+      color: #172554 !important;
+      font-weight: 600;
+
+      // The 3-sided border
+      border-color: #0F766E;
+      border-bottom: none;
+      border-radius: 6px 6px 0 0;
+
+      // Set background to white to match content area
+      background-color: #FFFFFF !important;
+
+      // Raise the active tab to appear above the header's bottom border
+      z-index: 2;
+
+      // Use an ::after pseudo-element to cover the header's border
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: -1px; // Position it over the parent's border
+        left: 0;
+        width: 100%;
+        height: 2px; // Make it thick enough to cover the 1px border
+        background-color: #FFFFFF;
+      }
+    }
+  }
+}
+
+/*
+ * 自定义页编辑器全屏：`.custom-page-editor.is-fullscreen` 为 z-index:9999；
+ * Polyv / PWC 挂到 body 的弹层默认走 @@polyvAdminUIzIndex（约 3k+），会被全屏层盖住。
+ */
+body.cp-custom-page-editor-fullscreen .plv-dialog,
+body.cp-custom-page-editor-fullscreen .plv-tooltip,
+body.cp-custom-page-editor-fullscreen .pwc-popup,
+body.cp-custom-page-editor-fullscreen .pwc-message-box,
+body.cp-custom-page-editor-fullscreen .pwc-tooltip-popper,
+body.cp-custom-page-editor-fullscreen .pwc-dropdown {
+  z-index: 10050 !important;
+}

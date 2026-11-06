@@ -1,0 +1,53 @@
+# 私有化观看页：multi-stage，运行时仅保留 Nitro .output
+#   docker build -f Dockerfile.private -t vod-private/kingsway-front:0.0.1 .
+#
+# 运行时通过 NUXT_PUBLIC_* / NUXT_SERVICE_* 注入（见 .env.private.example）
+
+ARG NODE_IMAGE=node:24-bookworm-slim
+
+# ---- build ----
+FROM ${NODE_IMAGE} AS builder
+WORKDIR /app
+
+RUN apt-get -o Acquire::Retries=5 update \
+  && apt-get -o Acquire::Retries=5 install -y --no-install-recommends git ca-certificates \
+  && rm -rf /var/lib/apt/lists/*
+
+COPY package.json package-lock.json ./
+COPY .npmrc ./
+RUN sed -i '/^node-options=/d' .npmrc \
+  && echo 'registry=https://npm-registry.polyv.net/' >> .npmrc \
+  && npm ci
+
+COPY . .
+
+RUN rm -rf .git \
+  && git init \
+  && git config user.email "docker@vod-private.local" \
+  && git config user.name "docker-build" \
+  && git add -A \
+  && git commit -m "docker-build" --quiet
+
+ENV NODE_ENV=production
+ENV NUXT_ENV_NAME=private
+ENV DEPLOY_MODE=private
+# Must NOT use npm run build (sets NUXT_BUILD_ENV=ksw-front-prod → cloud CDN in HTML)
+RUN npm run build:private \
+  && npm cache clean --force
+
+# ---- runtime ----
+FROM ${NODE_IMAGE} AS runtime
+WORKDIR /data/service-render
+
+ENV PORT=10400
+ENV HOST=0.0.0.0
+ENV NODE_ENV=production
+ENV NUXT_ENV_NAME=private
+
+# Nitro 已打包服务端依赖；仅拷运行产物
+COPY --from=builder /app/.output ./.output
+COPY --from=builder /app/package.json ./package.json
+
+EXPOSE 10400
+
+ENTRYPOINT ["node", "./.output/server/index.mjs"]

@@ -1,0 +1,12 @@
+# 忽略所有测试文件
+**/*.spec.ts
+**/*.test.ts
+**/*.e2e-spec.ts
+
+# 忽略测试目录
+test/
+__tests__/
+
+# 忽略构建输出
+dist/
+build/ 

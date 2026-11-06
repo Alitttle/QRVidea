@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>QRveo</title><link rel="icon" href="/logo.png" type="image/png">
+  <meta name="description" content="Comparte videos, imágenes y archivos con un código QR. Prueba QRveo sin registrarte."><link rel="stylesheet" href="/app.css?v=20261029-auth-nav"><link rel="stylesheet" href="/marketing.css"><script src="/i18n.js?v=20261029-trial-benefits-v1" defer></script><script src="/backend.js?v=20261102-auth-session-v4" defer></script><script src="/welcome.js?v=20261102-auth-session-v4" defer></script>
+  <link rel="stylesheet" href="/marketing-v3.css"><script src="/ui-v3-i18n.js" defer></script>
+  <link rel="stylesheet" href="/featured-use-cases.css"><script src="/featured-use-cases.js" defer></script>
+  <link rel="stylesheet" href="/core-advantages.css"><script src="/core-advantages.js" defer></script>
+  <link rel="stylesheet" href="/faq.css"><link rel="stylesheet" href="/veo-support.css"><script src="/faq.js" defer></script>
+</head>
+<body class="welcome">
+  <section class="marketing-hero" id="inicio">
+    <div class="marketing-nav-shell">
+    <header class="marketing-header">
+      <a href="/" class="brand"><img src="/logo.png" alt="QRveo"></a>
+      <nav aria-label="Principal" data-i18n-aria-label="primaryNavigation"><a href="#inicio" aria-current="page" data-i18n="home">Inicio</a><a href="/trial" data-i18n="trialNav">Prueba</a><a href="/plans" data-i18n="plansNav">套餐与额度</a><a href="/cases" data-i18n="casesNav">行业案例</a><a href="/faq" data-i18n="faqNav">常见问题</a></nav>
+      <div class="marketing-actions"><label class="language-control"><span class="sr-only" data-i18n="language">Idioma</span><select data-language-select aria-label="Idioma"><option value="es-MX">Español</option><option value="en">English</option><option value="zh-CN">简体中文</option></select></label><a class="marketing-login" href="/login" data-i18n="signIn" data-auth-entry="login">Iniciar sesión</a><a class="marketing-cta" href="/register" data-i18n="createQr" data-auth-entry="register">Crear QR</a></div>
+      <details class="mobile-menu"><summary data-i18n="menu">Menú</summary><nav data-i18n-aria-label="primaryNavigation" aria-label="Principal"><a href="#inicio" data-i18n="home">Inicio</a><a href="/trial" data-i18n="trialNav">Prueba</a><a href="/plans" data-i18n="plansNav">套餐与额度</a><a href="/cases" data-i18n="casesNav">行业案例</a><a href="/faq" data-i18n="faqNav">常见问题</a><a href="/login" data-i18n="signIn" data-auth-entry="login">Iniciar sesión</a><a href="/register" data-i18n="createQr" data-auth-entry="register">Crear QR</a></nav></details>
+    </header>
+    </div>
+    <main class="marketing-copy">
+      <p class="eyebrow" data-i18n="heroEyebrow">TU CONTENIDO, EN UN SOLO QR</p>
+      <h1><span data-i18n="heroLine1">Convierte tus videos, imágenes y más</span> <em data-i18n="heroLine2">en un código QR.</em></h1>
+      <p class="marketing-lead" data-i18n="heroLead">Sube tu contenido, organízalo en una página y comparte un QR que puedes imprimir y actualizar.</p>
+      <div class="marketing-buttons"><a class="marketing-cta" href="/register" data-auth-entry="register"><span data-i18n="firstQr">Crear mi primer QR</span><span aria-hidden="true">→</span></a><a class="marketing-secondary" href="#como-funciona"><span class="play-circle" aria-hidden="true">▶</span><span data-i18n="howItWorks">Cómo funciona</span></a></div>
+      <p class="hero-trial"><button id="try-now" data-i18n="tryNow" data-auth-entry="trial">Probar sin registrarme</button></p>
+      <p id="welcome-status" role="status"></p>
+    </main>
+  </section>
+  <section id="como-funciona" class="marketing-section" aria-labelledby="workflow-title">
+    <h2 id="workflow-title" data-i18n="workflowTitle">Tu contenido, listo para el mundo físico.</h2>
+    <ol class="workflow-grid">
+      <li class="workflow-reveal"><a class="workflow-card" href="/register">
+        <span class="workflow-step">01</span>
+        <img class="workflow-photo" src="/marketing-media/workflow-upload.png" width="1450" height="800" alt="" loading="lazy" decoding="async">
+        <h3 data-i18n="welcomeStepOne">Sube tus archivos</h3><p data-i18n="workflowOne">Agrega videos y otros archivos a una página.</p>
+      </a></li>
+      <li class="workflow-reveal"><a class="workflow-card" href="/register">
+        <span class="workflow-step">02</span>
+        <img class="workflow-photo" src="/marketing-media/workflow-editor.png" width="1536" height="1024" alt="" loading="lazy" decoding="async">
+        <h3 data-i18n="welcomeStepTwo">Publica una página</h3><p data-i18n="workflowTwo">El contenido se muestra en una página fácil de abrir desde el celular.</p>
+      </a></li>
+      <li class="workflow-reveal"><a class="workflow-card" href="/register">
+        <span class="workflow-step">03</span>
+        <img class="workflow-photo" src="/marketing-media/workflow-scan.png" width="1500" height="1000" alt="" loading="lazy" decoding="async">
+        <h3 data-i18n="welcomeStepThree">Descarga y prueba tu QR</h3><p data-i18n="workflowThree">Imprime un código nítido que conserva su dirección al actualizar el contenido.</p>
+      </a></li>
+    </ol>
+  </section>
+  <section id="prueba" class="trial-section" aria-labelledby="trial-title">
+    <div class="trial-copy"><p class="eyebrow" data-i18n="trialKicker">PRUEBA EL FLUJO</p><h2 id="trial-title" data-i18n="trialTitle">Empieza con un archivo pequeño.</h2><p data-i18n="trialNote">Prueba por 14 días: una página con varios archivos, hasta 100 MB por archivo. Regístrate para conservar el trabajo.</p><a class="marketing-cta" href="/register" data-i18n="createAccount">Crear cuenta</a></div>
+    <div class="qr-scene is-paused">
+      <div class="qr-art" aria-hidden="true">
+        <div class="qr-ground"></div>
+        <div class="qr-float"><div class="qr-glass">
+          <div class="qr-glass-edge"></div>
+          <svg class="qr-fallback" viewBox="0 0 29 29" fill="currentColor"><path id="qr-art-pattern" d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM14 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM22 7h1v1h-1zM24 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM16 9h1v1h-1zM18 9h1v1h-1zM24 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM20 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM20 12h1v1h-1zM23 12h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM18 13h1v1h-1zM21 13h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM13 14h1v1h-1zM16 14h1v1h-1zM20 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM6 15h1v1h-1zM8 15h1v1h-1zM12 15h1v1h-1zM14 15h1v1h-1zM18 15h1v1h-1zM5 16h1v1h-1zM7 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM13 16h1v1h-1zM16 16h1v1h-1zM18 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM24 16h1v1h-1zM12 17h1v1h-1zM15 17h1v1h-1zM17 17h1v1h-1zM19 17h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM13 18h1v1h-1zM15 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM19 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM4 19h1v1h-1zM10 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM7 21h1v1h-1zM8 21h1v1h-1zM10 21h1v1h-1zM13 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM23 21h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM16 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM4 23h1v1h-1zM10 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM23 23h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM16 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1z"/></svg>
+          <canvas class="qr-particles"></canvas>
+          <div class="qr-shine"></div>
+        </div></div>
+        <span class="qr-orbit qr-orbit-one"></span><span class="qr-orbit qr-orbit-two"></span>
+      </div>
+    </div>
+  </section>
+  <section id="casos-de-uso" class="featured-use-cases" aria-labelledby="featured-cases-title">
+    <div class="use-cases-heading">
+      <h2 id="featured-cases-title" data-i18n="casesTitle">Un código QR. Infinitas posibilidades.</h2>
+      <p class="use-cases-intro" data-i18n="casesIntro">Descubre cómo QRveo conecta productos, experiencias y personas a través de contenido multimedia.</p>
+    </div>
+    <div id="featured-use-cases-grid" class="featured-use-cases-grid"></div>
+    <p class="use-cases-note" data-i18n="casesNote">Demostraciones de aplicación por industria.</p>
+  </section>
+  <section id="funciones-principales" class="core-advantages" aria-labelledby="core-advantages-title">
+    <header class="core-advantages-heading">
+      <h2 id="core-advantages-title" data-i18n="coreTitle">Mucho más que un código QR.</h2>
+      <p class="core-advantages-intro" data-i18n="coreIntro">Una forma sencilla de organizar, actualizar y compartir tu contenido.</p>
+    </header>
+    <div class="core-advantage-track">
+    <article class="core-advantage" aria-labelledby="core-media-title">
+      <div class="core-advantage-copy">
+        <p class="core-advantage-category" data-i18n="coreMediaCategory">01 / CONTENIDO MULTIMEDIA</p>
+        <h3 id="core-media-title" data-i18n="coreMediaTitle">Todo tu contenido, en un solo lugar.</h3>
+        <p class="core-advantage-description" data-i18n="coreMediaDescription">Reúne videos, imágenes, audios y documentos PDF en una sola página multimedia. Compártela fácilmente con un código QR.</p>
+      </div>
+      <figure class="core-advantage-media"><img src="/marketing-media/multimedia-content-1280.webp" srcset="/marketing-media/multimedia-content-640.webp 640w, /marketing-media/multimedia-content-1280.webp 1280w" sizes="(min-width: 1280px) 657px, (min-width: 1024px) 54vw, calc(100vw - 32px)" width="1280" height="853" loading="lazy" decoding="async" data-core-alt="coreMediaAlt" alt="Presentación multimedia con archivos, un reproductor con paisaje costero y una tarjeta de preguntas ilustrativa."></figure>
+    </article>
+    </div>
+    <div class="core-advantage-track">
+    <article class="core-advantage core-advantage-reverse" aria-labelledby="core-dynamic-title">
+      <div class="core-advantage-copy">
+        <p class="core-advantage-category" data-i18n="coreDynamicCategory">02 / CÓDIGOS QR DINÁMICOS</p>
+        <h3 id="core-dynamic-title" data-i18n="coreDynamicTitle">Imprime una vez. Actualiza cuando quieras.</h3>
+        <p class="core-advantage-description" data-i18n="coreDynamicDescription">Mantén el mismo código QR y actualiza el contenido de tu página cuando lo necesites. Sin volver a imprimir.</p>
+      </div>
+      <figure class="core-advantage-media"><img src="/marketing-media/dynamic-qr-1280.webp" srcset="/marketing-media/dynamic-qr-640.webp 640w, /marketing-media/dynamic-qr-1280.webp 1280w" sizes="(min-width: 1280px) 657px, (min-width: 1024px) 54vw, calc(100vw - 32px)" width="1280" height="853" loading="lazy" decoding="async" data-core-alt="coreDynamicAlt" alt="Frasco de cuidado de la piel con una etiqueta QR, flores y hojas bajo luz natural."></figure>
+    </article>
+    </div>
+    <div class="core-advantage-track">
+    <article class="core-advantage core-advantage-editor" aria-labelledby="core-editor-title">
+      <div class="core-advantage-copy">
+        <p class="core-advantage-category" data-i18n="coreEditorCategory">03 / PLANTILLAS Y EDITOR VISUAL</p>
+        <h3 id="core-editor-title" data-i18n="coreEditorTitle">Elige una plantilla. Hazla tuya.</h3>
+        <p class="core-advantage-description" data-i18n="coreEditorDescription">Explora plantillas listas para usar y personaliza cada detalle con nuestro editor visual. Diseña tu propia página sin escribir código.</p>
+      </div>
+      <figure class="core-advantage-media"><img src="/marketing-media/page-templates-editor-1280.webp" srcset="/marketing-media/page-templates-editor-640.webp 640w, /marketing-media/page-templates-editor-1280.webp 1280w" sizes="(min-width: 1280px) 657px, (min-width: 1024px) 54vw, calc(100vw - 32px)" width="1280" height="609" loading="lazy" decoding="async" data-core-alt="coreEditorAlt" alt="Captura real de la biblioteca de QRveo con 35 plantillas de página y el editor visual al fondo."></figure>
+      <p class="core-advantage-actions"><a class="core-advantage-cta" href="/custom-page"><span data-i18n="coreExplore">Explorar plantillas</span><span aria-hidden="true">→</span></a></p>
+    </article>
+    </div>
+  </section>
+  <!-- QRveo partners start -->
+  <section id="socios" class="partner-section" aria-label="Socios" data-i18n-aria-label="partnerSectionLabel">
+    <div class="brand-qr-banner" data-brand-banner data-mode="logo">
+      <div class="partner-copy">
+        <p class="partner-kicker" data-i18n="partnerQrKicker">CÓDIGOS QR CON LOGO</p>
+        <h2 id="brand-qr-title" data-i18n="partnerQrTitle">Tu marca, en cada código QR.</h2>
+        <p class="partner-description" data-i18n="partnerQrIntro">Integra tu identidad visual en un código QR personalizado. Comparte contenido y haz que tu marca destaque.</p>
+        <a class="partner-cta" href="/register"><span data-i18n="partnerCreate">Crear mi QR</span><span aria-hidden="true">→</span></a>
+      </div>
+      <div class="brand-qr-visual" role="group" aria-labelledby="brand-qr-title">
+        <div class="brand-qr-deck"><div class="brand-qr-card brand-qr-card-polyv" data-brand="polyv" data-selected="false"><div class="brand-qr-layer brand-logo-layer"><img class="partner-logo partner-logo-polyv" src="/custom-page/media/82a6fc3934aa0ab1811ddcca.webp" width="720" height="300" alt="POLYV" loading="lazy" decoding="async" draggable="false"></div><div class="brand-qr-layer brand-code-layer" aria-hidden="true"><img class="brand-qr-image" src="/custom-page/media/8b122f6d397e3ff627edca7e.webp" width="1600" height="1600" alt="" loading="lazy" decoding="async" draggable="false"></div></div><div class="brand-qr-card brand-qr-card-kingsway" data-brand="kingsway" data-selected="true"><div class="brand-qr-layer brand-logo-layer"><img class="partner-logo partner-logo-kingsway" src="/custom-page/media/e0c2938a31d5f521f3bf95af.webp" width="400" height="400" alt="Kingsway" loading="lazy" decoding="async" draggable="false"></div><div class="brand-qr-layer brand-code-layer" aria-hidden="true"><img class="brand-qr-image" src="/custom-page/media/dcbb217bec4e2913231df721.webp" width="1600" height="1600" alt="" loading="lazy" decoding="async" draggable="false"></div></div><div class="brand-qr-card brand-qr-card-4liang" data-brand="4liang" data-selected="false"><div class="brand-qr-layer brand-logo-layer"><img class="partner-logo partner-logo-4liang" src="/custom-page/media/94f2e9a0719f6f1cf87b4dcf.webp" width="400" height="400" alt="4liang" loading="lazy" decoding="async" draggable="false"></div><div class="brand-qr-layer brand-code-layer" aria-hidden="true"><img class="brand-qr-image" src="/custom-page/media/ec09dc16cf1c3b1ee7fa9385.webp" width="1600" height="1600" alt="" loading="lazy" decoding="async" draggable="false"></div></div></div>
+        <p class="sr-only" data-brand-error hidden data-i18n="partnerAssetError">No se pudo cargar el código QR.</p>
+      </div>
+    </div>
+    <div class="partner-carousel-row">
+      <div class="partner-copy">
+        <p class="partner-kicker" data-i18n="partnerKicker">NUESTROS SOCIOS</p>
+        <h2 id="partner-carousel-title" data-i18n="partnerTitle">Juntos creamos nuevas posibilidades.</h2>
+        <p class="partner-description" data-i18n="partnerIntro">Colaboramos con empresas de diferentes sectores para conectar ideas, contenidos y experiencias digitales.</p>
+      </div>
+      <div class="partner-carousel" data-partner-carousel role="region" aria-labelledby="partner-carousel-title" aria-roledescription="carrusel">
+        <ul class="partner-stage"><li class="partner-logo-card" data-partner="polyv" data-name="POLYV"><a href="https://www.polyv.net/" target="_blank" rel="noopener noreferrer" aria-label="POLYV — sitio oficial"><img class="partner-logo partner-logo-polyv" src="/custom-page/media/82a6fc3934aa0ab1811ddcca.webp" width="720" height="300" alt="POLYV" loading="lazy" decoding="async" draggable="false"></a></li><li class="partner-logo-card" data-partner="kingsway" data-name="Kingsway"><a href="https://cn.kingswayvideo.com/" target="_blank" rel="noopener noreferrer" aria-label="Kingsway — sitio oficial"><img class="partner-logo partner-logo-kingsway" src="/custom-page/media/e0c2938a31d5f521f3bf95af.webp" width="400" height="400" alt="Kingsway" loading="lazy" decoding="async" draggable="false"></a></li><li class="partner-logo-card" data-partner="4liang" data-name="4liang"><a href="https://4liang.com/" target="_blank" rel="noopener noreferrer" aria-label="4liang — sitio oficial"><img class="partner-logo partner-logo-4liang" src="/custom-page/media/94f2e9a0719f6f1cf87b4dcf.webp" width="400" height="400" alt="4liang" loading="lazy" decoding="async" draggable="false"></a></li><li class="partner-logo-card" data-partner="xuandao" data-name="Xuandao.la"><a href="https://xuandao.la/" target="_blank" rel="noopener noreferrer" aria-label="Xuandao.la — sitio oficial"><img class="partner-logo partner-logo-xuandao" src="/custom-page/media/d8a1a707a15e7ab9caf66c5d.webp" width="1254" height="1254" alt="Xuandao.la" loading="lazy" decoding="async" draggable="false"></a></li><li class="partner-logo-card" data-partner="hongbanzhuan" data-name="Hongbanzhuan"><a href="https://hongbanzhuan.com/" target="_blank" rel="noopener noreferrer" aria-label="Hongbanzhuan — sitio oficial"><img class="partner-logo partner-logo-hongbanzhuan" src="/custom-page/media/b91c6e7a0a00cd5ead14a8b9.webp" width="1254" height="1254" alt="Hongbanzhuan" loading="lazy" decoding="async" draggable="false"></a></li><li class="partner-logo-card" data-partner="sibolla" data-name="SIBOLLA"><a href="https://sibolla.com/" target="_blank" rel="noopener noreferrer" aria-label="SIBOLLA — sitio oficial"><img class="partner-logo partner-logo-sibolla" src="/custom-page/media/58cec0b19fe6869c008ab2e8.webp" width="2172" height="724" alt="SIBOLLA" loading="lazy" decoding="async" draggable="false"></a></li></ul>
+      </div>
+    </div>
+  </section>
+  <!-- QRveo partners end -->
+  <section class="faq-closing" aria-labelledby="faq-closing-title"><h2 id="faq-closing-title" data-i18n="faqClosingTitle">Empieza a compartir con QRveo.</h2><a href="/register"><span data-i18n="faqClosingLink">Crea tu primer código QR</span><span aria-hidden="true">→</span></a></section>
+  <footer class="marketing-footer"><div><strong>QRveo</strong><p data-i18n="v3FooterNote"></p></div><nav aria-label="Ayuda" data-i18n-aria-label="v3Help"><a href="/faq" data-i18n="faqFooter">Preguntas frecuentes</a><a href="/login" data-i18n="signIn" data-auth-entry="login">Iniciar sesión</a><a href="/qr" data-i18n="v3QrTitle"></a></nav></footer>
+</body>
+</html>

@@ -1,0 +1,107 @@
+{
+  "售后服务中心": {
+    "en_US": "After-sales service center",
+    "ja_JP": "アフターサービスセンター",
+    "ko_KR": "A/S 고객지원센터"
+  },
+  "用户先自助排查，再提交售后信息或联系客服，减少重复解释。": {
+    "en_US": "Self-check first, then submit a ticket or chat with us—less repeated back-and-forth.",
+    "ja_JP": "まずご自身で確認のうえ、必要ならサポートへ問い合わせるか情報をお送りください。やり取りを減らせます。",
+    "ko_KR": "먼저 자가 점검 후 티켓을 신청하거나 문의하기를 이용하면 반복 설명을 줄일 수 있습니다."
+  },
+  "开始自助排查": {
+    "en_US": "Start self-check",
+    "ja_JP": "自助チェックを始める",
+    "ko_KR": "자가 점검 시작"
+  },
+  "联系客服": {
+    "en_US": "Chat with us",
+    "ja_JP": "サポートへ問い合わせる",
+    "ko_KR": "문의하기"
+  },
+  "自助排查": {
+    "en_US": "Self-service troubleshooting",
+    "ja_JP": "自助チェック",
+    "ko_KR": "자가 점검"
+  },
+  "问题分类": {
+    "en_US": "Issue categories",
+    "ja_JP": "問題カテゴリ",
+    "ko_KR": "문제 분류"
+  },
+  "安装、使用、清洁、故障码分流。": {
+    "en_US": "Triage by install, daily use, cleaning, and error codes.",
+    "ja_JP": "設置・日常使用・お手入れ・エラーコードで分けて案内します。",
+    "ko_KR": "설치, 사용, 청소, 오류 코드별로 안내합니다."
+  },
+  "保修政策": {
+    "en_US": "Warranty policy",
+    "ja_JP": "保証について",
+    "ko_KR": "보증 정책"
+  },
+  "保修范围、凭证要求和服务时间。": {
+    "en_US": "Coverage, proof requirements, and service hours.",
+    "ja_JP": "対象範囲・必要な証憑・サポート時間をご案内します。",
+    "ko_KR": "보증 범위, 증빙 요건, 서비스 시간을 안내합니다."
+  },
+  "解决视频": {
+    "en_US": "Fix videos",
+    "ja_JP": "解決動画",
+    "ko_KR": "해결 영상"
+  },
+  "常见售后问题配短视频，用户按步骤完成处理。": {
+    "en_US": "Short step-by-step videos for common after-sales issues.",
+    "ja_JP": "よくある不具合を短い動画で手順どおりにご案内します。",
+    "ko_KR": "자주 발생하는 A/S 이슈를 짧은 영상으로 단계별 처리합니다."
+  },
+  "常见售后 FAQ": {
+    "en_US": "After-sales FAQ",
+    "ja_JP": "よくあるご質問（FAQ）",
+    "ko_KR": "자주 묻는 질문(FAQ)"
+  },
+  "什么时候提交售后信息？": {
+    "en_US": "When should I submit after-sales information?",
+    "ja_JP": "いつサポート情報を送ればよいですか。",
+    "ko_KR": "언제 사후 정보를 제출해야 하나요?"
+  },
+  "自助排查无效时再提交，客服可更快定位问题。": {
+    "en_US": "Submit a ticket if self-check doesn’t fix it—support can triage faster.",
+    "ja_JP": "自助で解決しないときに送信してください。サポートがより早く状況を把握できます。",
+    "ko_KR": "자가 점검으로 해결되지 않을 때 제출하면 상담이 더 빠르게 원인을 파악합니다."
+  },
+  "保修政策怎么看？": {
+    "en_US": "How do I read the warranty policy?",
+    "ja_JP": "保証内容はどこで確認できますか。",
+    "ko_KR": "보증 정책은 어떻게 확인하나요?"
+  },
+  "先看保修范围、凭证要求和服务时间。": {
+    "en_US": "Start with coverage, proof requirements, and service hours.",
+    "ja_JP": "まず対象範囲・証憑の要件・受付時間をご確認ください。",
+    "ko_KR": "먼저 보증 범위, 증빙 요건, 서비스 시간을 확인하세요."
+  },
+  "提交售后信息": {
+    "en_US": "Submit ticket",
+    "ja_JP": "サポート情報を問い合わせる",
+    "ko_KR": "신청하기"
+  },
+  "提交型号、故障现象、购买凭证和联系方式。": {
+    "en_US": "Include model, symptoms, proof of purchase, and contact details.",
+    "ja_JP": "型番・症状・購入証明・連絡先をご記入ください。",
+    "ko_KR": "모델명, 증상, 구매 증빙, 연락처를 제출해 주세요."
+  },
+  "在线客服 9:00-22:00。": {
+    "en_US": "Live support 9:00–22:00.",
+    "ja_JP": "オンラインサポート 9:00–22:00。",
+    "ko_KR": "온라인 상담 9:00–22:00."
+  },
+  "\" alt=\"二维码\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>": {
+    "en_US": "\" alt=\"QR code\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>",
+    "ja_JP": "\" alt=\"QRコード\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>",
+    "ko_KR": "\" alt=\"QR 코드\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>"
+  },
+  "二维码": {
+    "en_US": "QR code",
+    "ja_JP": "QRコード",
+    "ko_KR": "QR 코드"
+  }
+}

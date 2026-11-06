@@ -1,0 +1,82 @@
+// kingsway icon
+
+@font-face {
+	font-family: iconfont;
+	src: url('@player/css/iconfont.woff2?t=1715235270964') format('woff2');
+}
+
+.kplayer__icon {
+	font-family: iconfont;
+	font-size: 16px;
+	font-style: normal;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+.kplayer__yuyan-icon:before {
+  content: "\e6b5";
+}
+
+.kplayer__lang-icon:before {
+  content: "\e67a";
+}
+
+.kplayer__copy-icon:before {
+  content: "\e610";
+}
+
+.kplayer__email-icon:before {
+  content: "\e664";
+}
+
+.kplayer__telephone-icon:before {
+  content: "\e62d";
+}
+
+.kplayer__share-icon:before {
+  content: "\e716";
+}
+
+.kplayer__close-icon:before {
+  content: "\e61e";
+}
+
+.kplayer__play-icon::before {
+	content: '\e600';
+}
+
+.kplayer__pause-icon::before {
+	content: '\e603';
+}
+
+.kplayer__muted-icon::before {
+	content: '\e606';
+}
+
+.kplayer__volume-icon::before {
+	content: '\e604';
+}
+
+.kplayer__expend-icon::before {
+	content: '\e602';
+}
+
+.kplayer__compress-icon::before {
+	content: '\e605';
+}
+
+.kplayer__checked-icon::before {
+	content: '\e607';
+}
+
+.kplayer__skip-icon::before {
+	content: '\e609';
+}
+
+.kplayer__refresh-icon::before {
+	content: '\e608';
+}
+
+.kplayer__phone-icon:before {
+  content: "\e629";
+}

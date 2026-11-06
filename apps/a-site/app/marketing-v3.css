@@ -1,0 +1,92 @@
+/* Added lower-page information only: no selectors touch the approved hero or QR scene. */
+.marketing-v3-section{max-width:1280px;margin:0 auto;padding:80px 40px;color:#1f2933}.marketing-v3-section h2{font-size:clamp(28px,3vw,40px);line-height:1.2;letter-spacing:-.035em;margin:0 0 24px;max-width:720px}.marketing-v3-section p{font-size:16px;line-height:1.75;color:#5f6b70}.marketing-v3-heading>p{max-width:640px}.format-ledger{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:40px}.format-ledger>div{border-top:1px solid #cbd5ce;padding:20px 0}.marketing-v3-section h3{font-size:18px;line-height:1.4;margin:0 0 8px}.format-ledger p{font-size:14px}.marketing-v3-use{padding-top:40px}.usecase-ledger{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:40px}.usecase-ledger article{border-top:1px solid #cbd5ce;padding-top:24px}.usecase-ledger article p{margin-bottom:0}.marketing-v3-faq{display:grid;grid-template-columns:1fr 1.25fr;gap:64px;padding-top:40px}.marketing-v3-faq details{border-top:1px solid #d9ded9}.marketing-v3-faq summary{cursor:pointer;font-size:17px;line-height:1.5;font-weight:600;padding:22px 0;min-height:44px}.marketing-v3-faq details p{padding:0 12px 20px 0;margin:0}.marketing-v3-faq details:last-child{border-bottom:1px solid #d9ded9}.marketing-footer>div>p{font-size:13px;color:#5f6b70;margin:8px 0 0}.marketing-footer nav{display:flex;align-items:center;gap:24px;flex-wrap:wrap}.marketing-footer nav a{font-size:14px;min-height:44px;display:inline-flex;align-items:center}.marketing-v3-section a:focus-visible,.marketing-v3-section summary:focus-visible{outline:3px solid #166a55;outline-offset:4px}
+@media(max-width:900px){.marketing-v3-faq{grid-template-columns:1fr;gap:16px}.usecase-ledger{gap:24px}}@media(max-width:640px){.marketing-v3-section{padding:48px 20px}.marketing-v3-section h2{font-size:29px}.format-ledger{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}.usecase-ledger{grid-template-columns:1fr;gap:24px;margin-top:24px}.marketing-footer{align-items:flex-start;gap:24px;flex-direction:column}.marketing-footer nav{gap:20px}}
+
+/* QRveo partners module */
+/* Brief-specific logo cards, eyebrow labels and soft floating shadows are intentional. */
+.partner-section { max-width:1280px; margin:0 auto; padding:64px 32px 96px; scroll-margin-top:112px; color:#1f2933; font-family:Inter,'Segoe UI',Arial,sans-serif; } /* taste-skill-ignore: preserve existing QRveo brand typography. */
+.brand-qr-banner { display:grid; grid-template-columns:minmax(0,44fr) minmax(0,56fr); align-items:center; gap:24px; min-height:460px; padding:48px 32px; border-radius:24px; background:#eaf0eb; }
+.partner-copy { min-width:0; }
+.partner-kicker { margin:0 0 20px; color:#064e3b; font-size:13px; line-height:1.6; font-weight:600; }
+.partner-section h2 { margin:0; font:700 clamp(30px,3.1vw,42px)/1.18 Manrope,'Segoe UI',Arial,sans-serif; letter-spacing:-.035em; text-wrap:balance; }
+.partner-description { margin:24px 0 0; font-size:17px; line-height:1.75; color:#52625c; max-width:490px; }
+.partner-cta { display:inline-flex; gap:24px; align-items:center; justify-content:center; min-height:48px; padding:12px 22px; margin-top:32px; background:#064e3b; color:white; border-radius:10px; text-decoration:none; font-size:15px; font-weight:600; }
+.partner-cta:hover { background:#043e2f; }
+.partner-section button { font-family:inherit; color:#064e3b; cursor:pointer; }
+.partner-section button:disabled { cursor:default; opacity:.5; }
+.partner-section a:focus-visible,.partner-section button:focus-visible { outline:3px solid #c65a35; outline-offset:4px; }
+.partner-section button:active:not(:disabled),.partner-cta:active { filter:brightness(.94); }
+.brand-qr-visual { min-width:0; padding:16px 0; }
+.brand-qr-deck { display:flex; justify-content:center; align-items:center; min-height:272px; padding:16px 6px; }
+.brand-qr-card { position:relative; flex:0 0 31%; aspect-ratio:1; border-radius:22px; background:#fff; border:1px solid rgba(6,78,59,.08); box-shadow:0 16px 32px -20px rgba(6,38,26,.3); } /* taste-skill-ignore: supplied brief requests floating square cards with soft shadow and fine border. */
+.brand-qr-card-polyv { transform:rotate(-4deg); z-index:1; }
+.brand-qr-card-kingsway { flex-basis:38%; margin:0 -6px; z-index:2; }
+.brand-qr-card-4liang { transform:rotate(4deg); z-index:1; }
+.brand-qr-layer { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; border-radius:inherit; }
+.brand-qr-layer img { display:block; object-fit:contain; height:auto; user-select:none; }
+.partner-logo { max-width:100%; object-fit:contain; user-select:none; }
+.brand-logo-layer .partner-logo { width:90%; }
+.brand-logo-layer .partner-logo-polyv { width:98%; }
+.brand-code-layer { opacity:0; pointer-events:none; }
+.brand-qr-image { width:100%; max-width:100%; border-radius:inherit; }
+.brand-qr-banner.is-enhanced .brand-qr-layer { transition:opacity 380ms ease; }
+.brand-qr-banner[data-mode="qr"] .brand-logo-layer { opacity:0; }
+.brand-qr-banner[data-mode="qr"] .brand-code-layer { opacity:1; }
+.partner-carousel-row { display:grid; grid-template-columns:minmax(0,38fr) minmax(0,62fr); gap:32px; align-items:center; margin-top:104px; }
+.partner-carousel-row h2 { font-size:36px; }
+.partner-carousel { min-width:0; }
+/* Drift cylinder: preserve the banner and copy, replace only carousel controls/layout. */
+.partner-stage { list-style:none; margin:0; padding:24px 8px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.partner-logo-card { min-width:0; aspect-ratio:1; border-radius:22px; background:#fff; }
+.partner-logo-card a { width:100%; height:100%; display:flex; align-items:center; justify-content:center; padding:16px; border-radius:inherit; -webkit-user-drag:none; }
+.partner-logo-card a:hover { background:#f4f8f5; }
+.partner-logo-card img { display:block; width:100%; height:auto; max-height:100%; object-fit:contain; pointer-events:none; }
+.partner-logo-card .partner-logo-sibolla { width:110%; max-width:110%; }
+.partner-section [hidden] { display:none!important; }
+.circular-carousel { position:relative; width:100%; height:400px; overflow:clip; touch-action:pan-y pinch-zoom; user-select:none; -webkit-user-select:none; cursor:grab; }
+.circular-carousel.is-dragging { cursor:grabbing; }
+.circular-carousel:not(.is-static) .cc-stage { position:absolute; inset:0; perspective:var(--cc-perspective,1400px); }
+.circular-carousel:not(.is-static) .cc-camera { position:absolute; left:50%; top:50%; width:0; height:0; transform-origin:0 0; transform-style:preserve-3d; }
+.circular-carousel:not(.is-static) .cc-ring { position:absolute; left:0; top:0; width:0; height:0; padding:0; margin:0; display:block; transform-origin:0 0; transform-style:preserve-3d; will-change:transform; }
+.circular-carousel:not(.is-static) .partner-logo-card { position:absolute; left:0; top:0; width:var(--cc-card,190px); height:var(--cc-card,190px); margin:0; background:none; transform-origin:0 0; transform-style:preserve-3d; }
+.circular-carousel:not(.is-static) .cc-face { position:absolute; left:0; top:0; display:flex; align-items:center; justify-content:center; width:100%; height:100%; background:#fff; padding:16px; border-radius:22px; backface-visibility:hidden; box-shadow:0 16px 32px -20px rgba(6,38,26,.3); } /* taste-skill-ignore: brief requires warm-white floating logo cards with soft shadows. */
+.circular-carousel:not(.is-static) .cc-front { transform:translate(-50%,-50%); }
+.circular-carousel:not(.is-static) .cc-back { transform:translate(-50%,-50%) rotateY(180deg); pointer-events:none; }
+.circular-carousel:not(.is-static) .cc-front:hover { background:#f4f8f5; }
+.circular-carousel .partner-logo-card img { user-select:none; -webkit-user-drag:none; }
+.circular-carousel.is-static { height:auto; cursor:default; touch-action:auto; }
+.circular-carousel.is-static .cc-camera,.circular-carousel.is-static .cc-ring,.circular-carousel.is-static .partner-logo-card { transform:none!important; }
+.circular-carousel.is-static .cc-back { display:none; }
+.circular-carousel.is-static .cc-ring { padding:24px 8px; }
+@media(min-width:1024px) and (max-width:1199px) {
+  .brand-qr-banner { padding:40px 24px; }
+  .partner-section h2 { font-size:34px; }
+  .partner-carousel-row { grid-template-columns:minmax(0,40fr) minmax(0,60fr); gap:16px; }
+}
+@media(max-width:1023px) {
+  .brand-qr-banner { grid-template-columns:1fr; gap:32px; padding:40px 32px; }
+  .partner-copy { max-width:620px; }
+  .brand-qr-visual { width:min(100%,580px); margin:auto; }
+  .brand-qr-deck { min-height:260px; }
+  .partner-carousel-row { grid-template-columns:1fr; gap:24px; margin-top:80px; }
+  .partner-carousel { width:100%; }
+}
+@media(max-width:599px) {
+  .partner-section { padding:48px 16px 64px; }
+  .brand-qr-banner { padding:32px 20px; gap:24px; }
+  .partner-section h2,.partner-carousel-row h2 { font-size:28px; }
+  .partner-kicker { margin-bottom:16px; font-size:12px; }
+  .partner-description { font-size:16px; line-height:1.7; margin-top:20px; }
+  .partner-cta { margin-top:24px; }
+  .brand-qr-deck { flex-direction:column; min-height:0; gap:16px; padding:8px 0; }
+  .brand-qr-card,.brand-qr-card-kingsway { flex:0 0 auto; width:min(100%,220px); margin:0; transform:none; }
+  .brand-qr-card-kingsway { width:min(100%,240px); }
+  .partner-carousel-row { margin-top:64px; }
+  .circular-carousel { height:300px; }
+  .partner-stage { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; padding:16px 0; }
+  .circular-carousel.is-static .cc-ring { padding:16px 0; }
+  .partner-logo-card a { padding:12px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .brand-qr-banner.is-enhanced .brand-qr-layer { transition:none; }
+}

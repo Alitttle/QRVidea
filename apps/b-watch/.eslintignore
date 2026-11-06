@@ -1,0 +1,7 @@
+*.html
+*.min.js
+**/.dist/
+**/dist/
+**/dist-saas/
+**/map-file/**
+**/component-icons/**

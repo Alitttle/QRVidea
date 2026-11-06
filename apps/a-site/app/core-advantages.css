@@ -1,0 +1,49 @@
+/* Scoped to this module; preserve the approved hero, workflow and QR scene. */
+.core-advantages {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 96px 32px 104px;
+  overflow-x: clip;
+  color: var(--ink);
+  font-family: Inter, 'Segoe UI', Arial, sans-serif; /* taste-skill-ignore: the supplied brief specifies Inter. */
+}
+.core-advantages-heading { max-width: 800px; margin: 0 auto 76px; text-align: center; }
+.core-advantage-category { color: var(--green); font-size: 13px; font-weight: 600; line-height: 1.6; margin: 0 0 18px; } /* taste-skill-ignore: explicit numbered categories in the supplied brief. */
+.core-advantages h2, .core-advantages h3 { font-family: Manrope, 'Segoe UI', Arial, sans-serif; color: #1f2933; font-weight: 700; letter-spacing: -.035em; margin: 0; text-wrap: balance; }
+.core-advantages h2 { font-size: clamp(32px, 3.4vw, 44px); line-height: 1.2; }
+.core-advantages-intro, .core-advantage-description { color: var(--muted); font-size: 17px; line-height: 1.75; margin: 22px 0 0; }
+.core-advantages-intro { max-width: 620px; margin: 22px auto 0; }
+.core-advantage-track { min-width: 0; }
+.core-advantage-track + .core-advantage-track { margin-top: 112px; }
+.core-advantage { display: grid; grid-template-columns: minmax(0, 43fr) minmax(0, 57fr); grid-template-areas: 'copy media'; column-gap: 48px; align-items: center; padding: 32px; border-radius: 24px; background: var(--white); }
+.core-advantage-reverse { grid-template-columns: minmax(0, 57fr) minmax(0, 43fr); grid-template-areas: 'media copy'; }
+.core-advantage-copy { grid-area: copy; min-width: 0; }
+.core-advantage h3 { font-size: clamp(28px, 2.55vw, 36px); line-height: 1.22; }
+.core-advantage-media { grid-area: media; min-width: 0; margin: 0; overflow: hidden; border-radius: 22px; background: #eaf0eb; }
+.core-advantage-media img { display: block; width: 100%; height: auto; object-fit: contain; }
+.core-advantage-editor { grid-template-areas: 'copy media' 'actions media'; row-gap: 28px; }
+.core-advantage-editor .core-advantage-copy { align-self: end; }
+.core-advantage-editor .core-advantage-media { align-self: center; outline: 1px solid var(--line); outline-offset: -1px; } /* taste-skill-ignore: the brief permits a faint application screenshot border. */
+.core-advantage-actions { grid-area: actions; align-self: start; margin: 0; }
+.core-advantage-cta { display: inline-flex; align-items: center; justify-content: center; gap: 16px; min-height: 48px; padding: 12px 20px; border-radius: 10px; background: var(--green); color: white; font-size: 15px; line-height: 1.5; font-weight: 600; text-decoration: none; transition: background-color 180ms ease; }
+.core-advantage-cta:hover { background: #043e2f; }
+.core-advantage-cta:focus-visible { outline: 3px solid #166a55; outline-offset: 4px; }
+@media (max-width: 1023px) {
+  .core-advantages { padding-top: 72px; padding-bottom: 80px; }
+  .core-advantages-heading { margin-bottom: 56px; }
+  .core-advantage, .core-advantage-reverse { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'copy' 'media' 'actions'; gap: 28px; }
+  .core-advantage-track + .core-advantage-track { margin-top: 80px; }
+  .core-advantage-copy { max-width: 620px; }
+  .core-advantage h3 { font-size: 32px; }
+}
+@media (max-width: 767px) {
+  .core-advantages { padding: 64px 16px 72px; }
+  .core-advantages-heading { margin-bottom: 48px; }
+  .core-advantages h2 { font-size: 30px; }
+  .core-advantage { padding: 20px 16px; }
+  .core-advantage h3 { font-size: 24px; }
+  .core-advantages-intro, .core-advantage-description { font-size: 16px; line-height: 1.7; margin-top: 18px; }
+  .core-advantage-track + .core-advantage-track { margin-top: 64px; }
+  .core-advantage-media { border-radius: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .core-advantage-cta { transition: none; } }

@@ -1,0 +1,127 @@
+{
+  "首页": {
+    "en_US": "Home",
+    "ko_KR": "홈",
+    "ja_JP": "ホーム"
+  },
+  "产品": {
+    "en_US": "Products",
+    "ko_KR": "제품",
+    "ja_JP": "製品"
+  },
+  "服务": {
+    "en_US": "Services",
+    "ko_KR": "서비스",
+    "ja_JP": "サービス"
+  },
+  "咨询": {
+    "en_US": "Contact",
+    "ko_KR": "문의",
+    "ja_JP": "お問い合わせ"
+  },
+  "内容": {
+    "en_US": "Content",
+    "ko_KR": "콘텐츠",
+    "ja_JP": "コンテンツ"
+  },
+  "行动": {
+    "en_US": "Action",
+    "ko_KR": "행동",
+    "ja_JP": "アクション"
+  },
+  "资料": {
+    "en_US": "Resources",
+    "ko_KR": "자료",
+    "ja_JP": "資料"
+  },
+  "底部导航": {
+    "en_US": "Bottom navigation",
+    "ko_KR": "하단 내비게이션",
+    "ja_JP": "下部ナビゲーション"
+  },
+  "底部导航 - 四栏": {
+    "en_US": "Bottom nav · four tabs",
+    "ko_KR": "하단 내비 · 4탭",
+    "ja_JP": "下部ナビ · 4タブ"
+  },
+  "底部导航 - 三栏": {
+    "en_US": "Bottom nav · three tabs",
+    "ko_KR": "하단 내비 · 3탭",
+    "ja_JP": "下部ナビ · 3タブ"
+  },
+  "底部导航 - 悬浮玻璃态": {
+    "en_US": "Bottom nav · glass float",
+    "ko_KR": "하단 내비 · 글래스 플로팅",
+    "ja_JP": "下部ナビ · グラス浮遊"
+  },
+  "底部导航 - 纯文字": {
+    "en_US": "Bottom nav · text only",
+    "ko_KR": "하단 내비 · 텍스트만",
+    "ja_JP": "下部ナビ · テキストのみ"
+  },
+  "底部导航 - 中心凸起": {
+    "en_US": "Bottom nav · center FAB",
+    "ko_KR": "하단 내비 · 중앙 FAB",
+    "ja_JP": "下部ナビ · 中央FAB"
+  },
+  "底部导航 - 业务转化四栏": {
+    "en_US": "Bottom nav · conversion four-tab",
+    "ko_KR": "하단 내비 · 전환 4탭",
+    "ja_JP": "下部ナビ · コンバージョン4タブ"
+  },
+  "悬浮导航": {
+    "en_US": "Floating nav",
+    "ko_KR": "플로팅 내비",
+    "ja_JP": "フローティングナビ"
+  },
+  "纯文字导航": {
+    "en_US": "Text-only nav",
+    "ko_KR": "텍스트 전용 내비",
+    "ja_JP": "テキストのみナビ"
+  },
+  "中心凸起导航": {
+    "en_US": "Raised-center nav",
+    "ko_KR": "중앙 돌출 내비",
+    "ja_JP": "中央隆起ナビ"
+  },
+  "业务导航": {
+    "en_US": "Business nav",
+    "ko_KR": "비즈니스 내비",
+    "ja_JP": "ビジネスナビ"
+  },
+  "四栏图标底部导航，首页产品服务咨询切换": {
+    "en_US": "Four icon tabs — Home, Products, Services, Contact",
+    "ko_KR": "아이콘 4탭 — 홈·제품·서비스·문의",
+    "ja_JP": "アイコン4タブ — ホーム・製品・サービス・お問い合わせ"
+  },
+  "三栏图标底部导航，首页内容咨询切换": {
+    "en_US": "Three icon tabs — Home, Content, Contact",
+    "ko_KR": "아이콘 3탭 — 홈·콘텐츠·문의",
+    "ja_JP": "アイコン3タブ — ホーム・コンテンツ・お問い合わせ"
+  },
+  "玻璃悬浮底部导航，轻盈高级感移动页面": {
+    "en_US": "Glass floating bar — light, premium mobile feel",
+    "ko_KR": "글래스 플로팅 바 — 가볍고 고급스러운 모바일",
+    "ja_JP": "ガラス調フロート — 軽やかで上質なモバイル向け"
+  },
+  "纯文字底部导航，极简内容型页面切换": {
+    "en_US": "Minimal text bar — clean content-style switching",
+    "ko_KR": "미니멀 텍스트 바 — 콘텐츠형 페이지 전환",
+    "ja_JP": "ミニマルテキスト — シンプルなコンテンツページ向け"
+  },
+  "中心凸起主行动按钮，适合报名、咨询或领取资料入口": {
+    "en_US": "Raised center CTA — sign-ups, contact, or resource grabs",
+    "ko_KR": "중앙 CTA 돌출 — 신청·문의·자료 받기",
+    "ja_JP": "中央に主CTA — 申込・問い合わせ・資料請求向け"
+  },
+  "首页/内容/资料/咨询四栏导航，适合课程、内训、服务矩阵与案例转化页": {
+    "en_US": "Home / Content / Resources / Contact — courses, training, services & case pages",
+    "ko_KR": "홈·콘텐츠·자료·문의 4탭 — 강의·사내교육·서비스·사례 전환",
+    "ja_JP": "ホーム／コンテンツ／資料／お問い合わせ — 講座・社内研修・サービス・事例ページ向け"
+  },
+  "中心大按钮": {
+    "en_US": "Center primary button",
+    "ko_KR": "중앙 주 버튼",
+    "ja_JP": "中央の主ボタン"
+  }
+}

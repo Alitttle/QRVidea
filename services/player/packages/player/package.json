@@ -1,0 +1,63 @@
+{
+	"name": "@kingsway/player",
+	"version": "1.0.23",
+	"description": "基础播放器",
+	"type": "module",
+	"main": "dist/esm/kplayer.js",
+	"types": "dist/kplayer.d.ts",
+	"scripts": {
+		"dev": "vite",
+		"build:test": "vite build --mode development",
+		"build:pre": "vite build",
+		"build:prod": "vite build",
+		"preview": "vite preview",
+		"check": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings --compiler-warnings \"a11y-click-events-have-key-events:ignore,a11y-no-static-element-interactions:ignore,a11y-mouse-events-have-key-events:ignore,a11y-no-noninteractive-element-interactions:ignore\"",
+		"tsc": "tsc --noEmit",
+		"lint": "npm run tsc && npm run lint:style",
+		"lint:script": "eslint . --ext .js,.ts,.svelte --cache",
+		"lint:style": "stylelint \"./src/**/*.{css,scss,svelte}\"",
+		"lint-fix": "npm run lint-fix:script",
+		"lint-fix:script": "npm run lint:script -- --fix",
+		"lint-fix:style": "npm run lint:style -- --fix",
+		"format": "prettier --write \"src\"",
+		"publish:test": "plv-publish --env test-01 --src ./dist --npm polyv --skipOSS --package ./package.json --ossDirname kingsway-player",
+		"publish:prod": "plv-publish --env prod --src ./dist --npm polyv --skipOSS --package ./package.json --ossDirname kingsway-player"
+	},
+	"keywords": [
+		"player",
+		"kplayer",
+		"kingsway"
+	],
+	"files": [
+		"dist",
+		"example",
+		"package.json",
+		"README.md"
+	],
+	"exports": {
+		"./package.json": "./package.json",
+		".": {
+			"types": "./dist/kplayer.d.ts",
+			"import": "./dist/esm/kplayer.js",
+			"default": "./dist/kplayer.min.js"
+		},
+		"./css": "./dist/kplayer.min.css"
+	},
+	"sideEffects": false,
+	"devDependencies": {
+		"@sveltejs/vite-plugin-svelte": "^3.0.2",
+		"@tsconfig/svelte": "^5.0.2",
+		"@types/node": "^20.11.20",
+		"svelte": "^4.2.11",
+		"svelte-check": "^3.6.4",
+		"terser": "^5.28.1",
+		"tslib": "^2.6.2",
+		"typescript": "^5.2.2",
+		"vite": "^5.1.4",
+		"vite-bundle-analyzer": "^0.15.2",
+		"vite-plugin-dts": "^3.7.3"
+	},
+	"dependencies": {
+		"hls.js": "^1.5.7"
+	}
+}

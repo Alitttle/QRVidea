@@ -1,0 +1,385 @@
+{
+  "可用于补充学习方式、开课提醒、回放规则或资料领取说明。": {
+    "en_US": "Use for study tips, class alerts, replay rules, or material pickup notes.",
+    "ko_KR": "학습 안내·알림·규칙·자료 설명용",
+    "ja_JP": "学習案内・リマインダー・ルール・資料説明に"
+  },
+  "咨询课程": {
+    "en_US": "Course inquiry",
+    "ko_KR": "강좌 문의",
+    "ja_JP": "コース相談"
+  },
+  "品牌 · 图文卡": {
+    "en_US": "Brand · image & copy card",
+    "ko_KR": "브랜드·이미지 카드",
+    "ja_JP": "ブランド・図文カード"
+  },
+  "喜庆金色CTA横条": {
+    "en_US": "Festive gold CTA bar",
+    "ko_KR": "축제 골드 CTA 바",
+    "ja_JP": "お祝いゴールドCTAバー"
+  },
+  "四宫格图标导航，官网栏目快速分流": {
+    "en_US": "4-icon grid — site section shortcuts",
+    "ko_KR": "4아이콘 공식 사이트",
+    "ja_JP": "4アイコン公式ナビ"
+  },
+  "四川九寨沟‌-人间仙境": {
+    "en_US": "Jiuzhaigou, Sichuan — fairyland scenery",
+    "ko_KR": "쓰촨 구채구",
+    "ja_JP": "四川九寨溝・仙境"
+  },
+  "图 + 分区标题": {
+    "en_US": "Image + zoned title",
+    "ko_KR": "이미지+구역 제목",
+    "ja_JP": "画像＋ゾーン見出し"
+  },
+  "图底标题 · 底部渐变": {
+    "en_US": "Title on image · bottom gradient",
+    "ko_KR": "이미지 하단 제목·그라데이션",
+    "ja_JP": "画像下タイトル・グラデ"
+  },
+  "图标清单导航，设置菜单与功能入口": {
+    "en_US": "Icon list nav — settings & features",
+    "ko_KR": "아이콘 목록·설정",
+    "ja_JP": "アイコン一覧・設定"
+  },
+  "在线沟通目标与基础，匹配课程组合与节奏，首次沟通免费。": {
+    "en_US": "Chat online about goals & fit—match courses & pace; first consult free.",
+    "ko_KR": "온라인 상담·첫 상담 무료",
+    "ja_JP": "オンライン相談・初回無料"
+  },
+  "场景应用导航列表，产品宣传与方案分流": {
+    "en_US": "Use-case nav — promos & solutions",
+    "ko_KR": "사례 내비·제품·안건",
+    "ja_JP": "ユースケースナビ"
+  },
+  "坐卧两用床": {
+    "en_US": "Daybed / guest bed",
+    "ko_KR": "소파베드",
+    "ja_JP": "デイベッド"
+  },
+  "堂食 · 打包 · 工作餐均适用": {
+    "en_US": "Dine-in, takeaway & work meals",
+    "ko_KR": "매장·포장·도시락",
+    "ja_JP": "店内・テイクアウト・仕事弁当"
+  },
+  "复盘答疑与资料领取": {
+    "en_US": "Review Q&A & material pickup",
+    "ko_KR": "복기 Q&A·자료",
+    "ja_JP": "振り返りQ&A・資料"
+  },
+  "多项商品清单卡，分类浏览与批量选购": {
+    "en_US": "Multi-item list — browse categories & bulk buy",
+    "ko_KR": "다품목 리스트",
+    "ja_JP": "複数商品リスト"
+  },
+  "夜读护眼台灯": {
+    "en_US": "Eye-care reading lamp",
+    "ko_KR": "야간 독서용 스탠드",
+    "ja_JP": "夜読み用デスクライト"
+  },
+  "大兴安岭": {
+    "en_US": "Greater Khingan Range",
+    "ko_KR": "다싱안링",
+    "ja_JP": "大興安嶺"
+  },
+  "大兴安岭森林风光": {
+    "en_US": "Greater Khingan forest vistas",
+    "ko_KR": "다싱안링 숲 풍경",
+    "ja_JP": "大興安嶺の森"
+  },
+  "大图 + 双品": {
+    "en_US": "Hero + two products",
+    "ko_KR": "대형 이미지+2제품",
+    "ja_JP": "大画像＋2商品"
+  },
+  "大图底部标题卡，单品主推与详情跳转": {
+    "en_US": "Bottom-title hero — spotlight SKU & details",
+    "ko_KR": "하단 제목 히어로",
+    "ja_JP": "下見出しヒーロー"
+  },
+  "大图活动横幅卡，品牌活动与专题入口": {
+    "en_US": "Event hero banner — campaigns & topics",
+    "ko_KR": "이벤트 히어로 배너",
+    "ja_JP": "イベント横断バナー"
+  },
+  "大游船畅游洱海纵享苍洱好风光": {
+    "en_US": "Erhai cruise — panoramic Cangshan views",
+    "ko_KR": "얼하이 유람",
+    "ja_JP": "洱海クルーズ"
+  },
+  "天山-世界自然遗产": {
+    "en_US": "Tianshan — UNESCO natural heritage",
+    "ko_KR": "천산 세계유산",
+    "ja_JP": "天山・世界自然遺産"
+  },
+  "头像摘要信息卡，报告通知与内容入口": {
+    "en_US": "Avatar summary card — notices & entry",
+    "ko_KR": "아바타 요약 카드",
+    "ja_JP": "顔写真サマリーカード"
+  },
+  "头图 · 标题说明按钮": {
+    "en_US": "Hero · title, copy & button",
+    "ko_KR": "히어로·제목·버튼",
+    "ja_JP": "ヒーロー・見出し・ボタン"
+  },
+  "姓名：梁梦": {
+    "en_US": "Name: Liang Meng",
+    "ko_KR": "성명: 량멍",
+    "ja_JP": "氏名：梁夢"
+  },
+  "学习与陪伴 · 服务导航": {
+    "en_US": "Learning & support · service nav",
+    "ko_KR": "학습·케어 서비스",
+    "ja_JP": "学習・サポートナビ"
+  },
+  "学习周期": {
+    "en_US": "Program length",
+    "ko_KR": "학습 주기",
+    "ja_JP": "学習サイクル"
+  },
+  "学习须知": {
+    "en_US": "Study guidelines",
+    "ko_KR": "학습 안내",
+    "ja_JP": "学習上の注意"
+  },
+  "学习须知卡": {
+    "en_US": "Guidelines card",
+    "ko_KR": "학습 안내 카드",
+    "ja_JP": "学習注意カード"
+  },
+  "学习须知说明卡，开课提醒与规则说明": {
+    "en_US": "Guidelines explainer — schedules & rules",
+    "ko_KR": "안내 카드·규칙",
+    "ja_JP": "注意事項カード"
+  },
+  "学员社群": {
+    "en_US": "Learner community",
+    "ko_KR": "수강생 커뮤니티",
+    "ja_JP": "受講者コミュニティ"
+  },
+  "学员社群与答疑": {
+    "en_US": "Community & Q&A",
+    "ko_KR": "커뮤니티·Q&A",
+    "ja_JP": "コミュニティとQ&A"
+  },
+  "学完即可继续进阶": {
+    "en_US": "Continue to the next level after",
+    "ko_KR": "수료 후 다음 단계",
+    "ja_JP": "修了後のステップアップ"
+  },
+  "安全部门工作总结": {
+    "en_US": "Safety department summary",
+    "ko_KR": "안전부문 요약",
+    "ja_JP": "安全部門のまとめ"
+  },
+  "官网栏目 · 2×2": {
+    "en_US": "Site sections · 2×2",
+    "ko_KR": "공식 2×2",
+    "ja_JP": "公式2×2"
+  },
+  "宜家中国23周年…": {
+    "en_US": "IKEA China 23rd anniversary…",
+    "ko_KR": "이케아 차이나 23주년…",
+    "ja_JP": "イケア中国23周年…"
+  },
+  "宜家中国23周年庆": {
+    "en_US": "IKEA China 23rd anniversary",
+    "ko_KR": "이케아 차이나 23주년",
+    "ja_JP": "イケア中国23周年"
+  },
+  "实心宽按钮，报名购买等主操作": {
+    "en_US": "Solid wide button — primary signup/buy",
+    "ko_KR": "넓은 솔리드 버튼",
+    "ja_JP": "太い主ボタン"
+  },
+  "实心居中按钮，详情查看等单一主操作": {
+    "en_US": "Solid centered button — single primary CTA",
+    "ko_KR": "중앙 솔리드 버튼",
+    "ja_JP": "中央の主CTA"
+  },
+  "实心通栏按钮，页面底部主转化按钮": {
+    "en_US": "Full-width solid footer CTA",
+    "ko_KR": "풀폭 하단 CTA",
+    "ja_JP": "全幅フッターCTA"
+  },
+  "实战模板与练习任务": {
+    "en_US": "Practice templates & tasks",
+    "ko_KR": "실전 템플릿·과제",
+    "ja_JP": "実践テンプレと課題"
+  },
+  "客厅空间组合": {
+    "en_US": "Living room bundle",
+    "ko_KR": "거실 세트",
+    "ja_JP": "リビングセット"
+  },
+  "客厅软装三件组": {
+    "en_US": "Living room soft trio",
+    "ko_KR": "거실 소품 3종",
+    "ja_JP": "リビング小物3点"
+  },
+  "客餐厅 · 沙发精选": {
+    "en_US": "Living & dining · sofa picks",
+    "ko_KR": "거실·식당 소파",
+    "ja_JP": "LD・ソファ特集"
+  },
+  "宫格导航 · 八格": {
+    "en_US": "Grid nav · 8 cells",
+    "ko_KR": "8칸 그리드",
+    "ja_JP": "8マスグリッド"
+  },
+  "宫格导航 · 六格": {
+    "en_US": "Grid nav · 6 cells",
+    "ko_KR": "6칸 그리드",
+    "ja_JP": "6マスグリッド"
+  },
+  "宫格导航 · 四格": {
+    "en_US": "Grid nav · 4 cells",
+    "ko_KR": "4칸 그리드",
+    "ja_JP": "4マスグリッド"
+  },
+  "家电 · 一主双副": {
+    "en_US": "Appliances · 1+2 layout",
+    "ko_KR": "가전·1메인2보조",
+    "ja_JP": "家電・1主2副"
+  },
+  "家纺 · 双列图文": {
+    "en_US": "Home textiles · dual columns",
+    "ko_KR": "홈텍스타일 2열",
+    "ja_JP": "寝具・2列"
+  },
+  "对比套餐与报价": {
+    "en_US": "Compare plans & pricing",
+    "ko_KR": "요금제 비교",
+    "ja_JP": "プラン比較"
+  },
+  "小米电视5 Pro": {
+    "en_US": "Mi TV 5 Pro",
+    "ko_KR": "샤오미 TV 5 Pro",
+    "ja_JP": "小米电视5 Pro"
+  },
+  "小米电视5 Pro 商品展示": {
+    "en_US": "Mi TV 5 Pro showcase",
+    "ko_KR": "TV 5 Pro 전시",
+    "ja_JP": "小米电视5 Pro展示"
+  },
+  "小米透明电视": {
+    "en_US": "Mi Transparent TV",
+    "ko_KR": "샤오미 투명 TV",
+    "ja_JP": "小米透明テレビ"
+  },
+  "小米透明电视商品展示": {
+    "en_US": "Mi Transparent TV showcase",
+    "ko_KR": "투명 TV 전시",
+    "ja_JP": "透明テレビ展示"
+  },
+  "小食": { "en_US": "Snacks", "ko_KR": "스낵", "ja_JP": "軽食" },
+  "小食 Appetizers": {
+    "en_US": "Snacks · Appetizers",
+    "ko_KR": "스낵·에피타이저",
+    "ja_JP": "軽食・アペタイザー"
+  },
+  "工程地图": {
+    "en_US": "Project map",
+    "ko_KR": "공사 지도",
+    "ja_JP": "工事マップ"
+  },
+  "左图右文报价卡，旅游线路与套餐推荐": {
+    "en_US": "Left image, right quote — tours & packages",
+    "ko_KR": "좌图右文 견적 카드",
+    "ja_JP": "左図右文・旅行見積"
+  },
+  "常见问题列表卡，疑问预判与转化辅助": {
+    "en_US": "FAQ list — preempt questions & convert",
+    "ko_KR": "FAQ 리스트",
+    "ja_JP": "FAQリスト"
+  },
+  "常见问题卡": {
+    "en_US": "FAQ card",
+    "ko_KR": "FAQ 카드",
+    "ja_JP": "FAQカード"
+  },
+  "常见问题导航列表，FAQ 聚合与快速跳转": {
+    "en_US": "FAQ nav list — quick jumps",
+    "ko_KR": "FAQ 내비",
+    "ja_JP": "FAQナビ"
+  },
+  "床品 · 图+标题": {
+    "en_US": "Bedding · image + title",
+    "ko_KR": "침구·이미지+제목",
+    "ja_JP": "寝具・画像＋見出し"
+  },
+  "床品 · 文上图下": {
+    "en_US": "Bedding · copy top, image bottom",
+    "ko_KR": "침구·텍스트 상단",
+    "ja_JP": "寝具・上文下图"
+  },
+  "床品主视觉头图": {
+    "en_US": "Bedding hero visual",
+    "ko_KR": "침구 히어로",
+    "ja_JP": "寝具メインビジュアル"
+  },
+  "建议人数": {
+    "en_US": "Suggested headcount",
+    "ko_KR": "권장 인원",
+    "ja_JP": "推奨人数"
+  },
+  "建议结合作业清单同步练习": {
+    "en_US": "Pair with the homework checklist while practicing.",
+    "ko_KR": "과제 체크리스트와 병행",
+    "ja_JP": "課題リストと併用推奨"
+  },
+  "开营信息卡": {
+    "en_US": "Kickoff info card",
+    "ko_KR": "개강 정보 카드",
+    "ja_JP": "開講情報カード"
+  },
+  "开营时间": {
+    "en_US": "Kickoff date",
+    "ko_KR": "개강 일시",
+    "ja_JP": "開講日時"
+  },
+  "开课前会统一发送学习提醒": {
+    "en_US": "We’ll send a reminder before class starts.",
+    "ko_KR": "개강 전 알림 발송",
+    "ja_JP": "開講前にリマインド送信"
+  },
+  "快速冷启动": {
+    "en_US": "Fast cold start",
+    "ko_KR": "빠른 콜드 스타트",
+    "ja_JP": "高速コールドスタート"
+  },
+  "悬臂护眼台灯": {
+    "en_US": "Swing-arm desk lamp",
+    "ko_KR": "팔 스탠드 조명",
+    "ja_JP": "アーム式デスクライト"
+  },
+  "成都": { "en_US": "Chengdu", "ko_KR": "청두", "ja_JP": "成都" },
+  "成长服务 · 三入口": {
+    "en_US": "Growth services · 3 entries",
+    "ko_KR": "성장 서비스 3입구",
+    "ja_JP": "成長サービス3入口"
+  },
+  "我要找代表": {
+    "en_US": "Find my deputy",
+    "ko_KR": "대표 찾기",
+    "ja_JP": "代表を探す"
+  },
+  "托盘": { "en_US": "Tray", "ko_KR": "트레이", "ja_JP": "トレー" },
+  "报名与 FAQ 双栏组合，页面末段转化答疑": {
+    "en_US": "Signup + FAQ two columns — closing conversion",
+    "ko_KR": "신청+FAQ 2단",
+    "ja_JP": "申込＋FAQ二段"
+  },
+  "报名与FAQ组合": {
+    "en_US": "Signup + FAQ combo",
+    "ko_KR": "신청+FAQ 조합",
+    "ja_JP": "申込＋FAQ"
+  },
+  "报名入口": {
+    "en_US": "Enrollment entry",
+    "ko_KR": "신청 입구",
+    "ja_JP": "申込入口"
+  }
+}

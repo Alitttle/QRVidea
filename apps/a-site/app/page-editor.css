@@ -1,0 +1,28 @@
+#uploaded-files { padding: 0; list-style: none; }
+#choose-page-files { width: 100%; text-align: left; margin-bottom: 12px; }
+#choose-page-files:hover { border-color: var(--green); background: #edf2ed; }
+.editor-file { padding: 18px 0; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.editor-file > strong { flex: 1 1 65%; overflow-wrap: anywhere; font-size: 15px; }
+.editor-file > .media-status { flex-basis: 100%; }
+.editor-file > button, .editor-file-actions button { min-height: 44px; }
+.editor-file-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; flex-basis: 100%; }
+.editor-file-actions button { padding: 8px 12px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--green); font-size: 13px; }
+.editor-file-actions button:disabled { color: var(--muted); opacity: .45; cursor: default; }
+.editor-cover { width: 100px; height: 64px; object-fit: cover; border-radius: 4px; }
+#page-cover-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.page-cover-option { display: flex; flex-direction: column; gap: 8px; padding: 12px; background: #fafbf8; border: 1px solid var(--line); border-radius: 6px; color: var(--ink); text-align: left; font-size: 14px; overflow-wrap: anywhere; min-width: 0; }
+.page-cover-option[aria-pressed=true] { border: 2px solid var(--green); }
+.page-cover-option img { width: 100%; height: 110px; object-fit: contain; }
+.page-cover-option:hover { background: #edf2ed; }
+.page-history-row { padding: 18px 0; border-bottom: 1px solid var(--line); }
+.page-history-row summary { cursor: pointer; font-size: 15px; line-height: 1.6; overflow-wrap: anywhere; min-height: 44px; }
+.page-history-row p, .page-history-row li { font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; }
+.page-history-meta { display: block; color: var(--muted); font-size: 13px; }
+#page-history-dialog { max-width: 690px; }
+#page-cover-status, #page-history-status, #page-rollback-status, #page-edit-status { overflow-wrap: anywhere; }
+#page-cover-status.is-error, #page-history-status.is-error, #page-rollback-status.is-error, #page-edit-status.is-error { color: #a23828; }
+@media(max-width:620px) {
+  .editor-file-actions button { font-size: 14px; }
+  .page-cover-option img { height: 90px; }
+  .page-history-row summary { font-size: 16px; }
+}

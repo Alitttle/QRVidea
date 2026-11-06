@@ -1,0 +1,137 @@
+{
+  "深黑金菜单 Hero": {
+    "en_US": "Black-gold menu hero — bilingual serif headline",
+    "ja_JP": "深黒×ゴールドのメニューヒーロー・日英セリフ見出し",
+    "ko_KR": "블랙·골드 메뉴 히어로·이중 언어 세리프 헤드라인"
+  },
+  "小食分组 · 可复制改为其他分类": {
+    "en_US": "Snacks group · duplicate to repurpose as another category",
+    "ja_JP": "軽食ブロック・複製して他カテゴリに変更可",
+    "ko_KR": "스낵 섹션·복사해 다른 카테고리로 바꿀 수 있음"
+  },
+  "膳": {
+    "en_US": "Dine",
+    "ja_JP": "食膳",
+    "ko_KR": "다이닝"
+  },
+  "口碑商家": {
+    "en_US": "Trusted local favorite",
+    "ja_JP": "選ばれる名店",
+    "ko_KR": "믿을 수 있는 맛집"
+  },
+  "今日菜单": {
+    "en_US": "Today's menu",
+    "ja_JP": "本日のメニュー",
+    "ko_KR": "오늘의 메뉴"
+  },
+  "小食": {
+    "en_US": "Snacks",
+    "ja_JP": "おつまみ・前菜",
+    "ko_KR": "스낵·에피타이저"
+  },
+  "凯": {
+    "en_US": "C",
+    "ja_JP": "カ",
+    "ko_KR": "카"
+  },
+  "凯撒沙拉": {
+    "en_US": "Caesar Salad",
+    "ja_JP": "シーザーサラダ",
+    "ko_KR": "시저 샐러드"
+  },
+  "蒜": {
+    "en_US": "G",
+    "ja_JP": "ニ",
+    "ko_KR": "갈"
+  },
+  "蒜香面包": {
+    "en_US": "Garlic bread",
+    "ja_JP": "ガーリックトースト",
+    "ko_KR": "갈릭 브레드"
+  },
+  "鱿": {
+    "en_US": "S",
+    "ja_JP": "イ",
+    "ko_KR": "오"
+  },
+  "炸鱿鱼圈": {
+    "en_US": "Fried calamari rings",
+    "ja_JP": "フライドイカリング",
+    "ko_KR": "오징어 링 튀김"
+  },
+  "主菜": {
+    "en_US": "Mains",
+    "ja_JP": "メイン",
+    "ko_KR": "메인"
+  },
+  "牛": {
+    "en_US": "B",
+    "ja_JP": "牛",
+    "ko_KR": "소"
+  },
+  "黑椒菲力牛排": {
+    "en_US": "Pepper-crusted filet mignon",
+    "ja_JP": "黒胡椒フィレミニョン",
+    "ko_KR": "후추 필레미뇽 스테이크"
+  },
+  "鲈": {
+    "en_US": "Sb",
+    "ja_JP": "ス",
+    "ko_KR": "농"
+  },
+  "香煎鲈鱼配时蔬": {
+    "en_US": "Pan-seared sea bass with seasonal vegetables",
+    "ja_JP": "パン焼きスズキ・季節野菜添え",
+    "ko_KR": "팬 구이 농어·제철 채소"
+  },
+  "意": {
+    "en_US": "P",
+    "ja_JP": "パ",
+    "ko_KR": "파"
+  },
+  "松露蘑菇意面": {
+    "en_US": "Truffle mushroom pasta",
+    "ja_JP": "トリュフマッシュルームパスタ",
+    "ko_KR": "트러플 머쉬룸 파스타"
+  },
+  "饮品": {
+    "en_US": "Drinks",
+    "ja_JP": "ドリンク",
+    "ko_KR": "음료"
+  },
+  "咖": {
+    "en_US": "Co",
+    "ja_JP": "コ",
+    "ko_KR": "커"
+  },
+  "手冲单品咖啡": {
+    "en_US": "Pour-over single-origin coffee",
+    "ja_JP": "シングルオリジンハンドドリップ",
+    "ko_KR": "핸드드립 싱글 오리진 커피"
+  },
+  "酒": {
+    "en_US": "W",
+    "ja_JP": "ワ",
+    "ko_KR": "와"
+  },
+  "房酒窖臻选红酒": {
+    "en_US": "House cellar reserve red wine",
+    "ja_JP": "セラー厳選赤ワイン",
+    "ko_KR": "셀러 셀렉션 레드 와인"
+  },
+  "提前预定享 9 折": {
+    "en_US": "Book early — 10% off",
+    "ja_JP": "事前予約で1割引",
+    "ko_KR": "사전 예약 시 10% 할인"
+  },
+  "每日限前 20 桌 · 营业至 22:30": {
+    "en_US": "First 20 tables daily · open until 22:30",
+    "ja_JP": "1日先着20卓まで・22:30まで営業",
+    "ko_KR": "일일 선착순 20테이블·22:30까지 영업"
+  },
+  "立即预定": {
+    "en_US": "Reserve table",
+    "ja_JP": "予約する",
+    "ko_KR": "예약하기"
+  }
+}

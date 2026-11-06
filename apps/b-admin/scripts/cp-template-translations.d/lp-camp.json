@@ -1,0 +1,317 @@
+{
+  "训练营 Hero 头图": {
+    "en_US": "Bootcamp hero header",
+    "ja_JP": "集中講座ヒーロー",
+    "ko_KR": "부트캠프 히어로 헤더"
+  },
+  "三步学习路径": {
+    "en_US": "Your 3-step sprint path",
+    "ja_JP": "3ステップ集中学習",
+    "ko_KR": "3단계 집중 로드맵"
+  },
+  "周次里程碑时间轴": {
+    "en_US": "Weekly milestone timeline",
+    "ja_JP": "週次マイルストーン",
+    "ko_KR": "주간 마일스톤 타임라인"
+  },
+  "模块课程安排": {
+    "en_US": "Module-by-module schedule",
+    "ja_JP": "モジュール別スケジュール",
+    "ko_KR": "모듈별 일정표"
+  },
+  "讲师介绍": {
+    "en_US": "Meet your lead instructor",
+    "ja_JP": "講師紹介",
+    "ko_KR": "메인 강사 소개"
+  },
+  "学员成果见证": {
+    "en_US": "Student wins & social proof",
+    "ja_JP": "受講者の成果と証拠",
+    "ko_KR": "수강생 성과·사회적 증명"
+  },
+  "三列开营信息卡": {
+    "en_US": "Kickoff facts in 3 columns",
+    "ja_JP": "開講情報3カラム",
+    "ko_KR": "개강 정보 3열 카드"
+  },
+  "编号福利说明": {
+    "en_US": "Numbered perks you unlock",
+    "ja_JP": "番号付き特典一覧",
+    "ko_KR": "번호별 혜택 안내"
+  },
+  "系列课程": {
+    "en_US": "Full bootcamp track",
+    "ja_JP": "シリーズ集中講座",
+    "ko_KR": "부트캠프 전체 코스"
+  },
+  "用一套页面讲清你的课程价值": {
+    "en_US": "One urgent page that sells your bootcamp—limited spots, clear payoff.",
+    "ja_JP": "1ページで集中講座の価値を即伝わる。限定枠と成果を前面に。",
+    "ko_KR": "한 페이지로 부트캠프 가치를 몰아치게. 선착순·성과를 분명히."
+  },
+  "适合作为课程首页头图模块，承接标题、卖点摘要与主按钮，也可以切换成活动页或专题页的主视觉。": {
+    "en_US": "Use it as the hero: headline, punchy value props, and a primary CTA like Apply now—swap fast for promos or themed landings.",
+    "ja_JP": "見出し・要点・「今すぐ申込」など主CTAを載せるHero。キャンペーンや特集の主視覚にも差し替え可能。",
+    "ko_KR": "제목·핵심 요약·「지금 신청」 메인 CTA를 담는 대표 비주얼로 쓰고, 이벤트·기획 랜딩으로도 빠르게 교체할 수 있습니다."
+  },
+  "立即了解": {
+    "en_US": "See details now",
+    "ja_JP": "今すぐ内容を確認",
+    "ko_KR": "지금 자세히 보기"
+  },
+  "免费试听": {
+    "en_US": "Save a free preview seat",
+    "ja_JP": "無料体験枠を確保",
+    "ko_KR": "무료 맛보기 좌석 확보"
+  },
+  "了解课程目标": {
+    "en_US": "Lock the sprint goal",
+    "ja_JP": "集中期間のゴールを固定",
+    "ko_KR": "스프린트 목표 확정"
+  },
+  "先明确这一阶段要学什么、能解决什么问题，帮助用户快速进入状态。": {
+    "en_US": "Spell out what you’ll learn this phase and which pain it kills—so learners start Day 1 in motion, not confusion.",
+    "ja_JP": "このフェーズで何を学び、どの課題を解くかを先に明確化し、初日から集中モードに入れます。",
+    "ko_KR": "이번 단계에서 무엇을 배우고 어떤 문제를 풀지 먼저 밝혀 첫날부터 바로 몰입 상태로 들어가게 합니다."
+  },
+  "完成案例实操": {
+    "en_US": "Ship a guided build",
+    "ja_JP": "ガイド付き実装演習",
+    "ko_KR": "가이드 실습으로 완성"
+  },
+  "通过可复用的案例演示，把抽象内容变成更容易理解的实际操作。": {
+    "en_US": "Walkthrough demos turn abstract lessons into repeatable, hands-on builds you can copy on the next page.",
+    "ja_JP": "再利用できる事例デモで抽象を具体化し、次のページにも転用しやすい操作に落とし込みます。",
+    "ko_KR": "재사용 가능한 사례 데모로 추상을 실제 작업으로 바꿔 다음 페이지에도 그대로 옮길 수 있게 합니다."
+  },
+  "复盘并沉淀成果": {
+    "en_US": "Retro & bank your assets",
+    "ja_JP": "振り返りと成果の資産化",
+    "ko_KR": "회고와 결과물 자산화"
+  },
+  "结合作业和资料总结重点，形成自己后续可继续使用的内容资产。": {
+    "en_US": "Blend assignments and recap packs into take-home templates—assets you reuse long after the cohort closes.",
+    "ja_JP": "課題と資料で要点をまとめ、講座後も使い続けられるテンプレ資産にします。",
+    "ko_KR": "과제와 자료로 핵심을 정리해 수료 후에도 쓸 수 있는 템플릿 자산으로 남깁니다."
+  },
+  "第 1 周": {
+    "en_US": "Week 1",
+    "ja_JP": "第1週",
+    "ko_KR": "1주차"
+  },
+  "完成课程理解与结构搭建": {
+    "en_US": "Nail scope & page structure",
+    "ja_JP": "理解とページ構造の確立",
+    "ko_KR": "이해도와 페이지 구조 완성"
+  },
+  "明确课程主线、页面分区和表达重点。": {
+    "en_US": "Clarify the storyline, sections, and what must read first—limited time, zero fluff.",
+    "ja_JP": "主線・区分・訴求の優先を明確にし、短期集中で無駄を削ります。",
+    "ko_KR": "페이지 주선, 구역, 먼저 보여줄 메시지를 분명히 해 짧은 기간에 핵심만 전달합니다."
+  },
+  "第 2 周": {
+    "en_US": "Week 2",
+    "ja_JP": "第2週",
+    "ko_KR": "2주차"
+  },
+  "完成案例页与专题页练习": {
+    "en_US": "Ship case & campaign pages",
+    "ja_JP": "事例ページと特集ページ演習",
+    "ko_KR": "사례·기획 페이지 실습 완료"
+  },
+  "通过多种版式组合提升页面表达能力。": {
+    "en_US": "Stack layouts fast to sharpen storytelling—every block earns its spot before seats fill.",
+    "ja_JP": "複数レイアウトで表現力を上げ、枠が埋まる前に各ブロックの役割を磨きます。",
+    "ko_KR": "여러 레이아웃 조합으로 표현력을 끌어올려 선착순 마감 전에 블록 하나하나를 날카롭게 만듭니다."
+  },
+  "第 3 周": {
+    "en_US": "Week 3",
+    "ja_JP": "第3週",
+    "ko_KR": "3주차"
+  },
+  "输出个人成果并复盘优化": {
+    "en_US": "Ship your portfolio piece",
+    "ja_JP": "成果物の提出と改善",
+    "ko_KR": "개인 결과물 제출·개선"
+  },
+  "形成完整作品页和后续复用模板。": {
+    "en_US": "Deliver a polished portfolio page plus templates you’ll reuse—apply now to keep the cohort pace.",
+    "ja_JP": "完成度の高い作品ページと再利用テンプレを用意。ペースを守るなら今すぐ申込を。",
+    "ko_KR": "완성도 높은 작품 페이지와 재사용 템플릿을 확보합니다. 코호트 속도를 맞추려면 지금 신청하세요."
+  },
+  "课程安排": {
+    "en_US": "Cohort schedule",
+    "ja_JP": "集中講座スケジュール",
+    "ko_KR": "부트캠프 일정"
+  },
+  "模块一：内容定位与结构梳理": {
+    "en_US": "Module 1: Positioning & structure",
+    "ja_JP": "モジュール1：訴求設計と構造整理",
+    "ko_KR": "모듈 1: 포지셔닝·구조 정리"
+  },
+  "从页面目标、用户需求和内容层级入手，明确这一页应该先讲什么、后讲什么，以及哪些信息需要突出呈现。": {
+    "en_US": "Start from page goals, user jobs, and hierarchy—decide what hits first, what follows, and what must scream urgency.",
+    "ja_JP": "ページ目的・ユーザー課題・情報の階層から、先に何を見せるか、強調するかを決め、集中講座の訴求を尖らせます。",
+    "ko_KR": "페이지 목표·사용자 니즈·정보 위계로 무엇을 먼저·나중에, 무엇을 강하게 보여줄지 정해 부트캠프 메시지를 날카롭게 합니다."
+  },
+  "模块二：案例拆解与页面搭建": {
+    "en_US": "Module 2: Case teardown & build",
+    "ja_JP": "モジュール2：事例分解とページ構築",
+    "ko_KR": "모듈 2: 사례 분해·페이지 구축"
+  },
+  "通过现成模块组合课程导语、亮点介绍、常见问题和引导信息，快速形成一套可直接复用的专题内容页框架。": {
+    "en_US": "Snap together hero, perks, FAQs, and CTAs with ready blocks—spin up a reusable landing before limited spots close.",
+    "ja_JP": "既製モジュールで導入・特典・FAQ・CTAを組み、限定枠が埋まる前に再利用できる特集フレームを素早く形にします。",
+    "ko_KR": "준비된 모듈로 도입·혜택·FAQ·CTA를 조합해 선착순 마감 전에 바로 재사용할 기획 랜딩 뼈대를 만듭니다."
+  },
+  "主讲老师介绍": {
+    "en_US": "Lead instructor spotlight",
+    "ja_JP": "メイン講師紹介",
+    "ko_KR": "메인 강사 스포트라이트"
+  },
+  "10年内容实战经验": {
+    "en_US": "10 years hands-on content ops",
+    "ja_JP": "コンテンツ実務10年",
+    "ko_KR": "콘텐츠 실무 10년"
+  },
+  "可用于介绍老师背景、擅长方向、过往案例或授课风格，让整页内容更有信任感和人物感。": {
+    "en_US": "Show background, strengths, past wins, and teaching style—earn trust fast so Apply now feels safe.",
+    "ja_JP": "経歴・得意分野・実績・スタイルを示し、信頼を積み上げて「今すぐ申込」を後押しします。",
+    "ko_KR": "배경·강점·사례·강의 스타일을 보여 신뢰를 쌓아 지금 신청을 안심하고 누르게 합니다."
+  },
+  "真实学员案例": {
+    "en_US": "Real graduate stories",
+    "ja_JP": "実在する受講者事例",
+    "ko_KR": "실제 수강생 사례"
+  },
+  "从零基础到入职大厂": {
+    "en_US": "From zero to top-tier offers",
+    "ja_JP": "未経験から大手内定へ",
+    "ko_KR": "무경험에서 빅테크 입사까지"
+  },
+  "听听学长学姐怎么说": {
+    "en_US": "Hear how alumni broke in",
+    "ja_JP": "先輩受講者の声をチェック",
+    "ko_KR": "선배 수강생 이야기 듣기"
+  },
+  "学员分享视频": {
+    "en_US": "Graduate video stories",
+    "ja_JP": "受講者インタビュー動画",
+    "ko_KR": "수강생 인터뷰 영상"
+  },
+  "李明": {
+    "en_US": "Li Ming",
+    "ja_JP": "李明",
+    "ko_KR": "리밍"
+  },
+  "腾讯 · 算法工程师": {
+    "en_US": "Tencent · Algorithm engineer",
+    "ja_JP": "Tencent · アルゴリズムエンジニア",
+    "ko_KR": "텐센트 · 알고리즘 엔지니어"
+  },
+  "王芳": {
+    "en_US": "Wang Fang",
+    "ja_JP": "王芳",
+    "ko_KR": "왕팡"
+  },
+  "阿里 · 数据分析师": {
+    "en_US": "Alibaba · Data analyst",
+    "ja_JP": "Alibaba · データアナリスト",
+    "ko_KR": "알리바바 · 데이터 애널리스트"
+  },
+  "张伟": {
+    "en_US": "Zhang Wei",
+    "ja_JP": "张伟",
+    "ko_KR": "장웨이"
+  },
+  "字节 · 产品经理": {
+    "en_US": "ByteDance · Product manager",
+    "ja_JP": "ByteDance · プロダクトマネージャー",
+    "ko_KR": "바이트댄스 · 프로덕트 매니저"
+  },
+  "开营时间": {
+    "en_US": "Kickoff date",
+    "ja_JP": "開講日",
+    "ko_KR": "개강일"
+  },
+  "4月18日": {
+    "en_US": "April 18",
+    "ja_JP": "4月18日",
+    "ko_KR": "4월 18일"
+  },
+  "学习周期": {
+    "en_US": "Sprint length",
+    "ja_JP": "学習期間",
+    "ko_KR": "학습 기간"
+  },
+  "21 天": {
+    "en_US": "21 days",
+    "ja_JP": "21日間",
+    "ko_KR": "21일"
+  },
+  "适合对象": {
+    "en_US": "Who it’s for",
+    "ja_JP": "対象者",
+    "ko_KR": "대상"
+  },
+  "新手 / 团队": {
+    "en_US": "Beginners & teams",
+    "ja_JP": "初心者／チーム",
+    "ko_KR": "초보자·팀"
+  },
+  "报名可获得这些内容": {
+    "en_US": "What you get when you enroll",
+    "ja_JP": "申込で手に入る内容",
+    "ko_KR": "신청 시 받는 혜택"
+  },
+  "限时福利": {
+    "en_US": "Limited-time perks",
+    "ja_JP": "期間限定特典",
+    "ko_KR": "한정 기간 혜택"
+  },
+  "课程回放与重点资料包": {
+    "en_US": "Replays + recap asset pack",
+    "ja_JP": "アーカイブ視聴と要点資料パック",
+    "ko_KR": "다시보기·핵심 자료 패키지"
+  },
+  "社群答疑与作业点评": {
+    "en_US": "Community Q&A + graded feedback",
+    "ja_JP": "コミュニティQ&Aと課題講評",
+    "ko_KR": "커뮤니티 Q&A·과제 피드백"
+  },
+  "可复用模板与实操清单": {
+    "en_US": "Reusable templates & checklists",
+    "ja_JP": "再利用テンプレと実践チェックリスト",
+    "ko_KR": "재사용 템플릿·실행 체크리스트"
+  },
+  "本期仅剩 18 个名额": {
+    "en_US": "Only 18 seats left this cohort",
+    "ja_JP": "今期は残り18枠のみ",
+    "ko_KR": "이번 기수 잔여 18석"
+  },
+  "和 100 位同学一起": {
+    "en_US": "Join 100 driven peers",
+    "ja_JP": "100名の仲間と集中突破",
+    "ko_KR": "100명 동기와 함께"
+  },
+  "完成这次进阶训练": {
+    "en_US": "Finish this intensive sprint",
+    "ja_JP": "この上級集中講座を完走",
+    "ko_KR": "이번 심화 집중 훈련 완주"
+  },
+  "训练营提供讲师陪伴、每周答疑、作业复盘与结业证书，支持分期付款和 7 天无理由退款。": {
+    "en_US": "Live instructor support, weekly office hours, assignment reviews, certificate of completion—installments accepted and a 7-day refund window.",
+    "ja_JP": "講師伴走・週次Q&A・課題レビュー・修了証を提供。分割払い可、7日以内の返金も可能です。",
+    "ko_KR": "강사 동행·주간 Q&A·과제 리뷰·수료증 제공. 분할 결제 가능, 7일 이내 환불도 지원합니다."
+  },
+  "立即锁定名额": {
+    "en_US": "Save your seat now",
+    "ja_JP": "今すぐ申込で席を確保",
+    "ko_KR": "지금 신청·좌석 확보"
+  },
+  "咨询助教": {
+    "en_US": "Chat with a TA",
+    "ja_JP": "TAに相談",
+    "ko_KR": "조교에게 문의"
+  }
+}

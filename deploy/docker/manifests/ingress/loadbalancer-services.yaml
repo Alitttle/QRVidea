@@ -1,0 +1,129 @@
+# 云上对外暴露：LoadBalancer（TKE/EKS 等会自动建 CLB；K3s 则多为节点 ServiceLB）
+# 与 nodeport-services.yaml 使用相同 Service 名，切换模式时 apply 即可原地变更 type
+# 注意：每个 Service 在云上通常对应一个 CLB，有费用；裸机/K3s 默认请用 NodePort
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api-nodeport
+  namespace: vod-private
+  labels:
+    app: api
+    expose: loadbalancer
+spec:
+  type: LoadBalancer
+  ports:
+    - name: http
+      port: 80
+      targetPort: 3000
+      protocol: TCP
+  selector:
+    app: api
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: admin-nodeport
+  namespace: vod-private
+  labels:
+    app: admin
+    expose: loadbalancer
+spec:
+  type: LoadBalancer
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80
+      protocol: TCP
+  selector:
+    app: admin
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: official-nodeport
+  namespace: vod-private
+  labels:
+    app: official
+    expose: loadbalancer
+spec:
+  type: LoadBalancer
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80
+      protocol: TCP
+  selector:
+    app: official
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: front-nodeport
+  namespace: vod-private
+  labels:
+    app: front
+    expose: loadbalancer
+spec:
+  type: LoadBalancer
+  ports:
+    - name: http
+      port: 80
+      targetPort: 10400
+      protocol: TCP
+  selector:
+    app: front
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hls-nodeport
+  namespace: vod-private
+  labels:
+    app: nginx-vod
+    expose: loadbalancer
+spec:
+  type: LoadBalancer
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
+      protocol: TCP
+  selector:
+    app: nginx-vod
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: player-nodeport
+  namespace: vod-private
+  labels:
+    app: player
+    expose: loadbalancer
+spec:
+  type: LoadBalancer
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80
+      protocol: TCP
+  selector:
+    app: player
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rustfs-nodeport
+  namespace: vod-private
+  labels:
+    app: rustfs
+    expose: loadbalancer
+spec:
+  type: LoadBalancer
+  ports:
+    - name: s3
+      port: 9000
+      targetPort: 9000
+      protocol: TCP
+  selector:
+    app.kubernetes.io/name: rustfs

@@ -1,0 +1,46 @@
+# 私有化转码：slim + multi-stage（含 ffmpeg）
+#   docker build -f Dockerfile.private -t vod-private/global-vod-encoder:0.0.1 .
+
+ARG NODE_IMAGE=node:24-bookworm-slim
+
+# ---- build ----
+FROM ${NODE_IMAGE} AS builder
+WORKDIR /app
+
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends python3 make g++ ca-certificates \
+  && rm -rf /var/lib/apt/lists/*
+
+COPY package.json package-lock.json* ./
+RUN npm conf set registry https://registry.npmmirror.com \
+  && (npm ci || npm install)
+
+COPY . .
+RUN npm run build \
+  && npm prune --omit=dev \
+  && npm cache clean --force
+
+# ---- runtime ----
+FROM ${NODE_IMAGE} AS runtime
+WORKDIR /data/global-vod-encoder
+
+ENV TZ=Asia/Shanghai
+ENV NODE_ENV=production
+ENV STORAGE_PROVIDER=rustfs
+ENV DEPLOY_MODE=private
+
+# Debian 官方源在国内网络下并发拉 .deb 很容易被 Fastly 边缘限流（502 Bad Gateway /
+# connection timed out，198 个包必挂几个），改走国内镜像；镜像源与云端 Dockerfile 保持一致。
+# 注意：只改 runtime 层，不要动 builder 层，否则 npm 依赖缓存失效会重下几百 MB。
+RUN sed -i 's|http://deb.debian.org|http://mirrors.ustc.edu.cn|g' /etc/apt/sources.list.d/debian.sources 2>/dev/null || true \
+  && apt-get -o Acquire::Retries=5 update \
+  && apt-get -o Acquire::Retries=5 install -y --no-install-recommends ffmpeg ca-certificates \
+  && rm -rf /var/lib/apt/lists/* \
+  && ln -snf /usr/share/zoneinfo/Asia/Shanghai /etc/localtime \
+  && echo Asia/Shanghai > /etc/timezone
+
+COPY --from=builder /app/package.json ./
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/dist ./dist
+
+CMD ["node", "./dist/app.js"]

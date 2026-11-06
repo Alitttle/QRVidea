@@ -1,0 +1,356 @@
+{
+  "报名可获得这些内容": {
+    "en_US": "What you get when you enroll",
+    "ko_KR": "신청 시 제공 내용",
+    "ja_JP": "お申込で受け取れる内容"
+  },
+  "报名后能领取哪些资料？": {
+    "en_US": "What materials do I get after signing up?",
+    "ko_KR": "신청 후 어떤 자료를 받나요?",
+    "ja_JP": "申込後に受け取れる資料は？"
+  },
+  "报名咨询双入口": {
+    "en_US": "Dual signup & inquiry entries",
+    "ko_KR": "신청·문의 이중 입구",
+    "ja_JP": "申込・問い合わせ二入口"
+  },
+  "报名咨询双卡 CTA，不同意向用户分流": {
+    "en_US": "Twin CTA cards — route users by intent",
+    "ko_KR": "이중 CTA 카드",
+    "ja_JP": "二枚CTAで意向分岐"
+  },
+  "报名引导卡": {
+    "en_US": "Enrollment prompt card",
+    "ko_KR": "신청 유도 카드",
+    "ja_JP": "申込誘導カード"
+  },
+  "报名引导双操作卡，课程转化与咨询承接": {
+    "en_US": "Dual-action enrollment — convert & consult",
+    "ko_KR": "이중 신청·상담",
+    "ja_JP": "二段申込・相談"
+  },
+  "抱枕": { "en_US": "Cushion", "ko_KR": "쿠션", "ja_JP": "クッション" },
+  "招牌": { "en_US": "Signature", "ko_KR": "간판", "ja_JP": "看板" },
+  "招牌商品大卡": {
+    "en_US": "Hero SKU card",
+    "ko_KR": "대표 상품 카드",
+    "ja_JP": "看板商品カード"
+  },
+  "招牌商品深色大卡": {
+    "en_US": "Dark hero SKU card",
+    "ko_KR": "다크 대표 카드",
+    "ja_JP": "ダーク看板カード"
+  },
+  "招生宣传、课件分享、报名管理": {
+    "en_US": "Recruitment, slides sharing & enrollment",
+    "ko_KR": "모집·자료·신청 관리",
+    "ja_JP": "募集・教材・申込管理"
+  },
+  "招聘与合作": {
+    "en_US": "Careers & partnerships",
+    "ko_KR": "채용·협업",
+    "ja_JP": "採用・提携"
+  },
+  "描边圆角按钮，次级跳转与轻量操作": {
+    "en_US": "Outlined pill button — secondary actions",
+    "ko_KR": "윤곽 보조 버튼",
+    "ja_JP": "枠線のサブボタン"
+  },
+  "搭配清单 · 图文列表": {
+    "en_US": "Styling checklist · image list",
+    "ko_KR": "코디 리스트",
+    "ja_JP": "コーデリスト"
+  },
+  "摩登牛皮沙发": {
+    "en_US": "Modern leather sofa",
+    "ko_KR": "모던 가죽 소파",
+    "ja_JP": "モダンレザーソファ"
+  },
+  "摩登牛皮沙发 · S1036": {
+    "en_US": "Modern leather sofa · S1036",
+    "ko_KR": "모던 가죽·S1036",
+    "ja_JP": "モダンレザー・S1036"
+  },
+  "操作按钮": {
+    "en_US": "Action button",
+    "ko_KR": "동작 버튼",
+    "ja_JP": "操作ボタン"
+  },
+  "支持咨询课程顾问": {
+    "en_US": "Advisor consult available",
+    "ko_KR": "코스 상담 지원",
+    "ja_JP": "コースアドバイザー対応"
+  },
+  "支持课后反复回看重点内容": {
+    "en_US": "Rewatch key lessons anytime after class",
+    "ko_KR": "수업 후 반복 시청",
+    "ja_JP": "授業後に何度でも再生"
+  },
+  "教育培训": {
+    "en_US": "Education & training",
+    "ko_KR": "교육 훈련",
+    "ja_JP": "教育・研修"
+  },
+  "数据洞察": {
+    "en_US": "Data insights",
+    "ko_KR": "데이터 인사이트",
+    "ja_JP": "データインサイト"
+  },
+  "文上图下卖点卡，商品介绍与购买引导": {
+    "en_US": "Copy-top image-bottom selling card",
+    "ko_KR": "텍스트 상·이미지 하",
+    "ja_JP": "上文下图の訴求カード"
+  },
+  "文化与价值观": {
+    "en_US": "Culture & values",
+    "ko_KR": "문화·가치",
+    "ja_JP": "文化と価値観"
+  },
+  "文明施工": {
+    "en_US": "Civilized construction",
+    "ko_KR": "문명 시공",
+    "ja_JP": "文明施工"
+  },
+  "新手 / 团队": {
+    "en_US": "Beginners / teams",
+    "ko_KR": "초보·팀",
+    "ja_JP": "初心者／チーム"
+  },
+  "方法拆解与案例示范": {
+    "en_US": "Method teardown & demo",
+    "ko_KR": "방법 분해·사례",
+    "ja_JP": "手法分解とデモ"
+  },
+  "方法讲解": {
+    "en_US": "How it works",
+    "ko_KR": "방법 설명",
+    "ja_JP": "方法の解説"
+  },
+  "无底栏 · 双图": {
+    "en_US": "No footer bar · dual images",
+    "ko_KR": "바 없음·듀얼 이미지",
+    "ja_JP": "底バーなし・二画像"
+  },
+  "无极调光、无频闪，灯臂可多角度调节；暖光阅读，冷光专注。": {
+    "en_US": "Stepless dimming, flicker-free, adjustable arm; warm for reading, cool for focus.",
+    "ko_KR": "무단 조광·무플리커",
+    "ja_JP": "無段調光・無ちらつき・アーム可動"
+  },
+  "日出弓湖": {
+    "en_US": "Bow Lake at sunrise",
+    "ko_KR": "일출 보우 레이크",
+    "ja_JP": "日の出の弓湖"
+  },
+  "日出弓湖自然风光": {
+    "en_US": "Bow Lake sunrise scenery",
+    "ko_KR": "보우 레이크 자연",
+    "ja_JP": "弓湖の自然景観"
+  },
+  "星幕轻奢皮沙发": {
+    "en_US": "Starry light luxury leather sofa",
+    "ko_KR": "스타 라이트 럭셔리 소파",
+    "ja_JP": "星幕ラグジュアリーソファ"
+  },
+  "星幕轻奢皮沙发 · S1083": {
+    "en_US": "Starry luxury leather sofa · S1083",
+    "ko_KR": "스타 소파·S1083",
+    "ja_JP": "星幕ソファ・S1083"
+  },
+  "是否支持回放？": {
+    "en_US": "Is replay supported?",
+    "ko_KR": "다시보기 지원?",
+    "ja_JP": "アーカイブは？"
+  },
+  "更换图片": {
+    "en_US": "Replace image",
+    "ko_KR": "이미지 교체",
+    "ja_JP": "画像を差し替え"
+  },
+  "更换图片 更换图…": {
+    "en_US": "Replace image…",
+    "ko_KR": "이미지 교체…",
+    "ja_JP": "画像差替…"
+  },
+  "更换图片 更换图片 更换图片 更换图片 ": {
+    "en_US": "Replace image (×4)",
+    "ko_KR": "이미지 교체×4",
+    "ja_JP": "画像差替×4"
+  },
+  "有资料包和作业吗？": {
+    "en_US": "Are there workbooks and homework?",
+    "ko_KR": "자료·과제 있나요?",
+    "ja_JP": "資料と課題はありますか？"
+  },
+  "本周课表与讲义": {
+    "en_US": "This week’s schedule & handouts",
+    "ko_KR": "금주 일정·강의안",
+    "ja_JP": "今週の時間割と配布資料"
+  },
+  "杭州": { "en_US": "Hangzhou", "ko_KR": "항저우", "ja_JP": "杭州" },
+  "极简标题操作卡，简报列表与快速查看": {
+    "en_US": "Minimal title action card — briefs",
+    "ko_KR": "미니멀 타이틀 카드",
+    "ja_JP": "極簡タイトル操作カード"
+  },
+  "查看": { "en_US": "View", "ko_KR": "보기", "ja_JP": "見る" },
+  "查看全部": {
+    "en_US": "View all",
+    "ko_KR": "전체 보기",
+    "ja_JP": "すべて見る"
+  },
+  "查看能力清单与案例": {
+    "en_US": "See capability list & cases",
+    "ko_KR": "역량 목록·사례",
+    "ja_JP": "機能一覧と事例"
+  },
+  "查看门店": {
+    "en_US": "Find a store",
+    "ko_KR": "매장 찾기",
+    "ja_JP": "店舗を見る"
+  },
+  "标题 + 卖点 + 行动": {
+    "en_US": "Title + benefits + CTA",
+    "ko_KR": "제목+혜택+행동",
+    "ja_JP": "見出し＋訴求＋CTA"
+  },
+  "核心能力": {
+    "en_US": "Core capabilities",
+    "ko_KR": "핵심 역량",
+    "ja_JP": "中核機能"
+  },
+  "橡木脚皮艺款 · S1022": {
+    "en_US": "Oak-leg leather · S1022",
+    "ko_KR": "참나무 다리·S1022",
+    "ja_JP": "オーク脚レザー・S1022"
+  },
+  "橡木脚简约皮艺沙发": {
+    "en_US": "Oak-leg minimalist leather sofa",
+    "ko_KR": "참나무 미니멀 가죽",
+    "ja_JP": "オーク脚シンプル革ソファ"
+  },
+  "款式经典，风格百搭": {
+    "en_US": "Timeless style, versatile look",
+    "ko_KR": "클래식·다양 매치",
+    "ja_JP": "定番で合わせやすい"
+  },
+  "沙发专区": {
+    "en_US": "Sofa zone",
+    "ko_KR": "소파 존",
+    "ja_JP": "ソファ専区"
+  },
+  "沙发专区入口": {
+    "en_US": "Sofa zone entry",
+    "ko_KR": "소파 존 입구",
+    "ja_JP": "ソファエリア入口"
+  },
+  "沙发分类 · 五款": {
+    "en_US": "Sofa picks · five styles",
+    "ko_KR": "소파 5종",
+    "ja_JP": "ソファ5種"
+  },
+  "沙发分类 · 五款，商品清单批量选购": {
+    "en_US": "Five sofa styles — bulk-friendly list",
+    "ko_KR": "소파 5종·대량 선택",
+    "ja_JP": "ソファ5種・まとめ買い"
+  },
+  "洱海": { "en_US": "Erhai Lake", "ko_KR": "얼하이 호", "ja_JP": "洱海" },
+  "流程自动化": {
+    "en_US": "Process automation",
+    "ko_KR": "프로세스 자동화",
+    "ja_JP": "プロセス自動化"
+  },
+  "浅底居中按钮，次级操作与说明入口": {
+    "en_US": "Light centered button — secondary/help",
+    "ko_KR": "연한 중앙 보조 버튼",
+    "ja_JP": "淡色中央サブボタン"
+  },
+  "浅底通栏按钮，列表页次级操作入口": {
+    "en_US": "Light full-width secondary CTA",
+    "ko_KR": "연한 풀폭 보조",
+    "ja_JP": "淡色全幅サブCTA"
+  },
+  "浏览全部沙发款式": {
+    "en_US": "Browse all sofa styles",
+    "ko_KR": "전체 소파 보기",
+    "ja_JP": "全ソファを見る"
+  },
+  "深色结尾 CTA 横幅，报名加群资料领取": {
+    "en_US": "Dark footer CTA — join & get files",
+    "ko_KR": "다크 하단 CTA",
+    "ja_JP": "ダーク締めCTA"
+  },
+  "深黑金菜单分类": {
+    "en_US": "Black-gold menu categories",
+    "ko_KR": "블랙골드 메뉴",
+    "ja_JP": "黒金メニュー分類"
+  },
+  "灰底摘要跳转卡，报告通知与信息入口": {
+    "en_US": "Grey summary jump card — notices",
+    "ko_KR": "회색 요약 점프 카드",
+    "ja_JP": "灰要約ジャンプカード"
+  },
+  "炸鱿鱼圈": {
+    "en_US": "Fried calamari",
+    "ko_KR": "오징어 링",
+    "ja_JP": "イカリング"
+  },
+  "点击查看": {
+    "en_US": "Tap to view",
+    "ko_KR": "탭하여 보기",
+    "ja_JP": "タップして表示"
+  },
+  "热门线路 · 城市标签": {
+    "en_US": "Hot routes · city tags",
+    "ko_KR": "인기 노선·도시 태그",
+    "ja_JP": "人気ルート・都市タグ"
+  },
+  "玉龙雪山": {
+    "en_US": "Jade Dragon Snow Mountain",
+    "ko_KR": "옥룡설산",
+    "ja_JP": "玉龍雪山"
+  },
+  "玻璃门书柜": {
+    "en_US": "Glass-door bookcase",
+    "ko_KR": "유리문 책장",
+    "ja_JP": "ガラス扉本棚"
+  },
+  "百雀羚": { "en_US": "Pechoin", "ko_KR": "페초인", "ja_JP": "百雀羚" },
+  "百雀羚品牌视觉": {
+    "en_US": "Pechoin brand visuals",
+    "ko_KR": "페초인 브랜드 비주얼",
+    "ja_JP": "百雀羚ブランドビジュアル"
+  },
+  "目的地 · 八城": {
+    "en_US": "Destinations · 8 cities",
+    "ko_KR": "목적지·8도시",
+    "ja_JP": "目的地・8都市"
+  },
+  "直播时间、回放入口与课件打包下载，按周更新，支持收藏。": {
+    "en_US": "Live times, replay links & weekly downloadable packs—save favorites.",
+    "ko_KR": "라이브·다시보기·주간 자료",
+    "ja_JP": "ライブ・録画・週次DL"
+  },
+  "看规格": { "en_US": "See specs", "ko_KR": "사양 보기", "ja_JP": "スペック" },
+  "看详情": { "en_US": "See details", "ko_KR": "상세 보기", "ja_JP": "詳細" },
+  "社群答疑与作业点评": {
+    "en_US": "Community Q&A & homework feedback",
+    "ko_KR": "커뮤니티 Q&A·피드백",
+    "ja_JP": "コミュニティQ&Aと講評"
+  },
+  "福": { "en_US": "Fortune", "ko_KR": "복", "ja_JP": "福" },
+  "福利说明卡": {
+    "en_US": "Perks explainer card",
+    "ko_KR": "혜택 안내 카드",
+    "ja_JP": "特典説明カード"
+  },
+  "立即加入": {
+    "en_US": "Join now",
+    "ko_KR": "지금 참여",
+    "ja_JP": "今すぐ参加"
+  },
+  "立即加入本期课程学习": {
+    "en_US": "Join this cohort now",
+    "ko_KR": "이번 기수 참여",
+    "ja_JP": "今期に参加"
+  }
+}

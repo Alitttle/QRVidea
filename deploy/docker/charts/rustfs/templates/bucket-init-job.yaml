@@ -1,0 +1,64 @@
+{{- if .Values.bucketInit.enabled }}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ include "rustfs.fullname" . }}-bucket-init
+  namespace: {{ include "rustfs.namespace" . }}
+  labels:
+    {{- include "rustfs.labels" . | nindent 4 }}
+  annotations:
+    "helm.sh/hook": post-install,post-upgrade
+    "helm.sh/hook-weight": "5"
+    "helm.sh/hook-delete-policy": before-hook-creation,hook-succeeded
+spec:
+  ttlSecondsAfterFinished: 300
+  template:
+    metadata:
+      labels:
+        app: {{ include "rustfs.fullname" . }}-bucket-init
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: mc
+          # 桶初始化客户端（P1：沿用交付包内的 mc 镜像）
+          image: "{{ .Values.mcImage.repository }}:{{ .Values.mcImage.tag }}"
+          imagePullPolicy: {{ .Values.mcImage.pullPolicy }}
+          env:
+            - name: S3_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "rustfs.secretName" . }}
+                  key: RUSTFS_ACCESS_KEY
+            - name: S3_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "rustfs.secretName" . }}
+                  key: RUSTFS_SECRET_KEY
+            - name: S3_ENDPOINT
+              value: http://{{ include "rustfs.fullname" . }}.{{ include "rustfs.namespace" . }}.svc:{{ .Values.service.endpoint.port }}
+          # mc 镜像 ENTRYPOINT 已是 mc；必须覆盖为 sh，否则 /bin/sh 会被当成 mc 子命令
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              set -e
+              echo "Waiting for RustFS at ${S3_ENDPOINT}..."
+              i=0
+              until mc alias set local "${S3_ENDPOINT}" "${S3_ACCESS_KEY}" "${S3_SECRET_KEY}" 2>/dev/null; do
+                i=$((i+1))
+                if [ "$i" -gt 90 ]; then
+                  echo "RustFS not ready"
+                  exit 1
+                fi
+                sleep 2
+              done
+              {{- range .Values.buckets }}
+              mc mb -p "local/{{ .name }}" || true
+              {{- if eq (default "none" .policy) "download" }}
+              # 需浏览器直读的桶（素材库封面/图片）；上传仍走凭证
+              mc anonymous set download "local/{{ .name }}" || true
+              {{- else }}
+              mc anonymous set none "local/{{ .name }}" || true
+              {{- end }}
+              {{- end }}
+              echo "Buckets ready"
+{{- end }}

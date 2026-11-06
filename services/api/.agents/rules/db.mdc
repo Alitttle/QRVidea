@@ -1,0 +1,34 @@
+---
+alwaysApply: true
+description: MySQL schema 变更必须可版本化迁移，保障私有化客户可升级
+---
+
+# 数据库变更规范（云端 + 私有化升级）
+
+凡修改 MySQL 表结构 / 索引 / 初始化数据相关逻辑，**必须**同步可重复执行的 SQL，并认真维护，供私有化客户按版本升级。禁止只改 TypeORM Entity / 代码而不落 SQL。
+
+## 必须做到
+
+1. **每次 schema 变更都写迁移 SQL**，放入本仓库 `db/` 目录。
+2. **文件命名**（强制）：`YYYY-MM-DD-简短英文描述.sql`  
+   示例：`2026-07-10-add-video-outline-flag.sql`  
+   禁止再用无日期、无序的散名（历史文件保留，新文件一律按此格式）。
+3. **内容要求**：
+   - 只含本变更所需 DDL/DML，可在已有库上执行
+   - 尽量幂等（如 `ADD COLUMN IF NOT EXISTS` 不可用时，用注释说明前置条件与回滚思路）
+   - 写明目标库：`polyv` / `cuplayer`（default）/ `analytics`
+   - 禁止夹带业务脏数据；种子数据另文件并标注
+4. **PR / 提交自检**：改了 Entity 或查询依赖的新列/新表 → 同 PR 必须带对应 `db/*.sql`。
+5. **私有化打包**：`private-deploy` 发版时收集本目录迁移链；`upgrade.sh` 按 `schema_version` 顺序执行。漏提交 SQL = 私有化客户无法升级，视为缺陷。
+
+## 禁止
+
+- 只在测试库手工 `ALTER`、不落仓库
+- 用「全量 dump 覆盖」代替增量迁移作为升级手段
+- 把破坏性变更（删列/改类型）写成不可回滚且无说明的脚本
+
+## 与私有化的关系
+
+- **全新安装**：`private-deploy/db/*-schema.sql` 基线 dump + seed
+- **版本升级**：仅通过 `db/`（及打包后的 `private-deploy/db/migrations/`）增量迁移  
+详见 monorepo 规则与总体规划 Phase 1 / Phase 6。

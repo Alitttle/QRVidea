@@ -1,0 +1,32 @@
+{
+  "name": "mexico-front",
+  "script": "./.output/server/index.mjs",
+  "log_date_format": "YYYY-MM-DD HH:mm:ss Z",
+  "exec_mode": "cluster",
+  "error_file": "logs/stderr.log",
+  "out_file": "logs/stdout.log",
+  "env": {
+    "PORT": 10400,
+    "NUXT_ENV_NAME": "test",
+    "NUXT_PUBLIC_PLAYER_SCRIPT_URL": "https://test-m-assets.kingswayvideo.com/cuplayer-vod-player/cu-dev/vod-player.min.js",
+    "NUXT_CLIENT_API_DOMAIN": "https://test-mexico.kingswayvideo.com",
+    "NUXT_PUBLIC_API_BASE_URL": "https://test-mexico.kingswayvideo.com",
+    "NUXT_SERVICE_API_DOMAIN": "https://test-mexico.kingswayvideo.com",
+    "NUXT_SERVICE_API_REFEER": ""
+  },
+  "env_uat": {
+    "NUXT_ENV_NAME": "uat",
+    "NUXT_PUBLIC_PLAYER_SCRIPT_URL": "https://pre-v-assets.kingswayvideo.com/cuplayer-vod-player/latest/vod-player.min.js",
+    "NUXT_CLIENT_API_DOMAIN": "https://pre-api.qrveo.com",
+    "NUXT_PUBLIC_API_BASE_URL": "https://pre-api.qrveo.com",
+    "NUXT_SERVICE_API_DOMAIN": "https://pre-api.qrveo.com"
+  },
+  "env_prod": {
+    "NUXT_ENV_NAME": "prod",
+    "NUXT_PUBLIC_PLAYER_SCRIPT_URL": "https://websdk.kingswayvideo.com/cuplayer-vod-player/latest/vod-player.min.js",
+    "NUXT_CLIENT_API_DOMAIN": "https://api.qrveo.com",
+    "NUXT_PUBLIC_API_BASE_URL": "https://api.qrveo.com",
+    "NUXT_SERVICE_API_DOMAIN": "https://api.qrveo.com",
+    "NUXT_SERVICE_API_REFEER": ""
+  }
+}

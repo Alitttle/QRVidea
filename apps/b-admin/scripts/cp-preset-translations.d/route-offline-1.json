@@ -1,0 +1,353 @@
+{
+  "21 天": { "en_US": "21 days", "ko_KR": "21일", "ja_JP": "21日間" },
+  "3-4 人": { "en_US": "3–4 people", "ko_KR": "3–4인", "ja_JP": "3〜4名" },
+  "30 天内有效": {
+    "en_US": "Valid within 30 days",
+    "ko_KR": "30일 이내 유효",
+    "ja_JP": "30日以内有効"
+  },
+  "4月18日": { "en_US": "April 18", "ko_KR": "4월 18일", "ja_JP": "4月18日" },
+  "82英寸至尊纪念版": {
+    "en_US": "82\" Ultimate Memorial Edition",
+    "ko_KR": "82인치 얼티밋 에디션",
+    "ja_JP": "82インチ・記念アルティメット版"
+  },
+  "82英寸至尊纪念版电视": {
+    "en_US": "82\" Ultimate Memorial Edition TV",
+    "ko_KR": "82인치 얼티밋 TV",
+    "ja_JP": "82インチ記念版テレビ"
+  },
+  "一主两副家电拼图，主推产品组合陈列": {
+    "en_US": "1 hero + 2 tiles — appliance combo display",
+    "ko_KR": "1메인+2보조 가전 조합",
+    "ja_JP": "1主2副・家電組み合わせ展示"
+  },
+  "一大三小空间拼图，场景搭配分层展示": {
+    "en_US": "1 large + 3 small — layered room vignettes",
+    "ko_KR": "1대3소 공간 연출",
+    "ja_JP": "1大3小・空間レイヤー展示"
+  },
+  "一大两小商品拼图，家居搭配组合展示": {
+    "en_US": "1 large + 2 small — home pairing showcase",
+    "ko_KR": "1대2소 홈 조합",
+    "ja_JP": "1大2小・インテリア組合せ"
+  },
+  "三亚": { "en_US": "Sanya", "ko_KR": "싼야", "ja_JP": "三亜" },
+  "三入口图文列表：顾问预约、课表资料与答疑社群": {
+    "en_US": "3-entry list: advisor booking, schedule & materials, Q&A community",
+    "ko_KR": "3입구: 상담·일정·커뮤니티",
+    "ja_JP": "3入口：相談・資料・コミュニティ"
+  },
+  "三列分区图片卡，卖场专区入口导航": {
+    "en_US": "3-column image zones — store section nav",
+    "ko_KR": "3열 매장 구역 내비",
+    "ja_JP": "3列ゾーン画像ナビ"
+  },
+  "三列开营信息卡，开课时间周期说明": {
+    "en_US": "3-column kickoff cards — dates & duration",
+    "ko_KR": "3열 개강 정보",
+    "ja_JP": "3列開講情報カード"
+  },
+  "为何选我们": {
+    "en_US": "Why choose us",
+    "ko_KR": "왜 우리인가",
+    "ja_JP": "選ばれる理由"
+  },
+  "主标题 + 介绍": {
+    "en_US": "Headline + intro",
+    "ko_KR": "메인 제목+소개",
+    "ja_JP": "見出し＋紹介"
+  },
+  "丽江": { "en_US": "Lijiang", "ko_KR": "여강", "ja_JP": "麗江" },
+  "丽江古城": {
+    "en_US": "Lijiang Old Town",
+    "ko_KR": "여강 고성",
+    "ja_JP": "麗江古城"
+  },
+  "丽江古城-千年古城": {
+    "en_US": "Lijiang Old Town — millennium city",
+    "ko_KR": "여강 고성·천년 도시",
+    "ja_JP": "麗江古城・千年の街"
+  },
+  "云南丽江8日游": {
+    "en_US": "8-day Lijiang, Yunnan tour",
+    "ko_KR": "윈난 여강 8일 투어",
+    "ja_JP": "雲南麗江8日ツアー"
+  },
+  "云南景点图文列表": {
+    "en_US": "Yunnan attractions list",
+    "ko_KR": "윈난 명소 목록",
+    "ja_JP": "雲南スポット一覧"
+  },
+  "云南经典路线 · 三站精选": {
+    "en_US": "Classic Yunnan route · 3 hand-picked stops",
+    "ko_KR": "윈난 클래식 3코스",
+    "ja_JP": "雲南定番・3選"
+  },
+  "云栖三人沙发": {
+    "en_US": "Yunqi 3-seat sofa",
+    "ko_KR": "윈치 3인 소파",
+    "ja_JP": "雲栖3人掛けソファ"
+  },
+  "云栖折叠沙发床": {
+    "en_US": "Yunqi fold-out sofa bed",
+    "ko_KR": "윈치 접이식 소파베드",
+    "ja_JP": "雲栖ソファベッド"
+  },
+  "云栖真皮三人位 · S1061": {
+    "en_US": "Yunqi leather 3-seater · S1061",
+    "ko_KR": "윈치 가죽 3인·S1061",
+    "ja_JP": "雲栖本革3人・S1061"
+  },
+  "云栖真皮三人位沙发": {
+    "en_US": "Yunqi leather 3-seat sofa",
+    "ko_KR": "윈치 가죽 3인 소파",
+    "ja_JP": "雲栖本革3人掛け"
+  },
+  "产品与服务": {
+    "en_US": "Products & services",
+    "ko_KR": "제품·서비스",
+    "ja_JP": "製品とサービス"
+  },
+  "产品宣传": {
+    "en_US": "Product promo",
+    "ko_KR": "제품 홍보",
+    "ja_JP": "製品プロモ"
+  },
+  "产品能力 · 两栏说明": {
+    "en_US": "Product capabilities · two-column explainer",
+    "ko_KR": "제품 역량·2단 설명",
+    "ja_JP": "製品機能・2段説明"
+  },
+  "亮点说明 · 无配图": {
+    "en_US": "Highlights copy · no image",
+    "ko_KR": "하이라이트·이미지 없음",
+    "ja_JP": "強みテキストのみ"
+  },
+  "人物信息名片卡，档案展示与联系服务": {
+    "en_US": "Profile card — bio & contact",
+    "ko_KR": "명함형 프로필 카드",
+    "ja_JP": "人物プロフィールカード"
+  },
+  "伸缩型餐桌": {
+    "en_US": "Extendable dining table",
+    "ko_KR": "길이 조절 식탁",
+    "ja_JP": "伸長式ダイニングテーブル"
+  },
+  "使用期限": {
+    "en_US": "Validity period",
+    "ko_KR": "사용 기한",
+    "ja_JP": "有効期限"
+  },
+  "健康宣教，医疗设备使用管理": {
+    "en_US": "Health education & medical device guidance",
+    "ko_KR": "건강 교육·의료기기 안내",
+    "ja_JP": "健康啓発・医療機器案内"
+  },
+  "元/人": { "en_US": "CNY / person", "ko_KR": "위안/1인", "ja_JP": "元／人" },
+  "先咨询顾问": {
+    "en_US": "Talk to an advisor first",
+    "ko_KR": "먼저 상담",
+    "ja_JP": "まず相談"
+  },
+  "全屏叠字 · 底栏行动": {
+    "en_US": "Full-screen stacked type · bottom CTA bar",
+    "ko_KR": "풀스크린 타이포·하단 CTA",
+    "ja_JP": "全画面重ね字・下CTA"
+  },
+  "全屏叠字头图卡，主视觉宣传与行动转化": {
+    "en_US": "Full-bleed stacked hero — brand visual & conversion",
+    "ko_KR": "풀스크린 히어로·전환",
+    "ja_JP": "全画面ヒーローCV"
+  },
+  "全棉四件套": {
+    "en_US": "100% cotton bedding set",
+    "ko_KR": "순면 침구 4종",
+    "ja_JP": "綿100％寝具4点"
+  },
+  "全棉四件套商品展示": {
+    "en_US": "Cotton bedding showcase",
+    "ko_KR": "순면 침구 전시",
+    "ja_JP": "綿寝具展示"
+  },
+  "八图图片宫格，多图陈列与作品合集": {
+    "en_US": "8-image grid — gallery & portfolio",
+    "ko_KR": "8컷 그리드 갤러리",
+    "ja_JP": "8枚グリッドギャラリー"
+  },
+  "八城标签导航，热门目的地快速筛选": {
+    "en_US": "8-city tag nav — quick destination filters",
+    "ko_KR": "8도시 태그 필터",
+    "ja_JP": "8都市タグ絞り込み"
+  },
+  "八宫格图标导航，信息门户密集分发": {
+    "en_US": "8-icon grid — dense portal links",
+    "ko_KR": "8아이콘 포털",
+    "ja_JP": "8アイコンポータル"
+  },
+  "六图图片宫格，图集展示与案例拼贴": {
+    "en_US": "6-image mosaic — cases & collage",
+    "ko_KR": "6컷 모자이크",
+    "ja_JP": "6枚モザイク"
+  },
+  "六宫格图标导航，项目门户功能入口": {
+    "en_US": "6-icon grid — project portal",
+    "ko_KR": "6아이콘 프로젝트 포털",
+    "ja_JP": "6アイコン・プロジェクト入口"
+  },
+  "共 4 节": {
+    "en_US": "4 lessons total",
+    "ko_KR": "총 4강",
+    "ja_JP": "全4回"
+  },
+  "关于塔吊检修流程优化报告": {
+    "en_US": "Tower crane maintenance process optimization report",
+    "ko_KR": "타워크레인 점검 개선 보고",
+    "ja_JP": "タワークレーン点検改善報告"
+  },
+  "关于我们": {
+    "en_US": "About us",
+    "ko_KR": "회사 소개",
+    "ja_JP": "私たちについて"
+  },
+  "准备好开始学习了吗？": {
+    "en_US": "Ready to start learning?",
+    "ko_KR": "학습을 시작할까요?",
+    "ja_JP": "学習を始めますか？"
+  },
+  "凯": { "en_US": "Caesar", "ko_KR": "카이저", "ja_JP": "カイザー" },
+  "凯撒沙拉": {
+    "en_US": "Caesar salad",
+    "ko_KR": "카이저 샐러드",
+    "ja_JP": "シーザーサラダ"
+  },
+  "列表 + 主操作": {
+    "en_US": "List + primary action",
+    "ko_KR": "목록+주요 동작",
+    "ja_JP": "リスト＋主操作"
+  },
+  "到店即享优惠": {
+    "en_US": "In-store offer",
+    "ko_KR": "매장 방문 혜택",
+    "ja_JP": "来店特典"
+  },
+  "到店即享八五折": {
+    "en_US": "15% off in-store",
+    "ko_KR": "매장 방문 15% 할인",
+    "ja_JP": "来店15％オフ"
+  },
+  "加入班级群，提交作业可获得点评；不定期主题分享与内推信息。": {
+    "en_US": "Join the class chat, submit work for feedback; themed shares & referrals.",
+    "ko_KR": "반 단톡·과제 피드백·공유",
+    "ja_JP": "クラス群・課題講評・シェア"
+  },
+  "加入课程与学习社群，继续往前一步": {
+    "en_US": "Join the cohort to go further",
+    "ko_KR": "코스·커뮤니티 참여",
+    "ja_JP": "コース・コミュニティで一歩先へ"
+  },
+  "加对比": {
+    "en_US": "Add to compare",
+    "ko_KR": "비교에 추가",
+    "ja_JP": "比較に追加"
+  },
+  "北京": { "en_US": "Beijing", "ko_KR": "베이징", "ja_JP": "北京" },
+  "医疗卫生": {
+    "en_US": "Healthcare",
+    "ko_KR": "의료·보건",
+    "ja_JP": "医療・衛生"
+  },
+  "华为Mate 40 Pro": {
+    "en_US": "HUAWEI Mate 40 Pro",
+    "ko_KR": "화웨이 메이트 40 프로",
+    "ja_JP": "HUAWEI Mate 40 Pro"
+  },
+  "华为Mate 4…": {
+    "en_US": "HUAWEI Mate 4…",
+    "ko_KR": "화웨이 메이트 4…",
+    "ja_JP": "HUAWEI Mate 4…"
+  },
+  "单人沙发": {
+    "en_US": "Armchair",
+    "ko_KR": "1인 소파",
+    "ja_JP": "1人掛けソファ"
+  },
+  "单位及职务：乡党委委员": {
+    "en_US": "Org & role: township party committee member",
+    "ko_KR": "단위·직무: 향 당위원",
+    "ja_JP": "所属・職：郷党委員"
+  },
+  "单图品牌介绍卡，品牌故事与形象展示": {
+    "en_US": "Single-image brand card — story & identity",
+    "ko_KR": "단일 이미지 브랜드 카드",
+    "ja_JP": "単一画像ブランドカード"
+  },
+  "卖场 · 三分区": {
+    "en_US": "Showroom · three zones",
+    "ko_KR": "매장·3구역",
+    "ja_JP": "売場・3ゾーン"
+  },
+  "卧室专区": {
+    "en_US": "Bedroom zone",
+    "ko_KR": "침실 구역",
+    "ja_JP": "寝室ゾーン"
+  },
+  "卧室专区入口": {
+    "en_US": "Bedroom zone entry",
+    "ko_KR": "침실 구역 입구",
+    "ja_JP": "寝室エリア入口"
+  },
+  "原木圆角边几": {
+    "en_US": "Solid-wood round side table",
+    "ko_KR": "원목 라운드 사이드",
+    "ja_JP": "無垢丸角サイドテーブル"
+  },
+  "厦门": { "en_US": "Xiamen", "ko_KR": "샤먼", "ja_JP": "廈門" },
+  "去咨询": { "en_US": "Ask now", "ko_KR": "상담하기", "ja_JP": "相談する" },
+  "去报名": { "en_US": "Sign up", "ko_KR": "신청하기", "ja_JP": "申し込む" },
+  "去选购": {
+    "en_US": "Shop now",
+    "ko_KR": "구매하러 가기",
+    "ja_JP": "購入へ"
+  },
+  "县、乡人大代表": {
+    "en_US": "County & township deputies",
+    "ko_KR": "현·향 인대 대표",
+    "ja_JP": "県・郷人大代"
+  },
+  "参建单位": {
+    "en_US": "Participating contractors",
+    "ko_KR": "참여 시공사",
+    "ja_JP": "参建単位"
+  },
+  "双列图文商品卡，床品分类并列展示": {
+    "en_US": "Two-column product cards — bedding side by side",
+    "ko_KR": "2열 침구 카드",
+    "ja_JP": "2列寝具カード"
+  },
+  "双列纯图展示，商品对比与主题陈列": {
+    "en_US": "Dual image columns — compare & theme",
+    "ko_KR": "2열 이미지 비교",
+    "ja_JP": "2列画像比較展示"
+  },
+  "双图底部叠字卡，风光专题并列入口": {
+    "en_US": "Twin bottom-stacked cards — scenic topics",
+    "ko_KR": "이중 하단 타이포 풍경",
+    "ja_JP": "二枚下重ね字・風景"
+  },
+  "双层图文导航，主次入口分层聚合": {
+    "en_US": "Two-tier nav — primary & secondary hubs",
+    "ko_KR": "2단 내비",
+    "ja_JP": "二段ナビ"
+  },
+  "双面设计 两种享受": {
+    "en_US": "Two-sided design, two experiences",
+    "ko_KR": "양면 디자인 두 가지 경험",
+    "ja_JP": "両面設計・二つの体験"
+  },
+  "可复用模板与实操清单": {
+    "en_US": "Reusable templates & checklists",
+    "ko_KR": "재사용 템플릿·체크리스트",
+    "ja_JP": "再利用テンプレとチェックリスト"
+  }
+}

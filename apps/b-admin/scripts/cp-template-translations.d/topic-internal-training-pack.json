@@ -1,0 +1,102 @@
+{
+  "企业内训资料包": {
+    "en_US": "Corporate training pack",
+    "ja_JP": "社内向け研修パック",
+    "ko_KR": "기업 내부 교육 자료 패키지"
+  },
+  "员工学习、渠道培训、制度宣贯和安全教育都放进一个资料包，默认强调授权说明和管理员入口。": {
+    "en_US": "Staff learning, channel training, policy rollout, and safety training in one pack—defaults highlight entitlement notes and admin contact.",
+    "ja_JP": "従業員研修・チャネル研修・制度周知・安全教育をひとつの資料パックに集約。初期表示で利用権限の案内と管理者窓口を強調します。",
+    "ko_KR": "직원 학습·채널 교육·제도 안내·안전 교육을 하나의 자료 패키지에 담았습니다. 기본 화면에서 이용 권한 안내와 관리자 연락처를 강조합니다."
+  },
+  "开始学习": {
+    "en_US": "Start learning",
+    "ja_JP": "学習を始める",
+    "ko_KR": "학습 시작하기"
+  },
+  "联系管理员": {
+    "en_US": "Contact admin",
+    "ja_JP": "管理者へ連絡する",
+    "ko_KR": "관리자에게 문의하기"
+  },
+  "资料下载与授权说明": {
+    "en_US": "Downloads & entitlement",
+    "ja_JP": "資料ダウンロードと利用権限の案内",
+    "ko_KR": "자료 다운로드 및 이용 권한 안내"
+  },
+  "必学内容": {
+    "en_US": "Required learning",
+    "ja_JP": "必須学習コンテンツ",
+    "ko_KR": "필수 학습 콘텐츠"
+  },
+  "岗位 SOP、制度文件、检查清单和考核材料。": {
+    "en_US": "Role SOPs, policy documents, checklists, and assessment materials.",
+    "ja_JP": "職種別SOP、制度文書、チェックリスト、評価資料。",
+    "ko_KR": "직무 SOP, 제도 문서, 점검 체크리스트, 평가 자료."
+  },
+  "管理员联系方式": {
+    "en_US": "Admin contact",
+    "ja_JP": "管理者連絡先",
+    "ko_KR": "관리자 연락처"
+  },
+  "内部资料默认说明访问范围、授权方式和管理员。": {
+    "en_US": "Internal materials explain access scope, entitlement, and admin contacts by default.",
+    "ja_JP": "社内資料は既定でアクセス範囲・利用権限の付与方法・管理者情報を案内します。",
+    "ko_KR": "내부 자료는 기본적으로 접근 범위, 이용 권한 방식, 관리자 정보를 안내합니다."
+  },
+  "企业内训专栏": {
+    "en_US": "Corporate L&D hub",
+    "ja_JP": "社内向け研修コーナー",
+    "ko_KR": "기업 내부 교육 코너"
+  },
+  "制度宣贯、岗位 SOP、安全教育和渠道培训集中学习。": {
+    "en_US": "Policy rollout, role SOPs, safety training, and channel enablement—study in one place.",
+    "ja_JP": "制度周知、職種別SOP、安全教育、チャネル研修を一か所で学習できます。",
+    "ko_KR": "제도 안내, 직무 SOP, 안전 교육, 채널 교육을 한곳에서 학습합니다."
+  },
+  "资料下载": {
+    "en_US": "Download materials",
+    "ja_JP": "資料ダウンロード",
+    "ko_KR": "자료 다운로드"
+  },
+  "制度文件": {
+    "en_US": "Policy documents",
+    "ja_JP": "制度文書",
+    "ko_KR": "제도 문서"
+  },
+  "可替换为文件、链接、视频或专栏资料": {
+    "en_US": "Replace with files, links, videos, or hub assets",
+    "ja_JP": "ファイル・リンク・動画・コラム資料に差し替え可能",
+    "ko_KR": "파일, 링크, 동영상, 코너 자료로 교체 가능"
+  },
+  "领取": {
+    "en_US": "Claim",
+    "ja_JP": "受領する",
+    "ko_KR": "수령하기"
+  },
+  "检查清单": {
+    "en_US": "Checklists",
+    "ja_JP": "チェックリスト",
+    "ko_KR": "점검 체크리스트"
+  },
+  "考核材料": {
+    "en_US": "Assessment materials",
+    "ja_JP": "評価資料",
+    "ko_KR": "평가 자료"
+  },
+  "扫码联系管理员，处理授权和资料更新。": {
+    "en_US": "Scan to reach your admin for access and content updates.",
+    "ja_JP": "QRをスキャンし、管理者へ連絡して利用権限と資料更新を確認する。",
+    "ko_KR": "QR 코드를 스캔해 관리자에게 문의하고 이용 권한과 자료 업데이트를 확인하기."
+  },
+  "\" alt=\"二维码\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>": {
+    "en_US": "\" alt=\"QR code\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>",
+    "ja_JP": "\" alt=\"QRコード\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>",
+    "ko_KR": "\" alt=\"QR 코드\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>"
+  },
+  "二维码": {
+    "en_US": "QR code",
+    "ja_JP": "QRコード",
+    "ko_KR": "QR 코드"
+  }
+}

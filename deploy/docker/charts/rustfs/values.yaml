@@ -1,0 +1,90 @@
+# Default values — overridden by manifests/rustfs/{standalone,distributed}/values.yaml
+# and manifests/rustfs/versions/*.yaml via helm -f
+#
+# 服务端 env 以官方 rustfs/helm 的 values 模型为基准（config.rustfs.*），
+# 额外保留本仓自有的桶初始化（bucketInit + mcImage）能力。
+
+mode: standalone
+replicas: 1
+
+image:
+  rustfs:
+    repository: rustfs/rustfs
+    tag: "1.0.1"
+    pullPolicy: IfNotPresent
+
+# 桶初始化客户端：安装包内的 vod-private/s3mc（官方 minio/mc 已不能匿名拉取）
+mcImage:
+  repository: vod-private/s3mc
+  tag: "0.1.0"
+  pullPolicy: IfNotPresent
+
+secret:
+  # install.sh 先创建 rustfs-credentials 再安装 chart，避免 Helm/kubectl 争夺 Secret 所有权
+  # keys: RUSTFS_ACCESS_KEY / RUSTFS_SECRET_KEY
+  existingSecret: ""
+  rustfs:
+    access_key: rustfsadmin
+    secret_key: "CHANGE_ME_RUSTFS"
+
+config:
+  rustfs:
+    # 留空则由 chart 计算：standalone=/data；distributed=<pod> 跨 Pod 模式
+    volumes: ""
+    address: ":9000"
+    console_enable: "true"
+    console_address: ":9001"
+    region: "us-east-1"
+    # S3 端点 CORS 默认关闭（未设时一个 CORS 头都不发）→ 浏览器直传必须显式开
+    cors_allowed_origins: "http://127.0.0.1:8765,http://127.0.0.1:8090,http://127.0.0.1:30112"
+    console_cors_allowed_origins: "http://127.0.0.1:8765,http://127.0.0.1:8090,http://127.0.0.1:30112"
+    log_level: "info"
+    obs_log_directory: "/logs"
+
+persistence:
+  enabled: true
+  size: 100Gi
+  storageClass: ""
+  accessMode: ReadWriteOnce
+
+# distributed：每个 Pod 一个独立 PV（volumeClaimTemplates）
+storageclass:
+  name: ""
+  dataStorageSize: 200Gi
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 512Mi
+  limits:
+    cpu: "2"
+    memory: 2Gi
+
+service:
+  type: ClusterIP
+  endpoint:
+    port: 9000
+  console:
+    port: 9001
+
+buckets:
+  - name: vod-upload
+    policy: none
+  - name: vod-mp4
+    policy: none
+  - name: vod-material
+    policy: download
+
+# 用 Job 建桶 + 设桶策略（chart 之外的官方 chart 没有这一步）
+bucketInit:
+  enabled: true
+
+fullnameOverride: rustfs
+namespaceOverride: ""
+
+podDisruptionBudget:
+  enabled: false
+  minAvailable: 1
+
+# Distributed：StatefulSet + headless Service；replicas 必须 >= 4
+# 每 Pod 独立 PV，且各 Pod 的 PV 须落在不同物理盘（详见 docs/私有化安装手册.md）

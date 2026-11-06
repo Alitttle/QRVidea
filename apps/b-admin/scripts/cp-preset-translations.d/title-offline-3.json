@@ -1,0 +1,157 @@
+{
+  "居中标题 × 下双色横杠，操作说明与教程模块": {
+    "en_US": "Centered title × dual bars — tutorial",
+    "ko_KR": "가운데 제목×이중 바 — 튜토리얼",
+    "ja_JP": "中央見出し×二重バー — チュートリアル"
+  },
+  "居中主副标 × 半透副标，产品分类与品牌宣言": {
+    "en_US": "Main & translucent sub — category claim",
+    "ko_KR": "본·반투명 부제 — 분류",
+    "ja_JP": "主副半透明 — カテゴリ訴求"
+  },
+  "下划线标题 × 间距副标，技术亮点与功能宣示": {
+    "en_US": "Underline title + spaced sub — tech USP",
+    "ko_KR": "밑줄+간격 부제 — 기술 USP",
+    "ja_JP": "下線+間隔副題 — 技術USP"
+  },
+  "描边条 × 主色填色编号，企业文化与项目展示": {
+    "en_US": "Outlined bar × filled number — culture showcase",
+    "ko_KR": "윤곽 바×채움 번호 — 문화",
+    "ja_JP": "アウトライン+塗番号 — 文化展示"
+  },
+  "左折角色块 × 居中标题，员工信息与人物介绍": {
+    "en_US": "Folded block × centered title — team bios",
+    "ko_KR": "접는 블록 — 팀 소개",
+    "ja_JP": "折角ブロック中央 — メンバー"
+  },
+  "斜切背景图 × 主色横线，产品展示与图文模块": {
+    "en_US": "Skewed hero × brand rule — product visuals",
+    "ko_KR": "사선 배경 — 제품 비주얼",
+    "ja_JP": "斜め背景+色線 — 製品ビジュアル"
+  },
+  "左折角主副标 × 主色底，新品推荐与活动首图": {
+    "en_US": "Folded dual lines on brand tint — launch hero",
+    "ko_KR": "접는 이중 제목 — 런칭",
+    "ja_JP": "折角主副色地 — 新着ヒーロー"
+  },
+  "L 形角标 + 双渐变线夹，正式会议与文档场景": {
+    "en_US": "L-corner + dual gradients — formal docs",
+    "ko_KR": "L 코너+이중 그라데이션 — 공식",
+    "ja_JP": "L字+二重グラデ — 公式資料"
+  },
+  "中英上下分层 + 中央色条，品牌介绍与企业首屏": {
+    "en_US": "Stacked CN/EN + center bar — brand hero",
+    "ko_KR": "상하 이중언어+중앙 바",
+    "ja_JP": "上下バイリンガル+中央バー"
+  },
+  "黄点对称装饰 × 主色折角，招聘专题与通知公告": {
+    "en_US": "Yellow dots symmetry × fold — hiring notice",
+    "ko_KR": "옐로 점 대칭 — 채용",
+    "ja_JP": "黄点対称折角 — 採用"
+  },
+  "斜切主色横幅 × 双侧尾翼，活动介绍与品牌栏目": {
+    "en_US": "Skewed banner × twin tails — event column",
+    "ko_KR": "사선 배너 — 행사",
+    "ja_JP": "斜めバナー両翼 — イベント"
+  },
+  "标题底部短杠 + 圆点尾饰，品质卖点与通用强调": {
+    "en_US": "Short rule + dot tail — quality accent",
+    "ko_KR": "짧은 대시+점 — 품질",
+    "ja_JP": "短線+ドット — 品質強調"
+  },
+  "渐变背景 × 主色居中标题，旅游行程与路线安排": {
+    "en_US": "Gradient bg × centered title — itinerary",
+    "ko_KR": "그라데이션 배경 — 일정",
+    "ja_JP": "グラデ背景中央見出し — 旅程"
+  },
+  "主色标签贴底分割线，右上圆角折角，通用小节标题": {
+    "en_US": "Brand tab on divider, folded top-right — section",
+    "ko_KR": "브랜드 탭·구분선·접힘 — 소절",
+    "ja_JP": "ブランドタブ区切り折角 — 小見出し"
+  },
+  "描边白底 01 × 主色拼接，会议主题与分项说明": {
+    "en_US": "Outlined white \"01\" × brand splice — agenda",
+    "ko_KR": "흰 01 윤곽 — 안건",
+    "ja_JP": "白01アウトライン — 議題"
+  },
+  "斜体 PART + 纯色小标，报告目录与章节引用": {
+    "en_US": "Italic PART + solid chip — report outline",
+    "ko_KR": "이탤릭 PART — 목차",
+    "ja_JP": "斜体PART+ラベル — 目次"
+  },
+  "主色顶栏 × 浅灰标签斜切尾，办事指南与政务说明": {
+    "en_US": "Brand top bar × grey skew tab — civic guide",
+    "ko_KR": "탑바+회색 꼬리표 — 민원",
+    "ja_JP": "トップバー灰斜めタブ — ガイド"
+  },
+  "斜体 PART 底纹 + 主色横线，章节与方案分节": {
+    "en_US": "Italic PART texture + brand rule — chapters",
+    "ko_KR": "PART 질감+가로선 — 장",
+    "ja_JP": "PART地紋+色線 — 章"
+  },
+  "Bold 大字编号 + 中英双行，企业宣传与文化板块": {
+    "en_US": "Bold big number + bilingual lines — culture",
+    "ko_KR": "볼드 대번호 이중언어 — 문화",
+    "ja_JP": "太字大番号バイリンガル — 文化"
+  },
+  "深空网格 × 超大年份数字，新品发布 / 线上预约主视觉": {
+    "en_US": "Deep grid × giant year — launch / pre-order hero",
+    "ko_KR": "딥 그리드 연도 — 런칭",
+    "ja_JP": "深宇宙グリッド年号 — 新発売"
+  },
+  "深色衬线 × 金色光点装饰，盛典 / 晚宴 / 邀请函主视觉": {
+    "en_US": "Dark serif × gold specks — gala invite hero",
+    "ko_KR": "다크 세리프 금점 — 갈라",
+    "ja_JP": "暗セリフ金粒 — 晩会招待"
+  },
+  "清新薄荷色 × 斜向箭头图形，产品指南 / 公告 / 官方说明": {
+    "en_US": "Mint × diagonal arrows — product notice",
+    "ko_KR": "민트 대각 화살표 — 안내",
+    "ja_JP": "ミント斜矢印 — 案内"
+  },
+  "全屏背景图 × 叠加头像条，社群 / 训练营 / 共创招募主视觉": {
+    "en_US": "Full-bleed bg × avatar strip — community recruit",
+    "ko_KR": "풀스크린+아바타 — 커뮤니티",
+    "ja_JP": "全画面+アバター帯 — コミュニティ募集"
+  },
+  "双色波纹店招 × 描边大字，餐饮老店 / 节日开业 / 周年活动": {
+    "en_US": "Two-tone ripple sign × outlined type — dining events",
+    "ko_KR": "이색 리플 간판 — 외식",
+    "ja_JP": "二色波看板 — 飲食イベント"
+  },
+  "深黑金 × 衬线中英双语，西餐厅 / 精致小馆 / 酒吧主题菜单": {
+    "en_US": "Black-gold serif bilingual — fine dining menu",
+    "ko_KR": "블랙골드 세리프 메뉴",
+    "ja_JP": "黒金セリフバイリンガル — メニュー"
+  },
+  "主色柔光底 × 衬线双行标题，品牌故事 / 企业理念 / 栏目开场": {
+    "en_US": "Soft glow tint × serif dual lines — brand story opener",
+    "ko_KR": "소프트 글로우 세리프 — 스토리",
+    "ja_JP": "柔光セリフ二行 — ストーリー"
+  },
+  "深色渐变 × 巨幅宋体 + 金线英文，文旅 / 城市特辑 / 栏目开篇": {
+    "en_US": "Dark gradient × large Song + gold English — travel opener",
+    "ko_KR": "다크 그라데이션 대형 송체 — 여행",
+    "ja_JP": "暗グラデ宋体+金英字 — 文旅"
+  },
+  "深棕金斜纹 × 衬线中英 + 溯源码条，奢品 / 酒水 / 保健品扫码页": {
+    "en_US": "Brown-gold twill × serif + trace bar — luxury scan page",
+    "ko_KR": "브라운 골드 사선 — 스캔",
+    "ja_JP": "棕金斜子+溯源 — 高級スキャン"
+  },
+  "一场关于产品力的深度对话，限量席位开放预约，预约成功后我们将在发布前 24 小时发送参与链接。": {
+    "en_US": "A deep dive on product power — limited seats. After you book, we’ll email the join link 24h before go-live.",
+    "ko_KR": "제품력에 대한 깊은 대화 — 한정석. 예약 후 공개 24시간 전 참여 링크를 보냅니다.",
+    "ja_JP": "製品力を深掘りする対話—限定席。予約後、公開24時間前に参加リンクをお送りします。"
+  },
+  "从 2012 年的小工作室到今天的品牌故事馆，我们相信好的产品有记忆、有态度，也值得被认真地讲述。": {
+    "en_US": "From a tiny 2012 studio to today’s brand gallery — great products have memory, attitude, and deserve a careful story.",
+    "ko_KR": "2012년 작은 스튜디오에서 오늘의 브랜드 스토리까지—좋은 제품은 기억과 태도가 있으며 진지하게 이야기될 가치가 있습니다.",
+    "ja_JP": "2012年の小さな工房から今日のブランド館へ—良い製品には記憶と姿勢があり、丁寧に語られるべきです。"
+  },
+  "一个帮你持续输出、找到同路人的内容社群。每月主题共创、每周答疑、每季线下见面，留下你的信息，我们一起开始。": {
+    "en_US": "A content community to keep you publishing and find peers—monthly co-create, weekly Q&A, quarterly meetups. Leave your info and let’s begin.",
+    "ko_KR": "꾸준히 발행하고 동료를 찾는 커뮤니티—매월 공동창작, 매주 Q&A, 분기 오프라인. 정보를 남기고 함께 시작해요.",
+    "ja_JP": "継続発信と仲間探しのコミュニティ—毎月共創、毎週Q&A、四半期にオフライン。情報を残して一緒に始めましょう。"
+  }
+}

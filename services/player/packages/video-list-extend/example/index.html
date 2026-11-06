@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Video List Extend 示例</title>
+		<style>
+			body {
+				font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+					sans-serif;
+				margin: 0;
+				padding: 20px;
+				max-width: 1200px;
+				margin: 0 auto;
+			}
+
+			.code-block {
+				background: #f5f5f5;
+				padding: 15px;
+				border-radius: 4px;
+				overflow-x: auto;
+				font-family: 'Courier New', monospace;
+				font-size: 14px;
+				margin-top: 10px;
+			}
+		</style>
+	</head>
+	<body>
+		<h1>Video List Extend 示例</h1>
+
+		<!-- <div
+			data-kingsway-extended-id="6201"
+			data-kingsway-video-list-extend="6201"
+			data-video-list-extend-type="swiper"
+			data-width="100%"
+			data-height="100%"
+		></div>
+
+		<div
+			data-kingsway-extended-id="6233"
+			data-kingsway-video-list-extend="6233"
+			data-video-list-extend-type="float"
+			data-width="100%"
+		></div> -->
+
+		<!-- 只加载一次脚本 -->
+		<!-- <script>
+			// 防止重复加载脚本
+			if (!document.querySelector('script[src*="video-widgets.min.js"]')) {
+				var p_tag = document.createElement('script')
+				p_tag.type = 'text/javascript'
+				p_tag.defer = true
+				p_tag.charset = 'utf-8'
+				p_tag.src = 'https://test-v-assets.kingswayvideo.com/cuplayer-video-widgets/cu-dev/video-widgets.min.js'
+				document.getElementsByTagName('head')[0].appendChild(p_tag)
+			}
+		</script> -->
+
+		<!-- <div
+			data-kingsway-video-list-extend="6201"
+			data-video-list-extend-type="swiper"
+			data-video-list-extend-env="dev"
+			data-width="100%"
+			data-height="100%"
+		></div>
+		<script>
+			var p_tag = document.createElement('script')
+			p_tag.type = 'text/javascript'
+			p_tag.defer = true
+			p_tag.charset = 'utf-8'
+			p_tag.src = '../dist/video-widgets.min.js'
+			document.getElementsByTagName('head')[0].appendChild(p_tag)
+		</script> -->
+
+		<!-- 示例 1: 使用 extendedId -->
+		<div class="example-section">
+			<h2>示例 1: 使用 extendedId（从 API 获取配置）</h2>
+			<div class="player-container" id="playerContainer1"></div>
+			<div class="code-block">
+				<pre>
+const player1 = new VideoListExtend('#playerContainer1', {
+  extendedId: 5753,
+  autoplayNext: true,
+  apiDomain: 'http://test-api.kingswayvideo.com'
+});</pre
+				>
+			</div>
+		</div>
+
+		<!-- 示例 2: 直接传参 - Swiper 轮播 -->
+		<!-- <div class="example-section">
+			<h2>示例 2: 直接传参 - Swiper 轮播视频列表</h2>
+			<div class="player-container" id="playerContainer2" style="width: 100%"></div>
+			<div class="code-block"></div>
+		</div>
+
+		<div id="remove-test">
+			<div>
+				<div
+					data-kingsway-video-list-extend="6549"
+					data-video-list-extend-type="swiper"
+					data-video-list-extend-env="dev"
+					data-width="100%"
+				></div>
+			</div>
+		</div>
+		<script>
+			var p_tag = document.createElement('script')
+			p_tag.type = 'text/javascript'
+			p_tag.defer = true
+			p_tag.charset = 'utf-8'
+			p_tag.src = './vod-player.min.js'
+			document.getElementsByTagName('head')[0].appendChild(p_tag)
+		</script> -->
+
+		<script>
+			// 5s后直接替换整个子元素
+			// setTimeout(() => {
+			// 	document.getElementById('remove-test').innerHTML = `
+			// 		<div id="remove-test-inner">
+			// 		</div>
+			// 	`
+			// }, 5000)
+		</script>
+
+		<!-- 示例 3: 直接传参 - Float 悬浮 -->
+		<!-- <div class="example-section">
+    <h2>示例 3: 直接传参 - Float 悬浮视频列表</h2>
+    <div class="float-container" id="playerContainer3"></div>
+    <div class="code-block">
+      <pre>const player3 = new VideoListExtend('#playerContainer3', {
+  videoList: [
+    { videoId: 'video1' },
+    { videoId: 'video2' },
+    { videoId: 'video3' }
+  ],
+  styleType: WidgetStyleType.FLOAT,
+  styleConfig: {
+    playerWindowType: 'horizontal',
+    autoplay: false
+  },
+  autoplayNext: true
+});</pre>
+    </div>
+  </div> -->
+
+		<!-- 示例 4: 嵌入代码 -->
+		<!-- <div class="example-section">
+			<h2>示例 4: 嵌入代码（自动初始化）</h2>
+			<div
+				data-kingsway-video-list-extend="5759"
+				data-autoplay-next="true"
+				data-limit-in-container="true"
+				data-height="600px"
+				style="border: 1px solid black; overflow: hidden"
+			></div>
+			<div class="code-block">
+				<pre>
+&lt;div 
+  data-kingsway-video-list-extend="5759"
+  data-width="100%"
+  data-height="600px"
+  data-autoplay-next="true"
+  data-limit-in-container="true"
+&gt;&lt;/div&gt;</pre
+				>
+			</div>
+		</div> -->
+
+		<!-- 引入构建后的库 -->
+		<script type="module" src="./demo.ts"></script>
+	</body>
+</html>

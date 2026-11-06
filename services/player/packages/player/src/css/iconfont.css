@@ -1,0 +1,107 @@
+@font-face {
+  font-family: "iconfont"; /* Project id 4466150 */
+  src: url('iconfont.woff2?t=1730268613349') format('woff2'),
+       url('iconfont.woff?t=1730268613349') format('woff'),
+       url('iconfont.ttf?t=1730268613349') format('truetype');
+}
+
+.iconfont {
+  font-family: "iconfont" !important;
+  font-size: 16px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-copy:before {
+  content: "\e610";
+}
+
+.icon-email:before {
+  content: "\e664";
+}
+
+.icon-telephone:before {
+  content: "\e62d";
+}
+
+.icon-youxiang1:before {
+  content: "\e697";
+}
+
+.icon-fenxiangzhuanfa:before {
+  content: "\e716";
+}
+
+.icon-lianjie:before {
+  content: "\e626";
+}
+
+.icon-facebook:before {
+  content: "\e639";
+}
+
+.icon-tuite:before {
+  content: "\e70f";
+}
+
+.icon-whatsapp:before {
+  content: "\e737";
+}
+
+.icon-lingying:before {
+  content: "\e60a";
+}
+
+.icon-fenxiang:before {
+  content: "\e739";
+}
+
+.icon-close:before {
+  content: "\e61e";
+}
+
+.icon-phone:before {
+  content: "\e629";
+}
+
+.icon-bofangqi2:before {
+  content: "\e608";
+}
+
+.icon-a-bofangqi12:before {
+  content: "\e609";
+}
+
+.icon-gouxuan:before {
+  content: "\e607";
+}
+
+.icon-a-bofangqi21:before {
+  content: "\e604";
+}
+
+.icon-bofangqi1:before {
+  content: "\e605";
+}
+
+.icon-a-bofangqi11:before {
+  content: "\e606";
+}
+
+.icon-bofangqi:before {
+  content: "\e600";
+}
+
+.icon-a-bofangqi2:before {
+  content: "\e601";
+}
+
+.icon-a-bofangqi1:before {
+  content: "\e602";
+}
+
+.icon-a-bofangqi3:before {
+  content: "\e603";
+}
+

@@ -1,0 +1,302 @@
+# MySQL 主从（异步复制）— v1 不做自动 failover
+# 故障切换：见 scripts/promote-mysql.sh（后续完善）与安装手册
+# 应用连接：MYSQL_HOST=mysql-primary；可选 MYSQL_REPLICA_HOST=mysql-replica
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mysql-primary-config
+  namespace: vod-private
+  labels:
+    app: mysql
+    role: primary
+data:
+  my.cnf: |
+    [mysqld]
+    server-id=1
+    log-bin=mysql-bin
+    binlog_format=ROW
+    gtid_mode=ON
+    enforce_gtid_consistency=ON
+    character-set-server=utf8mb4
+    collation-server=utf8mb4_unicode_ci
+  01-create-databases.sql: |
+    CREATE DATABASE IF NOT EXISTS polyv DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+    CREATE DATABASE IF NOT EXISTS cuplayer DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+    CREATE DATABASE IF NOT EXISTS polyv_analytics DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+  02-replication-user.sql: |
+    -- 复制账号；密码由 Secret MYSQL_REPLICATION_PASSWORD 在安装时替换后执行
+    -- CREATE USER IF NOT EXISTS 'repl'@'%' IDENTIFIED BY 'CHANGE_ME_REPL';
+    -- GRANT REPLICATION SLAVE ON *.* TO 'repl'@'%';
+    -- FLUSH PRIVILEGES;
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mysql-replica-config
+  namespace: vod-private
+  labels:
+    app: mysql
+    role: replica
+data:
+  my.cnf: |
+    [mysqld]
+    server-id=2
+    relay-log=relay-bin
+    read_only=1
+    super_read_only=1
+    gtid_mode=ON
+    enforce_gtid_consistency=ON
+    character-set-server=utf8mb4
+    collation-server=utf8mb4_unicode_ci
+  # 启动后由 sidecar/init 或运维执行 CHANGE MASTER（占位说明）
+  README: |
+    Replica 需在 primary Ready 后配置：
+      CHANGE REPLICATION SOURCE TO
+        SOURCE_HOST='mysql-primary.vod-private.svc',
+        SOURCE_USER='repl',
+        SOURCE_PASSWORD='...',
+        SOURCE_AUTO_POSITION=1;
+      START REPLICA;
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mysql-primary
+  namespace: vod-private
+  labels:
+    app: mysql
+    role: primary
+spec:
+  type: ClusterIP
+  ports:
+    - name: mysql
+      port: 3306
+      targetPort: 3306
+  selector:
+    app: mysql
+    role: primary
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mysql-replica
+  namespace: vod-private
+  labels:
+    app: mysql
+    role: replica
+spec:
+  type: ClusterIP
+  ports:
+    - name: mysql
+      port: 3306
+      targetPort: 3306
+  selector:
+    app: mysql
+    role: replica
+---
+# 兼容别名：standalone 与 cluster 统一可解析为 mysql（指向 primary）
+apiVersion: v1
+kind: Service
+metadata:
+  name: mysql
+  namespace: vod-private
+  labels:
+    app: mysql
+spec:
+  type: ClusterIP
+  ports:
+    - name: mysql
+      port: 3306
+      targetPort: 3306
+  selector:
+    app: mysql
+    role: primary
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mysql-primary-headless
+  namespace: vod-private
+spec:
+  clusterIP: None
+  ports:
+    - port: 3306
+      name: mysql
+  selector:
+    app: mysql
+    role: primary
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mysql-replica-headless
+  namespace: vod-private
+spec:
+  clusterIP: None
+  ports:
+    - port: 3306
+      name: mysql
+  selector:
+    app: mysql
+    role: replica
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: mysql-primary
+  namespace: vod-private
+  labels:
+    app: mysql
+    role: primary
+spec:
+  serviceName: mysql-primary-headless
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mysql
+      role: primary
+  template:
+    metadata:
+      labels:
+        app: mysql
+        role: primary
+    spec:
+      containers:
+        - name: mysql
+          image: mysql:8.0
+          ports:
+            - containerPort: 3306
+              name: mysql
+          env:
+            - name: MYSQL_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mysql-credentials
+                  key: MYSQL_ROOT_PASSWORD
+            - name: MYSQL_USER
+              valueFrom:
+                secretKeyRef:
+                  name: mysql-credentials
+                  key: MYSQL_USER
+            - name: MYSQL_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mysql-credentials
+                  key: MYSQL_PASSWORD
+            - name: MYSQL_DATABASE
+              valueFrom:
+                secretKeyRef:
+                  name: mysql-credentials
+                  key: MYSQL_DATABASE
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/mysql
+            - name: config
+              mountPath: /etc/mysql/conf.d
+            - name: init
+              mountPath: /docker-entrypoint-initdb.d
+          resources:
+            requests:
+              cpu: 500m
+              memory: 1Gi
+            limits:
+              cpu: "4"
+              memory: 4Gi
+          readinessProbe:
+            exec:
+              command: ["mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p$(MYSQL_ROOT_PASSWORD)"]
+            initialDelaySeconds: 30
+            periodSeconds: 10
+      volumes:
+        - name: config
+          configMap:
+            name: mysql-primary-config
+            items:
+              - key: my.cnf
+                path: my.cnf
+        - name: init
+          configMap:
+            name: mysql-primary-config
+            items:
+              - key: 01-create-databases.sql
+                path: 01-create-databases.sql
+              - key: 02-replication-user.sql
+                path: 02-replication-user.sql
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 100Gi
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: mysql-replica
+  namespace: vod-private
+  labels:
+    app: mysql
+    role: replica
+spec:
+  serviceName: mysql-replica-headless
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mysql
+      role: replica
+  template:
+    metadata:
+      labels:
+        app: mysql
+        role: replica
+    spec:
+      containers:
+        - name: mysql
+          image: mysql:8.0
+          ports:
+            - containerPort: 3306
+              name: mysql
+          env:
+            - name: MYSQL_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mysql-credentials
+                  key: MYSQL_ROOT_PASSWORD
+            # 从库通常从 primary 同步用户；首次空库仍需 root 启动
+            - name: MYSQL_ALLOW_EMPTY_PASSWORD
+              value: "no"
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/mysql
+            - name: config
+              mountPath: /etc/mysql/conf.d
+          resources:
+            requests:
+              cpu: 500m
+              memory: 1Gi
+            limits:
+              cpu: "4"
+              memory: 4Gi
+          readinessProbe:
+            exec:
+              command: ["mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p$(MYSQL_ROOT_PASSWORD)"]
+            initialDelaySeconds: 40
+            periodSeconds: 10
+      volumes:
+        - name: config
+          configMap:
+            name: mysql-replica-config
+            items:
+              - key: my.cnf
+                path: my.cnf
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 100Gi

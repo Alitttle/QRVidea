@@ -1,0 +1,77 @@
+{
+  "信息采集": {
+    "en_US": "Forms",
+    "ko_KR": "정보 수집",
+    "ja_JP": "フォーム"
+  },
+  "信息登记": {
+    "en_US": "Registration",
+    "ko_KR": "등록",
+    "ja_JP": "登録"
+  },
+  "填写信息": {
+    "en_US": "Fill out form",
+    "ko_KR": "정보 입력",
+    "ja_JP": "情報を入力"
+  },
+  "信息采集 · 卡片式": {
+    "en_US": "Forms · card",
+    "ko_KR": "정보 수집 · 카드형",
+    "ja_JP": "フォーム · カード"
+  },
+  "信息采集 · 顶部色带": {
+    "en_US": "Forms · top ribbon",
+    "ko_KR": "정보 수집 · 상단 리본",
+    "ja_JP": "フォーム · 上段リボン"
+  },
+  "信息采集 · 侧栏强调": {
+    "en_US": "Forms · side accent",
+    "ko_KR": "정보 수집 · 측면 강조",
+    "ja_JP": "フォーム · サイドアクセント"
+  },
+  "信息采集 · 光晕聚焦": {
+    "en_US": "Forms · soft halo",
+    "ko_KR": "정보 수집 · 소프트 헤일로",
+    "ja_JP": "フォーム · ソフトヘイロー"
+  },
+  "信息采集 · 虚线票据": {
+    "en_US": "Forms · dashed ticket",
+    "ko_KR": "정보 수집 · 점선 티켓",
+    "ja_JP": "フォーム · 破線チケット"
+  },
+  "信息采集 · 底部弹层": {
+    "en_US": "Forms · bottom sheet",
+    "ko_KR": "정보 수집 · 하단 시트",
+    "ja_JP": "フォーム · ボトムシート"
+  },
+  "标题说明 + 提交区，适合活动报名与线索收集": {
+    "en_US": "Heading + copy + submit — events, sign-ups & leads",
+    "ko_KR": "제목·본문·제출 영역 — 이벤트 신청·리드 수집",
+    "ja_JP": "見出し＋本文＋送信 — イベント申込・リード獲得"
+  },
+  "顶部主题色横幅装饰 + 白色表单区，更具仪式感": {
+    "en_US": "Brand-color top band + white form area — more ceremony",
+    "ko_KR": "상단 테마색 띠 + 흰 폼 영역 — 더 격식 있는 느낌",
+    "ja_JP": "上段ブランド帯＋白のフォーム — 儀式感のある見せ方"
+  },
+  "左侧主题色强调条 + 干净白底，商务感更克制": {
+    "en_US": "Left accent bar + clean white — calm business tone",
+    "ko_KR": "왼쪽 강조 바 + 깔끔한 화이트 — 절제된 비즈니스 톤",
+    "ja_JP": "左アクセント＋白ベース — 落ち着いたビジネス向け"
+  },
+  "顶部柔光光晕聚焦视线，适合品牌活动报名": {
+    "en_US": "Soft top glow draws the eye — brand campaigns & sign-ups",
+    "ko_KR": "상단 소프트 글로우로 시선 집중 — 브랜드 캠페인·신청",
+    "ja_JP": "上の柔らかい光で視線誘導 — ブランド施策・申込向け"
+  },
+  "虚线描边 + 白底，像活动票据/邀请函": {
+    "en_US": "Dashed border on white — ticket / invite vibe",
+    "ko_KR": "점선 테두리 + 화이트 — 티켓·초대장 느낌",
+    "ja_JP": "破線枠＋白地 — チケット／招待状の雰囲気"
+  },
+  "画布仅保留主按钮；单击从底部打开表单预览，双击选择采集模板": {
+    "en_US": "Canvas shows one primary button; tap to open the sheet preview, double-click to pick a form template",
+    "ko_KR": "캔버스에는 주 버튼만 표시; 탭하면 하단 시트 미리보기, 더블클릭으로 수집 템플릿 선택",
+    "ja_JP": "キャンバスは主ボタンのみ表示; タップで下からシートプレビュー、ダブルクリックでフォームテンプレート選択"
+  }
+}

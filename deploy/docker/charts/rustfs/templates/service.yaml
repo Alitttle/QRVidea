@@ -1,0 +1,40 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "rustfs.fullname" . }}
+  namespace: {{ include "rustfs.namespace" . }}
+  labels:
+    {{- include "rustfs.labels" . | nindent 4 }}
+spec:
+  type: {{ .Values.service.type }}
+  ports:
+    - name: endpoint
+      port: {{ .Values.service.endpoint.port }}
+      targetPort: endpoint
+      protocol: TCP
+    - name: console
+      port: {{ .Values.service.console.port }}
+      targetPort: console
+      protocol: TCP
+  selector:
+    {{- include "rustfs.selectorLabels" . | nindent 4 }}
+{{- if eq .Values.mode "distributed" }}
+---
+# headless：distributed 的 Pod 间寻址（RUSTFS_VOLUMES 里的 <fullname>-{0...N-1}）
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "rustfs.fullname" . }}-headless
+  namespace: {{ include "rustfs.namespace" . }}
+  labels:
+    {{- include "rustfs.labels" . | nindent 4 }}
+spec:
+  clusterIP: None
+  publishNotReadyAddresses: true
+  ports:
+    - name: endpoint
+      port: {{ .Values.service.endpoint.port }}
+      targetPort: endpoint
+  selector:
+    {{- include "rustfs.selectorLabels" . | nindent 4 }}
+{{- end }}

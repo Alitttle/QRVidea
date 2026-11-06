@@ -1,0 +1,247 @@
+{
+  "课程主图 Hero": {
+    "en_US": "Course hero",
+    "ja_JP": "講座ヒーロー",
+    "ko_KR": "강의 히어로"
+  },
+  "编号课程亮点": {
+    "en_US": "Numbered course highlights",
+    "ja_JP": "番号付きのコース見どころ",
+    "ko_KR": "번호 매긴 강의 하이라이트"
+  },
+  "四步学习路径": {
+    "en_US": "4-step learning path",
+    "ja_JP": "4ステップの学習ルート",
+    "ko_KR": "4단계 학습 경로"
+  },
+  "讲师介绍卡": {
+    "en_US": "Instructor profile card",
+    "ja_JP": "講師紹介カード",
+    "ko_KR": "강사 소개 카드"
+  },
+  "适合谁学": {
+    "en_US": "Who this is for",
+    "ja_JP": "こんな方におすすめ",
+    "ko_KR": "이런 분께 추천"
+  },
+  "学员口碑三列": {
+    "en_US": "Three-column learner testimonials",
+    "ja_JP": "受講者の声（3列）",
+    "ko_KR": "수강생 후기 3열"
+  },
+  "课前准备承诺": {
+    "en_US": "Pre-course prep & commitments",
+    "ja_JP": "受講前の準備とお約束",
+    "ko_KR": "수강 전 준비 및 약속"
+  },
+  "定价转化黑卡": {
+    "en_US": "Dark pricing & conversion card",
+    "ja_JP": "料金・ダークCTAカード",
+    "ko_KR": "다크 요금 전환 카드"
+  },
+  "系列课程": {
+    "en_US": "Course series",
+    "ja_JP": "シリーズ講座",
+    "ko_KR": "시리즈 강의"
+  },
+  "从内容策划到落地执行": {
+    "en_US": "From content strategy to launch",
+    "ja_JP": "企画から実装・公開まで",
+    "ko_KR": "기획부터 런칭까지"
+  },
+  "适合用于课程介绍、专题开场或活动导览页，帮助用户快速理解内容价值与学习收益。": {
+    "en_US": "Use for course intros, topic openers, or event guides—so learners quickly grasp value and outcomes.",
+    "ja_JP": "講座紹介・特集の冒頭・イベント案内に。価値と学びの成果をすぐ伝えます。",
+    "ko_KR": "강의 소개, 기획 오프닝, 이벤트 안내에 적합하며 가치와 학습 성과를 빠르게 전달합니다."
+  },
+  "6 节内容 · 适合新手": {
+    "en_US": "6 modules · beginner-friendly",
+    "ja_JP": "全6回・初心者向け",
+    "ko_KR": "6개 모듈 · 초보 친화"
+  },
+  "查看详情": {
+    "en_US": "See syllabus",
+    "ja_JP": "詳細を見る",
+    "ko_KR": "자세히 보기"
+  },
+  "模块化拆解": {
+    "en_US": "Modular breakdown",
+    "ja_JP": "モジュール分解",
+    "ko_KR": "모듈형 구조"
+  },
+  "把课程页、活动页和专题页里常见的信息模块逐一拆开，帮助你理解每一段内容为什么存在。": {
+    "en_US": "We unpack the modules you see on course, campaign, and topic pages—so you know why each block exists.",
+    "ja_JP": "講座・キャンペーン・特集ページでよく見るブロックを分解し、各パーツの意図を理解できます。",
+    "ko_KR": "강의·캠페인·기획 페이지의 정보 블록을 하나씩 풀어, 각 구간의 목적을 이해하도록 돕습니다."
+  },
+  "案例化讲解": {
+    "en_US": "Case-led teaching",
+    "ja_JP": "事例で学ぶ解説",
+    "ko_KR": "사례 중심 설명"
+  },
+  "不只讲原则，也会结合真实页面的表达方式，让你更容易把方法迁移到自己的项目中。": {
+    "en_US": "Beyond principles—real page patterns you can reuse in your own projects.",
+    "ja_JP": "原則だけでなく実ページの表現も取り上げ、自プロジェクトへ転用しやすくします。",
+    "ko_KR": "원칙뿐 아니라 실제 페이지 표현을 함께 다루어 내 프로젝트에 옮기기 쉽습니다."
+  },
+  "明确页面主题": {
+    "en_US": "Clarify the page goal",
+    "ja_JP": "ページの目的を明確に",
+    "ko_KR": "페이지 주제 명확히"
+  },
+  "先确定这一页要服务课程介绍、专题说明还是报名转化。": {
+    "en_US": "Decide whether this page sells the course, explains the topic, or drives enrollment.",
+    "ja_JP": "講座紹介・特集説明・申込み転換のどれを主目的にするか決めましょう。",
+    "ko_KR": "강의 소개, 기획 설명, 수강 신청 전환 중 무엇을 우선할지 먼저 정합니다."
+  },
+  "组织核心信息": {
+    "en_US": "Structure core info",
+    "ja_JP": "核心情報を整理",
+    "ko_KR": "핵심 정보 구성"
+  },
+  "把课程亮点、适合人群、案例收益放在用户最容易看见的位置。": {
+    "en_US": "Place highlights, fit, and proof where learners look first.",
+    "ja_JP": "見どころ・対象者・成果事例を、最初に目に入る位置へ。",
+    "ko_KR": "강의 하이라이트, 대상, 사례 성과를 가장 잘 보이는 위치에 배치합니다."
+  },
+  "补充证明内容": {
+    "en_US": "Add social proof",
+    "ja_JP": "信頼の根拠を追加",
+    "ko_KR": "신뢰 근거 보강"
+  },
+  "通过讲师背景、用户反馈或成果展示，增强页面可信度。": {
+    "en_US": "Credibility from instructor bios, reviews, and outcome stories.",
+    "ja_JP": "講師経歴・受講者の声・成果で信頼感を高めます。",
+    "ko_KR": "강사 배경, 수강생 피드백, 성과로 페이지 신뢰도를 높입니다."
+  },
+  "设置清晰行动": {
+    "en_US": "Set a clear CTA",
+    "ja_JP": "明確なCTAを設置",
+    "ko_KR": "명확한 행동 유도"
+  },
+  "页面最后要有明确动作，例如报名、试听、领取资料或继续阅读。": {
+    "en_US": "End with one obvious next step—enroll, preview, get resources, or read on.",
+    "ja_JP": "最後は申し込み・お試し・資料受取・続きを読むなど、次の一歩をはっきり。",
+    "ko_KR": "마지막에는 수강 신청, 맛보기, 자료 받기, 더 읽기 등 한 가지 행동을 분명히 둡니다."
+  },
+  "主讲老师介绍": {
+    "en_US": "Lead instructor spotlight",
+    "ja_JP": "メイン講師の紹介",
+    "ko_KR": "메인 강사 소개"
+  },
+  "10年内容实战经验": {
+    "en_US": "10 years of hands-on content experience",
+    "ja_JP": "コンテンツ実務10年の経験",
+    "ko_KR": "콘텐츠 실무 10년 경험"
+  },
+  "可用于介绍老师背景、擅长方向、过往案例或授课风格，让整页内容更有信任感和人物感。": {
+    "en_US": "Show background, strengths, past work, and teaching style—so the page feels human and trustworthy.",
+    "ja_JP": "経歴・得意分野・事例・講義スタイルを載せ、人となりと信頼感を出します。",
+    "ko_KR": "배경, 강점, 사례, 강의 스타일을 담아 신뢰와 인물감을 살립니다."
+  },
+  "适合正在准备课程落地页、活动专题页、社群训练营招募页的运营、讲师与内容团队使用，也适合想优化现有专题表达方式的设计与产品同学。": {
+    "en_US": "Built for ops, instructors, and content teams shipping course LPs, campaign hubs, or cohort invites—plus designers and PMs refining topic storytelling.",
+    "ja_JP": "講座LP・キャンペーン特集・コミュニティ合宿募集ページを作る運用・講師・コンテンツチーム向け。既存特集の表現を磨きたいデザイナー・PdMにも。",
+    "ko_KR": "강의 랜딩, 캠페인 기획, 커뮤니티 부트캠프 모집 페이지를 준비하는 운영·강사·콘텐츠 팀에 적합하며, 기존 기획 표현을 다듬고 싶은 디자이너·PM에게도 맞습니다."
+  },
+  "内容结构一下就清楚了": {
+    "en_US": "Structure clicks instantly",
+    "ja_JP": "構成がひと目でわかる",
+    "ko_KR": "구조가 한눈에"
+  },
+  "这套版式适合放反馈、评价、复盘摘要，也适合用来承接课程后的学习成果。": {
+    "en_US": "Ideal for reviews, ratings, recap blurbs—and showcasing post-course wins.",
+    "ja_JP": "フィードバック・評価・振り返りに。受講後の成果の見せ場にも。",
+    "ko_KR": "피드백, 평가, 회고 요약에 적합하며 수강 후 성과를 이어 받는 데도 좋습니다."
+  },
+  "讲解过程很适合培训展示": {
+    "en_US": "Great for training walkthroughs",
+    "ja_JP": "研修デモ向きの進行",
+    "ko_KR": "교육 시연에 적합"
+  },
+  "可以替换为学员感受、活动评价、项目复盘摘要，增强内容页的可信度。": {
+    "en_US": "Swap in learner quotes, event feedback, or project recap lines to boost trust.",
+    "ja_JP": "受講者の声・イベント評価・プロジェクト振り返りに差し替え、信頼を高めます。",
+    "ko_KR": "수강생 소감, 행사 평가, 프로젝트 회고로 바꿔 콘텐츠 페이지 신뢰를 높입니다."
+  },
+  "页面整体更像内容专题而不是商品页": {
+    "en_US": "Reads like a topic hub, not a hard-sell product page",
+    "ja_JP": "商品ページより特集記事のようなトーン",
+    "ko_KR": "상품 페이지보다 기획 허브 느낌"
+  },
+  "适合作为专题页末尾的补充模块，也能和课程介绍卡、讲师介绍卡组合使用。": {
+    "en_US": "Use as a closing module on topic pages—or pair with course and instructor cards.",
+    "ja_JP": "特集末尾の補足に。講座紹介・講師カードと組み合わせ可能。",
+    "ko_KR": "기획 페이지 말미 보조 모듈로 쓰거나 강의·강사 카드와 조합할 수 있습니다."
+  },
+  "课前准备": {
+    "en_US": "Before you start",
+    "ja_JP": "受講前の準備",
+    "ko_KR": "수강 전 준비"
+  },
+  "建议提前准备好学习笔记、案例素材和页面草稿。若你准备在课程中同步实操，也可以提前整理自己的项目背景与内容目标，方便边学边改。": {
+    "en_US": "Bring notes, case refs, and page drafts. If you’ll build along live, prep your project context and goals so you can ship as you learn.",
+    "ja_JP": "メモ・事例・ページ下書きを用意。ライブ実演ならプロジェクト背景と目標を整理し、学びながら修正しやすく。",
+    "ko_KR": "학습 노트, 사례 자료, 페이지 초안을 미리 준비하세요. 강의 중 실습한다면 프로젝트 배경과 목표를 정리해 두면 배우며 바로 고칠 수 있습니다."
+  },
+  "限时优惠": {
+    "en_US": "Limited-time offer",
+    "ja_JP": "期間限定オファー",
+    "ko_KR": "한정 특가"
+  },
+  "零基础到精通训练营": {
+    "en_US": "Zero-to-pro bootcamp",
+    "ja_JP": "ゼロから習得ブートキャンプ",
+    "ko_KR": "입문부터 숙련 부트캠프"
+  },
+  "原价 ¥999": {
+    "en_US": "Was ¥999",
+    "ja_JP": "定価 ¥999",
+    "ko_KR": "정가 ¥999"
+  },
+  "课程内容预览": {
+    "en_US": "What’s inside the course",
+    "ja_JP": "カリキュラムの中身",
+    "ko_KR": "강의 내용 미리보기"
+  },
+  "48 节视频课": {
+    "en_US": "48 on-demand video lessons",
+    "ja_JP": "全48本の動画レッスン",
+    "ko_KR": "48개 영상 강의"
+  },
+  "专属学习群": {
+    "en_US": "Private learner community",
+    "ja_JP": "専用学習コミュニティ",
+    "ko_KR": "전용 학습 커뮤니티"
+  },
+  "配套源码": {
+    "en_US": "Source code included",
+    "ja_JP": "ソースコード同梱",
+    "ko_KR": "소스 코드 제공"
+  },
+  "1 年答疑": {
+    "en_US": "1 year of Q&A support",
+    "ja_JP": "1年間の質問サポート",
+    "ko_KR": "1년 질의응답 지원"
+  },
+  "立即抢购，开启学习之旅": {
+    "en_US": "Enroll now—get started today",
+    "ja_JP": "今すぐ申し込み、学びを始めよう",
+    "ko_KR": "지금 신청하고 학습을 시작하세요"
+  },
+  "名额即将售罄": {
+    "en_US": "Seats filling fast",
+    "ja_JP": "残席わずか",
+    "ko_KR": "정원 마감 임박"
+  },
+  "现在加入还能享首发优惠": {
+    "en_US": "Join now to lock in launch pricing",
+    "ja_JP": "今なら初回割引の対象です",
+    "ko_KR": "지금 가입 시 런칭 혜택"
+  },
+  "立即购买": {
+    "en_US": "Get started",
+    "ja_JP": "今すぐ受講",
+    "ko_KR": "수강 신청"
+  }
+}

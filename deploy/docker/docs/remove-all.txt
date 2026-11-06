@@ -1,0 +1,15 @@
+helm uninstall rustfs -n vod-private 2>/dev/null || true
+kubectl delete namespace vod-private --wait=true
+
+
+VOD_EXPOSE_MODE=loadbalancer ./install.sh
+
+multipass launch 22.04 -n vod-master -c 4 -m 8G -d 40G
+multipass shell vod-master
+
+multipass list                 # 列表
+multipass stop vod-master      # 关机
+multipass start vod-master     # 开机
+multipass delete vod-master && multipass purge   # 测完删干净回收磁盘
+
+multipass transfer /本机/文件路径 vod-master:/home/ubuntu/

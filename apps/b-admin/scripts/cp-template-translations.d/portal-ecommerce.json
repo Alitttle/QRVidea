@@ -1,0 +1,332 @@
+{
+  "活动大横幅": {
+    "en_US": "Hero promo banner",
+    "ja_JP": "大型プロモバナー",
+    "ko_KR": "히어로 프로모 배너"
+  },
+  "八宫格品类导航": {
+    "en_US": "8-tile category grid",
+    "ja_JP": "8枠カテゴリナビ",
+    "ko_KR": "8칸 카테고리 그리드"
+  },
+  "新品推荐标题": {
+    "en_US": "New arrivals headline",
+    "ja_JP": "新着おすすめ見出し",
+    "ko_KR": "신상 추천 타이틀"
+  },
+  "图文导购视频": {
+    "en_US": "Shoppable story video",
+    "ja_JP": "図文ショッピング動画",
+    "ko_KR": "쇼핑 가이드 영상"
+  },
+  "双列图文商品": {
+    "en_US": "Two-column product cards",
+    "ja_JP": "2列商品カード",
+    "ko_KR": "2열 상품 카드"
+  },
+  "双列专题卡": {
+    "en_US": "Twin spotlight cards",
+    "ja_JP": "2列特集カード",
+    "ko_KR": "2열 스포트라이트 카드"
+  },
+  "主推大图跳转": {
+    "en_US": "Hero image CTA",
+    "ja_JP": "主推ビッグ画像CTA",
+    "ko_KR": "메인 히어로 이미지 CTA"
+  },
+  "购买咨询表单": {
+    "en_US": "Purchase inquiry form",
+    "ja_JP": "購入相談フォーム",
+    "ko_KR": "구매 문의 폼"
+  },
+  "购买顾问二维码": {
+    "en_US": "Sales advisor QR",
+    "ja_JP": "購入アドバイザーQR",
+    "ko_KR": "구매 상담 QR"
+  },
+  "限时大促 · 今日仅剩": {
+    "en_US": "FLASH SALE · ends today",
+    "ja_JP": "期間限定セール・本日終了",
+    "ko_KR": "타임세일·오늘 마감"
+  },
+  "全场满 199 减 30，点击查看专享福利": {
+    "en_US": "Spend 199 save 30 — tap for member-only deals",
+    "ja_JP": "199円以上で30円OFF·タップで会員特典",
+    "ko_KR": "199 이상 30 할인·탭하면 회원 전용 혜택"
+  },
+  "宜家中国23周年庆": {
+    "en_US": "IKEA China 23rd Anniversary",
+    "ja_JP": "IKEA中国23周年",
+    "ko_KR": "IKEA 차이나 23주년"
+  },
+  "查看详情": {
+    "en_US": "View details",
+    "ja_JP": "詳細を見る",
+    "ko_KR": "자세히 보기"
+  },
+  "项目概况": {
+    "en_US": "Shop highlights",
+    "ja_JP": "ショップ概要",
+    "ko_KR": "스토어 하이라이트"
+  },
+  "资料下载": {
+    "en_US": "Specs & downloads",
+    "ja_JP": "仕様・資料DL",
+    "ko_KR": "스펙·자료 다운로드"
+  },
+  "进度看板": {
+    "en_US": "Order tracker",
+    "ja_JP": "注文状況",
+    "ko_KR": "주문 현황"
+  },
+  "通知公告": {
+    "en_US": "Store news",
+    "ja_JP": "お知らせ",
+    "ko_KR": "스토어 공지"
+  },
+  "工程地图": {
+    "en_US": "Store map",
+    "ja_JP": "店舗マップ",
+    "ko_KR": "매장 지도"
+  },
+  "文明施工": {
+    "en_US": "Safe shopping",
+    "ja_JP": "安心ショッピング",
+    "ko_KR": "안심 쇼핑"
+  },
+  "集团概况": {
+    "en_US": "About the brand",
+    "ja_JP": "ブランド紹介",
+    "ko_KR": "브랜드 소개"
+  },
+  "招聘与合作": {
+    "en_US": "Careers & partners",
+    "ja_JP": "採用・提携",
+    "ko_KR": "채용·제휴"
+  },
+  "新品推荐": {
+    "en_US": "New arrivals",
+    "ja_JP": "新着おすすめ",
+    "ko_KR": "신상 추천"
+  },
+  "场景讲解": {
+    "en_US": "Scene walkthrough",
+    "ja_JP": "シーン解説",
+    "ko_KR": "장면 소개"
+  },
+  "一分钟看懂核心卖点": {
+    "en_US": "Key selling points in 60s",
+    "ja_JP": "1分でわかる核心セールスポイント",
+    "ko_KR": "1분 핵심 셀링포인트"
+  },
+  "适合产品导购、功能演示和课程导览，上方补充重点文案，下方全宽展示主视频。": {
+    "en_US": "Great for product tours, feature demos, and course previews — headline up top, full-width hero video below.",
+    "ja_JP": "商品案内・機能デモ・講座案内向け。上で訴求コピー、下で全幅メイン動画。",
+    "ko_KR": "상품 가이드·기능 데모·강의 안내에 적합. 상단 핵심 카피, 하단 풀폭 메인 영상."
+  },
+  "双击配置视频": {
+    "en_US": "Double-tap to set video",
+    "ja_JP": "ダブルタップで動画設定",
+    "ko_KR": "더블탭으로 영상 설정"
+  },
+  "全棉四件套": {
+    "en_US": "100% cotton sheet set",
+    "ja_JP": "綿100％寝具4点セット",
+    "ko_KR": "순면 침구 4종 세트"
+  },
+  "长绒棉四件套": {
+    "en_US": "Long-staple cotton set",
+    "ja_JP": "ロングステープル綿4点セット",
+    "ko_KR": "장섬유 면 침구 세트"
+  },
+  "短视频脚本课": {
+    "en_US": "Short-video script masterclass",
+    "ja_JP": "ショート動画台本講座",
+    "ko_KR": "숏폼 대본 클래스"
+  },
+  "小红书内容课": {
+    "en_US": "Xiaohongshu content bootcamp",
+    "ja_JP": "小紅書（RED）コンテンツ講座",
+    "ko_KR": "샤오홍슈 콘텐츠 부트캠프"
+  },
+  "华为Mate 40 Pro": {
+    "en_US": "Huawei Mate 40 Pro",
+    "ja_JP": "Huawei Mate 40 Pro",
+    "ko_KR": "Huawei Mate 40 Pro"
+  },
+  "企业培训": {
+    "en_US": "Pro training",
+    "ja_JP": "法人向け研修",
+    "ko_KR": "기업 교육"
+  },
+  "企业文化": {
+    "en_US": "Brand culture",
+    "ja_JP": "ブランドカルチャー",
+    "ko_KR": "브랜드 문화"
+  },
+  "企业成果": {
+    "en_US": "Customer wins",
+    "ja_JP": "導入成果",
+    "ko_KR": "고객 성과"
+  },
+  "培训视频第一集": {
+    "en_US": "Training video · Ep 1",
+    "ja_JP": "研修動画・第1回",
+    "ko_KR": "교육 영상·1화"
+  },
+  "时长 15:30 · 2026-03-20": {
+    "en_US": "15:30 · Mar 20, 2026",
+    "ja_JP": "15:30・2026-03-20",
+    "ko_KR": "15:30 · 2026-03-20"
+  },
+  "培训视频第二集": {
+    "en_US": "Training video · Ep 2",
+    "ja_JP": "研修動画・第2回",
+    "ko_KR": "교육 영상·2화"
+  },
+  "时长 12:45 · 2026-03-18": {
+    "en_US": "12:45 · Mar 18, 2026",
+    "ja_JP": "12:45・2026-03-18",
+    "ko_KR": "12:45 · 2026-03-18"
+  },
+  "文化理念宣导": {
+    "en_US": "Brand values reel",
+    "ja_JP": "ブランド理念ムービー",
+    "ko_KR": "브랜드 가치 영상"
+  },
+  "时长 10:20 · 2026-02-10": {
+    "en_US": "10:20 · Feb 10, 2026",
+    "ja_JP": "10:20・2026-02-10",
+    "ko_KR": "10:20 · 2026-02-10"
+  },
+  "团队建设回顾": {
+    "en_US": "Team moments recap",
+    "ja_JP": "チームビルディング振り返り",
+    "ko_KR": "팀 빌딩 하이라이트"
+  },
+  "时长 18:05 · 2026-01-22": {
+    "en_US": "18:05 · Jan 22, 2026",
+    "ja_JP": "18:05・2026-01-22",
+    "ko_KR": "18:05 · 2026-01-22"
+  },
+  "年度成果发布": {
+    "en_US": "Year-end highlights",
+    "ja_JP": "年間成果発表",
+    "ko_KR": "연말 성과 발표"
+  },
+  "时长 22:00 · 2025-12-28": {
+    "en_US": "22:00 · Dec 28, 2025",
+    "ja_JP": "22:00・2025-12-28",
+    "ko_KR": "22:00 · 2025-12-28"
+  },
+  "成果案例专栏": {
+    "en_US": "Case study picks",
+    "ja_JP": "事例コラム",
+    "ko_KR": "사례 모음"
+  },
+  "专栏 · 共 8 节": {
+    "en_US": "Series · 8 episodes",
+    "ja_JP": "シリーズ・全8回",
+    "ko_KR": "시리즈·총 8편"
+  },
+  "限时首发": {
+    "en_US": "Limited drop",
+    "ja_JP": "限定先行",
+    "ko_KR": "한정 선행"
+  },
+  "建议零售价 ¥2,999": {
+    "en_US": "MSRP ¥2,999",
+    "ja_JP": "希望小売価格 ¥2,999",
+    "ko_KR": "권장소가 ¥2,999"
+  },
+  "起 · 12 期免息": {
+    "en_US": "From · 12 mo. 0% APR",
+    "ja_JP": "〜・12回無金利",
+    "ko_KR": "부터·12개월 무이자"
+  },
+  "立即购买": {
+    "en_US": "Shop now",
+    "ja_JP": "今すぐ購入",
+    "ko_KR": "지금 구매"
+  },
+  "7 天无理由退 · 全国联保 · 顺丰次日达": {
+    "en_US": "7-day returns · nationwide warranty · next-day delivery",
+    "ja_JP": "7日間返品可・全国保証・翌日配送",
+    "ko_KR": "7일 무료반품·전국 보증·익일 배송"
+  },
+  "还有购买疑问？": {
+    "en_US": "Questions before you buy?",
+    "ja_JP": "購入前のご不明点は？",
+    "ko_KR": "구매 전 궁금한 점이 있나요?"
+  },
+  "咨询库存、优惠、发货和售后政策，顾问会尽快回复。": {
+    "en_US": "Ask about stock, promos, shipping, and after-sales — our advisor replies fast.",
+    "ja_JP": "在庫・特典・配送・アフターをご相談ください。アドバイザーが迅速に返信します。",
+    "ko_KR": "재고·혜택·배송·A/S 정책을 문의하세요. 상담사가 빠르게 답변합니다."
+  },
+  "咨询购买顾问": {
+    "en_US": "Chat with sales",
+    "ja_JP": "購入アドバイザーに相談",
+    "ko_KR": "구매 상담 연결"
+  },
+  "信息采集": {
+    "en_US": "Lead capture",
+    "ja_JP": "情報収集",
+    "ko_KR": "정보 수집"
+  },
+  "请双击模块或插入后在弹窗中选择已创建的采集模板；手机端观众填写后提交": {
+    "en_US": "Double-tap the block or pick a saved form template in the dialog — mobile viewers fill and submit.",
+    "ja_JP": "モジュールをダブルタップ、または挿入後にポップアップで作成済みテンプレを選択。スマホ視聴者が入力して送信。",
+    "ko_KR": "블록을 더블탭하거나 삽입 후 팝업에서 저장된 폼 템플릿을 선택하세요. 모바일 시청자가 작성 후 제출합니다."
+  },
+  "免费咨询通道": {
+    "en_US": "Free consult channel",
+    "ja_JP": "無料相談窓口",
+    "ko_KR": "무료 상담 채널"
+  },
+  "专业顾问 · 9:00 - 22:00": {
+    "en_US": "Pro advisors · 9:00–22:00",
+    "ja_JP": "専門アドバイザー9–22時",
+    "ko_KR": "전문 상담·9–22시"
+  },
+  "\" alt=\"二维码\" data-cp-qrcode-img=\"1\" style=\"width: 146px; height: 146px; min-width: 146px; min-height: 146px; max-width: 146px; max-height: 146px; aspect-ratio: 1; object-fit: contain; flex-shrink: 0; display: block; margin: 0 auto; border-radius: 8px;\"/>": {
+    "en_US": "\" alt=\"QR code\" data-cp-qrcode-img=\"1\" style=\"width: 146px; height: 146px; min-width: 146px; min-height: 146px; max-width: 146px; max-height: 146px; aspect-ratio: 1; object-fit: contain; flex-shrink: 0; display: block; margin: 0 auto; border-radius: 8px;\"/>",
+    "ja_JP": "\" alt=\"QRコード\" data-cp-qrcode-img=\"1\" style=\"width: 146px; height: 146px; min-width: 146px; min-height: 146px; max-width: 146px; max-height: 146px; aspect-ratio: 1; object-fit: contain; flex-shrink: 0; display: block; margin: 0 auto; border-radius: 8px;\"/>",
+    "ko_KR": "\" alt=\"QR 코드\" data-cp-qrcode-img=\"1\" style=\"width: 146px; height: 146px; min-width: 146px; min-height: 146px; max-width: 146px; max-height: 146px; aspect-ratio: 1; object-fit: contain; flex-shrink: 0; display: block; margin: 0 auto; border-radius: 8px;\"/>"
+  },
+  "长按识别二维码 · 立即咨询": {
+    "en_US": "Press QR · chat now",
+    "ja_JP": "QR長押しで即相談",
+    "ko_KR": "QR 인식·즉시 상담"
+  },
+  "首页": {
+    "en_US": "Home",
+    "ja_JP": "ホーム",
+    "ko_KR": "홈"
+  },
+  "内容": {
+    "en_US": "Shop",
+    "ja_JP": "ショップ",
+    "ko_KR": "쇼핑"
+  },
+  "咨询": {
+    "en_US": "Help",
+    "ja_JP": "相談",
+    "ko_KR": "상담"
+  },
+  "全棉四件套商品展示": {
+    "en_US": "Cotton sheet set gallery",
+    "ja_JP": "綿寝具4点セット展示",
+    "ko_KR": "순면 침구 세트 갤러리"
+  },
+  "长绒棉四件套商品展示": {
+    "en_US": "Long-staple cotton gallery",
+    "ja_JP": "ロングステープル綿展示",
+    "ko_KR": "장섬유 면 침구 갤러리"
+  },
+  "二维码": {
+    "en_US": "QR code",
+    "ja_JP": "QRコード",
+    "ko_KR": "QR 코드"
+  }
+}

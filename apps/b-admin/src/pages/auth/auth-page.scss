@@ -1,0 +1,280 @@
+.g-layout {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  min-width: auto;
+  min-height: 100vh;
+}
+
+.p-pc-page {
+  font-size: 40px;
+}
+
+.c-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 64px;
+  z-index: 10;
+}
+
+.c-header__logo {
+  position: absolute;
+  top: 6px;
+  left: 40px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.c-header__logo a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 16px;
+  box-sizing: border-box;
+  border: 1px solid rgb(255 255 255 / 45%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 92%);
+  color: #0f766e;
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.c-header__logo a:hover {
+  border-color: #ffffff;
+  background: #ffffff;
+  color: #115e59;
+}
+
+.c-header__logo img {
+  display: block;
+  height: 100px;
+  width: auto;
+  max-width: 260px;
+  object-fit: contain;
+}
+
+.c-header__slogan {
+  padding-left: 20px;
+  border-left: 1px solid rgb(255 255 255 / 28%);
+  color: rgb(255 255 255 / 88%);
+  font-size: 13px;
+  font-weight: 560;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.c-header__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  right: 38px;
+  font-size: 0;
+}
+
+.c-header__nav li {
+  position: relative;
+  display: inline-block;
+  padding: 0 12px;
+  height: 18px;
+  color: #FFFFFF;
+  font-size: 14px;
+  line-height: 16px;
+  cursor: pointer;
+}
+
+.c-header__nav-lang-trigger {
+  color: #64748B;
+  font-size: 14px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.c-header__nav-lang-option--current {
+  font-weight: 600;
+  color: #0F766E;
+}
+
+@media (width <= 760px) {
+  .c-header__logo {
+    left: 18px;
+  }
+
+  .c-header__slogan {
+    display: none;
+  }
+}
+
+.c-main-container {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  min-width: 480px;
+  max-width: 480px;
+  min-height: 420px;
+  background: #FFFFFF;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 10px #E2E8F0;
+}
+
+.c-main,
+.c-main__right,
+.c-login {
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.c-login__main {
+  flex: 0 0 auto;
+  min-height: 0;
+  overflow: visible;
+  margin: 0 auto;
+  width: 80%;
+  min-width: 280px;
+  padding: 32px 0 16px;
+  box-sizing: border-box;
+}
+
+.c-login__title {
+  margin: 0 0 12px;
+  font-size: 24px;
+  font-weight: 600;
+  color: #172554;
+}
+
+.c-login__desc {
+  margin: 0 0 24px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #475569;
+}
+
+.el-form-item {
+  margin-bottom: 14px;
+}
+
+.el-input__inner {
+  width: 100%;
+  height: 48px;
+  padding: 0 15px;
+  border: 1px solid #E2E8F0;
+  border-radius: 4px;
+  font-size: 14px;
+  color: #475569;
+  background-color: #FFFFFF;
+  box-sizing: border-box;
+}
+
+.el-input__inner:focus {
+  border-color: #0F766E;
+  outline: none;
+}
+
+.c-login__main__submit {
+  width: 100%;
+  height: 45px;
+  background: #C2410C;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s;
+  margin-top: 8px;
+}
+
+.c-login__main__submit:hover:not(:disabled) {
+  background: #C2410C;
+}
+
+.c-login__main__submit:disabled {
+  background: #94A3B8;
+  cursor: not-allowed;
+}
+
+.c-login__footer {
+  flex-shrink: 0;
+  height: 74px;
+  border-top: 1px solid #E2E8F0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.c-login__footer__link {
+  color: #475569;
+  font-size: 14px;
+}
+
+.c-login__footer__link a {
+  color: #0F766E;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.c-login__footer__link a:hover {
+  color: #0F766E;
+  text-decoration: underline;
+}
+
+.c-reset-result {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 4px;
+  background: #F8FAFC;
+}
+
+.c-reset-result__label {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: #475569;
+}
+
+.c-reset-result__password {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #172554;
+  word-break: break-all;
+}
+
+.c-reset-status {
+  margin-top: 24px;
+  font-size: 14px;
+  color: #475569;
+  text-align: center;
+}
+
+.c-reset-status--error {
+  color: #DC2626;
+}
+
+.c-footer {
+  width: 100%;
+  position: absolute;
+  bottom: 0.48rem;
+  text-align: center;
+}
+
+.c-footer__info {
+  color: #0F766E;
+  line-height: 17px;
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+.c-footer__info a {
+  color: #0F766E;
+  text-decoration: none;
+}

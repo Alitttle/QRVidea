@@ -1,0 +1,87 @@
+{
+  "权益说明登记页": {
+    "en_US": "Benefits registration page",
+    "ja_JP": "権益説明・登録ページ",
+    "ko_KR": "혜택 안내 및 등록 페이지"
+  },
+  "先讲清服务对象、使用条件和服务流程，再让客户或业务经理提交少量信息后观看。": {
+    "en_US": "Clarify eligibility, terms of use, and the service flow—then have customers or reps submit a few fields before viewing.",
+    "ja_JP": "対象者・利用条件・サービスの流れを明確にしたうえで、お客様または担当者が必要最小限の情報を登録してから視聴いただきます。",
+    "ko_KR": "대상, 이용 조건, 서비스 절차를 먼저 안내한 뒤 고객 또는 담당자가 최소 정보를 등록하고 시청합니다."
+  },
+  "登记后观看": {
+    "en_US": "Watch after registration",
+    "ja_JP": "登録後に視聴",
+    "ko_KR": "등록 후 시청"
+  },
+  "咨询业务经理": {
+    "en_US": "Contact your rep",
+    "ja_JP": "担当者に相談する",
+    "ko_KR": "담당 매니저 문의"
+  },
+  "服务流程": {
+    "en_US": "How it works",
+    "ja_JP": "サービスの流れ",
+    "ko_KR": "서비스 절차"
+  },
+  "确认权益与使用条件": {
+    "en_US": "Review benefits & eligibility",
+    "ja_JP": "権益と利用条件の確認",
+    "ko_KR": "혜택 및 이용 자격 확인"
+  },
+  "服务对象、有效期、服务范围一次说清。": {
+    "en_US": "Eligibility, validity, and coverage—explained in one place.",
+    "ja_JP": "対象者・有効期間・サービス範囲を一度にわかりやすくご案内します。",
+    "ko_KR": "대상, 유효 기간, 서비스 범위를 한눈에 안내합니다."
+  },
+  "业务经理/客户登记": {
+    "en_US": "Rep or customer sign-up",
+    "ja_JP": "担当者／お客様の登録",
+    "ko_KR": "담당자·고객 등록하기"
+  },
+  "字段不超过 5 个，降低提交阻力。": {
+    "en_US": "No more than 5 fields—less friction to submit.",
+    "ja_JP": "入力項目は5つ以内で、申し込みの負担を抑えます。",
+    "ko_KR": "항목은 최대 5개로 신청 부담을 줄입니다."
+  },
+  "权益视频讲解": {
+    "en_US": "Benefits explainer video",
+    "ja_JP": "権益の動画説明",
+    "ko_KR": "혜택 안내 영상"
+  },
+  "登记后观看权益说明、服务流程和注意事项。": {
+    "en_US": "After registration, watch benefits overview, service steps, and important notices.",
+    "ja_JP": "登録後、権益のご説明・サービスの流れ・注意事項を動画でご覧いただけます。",
+    "ko_KR": "등록 후 혜택 안내, 서비스 절차, 유의사항을 영상으로 시청할 수 있습니다."
+  },
+  "登记表单": {
+    "en_US": "Registration form",
+    "ja_JP": "登録フォーム",
+    "ko_KR": "등록 양식"
+  },
+  "客户填姓名、手机号、服务需求；业务经理填姓名、工号、机构。": {
+    "en_US": "Customers: name, mobile, service need. Reps: name, employee ID, organization.",
+    "ja_JP": "お客様は氏名・携帯番号・ご用件を。担当者は氏名・社員番号・所属組織をご入力ください。",
+    "ko_KR": "고객은 이름·휴대폰·서비스 요청, 담당자는 이름·사번·소속 기관을 입력합니다."
+  },
+  "业务经理咨询": {
+    "en_US": "Rep support",
+    "ja_JP": "担当者へのご相談",
+    "ko_KR": "담당자 상담"
+  },
+  "扫码咨询业务经理或客服。": {
+    "en_US": "Scan to reach your rep or support.",
+    "ja_JP": "QRを読み取り、担当者またはカスタマーサポートへお問い合わせください。",
+    "ko_KR": "QR 코드를 스캔해 담당자 또는 고객센터에 문의하세요."
+  },
+  "\" alt=\"二维码\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>": {
+    "en_US": "\" alt=\"QR code\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>",
+    "ja_JP": "\" alt=\"QRコード\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>",
+    "ko_KR": "\" alt=\"QR 코드\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>"
+  },
+  "二维码": {
+    "en_US": "QR code",
+    "ja_JP": "QRコード",
+    "ko_KR": "QR 코드"
+  }
+}

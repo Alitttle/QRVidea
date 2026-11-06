@@ -1,0 +1,89 @@
+/*
+ * A 站方案页首屏稳定样式。
+ * 这些规则在应用脚本执行前即已加载，避免切换导航时先闪出默认卡片背景。
+ */
+.qrveo-solution-trial .solution-page .solution-hero {
+  min-height: 340px !important;
+  background:
+    linear-gradient(
+      90deg,
+      rgb(255 255 255 / 97%) 0%,
+      rgb(255 255 255 / 93%) 42%,
+      rgb(255 255 255 / 62%) 68%,
+      rgb(255 255 255 / 18%) 100%
+    ),
+    url('/images/trial-14-days-bg.jpg') 74% center / cover no-repeat
+    !important;
+}
+
+.qrveo-solution-plans .solution-page .solution-hero {
+  min-height: 340px !important;
+  background:
+    linear-gradient(
+      90deg,
+      rgb(255 255 255 / 97%) 0%,
+      rgb(255 255 255 / 93%) 42%,
+      rgb(255 255 255 / 62%) 68%,
+      rgb(255 255 255 / 18%) 100%
+    ),
+    url('/images/plans-pricing-bg.jpg') 76% center / cover no-repeat
+    !important;
+}
+
+.qrveo-solution-cases .solution-page .solution-hero {
+  min-height: 340px !important;
+  background:
+    linear-gradient(
+      90deg,
+      rgb(255 255 255 / 97%) 0%,
+      rgb(255 255 255 / 93%) 42%,
+      rgb(255 255 255 / 62%) 68%,
+      rgb(255 255 255 / 18%) 100%
+    ),
+    url('/images/cases-industries-bg.jpg') 72% center / cover no-repeat
+    !important;
+}
+
+.qrveo-solution-trial .solution-page .solution-hero::after,
+.qrveo-solution-plans .solution-page .solution-hero::after,
+.qrveo-solution-cases .solution-page .solution-hero::after {
+  display: none !important;
+}
+
+@media (max-width: 720px) {
+  .qrveo-solution-trial .solution-page .solution-hero {
+    min-height: 0 !important;
+    background:
+      linear-gradient(
+        90deg,
+        rgb(255 255 255 / 96%),
+        rgb(255 255 255 / 84%)
+      ),
+      url('/images/trial-14-days-bg.jpg') 72% center / cover no-repeat
+      !important;
+  }
+
+  .qrveo-solution-plans .solution-page .solution-hero {
+    min-height: 0 !important;
+    background:
+      linear-gradient(
+        90deg,
+        rgb(255 255 255 / 96%),
+        rgb(255 255 255 / 84%)
+      ),
+      url('/images/plans-pricing-bg.jpg') 72% center / cover no-repeat
+      !important;
+  }
+
+  .qrveo-solution-cases .solution-page .solution-hero {
+    min-height: 0 !important;
+    background:
+      linear-gradient(
+        90deg,
+        rgb(255 255 255 / 96%),
+        rgb(255 255 255 / 84%)
+      ),
+      url('/images/cases-industries-bg.jpg') center / cover no-repeat
+      !important;
+  }
+}

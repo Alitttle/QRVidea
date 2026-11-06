@@ -1,0 +1,684 @@
+{
+  "10年内容实战经验": {
+    "en_US": "10 years of content practice",
+    "ko_KR": "10년 콘텐츠 실무",
+    "ja_JP": "10年のコンテンツ実務"
+  },
+  "12节精讲": {
+    "en_US": "12 in-depth lessons",
+    "ko_KR": "12강 심화",
+    "ja_JP": "12本の精講"
+  },
+  "6 节内容 · 适合新手": {
+    "en_US": "6 sessions · beginner friendly",
+    "ko_KR": "6강 · 초보 적합",
+    "ja_JP": "6回・初心者向け"
+  },
+  "AI提示词实战营": {
+    "en_US": "AI prompt bootcamp",
+    "ko_KR": "AI 프롬프트 실전 캠프",
+    "ja_JP": "AIプロンプト実践合宿"
+  },
+  "一主两副专题拼图，主次内容分层展示": {
+    "en_US": "1 hero + 2 supporting tiles — layered topic layout",
+    "ko_KR": "1메인+2보조 퍼즐",
+    "ja_JP": "1主2副の特集レイアウト"
+  },
+  "一大三小专题拼图，内容结构分层展示": {
+    "en_US": "1 large + 3 small topic mosaic",
+    "ko_KR": "1대3소 퍼즐",
+    "ja_JP": "1大3小モザイク"
+  },
+  "一大两小专题拼图，重点内容组合推荐": {
+    "en_US": "1 large + 2 small — key combo picks",
+    "ko_KR": "1대2소 조합",
+    "ja_JP": "1大2小の組み合わせ"
+  },
+  "三列内容亮点": {
+    "en_US": "3-column highlights",
+    "ko_KR": "3열 하이라이트",
+    "ja_JP": "3列ハイライト"
+  },
+  "三列内容亮点卡，收获案例资料并列": {
+    "en_US": "3-column highlight cards — cases & assets",
+    "ko_KR": "3열 카드 — 사례·자료",
+    "ja_JP": "3列カード — 事例資料"
+  },
+  "三列学习模块": {
+    "en_US": "3-column study modules",
+    "ko_KR": "3열 학습 모듈",
+    "ja_JP": "3列学習モジュール"
+  },
+  "三列学员反馈卡，评价展示与口碑背书": {
+    "en_US": "3-column testimonial cards — social proof",
+    "ko_KR": "3열 후기 카드",
+    "ja_JP": "3列お客様の声"
+  },
+  "三列封面 × 文字入口，学习资料分区导航": {
+    "en_US": "3 covers × text entries — resource zones",
+    "ko_KR": "3커버+텍스트 네비",
+    "ja_JP": "3表紙×テキスト導線"
+  },
+  "专题内容合集": {
+    "en_US": "Topic content collection",
+    "ko_KR": "특집 콘텐츠 모음",
+    "ja_JP": "特集コンテンツ集"
+  },
+  "专题内容导览": {
+    "en_US": "Topic content guide",
+    "ko_KR": "특집 가이드",
+    "ja_JP": "特集ガイド"
+  },
+  "专题合集卡片": {
+    "en_US": "Topic bundle cards",
+    "ko_KR": "특집 묶음 카드",
+    "ja_JP": "特集バンドルカード"
+  },
+  "专题导读": {
+    "en_US": "Topic primer",
+    "ko_KR": "특집 도입",
+    "ja_JP": "特集イントロ"
+  },
+  "专题拼接卡片": {
+    "en_US": "Topic collage cards",
+    "ko_KR": "특집 콜라주 카드",
+    "ja_JP": "特集コラージュ"
+  },
+  "个人作品展示": {
+    "en_US": "Personal portfolio",
+    "ko_KR": "개인 작품 전시",
+    "ja_JP": "個人作品展示"
+  },
+  "主次专题拼图": {
+    "en_US": "Primary/secondary topic puzzle",
+    "ko_KR": "주·부 특집 퍼즐",
+    "ja_JP": "主副特集パズル"
+  },
+  "主讲老师": {
+    "en_US": "Lead instructor",
+    "ko_KR": "메인 강사",
+    "ja_JP": "メイン講師"
+  },
+  "主讲老师介绍": {
+    "en_US": "Lead instructor bio",
+    "ko_KR": "메인 강사 소개",
+    "ja_JP": "メイン講師紹介"
+  },
+  "从 0 搭建一套清晰的课程页结构": {
+    "en_US": "From zero to a clear course page structure",
+    "ko_KR": "0에서 명확한 강좌 페이지 구조",
+    "ja_JP": "ゼロから明快なコースページ"
+  },
+  "从内容策划到落地执行": {
+    "en_US": "From planning to shipped pages",
+    "ko_KR": "기획부터 실행까지",
+    "ja_JP": "企画から実装まで"
+  },
+  "你将完成这些成果": {
+    "en_US": "What you’ll ship",
+    "ko_KR": "이런 성과를 만듭니다",
+    "ja_JP": "得られる成果"
+  },
+  "先试听，再决定是否加入": {
+    "en_US": "Preview first, then decide",
+    "ko_KR": "먼저 체험 후 결정",
+    "ja_JP": "まず試聴してから判断"
+  },
+  "免费试听": {
+    "en_US": "Free preview",
+    "ko_KR": "무료 체험",
+    "ja_JP": "無料トライアル"
+  },
+  "入门": { "en_US": "Getting started", "ko_KR": "입문", "ja_JP": "入門" },
+  "八宫格方图 × 方块标签，学习主题快速分发": {
+    "en_US": "8-tile grid + chips — quick topic scan",
+    "ko_KR": "8칸 그리드+칩",
+    "ja_JP": "8マス＋ラベル"
+  },
+  "八项学习主题": {
+    "en_US": "Eight learning themes",
+    "ko_KR": "8가지 학습 주제",
+    "ja_JP": "8つの学習テーマ"
+  },
+  "六宫格方图叠字，课程目录与章节速览": {
+    "en_US": "6-tile overlay type — syllabus at a glance",
+    "ko_KR": "6칸 오버레이 — 목차",
+    "ja_JP": "6マス重ね字 — 目次"
+  },
+  "六宫格章节速览": {
+    "en_US": "6-tile chapter snapshot",
+    "ko_KR": "6칸 챕터 요약",
+    "ja_JP": "6マス章速覧"
+  },
+  "内容图集四宫格": {
+    "en_US": "4-tile content gallery",
+    "ko_KR": "4칸 콘텐츠 갤러리",
+    "ja_JP": "4マスギャラリー"
+  },
+  "内容结构一下就清楚了": {
+    "en_US": "Structure becomes obvious at a glance",
+    "ko_KR": "구조가 한눈에",
+    "ja_JP": "構成が一目で分かる"
+  },
+  "单图卡 + 课程元数据，首页推荐与课程导览": {
+    "en_US": "Single hero + course meta — home spotlight",
+    "ko_KR": "단일 이미지+메타",
+    "ja_JP": "単一画像＋メタ"
+  },
+  "双专题封面": {
+    "en_US": "Dual topic covers",
+    "ko_KR": "이중 특집 커버",
+    "ja_JP": "二枚の特集表紙"
+  },
+  "双列专题卡片": {
+    "en_US": "Two-column topic cards",
+    "ko_KR": "2열 특집 카드",
+    "ja_JP": "2列特集カード"
+  },
+  "双列封面 × 居中标题，课程资料分区导航": {
+    "en_US": "Two covers × centered title — resource nav",
+    "ko_KR": "2커버+중앙 제목",
+    "ja_JP": "2表紙×中央見出し"
+  },
+  "双列封面叠字卡，课程专题并列展示": {
+    "en_US": "Dual stacked-type covers — topics side by side",
+    "ko_KR": "2열 오버레이 타이포",
+    "ja_JP": "2列重ね字"
+  },
+  "双列栏目入口": {
+    "en_US": "Two-column section entries",
+    "ko_KR": "2열 섹션 입구",
+    "ja_JP": "2列セクション入口"
+  },
+  "双列渐变底专题卡，内容分栏推荐入口": {
+    "en_US": "Gradient two-column topic cards",
+    "ko_KR": "그라데이션 2열 카드",
+    "ja_JP": "グラデ2列カード"
+  },
+  "双列瀑布流图文卡，亮点案例连续展示": {
+    "en_US": "Two-column masonry — rolling case highlights",
+    "ko_KR": "2열 masonry — 사례",
+    "ja_JP": "2列 masonry — 事例"
+  },
+  "双列课程封面": {
+    "en_US": "Dual course covers",
+    "ko_KR": "2열 강좌 커버",
+    "ja_JP": "2列コース表紙"
+  },
+  "双封面内容卡": {
+    "en_US": "Twin-cover content cards",
+    "ko_KR": "듀얼 커버 카드",
+    "ja_JP": "二重表紙カード"
+  },
+  "双封面叠字入口，专题并列推荐": {
+    "en_US": "Stacked-type twin covers — parallel picks",
+    "ko_KR": "이중 오버레이 입구",
+    "ja_JP": "重ね字二入口"
+  },
+  "双封面居中叠字卡，预告复盘并列入口": {
+    "en_US": "Centered stacked covers — teaser & recap",
+    "ko_KR": "중앙 오버레이 — 예고·복기",
+    "ja_JP": "中央重ね字 — 予告と振返"
+  },
+  "可以展示案例、方法、作业、资料等核心收益。": {
+    "en_US": "Surface cases, methods, homework, and assets as core wins.",
+    "ko_KR": "사례·방법·과제·자료 등 핵심 가치를 보여줍니다.",
+    "ja_JP": "事例・手法・課題・資料など価値を提示。"
+  },
+  "可复用内容模板": {
+    "en_US": "Reusable content templates",
+    "ko_KR": "재사용 템플릿",
+    "ja_JP": "再利用テンプレート"
+  },
+  "可替换为老师介绍、从业经历、代表案例或课程风格说明。": {
+    "en_US": "Swap in bio, experience, flagship cases, or teaching style.",
+    "ko_KR": "강사 소개·경력·대표 사례·스타일로 교체.",
+    "ja_JP": "講師紹介・経歴・事例・スタイルに差替え。"
+  },
+  "四图图集宫格，花絮反馈合集展示": {
+    "en_US": "4-image mosaic — BTS & feedback collage",
+    "ko_KR": "4컷 모자이크 — 비하인드",
+    "ja_JP": "4枚モザイク — 裏側"
+  },
+  "回放": { "en_US": "Replay", "ko_KR": "다시보기", "ja_JP": "アーカイブ" },
+  "回放、资料、答疑入口都可以在这里统一承接。": {
+    "en_US": "Replay, downloads, and Q&A land here together.",
+    "ko_KR": "다시보기·자료·Q&A를 한곳에.",
+    "ja_JP": "録画・資料・QAを集約。"
+  },
+  "场景拆解": {
+    "en_US": "Scene breakdown",
+    "ko_KR": "장면 분해",
+    "ja_JP": "シーン分解"
+  },
+  "大号 Hero 头图 + 双按钮，课程首页主视觉": {
+    "en_US": "Large hero + twin CTAs — course home visual",
+    "ko_KR": "대형 히어로+듀얼 CTA",
+    "ja_JP": "大型ヒーロー＋二CTA"
+  },
+  "大图 + pill 标题按钮，专题汇总与跳转": {
+    "en_US": "Big visual + pill buttons — topic hub",
+    "ko_KR": "큰 이미지+필 버튼",
+    "ja_JP": "大画像＋ピルボタン"
+  },
+  "大图 + 双行说明卡，适合人群与课程定位": {
+    "en_US": "Hero + dual-line cards — audience & positioning",
+    "ko_KR": "히어로+2행 카드",
+    "ja_JP": "ヒーロー＋二行カード"
+  },
+  "大图底部叠字封面，大师课或专题主推": {
+    "en_US": "Bottom-stacked type on hero — masterclass spotlight",
+    "ko_KR": "하단 오버레이 타이포",
+    "ja_JP": "下部重ね字ヒーロー"
+  },
+  "大师课主视觉": {
+    "en_US": "Masterclass hero",
+    "ko_KR": "마스터클래스 비주얼",
+    "ja_JP": "マスタークラス主視覚"
+  },
+  "大师课精选": {
+    "en_US": "Masterclass picks",
+    "ko_KR": "마스터클래스 추천",
+    "ja_JP": "マスタークラス厳選"
+  },
+  "学习结果": {
+    "en_US": "Learning outcomes",
+    "ko_KR": "학습 결과",
+    "ja_JP": "学習成果"
+  },
+  "学习资料": {
+    "en_US": "Learning materials",
+    "ko_KR": "학습 자료",
+    "ja_JP": "学習資料"
+  },
+  "学员反馈": {
+    "en_US": "Student feedback",
+    "ko_KR": "수강생 피드백",
+    "ja_JP": "受講者の声"
+  },
+  "学员反馈卡": {
+    "en_US": "Feedback cards",
+    "ko_KR": "피드백 카드",
+    "ja_JP": "フィードバックカード"
+  },
+  "学员案例": {
+    "en_US": "Student stories",
+    "ko_KR": "수강생 사례",
+    "ja_JP": "受講事例"
+  },
+  "完整页面成品": {
+    "en_US": "Finished page deliverable",
+    "ko_KR": "완성 페이지",
+    "ja_JP": "完成ページ"
+  },
+  "实战案例归档": {
+    "en_US": "Case study archive",
+    "ko_KR": "실전 사례 아카이브",
+    "ja_JP": "実例アーカイブ"
+  },
+  "实操案例": {
+    "en_US": "Hands-on cases",
+    "ko_KR": "실습 사례",
+    "ja_JP": "実践ケース"
+  },
+  "实操清单": {
+    "en_US": "Action checklist",
+    "ko_KR": "실행 체크리스트",
+    "ja_JP": "実践チェックリスト"
+  },
+  "小红书内容课": {
+    "en_US": "Xiaohongshu content class",
+    "ko_KR": "샤오홍슈 콘텐츠 강의",
+    "ja_JP": "小紅書コンテンツ講座"
+  },
+  "幕后记录": {
+    "en_US": "Behind the scenes",
+    "ko_KR": "비하인드",
+    "ja_JP": "舞台裏"
+  },
+  "年度运营专题": {
+    "en_US": "Annual ops spotlight",
+    "ko_KR": "연간 운영 특집",
+    "ja_JP": "年次運用特集"
+  },
+  "开篇导学": {
+    "en_US": "Opening primer",
+    "ko_KR": "도입 가이드",
+    "ja_JP": "冒頭ガイド"
+  },
+  "想把内容做得更清楚的人": {
+    "en_US": "For anyone who wants clearer content",
+    "ko_KR": "콘텐츠를 더 명확히 하고 싶은 분",
+    "ja_JP": "内容を明確にしたい方"
+  },
+  "成果展示组合卡，学习结果与作品陈列": {
+    "en_US": "Results mosaic — outcomes & portfolio",
+    "ko_KR": "성과 조합 카드",
+    "ja_JP": "成果展示カード"
+  },
+  "拆解": { "en_US": "Breakdown", "ko_KR": "분해", "ja_JP": "分解" },
+  "支持反复查看": {
+    "en_US": "Rewatch anytime",
+    "ko_KR": "반복 시청 가능",
+    "ja_JP": "何度でも視聴"
+  },
+  "支持预约顾问": {
+    "en_US": "Book a consultant",
+    "ko_KR": "상담 예약 가능",
+    "ja_JP": "アドバイザー予約"
+  },
+  "新手入门": {
+    "en_US": "Beginner onboarding",
+    "ko_KR": "입문자 온보딩",
+    "ja_JP": "初心者向け"
+  },
+  "方法": { "en_US": "Methods", "ko_KR": "방법", "ja_JP": "方法" },
+  "查看详情": {
+    "en_US": "View details",
+    "ko_KR": "자세히 보기",
+    "ja_JP": "詳細を見る"
+  },
+  "查看课程": {
+    "en_US": "View course",
+    "ko_KR": "강좌 보기",
+    "ja_JP": "コースを見る"
+  },
+  "核心方法": {
+    "en_US": "Core methods",
+    "ko_KR": "핵심 방법",
+    "ja_JP": "核心手法"
+  },
+  "案例": { "en_US": "Case study", "ko_KR": "사례", "ja_JP": "事例" },
+  "案例复盘": {
+    "en_US": "Case review",
+    "ko_KR": "사례 복기",
+    "ja_JP": "事例レビュー"
+  },
+  "案例拆解": {
+    "en_US": "Case teardown",
+    "ko_KR": "사례 분해",
+    "ja_JP": "事例分解"
+  },
+  "模板": { "en_US": "Templates", "ko_KR": "템플릿", "ja_JP": "テンプレート" },
+  "瀑布流图文卡": {
+    "en_US": "Masonry media cards",
+    "ko_KR": "masonry 카드",
+    "ja_JP": "masonryカード"
+  },
+  "热门专题精选": {
+    "en_US": "Trending topic picks",
+    "ko_KR": "인기 특집",
+    "ja_JP": "人気特集"
+  },
+  "用一套页面讲清你的课程价值": {
+    "en_US": "One page that sells your course value",
+    "ko_KR": "한 페이지로 가치 전달",
+    "ja_JP": "1ページで価値を伝える"
+  },
+  "用一张图讲清课程亮点和适合人群": {
+    "en_US": "One visual for highlights + audience fit",
+    "ko_KR": "한 장으로 하이라이트·대상",
+    "ja_JP": "1枚で強みと対象"
+  },
+  "用更短路径理解课程结构和页面表达重点。": {
+    "en_US": "Grasp structure & storytelling faster.",
+    "ko_KR": "더 짧은 경로로 구조를 이해합니다.",
+    "ja_JP": "最短で構成と訴求を把握。"
+  },
+  "直播回放": {
+    "en_US": "Live replay",
+    "ko_KR": "라이브 다시보기",
+    "ja_JP": "ライブ録画"
+  },
+  "直播回放卡": {
+    "en_US": "Replay card",
+    "ko_KR": "다시보기 카드",
+    "ja_JP": "録画カード"
+  },
+  "直播回放封面卡，回放资料统一入口": {
+    "en_US": "Replay cover — hub for recordings & files",
+    "ko_KR": "다시보기 커버 허브",
+    "ja_JP": "録画ハブカード"
+  },
+  "直播增长训练营": {
+    "en_US": "Live growth bootcamp",
+    "ko_KR": "라이브 성장 부트캠프",
+    "ja_JP": "ライブグロース合宿"
+  },
+  "直播现场": {
+    "en_US": "Live floor",
+    "ko_KR": "라이브 현장",
+    "ja_JP": "ライブ現場"
+  },
+  "真实案例拆解，让内容更容易理解": {
+    "en_US": "Real cases make ideas click",
+    "ko_KR": "실제 사례로 이해를 돕습니다.",
+    "ja_JP": "実例で理解しやすく。"
+  },
+  "短视频脚本课": {
+    "en_US": "Short video script class",
+    "ko_KR": "숏폼 대본 강의",
+    "ja_JP": "ショート動画台本講座"
+  },
+  "社群": {
+    "en_US": "Community",
+    "ko_KR": "커뮤니티",
+    "ja_JP": "コミュニティ"
+  },
+  "私域成交方法课": {
+    "en_US": "Private-domain sales playbook",
+    "ko_KR": "사설 영업 방법론",
+    "ja_JP": "私域セールス講座"
+  },
+  "立即了解": {
+    "en_US": "Learn more",
+    "ko_KR": "지금 알아보기",
+    "ja_JP": "詳しく見る"
+  },
+  "立即回看": {
+    "en_US": "Watch replay",
+    "ko_KR": "바로 다시보기",
+    "ja_JP": "すぐ再生"
+  },
+  "立即查看": {
+    "en_US": "View now",
+    "ko_KR": "바로 보기",
+    "ja_JP": "すぐ見る"
+  },
+  "答疑": { "en_US": "Q&A", "ko_KR": "Q&A", "ja_JP": "質疑応答" },
+  "答疑资料": {
+    "en_US": "Q&A materials",
+    "ko_KR": "Q&A 자료",
+    "ja_JP": "Q&A資料"
+  },
+  "系列课程": {
+    "en_US": "Course series",
+    "ko_KR": "시리즈 강좌",
+    "ja_JP": "シリーズ講座"
+  },
+  "系列课程导读": {
+    "en_US": "Series overview",
+    "ko_KR": "시리즈 가이드",
+    "ja_JP": "シリーズガイド"
+  },
+  "纯图片通栏头图，课程封面与活动主视觉": {
+    "en_US": "Full-bleed image hero — course/event visual",
+    "ko_KR": "풀폭 이미지 히어로",
+    "ja_JP": "全幅画像ヒーロー"
+  },
+  "练习任务": {
+    "en_US": "Practice tasks",
+    "ko_KR": "연습 과제",
+    "ja_JP": "練習課題"
+  },
+  "继续了解": {
+    "en_US": "Keep exploring",
+    "ko_KR": "계속 알아보기",
+    "ja_JP": "続きを読む"
+  },
+  "讲师与亮点组合": {
+    "en_US": "Instructor + highlights combo",
+    "ko_KR": "강사+하이라이트",
+    "ja_JP": "講師＋強み"
+  },
+  "讲师介绍信息卡，师资背书与信任强化": {
+    "en_US": "Instructor info card — credibility lift",
+    "ko_KR": "강사 정보 카드",
+    "ja_JP": "講師情報カード"
+  },
+  "讲师介绍卡": {
+    "en_US": "Instructor card",
+    "ko_KR": "강사 소개 카드",
+    "ja_JP": "講師紹介カード"
+  },
+  "讲师卡 + 亮点列表，师资介绍与课程卖点": {
+    "en_US": "Instructor card + bullet wins — bio & pitch",
+    "ko_KR": "강사 카드+포인트",
+    "ja_JP": "講師カード＋箇条書き"
+  },
+  "讲解过程很适合培训展示": {
+    "en_US": "Great for training walkthroughs",
+    "ko_KR": "교육 시연에 적합",
+    "ja_JP": "研修デモ向き"
+  },
+  "课后资料整理成合集，方便反复回看": {
+    "en_US": "Post-class bundle for easy rewatches",
+    "ko_KR": "수업 후 자료 묶음",
+    "ja_JP": "課後資料をまとめて再視聴"
+  },
+  "课程主视觉": {
+    "en_US": "Course key visual",
+    "ko_KR": "강좌 키 비주얼",
+    "ja_JP": "コース主ビジュアル"
+  },
+  "课程亮点 1": {
+    "en_US": "Highlight 1",
+    "ko_KR": "하이라이트 1",
+    "ja_JP": "見どころ1"
+  },
+  "课程亮点 2": {
+    "en_US": "Highlight 2",
+    "ko_KR": "하이라이트 2",
+    "ja_JP": "見どころ2"
+  },
+  "课程亮点 3": {
+    "en_US": "Highlight 3",
+    "ko_KR": "하이라이트 3",
+    "ja_JP": "見どころ3"
+  },
+  "课程介绍卡": {
+    "en_US": "Course intro card",
+    "ko_KR": "강좌 소개 카드",
+    "ja_JP": "コース紹介カード"
+  },
+  "课程介绍大图卡，专题开场与价值说明": {
+    "en_US": "Large intro card — opener & value prop",
+    "ko_KR": "대형 소개 카드",
+    "ja_JP": "大きな紹介カード"
+  },
+  "课程导览": {
+    "en_US": "Course map",
+    "ko_KR": "강좌 둘러보기",
+    "ja_JP": "コースガイド"
+  },
+  "课程封面头图": {
+    "en_US": "Course cover hero",
+    "ko_KR": "강좌 커버 히어로",
+    "ja_JP": "コース表紙ヒーロー"
+  },
+  "课程成果展示卡": {
+    "en_US": "Outcomes showcase card",
+    "ko_KR": "성과 쇼케이스 카드",
+    "ja_JP": "成果ショーケース"
+  },
+  "课程收获": {
+    "en_US": "Course takeaways",
+    "ko_KR": "강좌에서 얻는 것",
+    "ja_JP": "コースの収穫"
+  },
+  "课程花絮": {
+    "en_US": "Course B-roll",
+    "ko_KR": "강좌 비하인드",
+    "ja_JP": "コース裏側"
+  },
+  "课程试听卡": {
+    "en_US": "Trial listen card",
+    "ko_KR": "체험 청취 카드",
+    "ja_JP": "試聴カード"
+  },
+  "课程试听行动卡，试听引流与转化承接": {
+    "en_US": "Trial CTA card — traffic & conversion",
+    "ko_KR": "체험 CTA 카드",
+    "ja_JP": "試聴CTAカード"
+  },
+  "课程适合谁学": {
+    "en_US": "Who this course fits",
+    "ko_KR": "누구에게 맞는 강좌",
+    "ja_JP": "対象となる方"
+  },
+  "课程页头 Hero": {
+    "en_US": "Course page hero",
+    "ko_KR": "강좌 페이지 히어로",
+    "ja_JP": "コースページヒーロー"
+  },
+  "课程预告": {
+    "en_US": "Course teaser",
+    "ko_KR": "강좌 예고",
+    "ja_JP": "コース予告"
+  },
+  "资料领取": {
+    "en_US": "Get resources",
+    "ko_KR": "자료 받기",
+    "ja_JP": "資料を受け取る"
+  },
+  "这门课会帮你更快完成内容搭建": {
+    "en_US": "Ship content pages faster with this course",
+    "ko_KR": "콘텐츠 페이지를 더 빠르게",
+    "ja_JP": "ページ構築を加速"
+  },
+  "适合人群卡": {
+    "en_US": "Audience-fit card",
+    "ko_KR": "대상 카드",
+    "ja_JP": "対象者カード"
+  },
+  "适合人群图文卡，课程定位与人群说明": {
+    "en_US": "Audience explainer card — positioning",
+    "ko_KR": "대상 설명 카드",
+    "ja_JP": "対象説明カード"
+  },
+  "适合放在课程介绍后，快速建立信任感。": {
+    "en_US": "Place after the intro to build trust fast.",
+    "ko_KR": "소개 직후에 두어 신뢰를 빠르게.",
+    "ja_JP": "紹介の直後に置き信頼形成。"
+  },
+  "适合谁学": {
+    "en_US": "Who it’s for",
+    "ko_KR": "누가 들으면 좋은지",
+    "ja_JP": "こんな方へ"
+  },
+  "适合谁学卡片": {
+    "en_US": "Audience card",
+    "ko_KR": "대상 안내 카드",
+    "ja_JP": "対象者カード"
+  },
+  "配套资料": {
+    "en_US": "Bundled materials",
+    "ko_KR": "패키지 자료",
+    "ja_JP": "付属資料"
+  },
+  "错过直播也能完整回看": {
+    "en_US": "Missed live? Full replay available",
+    "ko_KR": "라이브 못 봐도 전체 다시보기",
+    "ja_JP": "ライブを逃しても全編再生"
+  },
+  "页面整体更像内容专题而不是商品页": {
+    "en_US": "Reads like editorial, not a SKU page",
+    "ko_KR": "상품 페이지보다 특집 느낌",
+    "ja_JP": "商品ページより特集感"
+  },
+  "领取试听": {
+    "en_US": "Claim trial access",
+    "ko_KR": "체험 받기",
+    "ja_JP": "試聴を受け取る"
+  }
+}

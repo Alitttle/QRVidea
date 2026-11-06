@@ -1,0 +1,102 @@
+{
+  "产品说明书二维码": {
+    "en_US": "Product Manual QR Page",
+    "ja_JP": "製品説明書QRページ",
+    "ko_KR": "제품 매뉴얼 QR 페이지"
+  },
+  "贴在包装、说明书和设备机身上。用户先确认型号，再查看安装、使用、维护、故障排查和售后入口。": {
+    "en_US": "For packaging, manuals, and device plates. Users confirm the model first, then open install, use, maintenance, troubleshooting, and after-sales entry.",
+    "ja_JP": "包装・説明書・本体への貼付向け。型番確認後、取付・使用・保守・トラブルシュートとアフターサービス入口へ。",
+    "ko_KR": "포장·설명서·본체 부착용. 모델 확인 후 설치·사용·유지보수·고장 대응과 A/S 안내로 이동."
+  },
+  "产品参数": {
+    "en_US": "Product Specs",
+    "ja_JP": "製品仕様",
+    "ko_KR": "제품 사양"
+  },
+  "型号/批次": {
+    "en_US": "Model / Batch",
+    "ja_JP": "型番／ロット",
+    "ko_KR": "모델/배치"
+  },
+  "步骤视频": {
+    "en_US": "Step Videos",
+    "ja_JP": "手順動画",
+    "ko_KR": "단계 동영상"
+  },
+  "常见问题": {
+    "en_US": "FAQ",
+    "ja_JP": "FAQ",
+    "ko_KR": "FAQ"
+  },
+  "查看使用步骤": {
+    "en_US": "View setup steps",
+    "ja_JP": "手順を見る",
+    "ko_KR": "사용 단계 보기"
+  },
+  "联系售后": {
+    "en_US": "Contact after-sales",
+    "ja_JP": "アフターサービスへ連絡",
+    "ko_KR": "A/S 문의하기"
+  },
+  "设备档案与投放信息": {
+    "en_US": "Device Records & Placement Info",
+    "ja_JP": "設備台帳と設置・配布情報",
+    "ko_KR": "장비 기록·배치 정보"
+  },
+  "产品参数、型号、适用范围、保修说明集中展示。": {
+    "en_US": "Specs, model, scope of use, and warranty in one view.",
+    "ja_JP": "仕様・型番・対象範囲・保証を一画面に集約。",
+    "ko_KR": "사양·모델·적용 범위·보증 안내를 한곳에."
+  },
+  "二维码适合包装、说明书、设备机身和门店物料，保留下载/保存能力。": {
+    "en_US": "QR works on packaging, manuals, device bodies, and in-store materials; keep download/save options.",
+    "ja_JP": "包装・説明書・本体・店頭物材向け。保存／ダウンロードも維持。",
+    "ko_KR": "포장·설명서·본체·매장 자료에 적합. 저장·다운로드 유지."
+  },
+  "安装、使用、维护、故障排查按顺序观看，适合贴包装和设备机身。": {
+    "en_US": "Install, use, maintain, and troubleshoot in order — ideal on packaging and device plates.",
+    "ja_JP": "取付・使用・保守・不具合対応を順に視聴。包装・本体ラベル向け。",
+    "ko_KR": "설치·사용·유지보수·점검 순서 재생. 포장·본체 부착에 적합."
+  },
+  "型号不一致怎么办？": {
+    "en_US": "What if the model doesn’t match?",
+    "ja_JP": "型番が合わない場合は？",
+    "ko_KR": "모델이 맞지 않으면?"
+  },
+  "先核对设备铭牌和批次，再选择对应教程。": {
+    "en_US": "Check the nameplate and batch, then pick the matching guide.",
+    "ja_JP": "銘板とロットを確認し、該当チュートリアルを選択。",
+    "ko_KR": "명판·배치를 확인한 뒤 맞는 가이드 선택."
+  },
+  "售后需要哪些信息？": {
+    "en_US": "What does after-sales need?",
+    "ja_JP": "アフターサービスに必要な情報は？",
+    "ko_KR": "A/S에 어떤 정보가 필요해요?"
+  },
+  "准备型号、购买凭证、故障现象和联系方式。": {
+    "en_US": "Have the model, proof of purchase, symptoms, and contact details ready.",
+    "ja_JP": "型番・購入証憑・不具合内容・連絡先を用意。",
+    "ko_KR": "모델·구매 증빙·증상·연락처를 준비."
+  },
+  "售后咨询二维码": {
+    "en_US": "After-Sales QR Code",
+    "ja_JP": "アフターサービス相談QR",
+    "ko_KR": "A/S 문의 QR 코드"
+  },
+  "长按识别二维码，联系售后或保存到说明书物料。": {
+    "en_US": "Press and hold to scan the QR — contact after-sales or save it for manual materials.",
+    "ja_JP": "長押しでQR読取。アフターサービス連絡か、説明書資料として保存。",
+    "ko_KR": "길게 눌러 QR 인식. A/S 문의 또는 매뉴얼 자료로 저장."
+  },
+  "\" alt=\"二维码\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>": {
+    "en_US": "\" alt=\"QR code\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>",
+    "ja_JP": "\" alt=\"QRコード\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>",
+    "ko_KR": "\" alt=\"QR 코드\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>"
+  },
+  "二维码": {
+    "en_US": "QR code",
+    "ja_JP": "QRコード",
+    "ko_KR": "QR 코드"
+  }
+}

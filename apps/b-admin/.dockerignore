@@ -1,0 +1,11 @@
+node_modules
+dist
+.git
+*.log
+.DS_Store
+coverage
+# 根目录密钥
+.env
+.env.local
+# 开发者本机覆盖（会盖过 -m private 的 env/.env.private，导致 API 打到 3015）
+env/.env.local

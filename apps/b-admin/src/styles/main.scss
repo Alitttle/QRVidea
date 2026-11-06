@@ -1,0 +1,16 @@
+// 默认滚动条样式
+::-webkit-scrollbar {
+  cursor: pointer;
+  height: 8px;
+  border-radius: 10px !important;
+}
+
+html ::-webkit-scrollbar {
+  border-radius: 10px !important;
+  width: 8px;
+}
+
+html ::-webkit-scrollbar-thumb {
+  border: 8px solid #E2E8F0;
+  border-radius: 10px;
+}

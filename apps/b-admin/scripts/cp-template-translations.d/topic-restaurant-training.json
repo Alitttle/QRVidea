@@ -1,0 +1,142 @@
+{
+  "从备料到出餐，按标准流程学会菜品": {
+    "en_US": "From prep to plate—learn every dish with a standard SOP flow",
+    "ja_JP": "下ごしから提供まで、標準フローで一皿をマスター",
+    "ko_KR": "준비부터 플레이팅까지, 표준 SOP로 한 접시 완성"
+  },
+  "给厨师、加盟商、摆摊创业者和餐饮老板看的实操模板，强调可复制、可考核、可咨询。": {
+    "en_US": "Hands-on template for chefs, franchisees, street-food founders, and owners—repeatable, easy to assess, with a clear way to ask questions.",
+    "ja_JP": "料理人・FC加盟・屋台起業・オーナー向けの実践テンプレ。再現しやすく、評価でき、相談にもつながる構成。",
+    "ko_KR": "셰프·가맹점주·노점 창업자·외식 사업자를 위한 실전 템플릿. 복제·평가·문의까지 한 흐름으로 정리."
+  },
+  "开始学习": {
+    "en_US": "Start learning",
+    "ja_JP": "学ぶ",
+    "ko_KR": "배우기"
+  },
+  "领取配方资料": {
+    "en_US": "Get recipe materials",
+    "ja_JP": "レシピ資料を受け取る",
+    "ko_KR": "레시피 자료 받기"
+  },
+  "菜品 SOP": {
+    "en_US": "Dish SOP",
+    "ja_JP": "料理SOP",
+    "ko_KR": "메뉴 SOP"
+  },
+  "出餐标准": {
+    "en_US": "Plating & serve standards",
+    "ja_JP": "提供・盛り付け基準",
+    "ko_KR": "출식·플레이팅 기준"
+  },
+  "备料": {
+    "en_US": "Prep",
+    "ja_JP": "下ごし準備",
+    "ko_KR": "준비"
+  },
+  "食材、克重、调料、保存方式和采购清单。": {
+    "en_US": "Ingredients, gram weights, seasonings, storage, and a shopping list.",
+    "ja_JP": "食材・グラム計量・調味料・保存方法と買い出しリスト。",
+    "ko_KR": "식재·그램 단위·조미료·보관법과 발주 리스트."
+  },
+  "加工": {
+    "en_US": "Cooking steps",
+    "ja_JP": "調理工程",
+    "ko_KR": "조리 단계"
+  },
+  "腌制、火候、时长、摆盘和损耗控制。": {
+    "en_US": "Marination, heat control, timing, plating, and waste control.",
+    "ja_JP": "下味・火力・時間・盛り付けとロス管理。",
+    "ko_KR": "절임·화력·시간·플레이팅과 손실 관리."
+  },
+  "步骤视频": {
+    "en_US": "Step videos",
+    "ja_JP": "手順動画",
+    "ko_KR": "단계별 영상"
+  },
+  "备料、腌制、烹饪、出餐，每一步都能替换为真实视频。": {
+    "en_US": "Prep, marination, cooking, and plating—swap any step for real footage.",
+    "ja_JP": "下ごし・下味・調理・提供まで、各ステップを実写動画に差し替え可能。",
+    "ko_KR": "준비·절임·조리·출식—각 단계를 실제 영상으로 바꿀 수 있어요."
+  },
+  "配方资料分组": {
+    "en_US": "Recipe material sections",
+    "ja_JP": "レシピ資料のグループ分け",
+    "ko_KR": "레시피 자료 섹션"
+  },
+  "标准配方": {
+    "en_US": "Standard recipes",
+    "ja_JP": "標準レシピ",
+    "ko_KR": "표준 레시피"
+  },
+  "可替换为文件、链接、视频或专栏资料": {
+    "en_US": "Swap in files, links, videos, or column content.",
+    "ja_JP": "ファイル・リンク・動画・コラムなどに差し替え可能。",
+    "ko_KR": "파일·링크·영상·칼럼형 콘텐츠로 교체 가능."
+  },
+  "领取": {
+    "en_US": "Claim",
+    "ja_JP": "受け取る",
+    "ko_KR": "받기"
+  },
+  "采购清单": {
+    "en_US": "Shopping list",
+    "ja_JP": "発注・買い出しリスト",
+    "ko_KR": "발주 리스트"
+  },
+  "开店资料": {
+    "en_US": "Opening kit",
+    "ja_JP": "開店パック資料",
+    "ko_KR": "오픈 키트 자료"
+  },
+  "门店运营": {
+    "en_US": "Store operations",
+    "ja_JP": "店舗運営",
+    "ko_KR": "매장 운영"
+  },
+  "流量策略": {
+    "en_US": "Traffic strategy",
+    "ja_JP": "集客施策",
+    "ko_KR": "유입 전략"
+  },
+  "收银系统": {
+    "en_US": "POS system",
+    "ja_JP": "会計・レジ",
+    "ko_KR": "POS·결제"
+  },
+  "设备清洗维护": {
+    "en_US": "Equipment cleaning & maintenance",
+    "ja_JP": "機器の洗浄・メンテナンス",
+    "ko_KR": "장비 세척·점검"
+  },
+  "咨询入口": {
+    "en_US": "Contact us",
+    "ja_JP": "お問い合わせ",
+    "ko_KR": "문의하기"
+  },
+  "领取配方资料、咨询培训或加盟开店。": {
+    "en_US": "Claim recipe packs, ask about training, or explore franchising.",
+    "ja_JP": "レシピ資料の受取、研修の相談、FC出店のお問い合わせ。",
+    "ko_KR": "레시피 자료 수령, 교육 문의, 가맹 출점 상담."
+  },
+  "保存门店培训 QR": {
+    "en_US": "Save the store-training QR",
+    "ja_JP": "店舗トレーニング用QRを保存",
+    "ko_KR": "매장 교육용 QR 저장"
+  },
+  "适合贴在后厨、门店培训墙和加盟资料包。": {
+    "en_US": "Great for the back-of-house, training walls, and franchise kits.",
+    "ja_JP": "厨房・店内トレーニングボード、加盟資料パックに最適。",
+    "ko_KR": "주방·매장 교육 게시판·가맹 안내 패키지에 적합해요."
+  },
+  "\" alt=\"二维码\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>": {
+    "en_US": "\" alt=\"QR code\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>",
+    "ja_JP": "\" alt=\"QRコード\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>",
+    "ko_KR": "\" alt=\"QR 코드\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>"
+  },
+  "二维码": {
+    "en_US": "QR code",
+    "ja_JP": "QRコード",
+    "ko_KR": "QR 코드"
+  }
+}

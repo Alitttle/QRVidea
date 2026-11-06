@@ -1,0 +1,44 @@
+[
+  {
+    "id": "polyv",
+    "name": "POLYV",
+    "url": "https://www.polyv.net/",
+    "logo": "/custom-page/media/82a6fc3934aa0ab1811ddcca.webp",
+    "qr": "/custom-page/media/8b122f6d397e3ff627edca7e.webp"
+  },
+  {
+    "id": "kingsway",
+    "name": "Kingsway",
+    "url": "https://cn.kingswayvideo.com/",
+    "logo": "/custom-page/media/e0c2938a31d5f521f3bf95af.webp",
+    "qr": "/custom-page/media/dcbb217bec4e2913231df721.webp"
+  },
+  {
+    "id": "4liang",
+    "name": "4liang",
+    "url": "https://4liang.com/",
+    "logo": "/custom-page/media/94f2e9a0719f6f1cf87b4dcf.webp",
+    "qr": "/custom-page/media/ec09dc16cf1c3b1ee7fa9385.webp"
+  },
+  {
+    "id": "xuandao",
+    "name": "Xuandao.la",
+    "url": "https://xuandao.la/",
+    "logo": "/custom-page/media/d8a1a707a15e7ab9caf66c5d.webp",
+    "qr": null
+  },
+  {
+    "id": "hongbanzhuan",
+    "name": "Hongbanzhuan",
+    "url": "https://hongbanzhuan.com/",
+    "logo": "/custom-page/media/b91c6e7a0a00cd5ead14a8b9.webp",
+    "qr": null
+  },
+  {
+    "id": "sibolla",
+    "name": "SIBOLLA",
+    "url": "https://sibolla.com/",
+    "logo": "/custom-page/media/58cec0b19fe6869c008ab2e8.webp",
+    "qr": null
+  }
+]

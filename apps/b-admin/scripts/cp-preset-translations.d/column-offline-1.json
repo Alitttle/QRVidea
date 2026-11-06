@@ -1,0 +1,224 @@
+{
+  "5 分钟微课": {
+    "en_US": "5-minute micro-lesson",
+    "ko_KR": "5분 마이크로 강의",
+    "ja_JP": "5分マイクロ講義"
+  },
+  "Python 数据分析实战：从零基础到项目落地": {
+    "en_US": "Python data analytics in practice: zero to shipped projects",
+    "ko_KR": "파이썬 데이터 실전: 제로에서 배포까지",
+    "ja_JP": "Pythonデータ実践：ゼロから案件まで"
+  },
+  "VIP 专属课程": {
+    "en_US": "VIP-only courses",
+    "ko_KR": "VIP 전용 강좌",
+    "ja_JP": "VIP専用コース"
+  },
+  "VIP 专栏展示卡，付费内容与会员课程": {
+    "en_US": "VIP column card — paid & member lessons",
+    "ko_KR": "VIP 칼럼 카드",
+    "ja_JP": "VIPコラムカード"
+  },
+  "← 上一节": {
+    "en_US": "← Previous section",
+    "ko_KR": "← 이전 절",
+    "ja_JP": "← 前の節"
+  },
+  "← 上一讲": {
+    "en_US": "← Previous lecture",
+    "ko_KR": "← 이전 강",
+    "ja_JP": "← 前の講"
+  },
+  "上一章": {
+    "en_US": "Previous chapter",
+    "ko_KR": "이전 장",
+    "ja_JP": "前の章"
+  },
+  "上一节": {
+    "en_US": "Previous section",
+    "ko_KR": "이전 절",
+    "ja_JP": "前の節"
+  },
+  "上一课时": {
+    "en_US": "Previous lesson",
+    "ko_KR": "이전 차시",
+    "ja_JP": "前のコマ"
+  },
+  "下一章": { "en_US": "Next chapter", "ko_KR": "다음 장", "ja_JP": "次の章" },
+  "下一节": { "en_US": "Next section", "ko_KR": "다음 절", "ja_JP": "次の節" },
+  "下一节 →": {
+    "en_US": "Next section →",
+    "ko_KR": "다음 절 →",
+    "ja_JP": "次の節 →"
+  },
+  "下一讲 →": {
+    "en_US": "Next lecture →",
+    "ko_KR": "다음 강 →",
+    "ja_JP": "次の講 →"
+  },
+  "下一课时": {
+    "en_US": "Next lesson",
+    "ko_KR": "다음 차시",
+    "ja_JP": "次のコマ"
+  },
+  "人工智能前沿技术系列讲座": {
+    "en_US": "AI frontier tech lecture series",
+    "ko_KR": "AI 최전선 기술 강연",
+    "ja_JP": "AIフロンティア講演シリーズ"
+  },
+  "什么是机器学习？": {
+    "en_US": "What is machine learning?",
+    "ko_KR": "머신러닝이란?",
+    "ja_JP": "機械学習とは？"
+  },
+  "付费知识专栏": {
+    "en_US": "Paid knowledge column",
+    "ko_KR": "유료 지식 칼럼",
+    "ja_JP": "有料ナレッジコラム"
+  },
+  "企业内训专栏": {
+    "en_US": "Corporate training column",
+    "ko_KR": "기업 사내 교육 칼럼",
+    "ja_JP": "企業内研修コラム"
+  },
+  "会员专享": {
+    "en_US": "Members only",
+    "ko_KR": "회원 전용",
+    "ja_JP": "会員限定"
+  },
+  "共": { "en_US": "Total", "ko_KR": "총", "ja_JP": "全" },
+  "内训课程播放卡，企业培训与入职学习": {
+    "en_US": "Internal training player — onboarding & L&D",
+    "ko_KR": "사내 교육 재생 카드",
+    "ja_JP": "内研修プレーヤー"
+  },
+  "内部培训": {
+    "en_US": "Internal training",
+    "ko_KR": "내부 교육",
+    "ja_JP": "社内研修"
+  },
+  "双击专栏区域指定专栏": {
+    "en_US": "Double-click the column area to pick a column",
+    "ko_KR": "칼럼 영역 더블클릭",
+    "ja_JP": "コラム領域をダブルクリック"
+  },
+  "双击选择培训专栏": {
+    "en_US": "Double-click to choose a training column",
+    "ko_KR": "교육 칼럼 더블클릭",
+    "ja_JP": "研修コラムを選択"
+  },
+  "双击选择讲座专栏": {
+    "en_US": "Double-click to choose a lecture column",
+    "ko_KR": "강연 칼럼 더블클릭",
+    "ja_JP": "講演コラムを選択"
+  },
+  "双击选择课程专栏": {
+    "en_US": "Double-click to choose a course column",
+    "ko_KR": "강좌 칼럼 더블클릭",
+    "ja_JP": "コースコラムを選択"
+  },
+  "双击配置付费专栏": {
+    "en_US": "Double-click to set a paid column",
+    "ko_KR": "유료 칼럼 더블클릭",
+    "ja_JP": "有料コラムを設定"
+  },
+  "已更新": { "en_US": "Updated", "ko_KR": "업데이트됨", "ja_JP": "更新済み" },
+  "当前": { "en_US": "Current", "ko_KR": "현재", "ja_JP": "現在" },
+  "微课切换视频卡，碎片化知识专栏学习": {
+    "en_US": "Micro-lesson switcher — bite-sized column study",
+    "ko_KR": "마이크로 강의 전환 카드",
+    "ja_JP": "マイクロ講義切替カード"
+  },
+  "新员工入职培训课程": {
+    "en_US": "New hire onboarding curriculum",
+    "ko_KR": "신입 온보딩 교육",
+    "ja_JP": "新入社員研修カリキュラム"
+  },
+  "期": { "en_US": "Issue", "ko_KR": "호", "ja_JP": "号" },
+  "本章节将深入讲解神经网络的核心原理与实践技巧。选择专栏后，此处将展示当前章节的精华内容与学习重点...": {
+    "en_US": "This chapter dives into neural nets—theory & practice. After you pick a column, highlights appear here…",
+    "ko_KR": "이 장은 신경망 심화…",
+    "ja_JP": "本章はニューラルネットの核心…"
+  },
+  "本节内容：": {
+    "en_US": "In this section:",
+    "ko_KR": "본절 내용:",
+    "ja_JP": "本节の内容："
+  },
+  "本节培训要点": {
+    "en_US": "Key training points",
+    "ko_KR": "본절 교육 요점",
+    "ja_JP": "本節の研修要点"
+  },
+  "本讲将探讨人工智能领域的最新研究成果与发展趋势。选择专栏后，此处将展示当前讲座的摘要内容与核心观点...": {
+    "en_US": "This talk covers the latest AI research trends. Pick a column to see the abstract here…",
+    "ko_KR": "본강은 AI 최신 동향…",
+    "ja_JP": "本講はAI最新研究…"
+  },
+  "正在学习第": {
+    "en_US": "Now studying",
+    "ko_KR": "현재 학습 중",
+    "ja_JP": "学習中："
+  },
+  "深度学习与神经网络进阶指南": {
+    "en_US": "Deep learning & neural networks advanced guide",
+    "ko_KR": "딥러닝·신경망 가이드",
+    "ja_JP": "深層学習・NN上級ガイド"
+  },
+  "知识点微课": {
+    "en_US": "Knowledge-point micro-lesson",
+    "ko_KR": "지식 포인트 마이크로",
+    "ja_JP": "知識ポイント講義"
+  },
+  "章": { "en_US": "Ch.", "ko_KR": "장", "ja_JP": "章" },
+  "第": { "en_US": "No.", "ko_KR": "제", "ja_JP": "第" },
+  "精品系统课程": {
+    "en_US": "Premium structured course",
+    "ko_KR": "프리미엄 시스템 강좌",
+    "ja_JP": "プレミアム体系コース"
+  },
+  "系列讲座专栏": {
+    "en_US": "Lecture series column",
+    "ko_KR": "강연 시리즈 칼럼",
+    "ja_JP": "講演シリーズコラム"
+  },
+  "系统课程播放器，教程课时连续学习": {
+    "en_US": "Structured course player — continuous lessons",
+    "ko_KR": "시스템 강좌 플레이어",
+    "ja_JP": "システムコースプレーヤー"
+  },
+  "节": { "en_US": "Sec.", "ko_KR": "절", "ja_JP": "節" },
+  "讲": { "en_US": "Lec.", "ko_KR": "강", "ja_JP": "講" },
+  "讲 / 共": { "en_US": "Lec. / total", "ko_KR": "강 / 총", "ja_JP": "講／計" },
+  "讲座专栏展示页，学术分享与系列课程": {
+    "en_US": "Lecture column page — academic series",
+    "ko_KR": "강연 칼럼 페이지",
+    "ja_JP": "講演コラムページ"
+  },
+  "课时": { "en_US": "Lesson slot", "ko_KR": "차시", "ja_JP": "コマ" },
+  "课时简介": {
+    "en_US": "Lesson synopsis",
+    "ko_KR": "차시 소개",
+    "ja_JP": "コマ概要"
+  },
+  "课程进度": {
+    "en_US": "Course progress",
+    "ko_KR": "강좌 진행률",
+    "ja_JP": "コース進捗"
+  },
+  "选择专栏后将展示当前视频简介": {
+    "en_US": "Pick a column to show the current video synopsis.",
+    "ko_KR": "칼럼 선택 시 소개 표시",
+    "ja_JP": "コラム選択で動画概要"
+  },
+  "选择培训专栏后，此处将显示当前培训视频的讲解要点和学习目标...": {
+    "en_US": "After choosing a training column, key points & goals appear here…",
+    "ko_KR": "교육 칼럼 선택 후 요점 표시",
+    "ja_JP": "研修コラム選択後に要点表示…"
+  },
+  "选择课程专栏后，这里将自动展示当前课时的详细内容介绍和学习要点...": {
+    "en_US": "After choosing a course column, this lesson’s details & focus show here…",
+    "ko_KR": "강좌 칼럼 선택 후 상세 표시",
+    "ja_JP": "コース選択後に詳細表示…"
+  }
+}

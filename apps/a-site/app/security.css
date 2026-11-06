@@ -1,0 +1,39 @@
+.account-panel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--line); max-width: none; }
+.account-panel p { margin: 7px 0; overflow-wrap: anywhere; }
+.account-panel p + p { color: var(--muted); font-size: 13px; }
+.security-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); gap: clamp(28px, 6vw, 88px); }
+.security-section { padding: 26px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.security-section h2 { font-size: 20px; margin: 0 0 12px; letter-spacing: -.02em; }
+.security-section form { display: grid; gap: 10px; max-width: 440px; }
+.security-section label, #security-reauth label { font-size: 13px; font-weight: 600; }
+.security-section input, .password-field input, .auth-wrap input { min-width: 0; width: 100%; min-height: 46px; font-size: 16px; border: 1px solid #b9c4bd; border-radius: 7px; padding: 11px 12px; color: var(--ink); background: #fff; }
+.security-section form .primary { justify-self: start; margin-top: 5px; }
+.security-form-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.security-section [role=status]:empty, #security-status:empty { display: none; }
+.password-field { display: flex; align-items: stretch; gap: 6px; min-width: 0; }
+.password-field input { flex: 1; }
+.password-field .text-button { flex: none; min-height: 46px; border: 1px solid var(--line); }
+.security-link { display: inline-block; padding: 10px 0; font-size: 14px; }
+.security-heading { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.security-heading > div { flex: 1; min-width: 230px; }
+.security-heading .library-note { max-width: 650px; }
+.session-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px 0; border-top: 1px solid var(--line); }
+.session-row p { margin: 6px 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.session-row strong { font-size: 14px; }
+.session-row > div { min-width: 0; overflow-wrap: anywhere; }
+.session-row .text-button, .security-heading .text-button { min-height: 44px; }
+.session-current { display: inline-block; color: var(--green); font-size: 12px; margin: 6px 12px; }
+.security-section summary { font-weight: 600; cursor: pointer; min-height: 44px; }
+.security-event { display: flex; gap: 20px; justify-content: space-between; padding: 12px 0; border-top: 1px solid var(--line); font-size: 13px; }
+.security-event time { color: var(--muted); text-align: right; }
+#recovery-code-list { font-size: 14px; line-height: 2; padding: 16px; border: 1px solid var(--line); background: #fff; overflow-x: auto; user-select: all; }
+#security-reauth { display: grid; gap: 10px; margin: 10px 0 18px; }
+.auth-wrap .library-note { font-size: 13px; line-height: 1.6; color: var(--muted); margin: 0 0 8px; }
+.auth-wrap #auth-status, .auth-wrap #recover-status { overflow-wrap: anywhere; }
+.auth-wrap .password-field { display: flex; }
+.auth-wrap .password-field input { width: 0; }
+.auth-wrap .password-field button { margin: 0; width: auto; }
+.auth-recovery-link { display: inline-block; min-height: 44px; padding: 12px 0; font-size: 14px; }
+.security-section button:disabled, .text-button:disabled { cursor: not-allowed; opacity: .5; }
+@media (max-width: 760px) { .security-grid { grid-template-columns: minmax(0, 1fr); gap: 0; } .security-section form { max-width: none; } }
+@media (max-width: 480px) { .security-section h2 { font-size: 19px; } .session-row { align-items: start; flex-direction: column; gap: 4px; } .security-event { flex-direction: column; gap: 6px; } .security-event time { text-align: left; } #recovery-code-list { font-size: 12px; padding: 10px; } .security-section form .primary { width: 100%; } }

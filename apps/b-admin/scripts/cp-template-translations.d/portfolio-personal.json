@@ -1,0 +1,87 @@
+{
+  "个人": {
+    "en_US": "Personal",
+    "ja_JP": "個人",
+    "ko_KR": "개인"
+  },
+  "作品集": {
+    "en_US": "Portfolio",
+    "ja_JP": "作品集",
+    "ko_KR": "포트폴리오"
+  },
+  "适合学生、设计师、视频创作者和个人主页，突出代表作品、视频作品、经历和联系我入口。": {
+    "en_US": "For students, designers, video creators, and personal sites, with featured work, reels, experience, and a contact entry.",
+    "ja_JP": "学生、デザイナー、動画クリエイター、個人サイト向け。代表作品、映像作品、経歴、お問い合わせ導線を際立たせます。",
+    "ko_KR": "학생, 디자이너, 영상 크리에이터와 개인 사이트에 어울리며 대표 작품, 영상 작품, 경력, 연락 동선을 강조합니다."
+  },
+  "查看代表作品": {
+    "en_US": "View work",
+    "ja_JP": "作品を見る",
+    "ko_KR": "작품 보기"
+  },
+  "联系我": {
+    "en_US": "Get in touch",
+    "ja_JP": "お問い合わせ",
+    "ko_KR": "연락하기"
+  },
+  "代表作品": {
+    "en_US": "Featured work",
+    "ja_JP": "代表作品",
+    "ko_KR": "대표 작품"
+  },
+  "视频作品": {
+    "en_US": "Video work",
+    "ja_JP": "映像作品",
+    "ko_KR": "영상 작품"
+  },
+  "短片、剪辑、商业项目和幕后拆解。": {
+    "en_US": "Short films, edits, commercial projects, and behind-the-scenes breakdowns.",
+    "ja_JP": "短編、編集、商業プロジェクト、制作の舞台裏解説。",
+    "ko_KR": "단편, 편집, 상업 프로젝트와 비하인드 분석."
+  },
+  "经历": {
+    "en_US": "Experience",
+    "ja_JP": "経歴",
+    "ko_KR": "경력"
+  },
+  "奖项、教育、合作与联系方式。": {
+    "en_US": "Awards, education, collaborations, and contact details.",
+    "ja_JP": "受賞歴、学歴、コラボレーション、お問い合わせ先。",
+    "ko_KR": "수상, 학력, 협업 및 연락처."
+  },
+  "经历时间线": {
+    "en_US": "Experience timeline",
+    "ja_JP": "経歴タイムライン",
+    "ko_KR": "경력 타임라인"
+  },
+  "完成作品集更新，开放合作联系。": {
+    "en_US": "Portfolio refreshed and open for collaborations.",
+    "ja_JP": "作品集を更新し、コラボレーションのお問い合わせを受付中。",
+    "ko_KR": "포트폴리오를 업데이트하고 협업 연락을 받고 있습니다."
+  },
+  "参与商业项目、课程作业和展览。": {
+    "en_US": "Commercial projects, coursework, and exhibitions.",
+    "ja_JP": "商業プロジェクト、課題制作、展示に参加。",
+    "ko_KR": "상업 프로젝트, 과제 작업과 전시에 참여."
+  },
+  "联系我二维码": {
+    "en_US": "Contact QR code",
+    "ja_JP": "お問い合わせQRコード",
+    "ko_KR": "연락 QR 코드"
+  },
+  "邮箱、微信、社媒主页和合作说明。": {
+    "en_US": "Email, WeChat, social profiles, and collaboration notes.",
+    "ja_JP": "メール、WeChat、SNSプロフィール、コラボレーション案内。",
+    "ko_KR": "이메일, 위챗, 소셜 프로필과 협업 안내."
+  },
+  "\" alt=\"二维码\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>": {
+    "en_US": "\" alt=\"QR code\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>",
+    "ja_JP": "\" alt=\"QRコード\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>",
+    "ko_KR": "\" alt=\"QR 코드\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>"
+  },
+  "二维码": {
+    "en_US": "QR code",
+    "ja_JP": "QRコード",
+    "ko_KR": "QR 코드"
+  }
+}

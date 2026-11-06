@@ -1,0 +1,382 @@
+{
+  "摘要加按钮卡，报告公告与操作跳转": {
+    "en_US": "Summary + button — announcements & jump",
+    "ko_KR": "요약+버튼·공지",
+    "ja_JP": "要約＋ボタン・お知らせ"
+  },
+  "立即报名": {
+    "en_US": "Sign up now",
+    "ko_KR": "지금 신청",
+    "ja_JP": "今すぐ申込"
+  },
+  "立即购买 >": {
+    "en_US": "Buy now >",
+    "ko_KR": "바로 구매 >",
+    "ja_JP": "今すぐ購入 >"
+  },
+  "立即领取": {
+    "en_US": "Claim now",
+    "ko_KR": "바로 받기",
+    "ja_JP": "今すぐ受取"
+  },
+  "章节导航双列宫格，导学方法资料分区": {
+    "en_US": "Two-column chapter grid — guide / method / files",
+    "ko_KR": "2열 챕터 그리드",
+    "ja_JP": "二列チャプターグリッド"
+  },
+  "章节导航宫格": {
+    "en_US": "Chapter nav grid",
+    "ko_KR": "챕터 내비 그리드",
+    "ja_JP": "チャプター格子ナビ"
+  },
+  "米家电动牙刷商品展示": {
+    "en_US": "Mi electric toothbrush showcase",
+    "ko_KR": "미지아 전동칫솔",
+    "ja_JP": "米家電動歯ブラシ展示"
+  },
+  "精致细节 优质工艺": {
+    "en_US": "Fine details, premium craft",
+    "ko_KR": "정교한 디테일·공예",
+    "ja_JP": "上質なディテールと職人技"
+  },
+  "精选推荐 · 三行可点": {
+    "en_US": "Editor’s picks · three tappable rows",
+    "ko_KR": "추천·3행 클릭",
+    "ja_JP": "厳選3行タップ"
+  },
+  "素白餐边柜": {
+    "en_US": "Matte white sideboard",
+    "ko_KR": "화이트 사이드보드",
+    "ja_JP": "素白サイドボード"
+  },
+  "纯图 · 双列": {
+    "en_US": "Image-only · two columns",
+    "ko_KR": "이미지 전용 2열",
+    "ja_JP": "画像のみ・2列"
+  },
+  "纯图片展示卡，替换头图或单张海报": {
+    "en_US": "Image-only card — swap hero or poster",
+    "ko_KR": "이미지 카드·히어로 교체",
+    "ja_JP": "画像カード・ヒーロー差替"
+  },
+  "纯文案 · 两栏": {
+    "en_US": "Copy-only · two columns",
+    "ko_KR": "텍스트 전용 2단",
+    "ja_JP": "テキストのみ・2段"
+  },
+  "纯棉四件套商品展示": {
+    "en_US": "Cotton bedding set showcase",
+    "ko_KR": "순면 4종 전시",
+    "ja_JP": "綿寝具4点展示"
+  },
+  "结尾CTA与社群引导": {
+    "en_US": "Closing CTA & community nudge",
+    "ko_KR": "마무리 CTA·커뮤니티",
+    "ja_JP": "締めCTAとコミュニティ"
+  },
+  "统一领取模板、清单与配套文档": {
+    "en_US": "One place for templates, checklists & docs",
+    "ko_KR": "템플릿·체크리스트 일괄",
+    "ja_JP": "テンプレと資料を一括"
+  },
+  "编号条目导航清单，长页锚点与目录跳转": {
+    "en_US": "Numbered nav — anchors & TOC jumps",
+    "ko_KR": "번호 목차 앵커",
+    "ja_JP": "番号付きアンカー目次"
+  },
+  "编号福利说明卡，报名权益与赠品展示": {
+    "en_US": "Numbered perks card — benefits & gifts",
+    "ko_KR": "번호 혜택 카드",
+    "ja_JP": "番号付き特典カード"
+  },
+  "编号课程导航清单，长页面锚点跳转": {
+    "en_US": "Numbered course nav — long-page anchors",
+    "ko_KR": "번호 코스 내비",
+    "ja_JP": "番号付きコースナビ"
+  },
+  "编号课程目录卡，课程大纲与章节预览": {
+    "en_US": "Numbered syllabus card — outline preview",
+    "ko_KR": "번호 강의 목차",
+    "ja_JP": "番号付きシラバス"
+  },
+  "老重庆火锅家庭套餐": {
+    "en_US": "Old Chongqing hotpot family set",
+    "ko_KR": "충칭 훠궈 패밀리",
+    "ja_JP": "重慶火鍋ファミリーセット"
+  },
+  "联系电话：18888888888": {
+    "en_US": "Phone: 18888888888",
+    "ko_KR": "연락처: 18888888888",
+    "ja_JP": "電話：18888888888"
+  },
+  "胶囊标签导航条，类目筛选与横向切换": {
+    "en_US": "Pill tag bar — category filters",
+    "ko_KR": "캡슐 태그 바",
+    "ja_JP": "ピルタグ・横スクロール"
+  },
+  "能力模块 · 带图": {
+    "en_US": "Capability module · with image",
+    "ko_KR": "역량 모듈·이미지",
+    "ja_JP": "機能モジュール＋画像"
+  },
+  "蒜": { "en_US": "Garlic", "ko_KR": "마늘", "ja_JP": "にんにく" },
+  "蒜香面包": {
+    "en_US": "Garlic bread",
+    "ko_KR": "마늘 빵",
+    "ja_JP": "ガーリックブレッド"
+  },
+  "西安": { "en_US": "Xi’an", "ko_KR": "시안", "ja_JP": "西安" },
+  "让身体保持舒适恒温，整夜享受舒适睡眠": {
+    "en_US": "Keeps a comfy temperature for sleep all night.",
+    "ko_KR": "쾌적한 수면 온도 유지",
+    "ja_JP": "快適な睡眠温度をキープ"
+  },
+  "讲师介绍": {
+    "en_US": "Instructor bio",
+    "ko_KR": "강사 소개",
+    "ja_JP": "講師紹介"
+  },
+  "课程FAQ导航": {
+    "en_US": "Course FAQ nav",
+    "ko_KR": "강좌 FAQ 내비",
+    "ja_JP": "コースFAQナビ"
+  },
+  "课程回放": {
+    "en_US": "Class replay",
+    "ko_KR": "강좌 다시보기",
+    "ja_JP": "授業アーカイブ"
+  },
+  "课程回放与重点资料包": {
+    "en_US": "Replay + key materials pack",
+    "ko_KR": "다시보기·핵심 자료",
+    "ja_JP": "録画と重要資料"
+  },
+  "课程回放支持课后反复查看": {
+    "en_US": "Replay available after each session",
+    "ko_KR": "수업 후 반복 시청",
+    "ja_JP": "授業後何度でも再生"
+  },
+  "课程导航": {
+    "en_US": "Course navigation",
+    "ko_KR": "강좌 내비",
+    "ja_JP": "コースナビ"
+  },
+  "课程导航清单": {
+    "en_US": "Course nav list",
+    "ko_KR": "강좌 내비 목록",
+    "ja_JP": "コースナビ一覧"
+  },
+  "课程概览与学习目标": {
+    "en_US": "Overview & learning goals",
+    "ko_KR": "개요·학습 목표",
+    "ja_JP": "概要と学習目標"
+  },
+  "课程目录": {
+    "en_US": "Course catalog",
+    "ko_KR": "강좌 목차",
+    "ja_JP": "コース目次"
+  },
+  "课程目录卡": {
+    "en_US": "Catalog card",
+    "ko_KR": "목차 카드",
+    "ja_JP": "目次カード"
+  },
+  "课程资料会统一提供吗？": {
+    "en_US": "Will materials be provided centrally?",
+    "ko_KR": "자료가 일괄 제공되나요?",
+    "ja_JP": "資料はまとめて配布？"
+  },
+  "课程适合零基础吗？": {
+    "en_US": "Is it beginner-friendly?",
+    "ko_KR": "초보자에게 맞나요?",
+    "ja_JP": "初心者でも大丈夫？"
+  },
+  "课表与资料": {
+    "en_US": "Schedule & materials",
+    "ko_KR": "시간표·자료",
+    "ja_JP": "時間割と資料"
+  },
+  "资料下载": {
+    "en_US": "Download materials",
+    "ko_KR": "자료 다운로드",
+    "ja_JP": "資料ダウンロード"
+  },
+  "资料下载卡": {
+    "en_US": "Download card",
+    "ko_KR": "다운로드 카드",
+    "ja_JP": "DLカード"
+  },
+  "资料下载行动卡，课件模板统一领取": {
+    "en_US": "Download CTA — slides & templates",
+    "ko_KR": "다운로드 CTA·템플릿",
+    "ja_JP": "DL行動カード"
+  },
+  "资料与回放入口": {
+    "en_US": "Materials & replay entry",
+    "ko_KR": "자료·다시보기 입구",
+    "ja_JP": "資料と録画入口"
+  },
+  "资料回放双入口，课后资源统一分发": {
+    "en_US": "Dual entries for files & replays",
+    "ko_KR": "자료·재생 이중 입구",
+    "ja_JP": "資料と再生の二入口"
+  },
+  "这块适合放在页面后半段，承接报名动作、咨询入口或社群引导。": {
+    "en_US": "Place mid-to-late page for signup, consult, or community CTAs.",
+    "ko_KR": "페이지 후반부 배치 권장",
+    "ja_JP": "ページ後半向けCTA"
+  },
+  "进度看板": {
+    "en_US": "Progress board",
+    "ko_KR": "진행 보드",
+    "ja_JP": "進捗ボード"
+  },
+  "适合在课程结尾放置下载入口、课件合集、作业模板或复盘文档。": {
+    "en_US": "Ideal at course end for downloads, packs, homework, or recap docs.",
+    "ko_KR": "강의 말미 다운로드",
+    "ja_JP": "コース末尾のDL向け"
+  },
+  "适合已了解课程、准备直接加入的用户。": {
+    "en_US": "For learners ready to enroll now.",
+    "ko_KR": "바로 가입 준비된 분",
+    "ja_JP": "内容理解済みで申込む方"
+  },
+  "适合还想进一步确认课程节奏、适合人群或学习方式的用户。": {
+    "en_US": "For those who still want to confirm pace, fit, or format.",
+    "ko_KR": "추가 확인이 필요한 분",
+    "ja_JP": "ペースや対象を確認したい方"
+  },
+  "适合零基础吗？": {
+    "en_US": "Good for zero experience?",
+    "ko_KR": "초보에게 맞나요?",
+    "ja_JP": "未経験向き？"
+  },
+  "适合零基础学习吗？": {
+    "en_US": "Beginner-friendly learning?",
+    "ko_KR": "입문 학습에 맞나요?",
+    "ja_JP": "初心者学習に適？"
+  },
+  "适用于企业宣传、产品详情介绍": {
+    "en_US": "For corporate promo & product detail pages",
+    "ko_KR": "기업 홍보·제품 상세",
+    "ja_JP": "企業PR・製品詳細向け"
+  },
+  "通知公告": {
+    "en_US": "Announcements",
+    "ko_KR": "공지",
+    "ja_JP": "お知らせ"
+  },
+  "错过直播还能回看吗？": {
+    "en_US": "Can I watch if I miss the live?",
+    "ko_KR": "라이브 놓쳐도 보나요?",
+    "ja_JP": "ライブを逃しても見られる？"
+  },
+  "长沙": { "en_US": "Changsha", "ko_KR": "창사", "ja_JP": "長沙" },
+  "长绒棉四件套": {
+    "en_US": "Long-staple cotton bedding set",
+    "ko_KR": "롱스테이플 면 4종",
+    "ja_JP": "長綿寝具4点"
+  },
+  "长绒棉四件套商品展示": {
+    "en_US": "Long-staple cotton set showcase",
+    "ko_KR": "롱스테이플 전시",
+    "ja_JP": "長綿寝具展示"
+  },
+  "问客服": {
+    "en_US": "Chat support",
+    "ko_KR": "고객센터 문의",
+    "ja_JP": "カスタマーサポート"
+  },
+  "限时开放报名": {
+    "en_US": "Limited-time enrollment",
+    "ko_KR": "한정 신청",
+    "ja_JP": "期間限定募集"
+  },
+  "限时福利": {
+    "en_US": "Limited perks",
+    "ko_KR": "한정 혜택",
+    "ja_JP": "期間限定特典"
+  },
+  "随团队成长": {
+    "en_US": "Scales with your team",
+    "ko_KR": "팀과 함께 성장",
+    "ja_JP": "チームと共に拡張"
+  },
+  "集团概况": {
+    "en_US": "Group overview",
+    "ko_KR": "그룹 개요",
+    "ja_JP": "グループ概要"
+  },
+  "雾蓝意式布艺 · S6058": {
+    "en_US": "Mist blue Italian fabric · S6058",
+    "ko_KR": "미스트 블루·S6058",
+    "ja_JP": "霧ブルー布・S6058"
+  },
+  "雾蓝意式布艺沙发": {
+    "en_US": "Mist blue Italian fabric sofa",
+    "ko_KR": "미스트 블루 패브릭",
+    "ja_JP": "霧ブルー布製ソファ"
+  },
+  "项目概况": {
+    "en_US": "Project overview",
+    "ko_KR": "프로젝트 개요",
+    "ja_JP": "プロジェクト概要"
+  },
+  "项目门户 · 3×2": {
+    "en_US": "Project portal · 3×2",
+    "ko_KR": "프로젝트 포털 3×2",
+    "ja_JP": "プロジェクトポータル3×2"
+  },
+  "项目门户 · 4×2": {
+    "en_US": "Project portal · 4×2",
+    "ko_KR": "프로젝트 포털 4×2",
+    "ja_JP": "プロジェクトポータル4×2"
+  },
+  "预约到店": {
+    "en_US": "Book a store visit",
+    "ko_KR": "매장 방문 예약",
+    "ja_JP": "来店予約"
+  },
+  "预约学习顾问": {
+    "en_US": "Book a learning advisor",
+    "ko_KR": "학습 상담 예약",
+    "ja_JP": "学習アドバイザー予約"
+  },
+  "预约顾问": {
+    "en_US": "Book a consultant",
+    "ko_KR": "상담 예약",
+    "ja_JP": "顧問予約"
+  },
+  "领取资料": {
+    "en_US": "Get materials",
+    "ko_KR": "자료 받기",
+    "ja_JP": "資料を受け取る"
+  },
+  "领取配套资料与模板": {
+    "en_US": "Download bundled templates",
+    "ko_KR": "패키지 자료·템플릿",
+    "ja_JP": "付属資料とテンプレ"
+  },
+  "颈椎按摩器商品展示": {
+    "en_US": "Neck massager showcase",
+    "ko_KR": "경추 마사지기 전시",
+    "ja_JP": "首マッサージャー展示"
+  },
+  "风光 · 双列叠字": {
+    "en_US": "Scenery · dual stacked type",
+    "ko_KR": "풍경·2열 타이포",
+    "ja_JP": "風景・二列重ね字"
+  },
+  "餐桌专区": {
+    "en_US": "Dining zone",
+    "ko_KR": "식탁 존",
+    "ja_JP": "ダイニング専区"
+  },
+  "餐桌专区入口": {
+    "en_US": "Dining zone entry",
+    "ko_KR": "식탁 존 입구",
+    "ja_JP": "ダイニング入口"
+  },
+  "鱼": { "en_US": "Fish", "ko_KR": "생선", "ja_JP": "魚" },
+  "鱿": { "en_US": "Squid", "ko_KR": "오징어", "ja_JP": "イカ" }
+}

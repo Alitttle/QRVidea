@@ -1,0 +1,183 @@
+{
+  "util-product-manual": {
+    "name": "Product manual QR page",
+    "description": "For packaging, device plates, and paper manuals scanned for help. Includes specs, step videos, FAQs, and after-sales entry so users can self-serve first.",
+    "tags": ["Manual", "Specs", "After-sales", "Step video", "FAQ"]
+  },
+  "topic-installation-guide": {
+    "name": "Installation walkthrough",
+    "description": "For wipers, devices, recipes, and any step-by-step flow. Timeline layout for tools, how-to video, cautions, and troubleshooting—clearer order than a flat manual.",
+    "tags": ["Install", "SOP", "Step video", "Tools", "Troubleshoot"]
+  },
+  "lp-trial-course-signup": {
+    "name": "Course trial signup",
+    "description": "For open classes, vocational training, culinary skills, and review courses. Hero states value; trial video, instructor proof, and signup form follow.",
+    "tags": ["Enrollment", "Trial", "Recruitment", "Training", "Lead form"]
+  },
+  "portal-training-catalog": {
+    "name": "Training course hub",
+    "description": "For structured courses, internal training, and paid access. Four pages: intro, lessons, downloads, and contact—with password / named user / subscription cues.",
+    "tags": ["Catalog", "Entitled playback", "Course", "Progress", "Downloads"]
+  },
+  "topic-restaurant-training": {
+    "name": "Restaurant staff training",
+    "description": "For dish demos, store training, owner courses, and opening kits. SOPs, recipes, plating standards, checklists, and franchise inquiry in one flow.",
+    "tags": ["F&B", "SOP", "Recipes", "Store training", "Franchise"]
+  },
+  "topic-internal-training-pack": {
+    "name": "Corporate training pack",
+    "description": "For staff learning, store playbooks, channel assets, and policy rollout. Video, files, study notes, entitlement, and admin contact together.",
+    "tags": ["Internal training", "Intranet", "Downloads", "Staff", "Access"]
+  },
+  "form-benefit-registration": {
+    "name": "Benefits registration",
+    "description": "For insurance, health, membership perks, and service bundles. Explain value, process, and eligibility, then register customers or reps before viewing.",
+    "tags": ["Benefits", "Insurance", "Health", "Membership", "Lead form"]
+  },
+  "util-after-sales-center": {
+    "name": "After-sales service center",
+    "description": "For product support, maintenance, and self-service help. Issue categories, fix videos, warranty, ticket submission, and live support entry.",
+    "tags": ["Support", "Self-help", "Warranty", "Service", "Repair"]
+  },
+  "form-event-resource-pack": {
+    "name": "Event signup & resources",
+    "description": "For event signup, conference packs, and replay. Registration, agenda, speakers, downloads, and post-event replay on one page.",
+    "tags": ["Event", "Materials", "Download", "Replay", "Lead form"]
+  },
+  "portal-dealer-store-training": {
+    "name": "Dealer & store training",
+    "description": "For brands training stores, dealers, and sales. Four pages: pitch, talk tracks, display/install video, assessment assets, and contact.",
+    "tags": [
+      "Dealer",
+      "Store training",
+      "Script",
+      "Merchandising",
+      "Assessment"
+    ]
+  },
+  "portal-service-matrix": {
+    "name": "Service matrix overview",
+    "description": "For B2B services, SaaS, consulting, and solution portfolios. Multi-page matrix, case studies, engagement steps, and business inquiry.",
+    "tags": ["Service matrix", "B2B", "Solutions", "Cases", "Sales"]
+  },
+  "portfolio-personal": {
+    "name": "Personal portfolio",
+    "description": "For personal sites, student work, designers, and video reels. Dark immersive hero with bio, highlights, awards, and contact.",
+    "tags": ["Portfolio", "Showreel", "Video", "Profile", "Contact"]
+  },
+  "portfolio-brand-cases": {
+    "name": "Brand case studies",
+    "description": "For enterprise cases, project showcases, social proof, and partner outreach. Background, execution, metrics, and business contact—conversion focused.",
+    "tags": ["Case study", "Projects", "Proof", "Metrics", "Contact"]
+  },
+  "portal-edu": {
+    "name": "Education & training portal",
+    "description": "For online schools and training homepages. Courses, faculty proof, student voices, and enrollment CTAs—ready-to-launch recruitment site.",
+    "tags": ["Education", "Training", "Courses", "Faculty", "Students"]
+  },
+  "portal-enterprise": {
+    "name": "Corporate brand site",
+    "description": "For corporate sites, brand hubs, and B2B presence. Home / product / service / contact with hero, KPIs, cases, and business entry.",
+    "tags": ["Enterprise", "Brand", "Website", "B2B"]
+  },
+  "portal-ecommerce": {
+    "name": "Commerce promo hub",
+    "description": "For product hubs, promos, and live commerce. Countdown strip, category grid, two-column product cards, and purchase inquiry page.",
+    "tags": ["E-commerce", "Shop", "Live sale", "Promo", "Retail"]
+  },
+  "portal-kol": {
+    "name": "Creator / KOL microsite",
+    "description": "For creators, industry KOLs, and influencer homepages. Stats, featured work, paid columns, and community funnel.",
+    "tags": ["KOL", "Creator", "Influencer", "Paid content", "Fans"]
+  },
+  "lp-course": {
+    "name": "Knowledge course sales page",
+    "description": "Single-page course detail funnel: hero, highlights, syllabus, instructor, testimonials, pricing, and CTA in one learner journey.",
+    "tags": ["Course", "Knowledge pay", "Landing", "Conversion"]
+  },
+  "lp-camp": {
+    "name": "Bootcamp recruitment",
+    "description": "Single-page bootcamp landing: three-step path, weekly timeline, kickoff info, perks, and urgency-driven signup.",
+    "tags": ["Bootcamp", "Recruit", "Intensive", "Signup"]
+  },
+  "lp-product": {
+    "name": "Single product launch",
+    "description": "Launch-style single SKU page: hero video, minimal headline, specs, checkmark benefits, and price card—great for 3C and consumer electronics.",
+    "tags": ["Single SKU", "3C", "Launch", "New product", "Minimal"]
+  },
+  "topic-report": {
+    "name": "Annual work report",
+    "description": "Formal annual report one-pager: KPI overview, department blurbs, gallery, takeaways, and next-year plan—company or project reviews.",
+    "tags": ["Annual report", "Review", "Summary", "Briefing", "Data"]
+  },
+  "topic-brand": {
+    "name": "Brand story gallery",
+    "description": "Immersive brand narrative: hero, values, craft, timeline, founder clip—brand campaigns and flagship product stories.",
+    "tags": ["Brand", "Story", "History", "Craft", "Visual"]
+  },
+  "util-faq": {
+    "name": "Customer help center",
+    "description": "Help center one-pager: FAQ accordions, topic buckets, downloads, and chat/contact—support and docs home.",
+    "tags": ["FAQ", "Support", "Help center", "Service"]
+  },
+  "form-invite-gala": {
+    "name": "Gala invitation & RSVP",
+    "description": "Dark serif gala invite: gold line art, time/dress code rows, ticket-stroke form—galas, awards nights, and VIP events.",
+    "tags": ["Invite", "Gala", "RSVP", "Annual dinner", "Banquet"]
+  },
+  "form-launch-event": {
+    "name": "Product launch RSVP",
+    "description": "Deep-space tech launch RSVP: oversized numeral hero, capsule facts, three perks, top-stripe form—launches, streams, and briefings.",
+    "tags": ["Launch", "Keynote", "RSVP", "Stream", "Tech"]
+  },
+  "form-community-join": {
+    "name": "Community signup",
+    "description": "Warm outdoor photo community recruit: full-bleed hero, three numbered benefits, soft-glow form—study groups, cohorts, and clubs.",
+    "tags": ["Community", "Recruit", "Club", "Co-create", "Join"]
+  },
+  "topic-travel-destination": {
+    "name": "Travel destination guide",
+    "description": "Serif mist travel feature: deep green gold trim, oversized Chinese title, dotted section heads, three-part itinerary—routes, city specials, culture trips.",
+    "tags": ["Travel", "Tourism", "Guide", "Itinerary", "Destination"]
+  },
+  "util-anti-counterfeit": {
+    "name": "Anti-counterfeit traceability",
+    "description": "Brown-gold trace result page: dark brand hero, trace code, orange alert bar, scan stats, and authenticity copy—beverages, food, luxury, supplements.",
+    "tags": ["Traceability", "Anti-fake", "Scan", "QA", "Brand"]
+  },
+  "lp-heritage-store": {
+    "name": "Heritage restaurant promo",
+    "description": "Festive red heritage store page: dual-wave shop sign, oversized stroked title, signature dish card, in-store offer bar—classic brands, openings, member promos.",
+    "tags": ["Restaurant", "Heritage", "Opening", "Campaign", "Dine-in"]
+  },
+  "util-follow-public": {
+    "name": "Official account follow guide",
+    "description": "Mint guide / follow landing: diagonal arrow hero, framed QR card, three-step flow—manuals, WeChat follow, official guides.",
+    "tags": ["WeChat OA", "Follow", "QR", "Guide", "Traffic"]
+  },
+  "immersive-fitness": {
+    "name": "Immersive fitness camp",
+    "description": "Full-bleed portrait dark photo with oversized serif headline; borderless hero, core classes, weekly plan, join CTA—swap background from toolbar.",
+    "tags": ["Fitness", "Bootcamp", "Full bleed", "Immersive", "Classes"]
+  },
+  "immersive-homestay": {
+    "name": "Immersive B&B booking",
+    "description": "Golden-hour full-bleed with editorial serif—six rooms, 5-minute walk map, check availability CTA—B&Bs, boutique hotels, tea houses, resorts.",
+    "tags": ["B&B", "Boutique stay", "Full bleed", "Immersive", "Booking"]
+  },
+  "immersive-wedding-invite": {
+    "name": "Immersive wedding invite",
+    "description": "Soft pink floral full-bleed, classic italic names, big date pillars, timeline, venue map, dual RSVP buttons—weddings and anniversaries.",
+    "tags": ["Wedding", "Invite", "RSVP", "Full bleed", "Immersive"]
+  },
+  "immersive-fashion-drop": {
+    "name": "Immersive streetwear drop",
+    "description": "Purple night photo with ultra-bold headline, four-part countdown, product quad, three cities, priority purchase CTA—drops, capsules, sneaker raffles.",
+    "tags": ["Streetwear", "Drop", "Limited", "Full bleed", "Countdown"]
+  },
+  "lp-restaurant-menu": {
+    "name": "Restaurant daily menu",
+    "description": "Black-gold daily menu: bilingual serif hero, snacks / mains / drinks groups, three-column dish rows with thumb, name, price, and reserve CTA.",
+    "tags": ["Restaurant", "Menu", "Ordering", "Western", "Dine-in"]
+  }
+}

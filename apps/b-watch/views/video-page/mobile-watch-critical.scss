@@ -1,0 +1,169 @@
+// Critical first-screen styles inlined via mobile-layout.vue for SSR.
+// mobile-swiper / mobile-player-item / swiper.css load in async chunks;
+// without these rules the SSR markup flashes unstyled before hydration.
+
+.p-mobile-video-layout__swiper {
+  width: 100%;
+  height: 100%;
+}
+
+.p-mobile-video-layout__swiper__wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000 !important;
+
+  .swiper-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+
+  .swiper-slide {
+    flex-shrink: 0;
+    width: 100%;
+    height: 100%;
+    position: relative;
+  }
+}
+
+.p-mobile-video-layout__swiper__start,
+.p-mobile-video-layout__swiper__end {
+  position: relative;
+  height: 0;
+  overflow: hidden;
+  color: #fff;
+}
+
+.p-mobile-video-layout__swiper__start-content {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 30px;
+  line-height: 30px;
+  text-align: center;
+}
+
+.p-mobile-video-layout__swiper__end-content {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 30px;
+  line-height: 30px;
+  text-align: center;
+}
+
+.c-mobile-player-item {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+}
+
+.c-mobile-player-item__player {
+  width: 100%;
+  height: 100%;
+}
+
+.c-mobile-player-item__poster {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+  background: #000;
+}
+
+.c-mobile-player-item.is-landscape .c-mobile-player-item__poster {
+  object-fit: contain;
+}
+
+// 播放按钮与标题的定位样式必须进入首屏内联 CSS，否则在 mobile-player-item.vue
+// 异步 CSS chunk 加载前，它们处于 static + z-index:auto，被 z-index:2 的封面图
+// 完全遮挡，导致用户看到“封面已出、按钮和标题很久才出现”的高 LCP 现象。
+.c-mobile-player-item__play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 3;
+  box-sizing: content-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  margin: 0;
+  border: 3px solid rgb(255 255 255 / 16%);
+  border-radius: 50%;
+  background: rgb(0 0 0 / 10%);
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.c-mobile-player-item__play-icon {
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-left: 3px;
+  pointer-events: none;
+}
+
+// loading 态必须内联，否则异步 chunk 加载前点击播放会隐藏图标却无 spinner
+.c-mobile-player-item__play-btn.is-loading {
+  cursor: default;
+  pointer-events: auto;
+
+  .c-mobile-player-item__play-icon {
+    display: none;
+  }
+
+  &::after {
+    content: "";
+    width: 28px;
+    height: 28px;
+    border: 3px solid rgb(255 255 255 / 30%);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: c-mobile-player-spin 0.8s linear infinite;
+    pointer-events: none;
+  }
+}
+
+@keyframes c-mobile-player-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.c-mobile-player-item__title {
+  position: absolute;
+  bottom: 72px;
+  left: 0;
+  z-index: 3;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 24px;
+  pointer-events: none;
+}
+
+.c-mobile-player-item__title-text {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 16px;
+  font-weight: bold;
+  line-height: 24px;
+  color: #fff;
+  letter-spacing: 1px;
+  text-shadow: 0.5px 0.5px 1px rgb(0 0 0 / 70%);
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}

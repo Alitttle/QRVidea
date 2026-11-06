@@ -1,0 +1,534 @@
+{
+  "描边胶囊编号外框卡，课程卖点与亮点矩阵": {
+    "en_US": "Outlined capsule numbers — selling points matrix",
+    "ko_KR": "캡슐 번호 카드 — 매트릭스",
+    "ja_JP": "カプセル番号 — 売りマトリクス"
+  },
+  "插画横幅标题 + 红边框，专题活动与节日公告": {
+    "en_US": "Illustration banner + red frame — campaigns & holiday notices",
+    "ko_KR": "일러스트 배너+빨간 테두리",
+    "ja_JP": "イラストバナー＋赤枠"
+  },
+  "插画横幅标题 × 浅紫柔底，课程亮点与卖点介绍": {
+    "en_US": "Illustration banner × lilac soft base — highlights pitch",
+    "ko_KR": "배너+연보라 배경",
+    "ja_JP": "バナー×淡紫地"
+  },
+  "方式": { "en_US": "Method", "ko_KR": "방식", "ja_JP": "方式" },
+  "时段行程时间线": {
+    "en_US": "Timeline by time slot",
+    "ko_KR": "시간대별 타임라인",
+    "ja_JP": "時間帯タイムライン"
+  },
+  "明确课程主线、页面分区和表达重点。": {
+    "en_US": "Clarify the course spine, page zones, and key messages.",
+    "ko_KR": "강좌 축·구역·메시지를 명확히 합니다.",
+    "ja_JP": "主線・ゾーン・訴求を明確に。"
+  },
+  "明确页面主题": {
+    "en_US": "Define the page theme",
+    "ko_KR": "페이지 주제를 명확히",
+    "ja_JP": "ページテーマを明確に"
+  },
+  "明确页面服务的是课程介绍、活动说明还是报名转化。": {
+    "en_US": "Be explicit: intro, event explainer, or signup conversion.",
+    "ko_KR": "소개·이벤트·신청 전환 중 무엇인지 분명히 합니다.",
+    "ja_JP": "紹介／イベント／申込のどれか明確に。"
+  },
+  "晨雾观景台 · 日出破晓": {
+    "en_US": "Misty dawn overlook · sunrise",
+    "ko_KR": "아침 안개 전망대·일출",
+    "ja_JP": "朝霧の展望・日の出"
+  },
+  "更贴合课程介绍、活动招募、专题说明等页面需求": {
+    "en_US": "Fits course intros, recruitment, and topic explainers",
+    "ko_KR": "강좌 소개·모집·특집 설명에 적합",
+    "ja_JP": "紹介・募集・特集説明向き"
+  },
+  "最佳出片时段，带上三脚架与保暖外套": {
+    "en_US": "Best light window—bring a tripod and warm layers",
+    "ko_KR": "촬영 황금시간·삼각대·방한",
+    "ja_JP": "ベスト光・三脚・防寒"
+  },
+  "极简偏移双框正文块，课程须知与温馨提示": {
+    "en_US": "Minimal offset twin frames — must-read notes & tips",
+    "ko_KR": "미니멀 쌍 프레임 — 안내",
+    "ja_JP": "極簡オフセット二枠"
+  },
+  "查询人数": {
+    "en_US": "Lookup count (people)",
+    "ko_KR": "조회 인원",
+    "ja_JP": "照会人数"
+  },
+  "查询次数": {
+    "en_US": "Lookup count (times)",
+    "ko_KR": "조회 횟수",
+    "ja_JP": "照会回数"
+  },
+  "核心结论": {
+    "en_US": "Core conclusion",
+    "ko_KR": "핵심 결론",
+    "ja_JP": "核心結論"
+  },
+  "案例化讲解": {
+    "en_US": "Case-based teaching",
+    "ko_KR": "사례 중심 설명",
+    "ja_JP": "事例で解説"
+  },
+  "模块一：内容定位与结构梳理": {
+    "en_US": "Module 1: positioning & structure",
+    "ko_KR": "모듈1: 포지셔닝·구조",
+    "ja_JP": "モジュール1：位置づけと構造"
+  },
+  "模块二：案例拆解与页面搭建": {
+    "en_US": "Module 2: case teardown & page build",
+    "ko_KR": "모듈2: 사례·페이지 구축",
+    "ja_JP": "モジュール2：事例と組み立て"
+  },
+  "模块化拆解": {
+    "en_US": "Modular breakdown",
+    "ko_KR": "모듈형 분해",
+    "ja_JP": "モジュール分解"
+  },
+  "模块安排": {
+    "en_US": "Module layout",
+    "ko_KR": "모듈 배치",
+    "ja_JP": "モジュール配置"
+  },
+  "模块定位": {
+    "en_US": "Module positioning",
+    "ko_KR": "모듈 포지션",
+    "ja_JP": "モジュール位置づけ"
+  },
+  "模块组合": {
+    "en_US": "Module combinations",
+    "ko_KR": "모듈 조합",
+    "ja_JP": "モジュール組合せ"
+  },
+  "横向阶段说明": {
+    "en_US": "Horizontal phase explainer",
+    "ko_KR": "가로 단계 설명",
+    "ja_JP": "横並び段階説明"
+  },
+  "橙底感叹号警示条，扫码异常 / 风险提醒 / 账户告警": {
+    "en_US": "Orange alert bar — scan issues / risk / account warnings",
+    "ko_KR": "주황 경고바 — 스캔·위험",
+    "ja_JP": "橙警告バー — スキャン異常等"
+  },
+  "每周三 / 周日晚 20:00 直播": {
+    "en_US": "Live every Wed & Sun 8:00 PM",
+    "ko_KR": "수·일 20:00 라이브",
+    "ja_JP": "水・日 20:00 ライブ"
+  },
+  "注意风向与温度": {
+    "en_US": "Mind wind direction and temperature",
+    "ko_KR": "풍향·기온 주의",
+    "ja_JP": "風向きと気温に注意"
+  },
+  "活动说明": {
+    "en_US": "Event details",
+    "ko_KR": "행사 안내",
+    "ja_JP": "イベント説明"
+  },
+  "深圳": { "en_US": "Shenzhen", "ko_KR": "선전", "ja_JP": "深圳" },
+  "添加微信后领取开课说明": {
+    "en_US": "Add WeChat to get class instructions",
+    "ko_KR": "위챗 추가 후 개강 안내 수령",
+    "ja_JP": "WeChat追加で開講案内"
+  },
+  "清单式步骤说明": {
+    "en_US": "Checklist-style steps",
+    "ko_KR": "체크리스트형 단계",
+    "ja_JP": "チェックリスト式手順"
+  },
+  "渐变柔边 × 浮雕阴影卡，课前准备与材料清单": {
+    "en_US": "Soft gradient × embossed shadow — prep & materials",
+    "ko_KR": "그라데이션+입체 그림자 — 준비물",
+    "ja_JP": "ソフトグラデ＋浮き影"
+  },
+  "渐变横幅 × 描边说明卡，学习旅程与分段讲解": {
+    "en_US": "Gradient banner × outlined note — journey & segments",
+    "ko_KR": "그라데이션 배너+설명 카드",
+    "ja_JP": "グラデバナー＋説明カード"
+  },
+  "渐变线夹描边 pill 标签，适合人群与对象限定": {
+    "en_US": "Gradient lines + pill tags — audience targeting",
+    "ko_KR": "그라데이션 라인+필 태그",
+    "ja_JP": "グラデ線＋ピルタグ"
+  },
+  "渐变胶囊标题配柔底说明卡，活动说明与公告通告": {
+    "en_US": "Gradient capsule title + soft explainer — notices",
+    "ko_KR": "캡슐 제목+설명 카드 — 공지",
+    "ja_JP": "カプセル見出し＋説明"
+  },
+  "灰底 pill 标签 × 正文，资料下载与附件说明": {
+    "en_US": "Grey pill tag × body — downloads & attachments",
+    "ko_KR": "회색 필+본문 — 다운로드",
+    "ja_JP": "灰ピル＋本文 — 添付"
+  },
+  "理解专题页的目标、用户和核心阅读路径": {
+    "en_US": "Understand topic goals, users, and the reading path",
+    "ko_KR": "특집 목표·사용자·읽기 경로 이해",
+    "ja_JP": "特集の目的・ユーザー・導線"
+  },
+  "直播答疑支持": {
+    "en_US": "Live Q&A support",
+    "ko_KR": "라이브 Q&A 지원",
+    "ja_JP": "ライブQ&Aサポート"
+  },
+  "直播讲解 + 回放复习 + 社群答疑": {
+    "en_US": "Live class + replay review + community Q&A",
+    "ko_KR": "라이브+다시보기+커뮤니티 Q&A",
+    "ja_JP": "ライブ＋録画＋コミュニティQ&A"
+  },
+  "社群陪伴学习": {
+    "en_US": "Community-supported learning",
+    "ko_KR": "커뮤니티 동행 학습",
+    "ja_JP": "コミュニティ伴走学習"
+  },
+  "空心同心圆时间线，课程卖点并列展示": {
+    "en_US": "Hollow concentric timeline — parallel selling points",
+    "ko_KR": "빈 동심원 타임라인",
+    "ja_JP": "空心タイムライン"
+  },
+  "立体编号方块服务卡，学习支持与权益说明": {
+    "en_US": "3D numbered tiles — support & benefits",
+    "ko_KR": "입체 번호 카드 — 지원·혜택",
+    "ja_JP": "立体番号 — サポート特典"
+  },
+  "竖线分段 × 双标签信息卡，适合人群与学习收获": {
+    "en_US": "Vertical dividers × dual tags — audience & outcomes",
+    "ko_KR": "세로 구분+이중 태그",
+    "ja_JP": "縦区切り×二重タグ"
+  },
+  "第 1 周": { "en_US": "Week 1", "ko_KR": "1주차", "ja_JP": "第1週" },
+  "第 2 周": { "en_US": "Week 2", "ko_KR": "2주차", "ja_JP": "第2週" },
+  "第 3 周": { "en_US": "Week 3", "ko_KR": "3주차", "ja_JP": "第3週" },
+  "第一步：确定核心主题": {
+    "en_US": "Step 1: define the core theme",
+    "ko_KR": "1단계: 핵심 주제",
+    "ja_JP": "ステップ1：核テーマ"
+  },
+  "第一部分：快速建立课程价值感": {
+    "en_US": "Part 1: establish value quickly",
+    "ko_KR": "파트1: 가치 인지",
+    "ja_JP": "パート1：価値の印象づけ"
+  },
+  "第三步：设置明确动作": {
+    "en_US": "Step 3: set a clear action",
+    "ko_KR": "3단계: 명확한 행동",
+    "ja_JP": "ステップ3：明確なアクション"
+  },
+  "第三部分：补足报名引导与转化信息": {
+    "en_US": "Part 3: strengthen signup & conversion",
+    "ko_KR": "파트3: 신청·전환 보강",
+    "ja_JP": "パート3：申込導線"
+  },
+  "第二步：安排信息顺序": {
+    "en_US": "Step 2: order the information",
+    "ko_KR": "2단계: 정보 순서",
+    "ja_JP": "ステップ2：情報順"
+  },
+  "第二部分：梳理内容模块与阅读顺序": {
+    "en_US": "Part 2: modules & reading order",
+    "ko_KR": "파트2: 모듈·순서",
+    "ja_JP": "パート2：モジュールと順序"
+  },
+  "紫色折角徽章 × 厚边框阴影，课程简介与卡片亮相": {
+    "en_US": "Purple folded badge × heavy shadow — intro hero card",
+    "ko_KR": "보라 배지+두꺼운 그림자",
+    "ja_JP": "紫折角バッジ×厚影"
+  },
+  "红色下划线强调结论，核心观点与快速传达": {
+    "en_US": "Red underline emphasis — core point, fast read",
+    "ko_KR": "빨간 밑줄 강조",
+    "ja_JP": "赤下線強調"
+  },
+  "红色描边 × 撞色圆纸片，适合人群与岗位界定": {
+    "en_US": "Red outline × contrast disks — roles & fit",
+    "ko_KR": "빨간 윤곽+대비 원",
+    "ja_JP": "赤枠×コントラスト円"
+  },
+  "红色粗边框大段正文，课程说明与重点陈述": {
+    "en_US": "Thick red frame body — syllabus & key statements",
+    "ko_KR": "굵은 빨간 테두리 본문",
+    "ja_JP": "太赤枠本文"
+  },
+  "红色编号折角标签，模块定位与任务开篇": {
+    "en_US": "Red numbered fold tag — module opener",
+    "ko_KR": "빨간 번호 접힘 태그",
+    "ja_JP": "赤番号折角タグ"
+  },
+  "纵向圆点时间线 × 步骤，学习流程与操作顺序": {
+    "en_US": "Vertical dot timeline × steps — flow & order",
+    "ko_KR": "세로 점 타임라인",
+    "ja_JP": "縦ドット手順"
+  },
+  "组织核心信息": {
+    "en_US": "Organize core information",
+    "ko_KR": "핵심 정보 정리",
+    "ja_JP": "核情報を整理"
+  },
+  "结构清晰，便于套用": {
+    "en_US": "Clear structure, easy to reuse",
+    "ko_KR": "구조가 명확해 재사용 쉬움",
+    "ja_JP": "明快で再利用しやすい"
+  },
+  "绿线上下夹大段文本，课程亮点与内容概述": {
+    "en_US": "Green rules sandwich body — highlights overview",
+    "ko_KR": "녹색 라인+본문 요약",
+    "ja_JP": "緑線で挟む概要"
+  },
+  "绿色描边半透白底大段，内容说明与用途介绍": {
+    "en_US": "Green outline on frosted white — usage intro",
+    "ko_KR": "녹색 윤곽 반투명 — 용도",
+    "ja_JP": "緑枠半透白 — 用途"
+  },
+  "编号卡片流程": {
+    "en_US": "Numbered card flow",
+    "ko_KR": "번호 카드 흐름",
+    "ja_JP": "番号カードフロー"
+  },
+  "编号圆 + 连接线三步法，学习路径与流程指引": {
+    "en_US": "Numbered circles + connectors — 3-step path",
+    "ko_KR": "번호 원+연결선 3단계",
+    "ja_JP": "番号円＋接続3手順"
+  },
+  "胶囊悬浮标题 × 柔阴影圆角正文，亮点卖点与专题介绍": {
+    "en_US": "Floating capsule title × soft shadow body — pitch & intro",
+    "ko_KR": "캡슐 제목+부드러운 그림자",
+    "ja_JP": "浮遊カプセル＋影本文"
+  },
+  "胶囊标题 × 主色柔底段，课程导学与开篇介绍": {
+    "en_US": "Capsule title × brand soft band — course primer",
+    "ko_KR": "캡슐 제목+브랜드 밴드",
+    "ja_JP": "カプセル見出し＋色帯"
+  },
+  "脉冲圆点 + 横线收尾卡，开课通知与时间公告": {
+    "en_US": "Pulse dots + closing rule — class time notice",
+    "ko_KR": "펄스 점+마무리 선 — 시간 공지",
+    "ja_JP": "パルス点＋締め線"
+  },
+  "色标标签搭描边底卡，学习方式与操作要点": {
+    "en_US": "Color chip + outlined base — how-to essentials",
+    "ko_KR": "색 라벨+윤곽 카드",
+    "ja_JP": "色チップ＋枠カード"
+  },
+  "莽山野营 · 观星之夜": {
+    "en_US": "Wild camp under the stars",
+    "ko_KR": "야영·별밤",
+    "ja_JP": "野営・星空の夜"
+  },
+  "虚线承诺说明": {
+    "en_US": "Dashed-line promise note",
+    "ko_KR": "점선 약속 안내",
+    "ja_JP": "破線の約束説明"
+  },
+  "补充证明内容": {
+    "en_US": "Add proof content",
+    "ko_KR": "증빙 보강",
+    "ja_JP": "根拠を補足"
+  },
+  "观察 48h": {
+    "en_US": "Observe for 48h",
+    "ko_KR": "48시간 관찰",
+    "ja_JP": "48時間観察"
+  },
+  "观看说明": {
+    "en_US": "Viewing instructions",
+    "ko_KR": "시청 안내",
+    "ja_JP": "視聴の説明"
+  },
+  "让用户在读完内容后知道下一步可以做什么。": {
+    "en_US": "Readers should know the next step after finishing.",
+    "ko_KR": "읽은 뒤 다음 행동을 알게 합니다.",
+    "ja_JP": "読了後の次アクションを明示。"
+  },
+  "讲完一个模块，就能直接替换到自己的页面里": {
+    "en_US": "After each module, paste it straight into your page.",
+    "ko_KR": "모듈마다 바로 내 페이지에 적용.",
+    "ja_JP": "各モジュール後すぐ自ページへ。"
+  },
+  "讲师寄语": {
+    "en_US": "Instructor’s message",
+    "ko_KR": "강사 당부",
+    "ja_JP": "講師からのメッセージ"
+  },
+  "讲师导语": {
+    "en_US": "Instructor’s intro",
+    "ko_KR": "강사 도입",
+    "ja_JP": "講師の導入"
+  },
+  "设置清晰行动": {
+    "en_US": "Set a clear call-to-action",
+    "ko_KR": "명확한 행동 설정",
+    "ja_JP": "明確なCTAを置く"
+  },
+  "课前准备": {
+    "en_US": "Pre-class prep",
+    "ko_KR": "수업 전 준비",
+    "ja_JP": "事前準備"
+  },
+  "课程亮点": {
+    "en_US": "Course highlights",
+    "ko_KR": "강좌 하이라이트",
+    "ja_JP": "コースの見どころ"
+  },
+  "课程优势": {
+    "en_US": "Course advantages",
+    "ko_KR": "강좌 강점",
+    "ja_JP": "コースの強み"
+  },
+  "课程信息": {
+    "en_US": "Course information",
+    "ko_KR": "강좌 정보",
+    "ja_JP": "コース情報"
+  },
+  "课程安排": {
+    "en_US": "Course schedule",
+    "ko_KR": "강좌 일정",
+    "ja_JP": "コース日程"
+  },
+  "课程定位": {
+    "en_US": "Course positioning",
+    "ko_KR": "강좌 포지션",
+    "ja_JP": "コースの位置づけ"
+  },
+  "课程导学": {
+    "en_US": "Course orientation",
+    "ko_KR": "강좌 오리엔테이션",
+    "ja_JP": "ガイド学習"
+  },
+  "课程总结": {
+    "en_US": "Course summary",
+    "ko_KR": "강좌 요약",
+    "ja_JP": "まとめ"
+  },
+  "课程理念": {
+    "en_US": "Course philosophy",
+    "ko_KR": "강좌 철학",
+    "ja_JP": "コース理念"
+  },
+  "课程简介": {
+    "en_US": "Course overview",
+    "ko_KR": "강좌 소개",
+    "ja_JP": "コース概要"
+  },
+  "课程说明": {
+    "en_US": "Course description",
+    "ko_KR": "강좌 설명",
+    "ja_JP": "コース説明"
+  },
+  "课程须知": {
+    "en_US": "Course notes / must-read",
+    "ko_KR": "수강 필독",
+    "ja_JP": "受講上の注意"
+  },
+  "资料说明": {
+    "en_US": "Materials note",
+    "ko_KR": "자료 안내",
+    "ja_JP": "資料の説明"
+  },
+  "资料领取：": {
+    "en_US": "Get materials:",
+    "ko_KR": "자료 수령:",
+    "ja_JP": "資料受取："
+  },
+  "转化信息更自然": {
+    "en_US": "Conversion copy feels natural",
+    "ko_KR": "전환 카피가 자연스럽게",
+    "ja_JP": "自然なCVコピー"
+  },
+  "转化落点": {
+    "en_US": "Conversion anchor",
+    "ko_KR": "전환 포인트",
+    "ja_JP": "CVの着地"
+  },
+  "输出个人成果并复盘优化": {
+    "en_US": "Ship personal outcomes and iterate",
+    "ko_KR": "개인 성과 산출·개선",
+    "ja_JP": "成果物と改善ループ"
+  },
+  "输出可以继续复用的成果。": {
+    "en_US": "Deliver reusable assets.",
+    "ko_KR": "재사용 가능한 결과물.",
+    "ja_JP": "再利用できる成果を。"
+  },
+  "适合人群": {
+    "en_US": "Who it’s for",
+    "ko_KR": "적합 대상",
+    "ja_JP": "対象者"
+  },
+  "适合对象": { "en_US": "Target audience", "ko_KR": "대상", "ja_JP": "対象" },
+  "适合知识内容场景": {
+    "en_US": "Great for knowledge content",
+    "ko_KR": "지식 콘텐츠에 적합",
+    "ja_JP": "ナレッジ向き"
+  },
+  "适合谁学": {
+    "en_US": "Who should take this",
+    "ko_KR": "누가 들으면 좋은지",
+    "ja_JP": "こんな方におすすめ"
+  },
+  "通过多种版式组合提升页面表达能力。": {
+    "en_US": "Mix layouts to express ideas more clearly.",
+    "ko_KR": "다양한 레이아웃으로 표현력을 높입니다.",
+    "ja_JP": "版の組み合わせで表現力アップ。"
+  },
+  "通过案例练习完成关键动作。": {
+    "en_US": "Practice key moves with guided cases.",
+    "ko_KR": "사례 연습으로 핵심 동작을 익힙니다.",
+    "ja_JP": "事例演習で重要操作を身につける。"
+  },
+  "通过讲师背景、用户反馈或成果展示，增强页面可信度。": {
+    "en_US": "Boost trust with instructor creds, testimonials, or results.",
+    "ko_KR": "강사 경력·후기·성과로 신뢰 강화.",
+    "ja_JP": "講師実績・声・成果で信頼感。"
+  },
+  "配套资料下载": {
+    "en_US": "Downloadable resources",
+    "ko_KR": "자료 다운로드",
+    "ja_JP": "資料ダウンロード"
+  },
+  "里程碑时间轴": {
+    "en_US": "Milestone timeline",
+    "ko_KR": "마일스톤 타임라인",
+    "ja_JP": "マイルストーン"
+  },
+  "重点结论": {
+    "en_US": "Key conclusion",
+    "ko_KR": "핵심 결론",
+    "ja_JP": "重要結論"
+  },
+  "针脚风蓝紫描边卡，复古感专题背景说明": {
+    "en_US": "Stitched blue-purple outline — retro topic backdrop",
+    "ko_KR": "스티치 느낌 테두리 — 레트로",
+    "ja_JP": "ステッチ風紫枠"
+  },
+  "防伪说明": {
+    "en_US": "Anti-fraud note",
+    "ko_KR": "위조 방지 안내",
+    "ja_JP": "偽造防止の説明"
+  },
+  "阶段 01": { "en_US": "Phase 01", "ko_KR": "단계 01", "ja_JP": "フェーズ01" },
+  "阶段 02": { "en_US": "Phase 02", "ko_KR": "단계 02", "ja_JP": "フェーズ02" },
+  "阶段 03": { "en_US": "Phase 03", "ko_KR": "단계 03", "ja_JP": "フェーズ03" },
+  "阶段一": { "en_US": "Phase 1", "ko_KR": "1단계", "ja_JP": "第1段階" },
+  "阶段三": { "en_US": "Phase 3", "ko_KR": "3단계", "ja_JP": "第3段階" },
+  "阶段二": { "en_US": "Phase 2", "ko_KR": "2단계", "ja_JP": "第2段階" },
+  "页面最后要有明确动作，例如报名、试听、领取资料或继续阅读。": {
+    "en_US": "End with a clear action: sign up, preview, download, or read on.",
+    "ko_KR": "마지막에 신청·체험·자료·계속 읽기 등 행동을 제시하세요.",
+    "ja_JP": "末尾に申込・試聴・資料・続き読みを明示。"
+  },
+  "页面结束前一定给出报名、试听或领取资料等动作入口。": {
+    "en_US": "Always place signup, trial, or resource CTAs before the footer.",
+    "ko_KR": "푸터 전에 신청·체험·자료 CTA를 둡니다.",
+    "ja_JP": "フッタ前に申込・試聴・資料の導線を。"
+  },
+  "首次查询地点": {
+    "en_US": "First lookup location",
+    "ko_KR": "최초 조회 지점",
+    "ja_JP": "初回照会地点"
+  }
+}

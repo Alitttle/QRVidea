@@ -1,0 +1,552 @@
+{
+  "课程采用\"案例拆解 + 页面复盘 + 模块套用\"的讲解方式，不只告诉你什么样的内容适合放在专题页里，也会告诉你这些内容该如何被组织、突出与转化。": {
+    "en_US": "The course uses the explanation method of \"case disassembly + page review + module application\" to not only tell you what kind of content is suitable for placing on the feature page, but also tell you how to organize, highlight and transform these contents.",
+    "ko_KR": "이 과정은 \"사례 분해 + 페이지 검토 + 모듈 적용\" 의 설명 방법을 사용하여 기능 페이지에 배치하기에 적합한 콘텐츠의 종류를 알려줄 뿐만 아니라 이러한 콘텐츠를 구성, 강조 표시 및 변형하는 방법을 알려줍니다.",
+    "ja_JP": "このコースでは、「ケース分解+ページレビュー+モジュールアプリケーション」の説明方法を使用して、特集ページに配置するのに適したコンテンツの種類を伝えるだけでなく、これらのコンテンツを整理、強調表示、変換する方法を説明します。"
+  },
+  "本课程聚焦\"内容如何被更好地呈现\"，适合用于课程介绍、活动说明、专题策划、训练营招募等场景，帮助你把页面从信息堆砌调整为更有阅读节奏的内容表达。": {
+    "en_US": "This course focuses on \"how content can be better presented\", which is suitable for scenarios such as course introduction, activity description, topic planning, training camp recruitment, etc., to help you adjust the page from information stacking to more reading rhythm content expression.",
+    "ko_KR": "이 과정은 정보 스태킹에서 더 많은 읽기 리듬 콘텐츠 표현으로 페이지를 조정하는 데 도움이 되는 과정 소개, 활동 설명, 주제 계획, 훈련 캠프 모집 등과 같은 시나리오에 적합한 \"콘텐츠를 더 잘 표현할 수 있는 방법\" 에 중점을 둡니다.",
+    "ja_JP": "このコースでは、コースの紹介、アクティビティの説明、トピックの計画、トレーニングキャンプの募集などのシナリオに適した「コンテンツをより良く提示する方法」に焦点を当て、ページを情報の積み重ねからより多くの読書リズムコンテンツの表現に調整するのに役立ちます。"
+  },
+  "这节内容更适合想把页面表达做得更清楚的人。你不需要先有复杂的设计基础，只要愿意从用户阅读的角度重新整理信息，就能明显提升专题页的完成度。": {
+    "en_US": "This section is more suitable for people who want to make the page clearer. You don't need to have a complex design foundation first, as long as you are willing to refresh the information from the perspective of the user, you can significantly improve the completion of the feature page.",
+    "ko_KR": "이 섹션은 페이지를 더 명확하게 만들고 싶은 사람들에게 더 적합합니다. 복잡한 디자인 기반을 먼저 갖출 필요는 없습니다. 사용자의 관점에서 정보를 새로 고칠 의향이 있는 한 기능 페이지의 완료를 크게 개선할 수 있습니다.",
+    "ja_JP": "このセクションは、ページをより明確にしたい人に適しています。最初に複雑なデザイン基盤を持つ必要はありません。ユーザーの視点から情報を更新したい限り、機能ページの完成度を大幅に向上させることができます。"
+  },
+  "很多专题页的问题并不在于信息不够，而在于重点不清、顺序混乱。用户明明愿意继续了解，却在页面里找不到\"为什么值得看\"和\"下一步该做什么\"。": {
+    "en_US": "The problem with many feature pages is not that there is not enough information, but that the focus is unclear and the order is confusing. The user is clearly willing to continue to learn, but can't find \"Why it's worth seeing\" and \"What to do next\" on the page.",
+    "ko_KR": "많은 기능 페이지의 문제는 정보가 충분하지 않다는 것이 아니라 초점이 불분명하고 순서가 혼란스럽다는 것입니다. 유저가 계속 학습할 의향이 분명하지만, 페이지에서 '볼 가치가 있는 이유' 와 '다음 단계' 를 찾을 수 없습니다.",
+    "ja_JP": "多くの機能ページの問題は、十分な情報がないことではなく、焦点が不明瞭で順序が混乱していることです。ユーザーは明らかに学習を継続したいと思っていますが、ページ上に「なぜ見る価値があるのか」と「次に何をすべきか」が見つかりません。"
+  },
+  "从理解专题页目标开始，到梳理模块结构、优化阅读顺序，再到补充报名理由与行动入口，你会看到一页内容是如何一步步变得清晰、顺畅又更具说服力。": {
+    "en_US": "From understanding the goals of the feature page, to sorting out the module structure, optimizing the reading order, to supplementing the registration reason and action portal, you will see how the page content becomes clearer, smoother and more convincing step by step.",
+    "ko_KR": "기능 페이지의 목표를 이해하고, 모듈 구조를 분류하고, 읽기 순서를 최적화하고, 등록 사유 및 작업 포털을 보완하는 것까지, 페이지 콘텐츠가 어떻게 더 명확하고 부드럽고 설득력 있게 되는지 단계별로 확인할 수 있습니다.",
+    "ja_JP": "機能ページの目標を理解し、モジュール構造を整理し、読書順序を最適化し、登録理由とアクションポータルを補完することから、ページコンテンツがどのようにより明確に、よりスムーズに、より説得力のあるものになるかを段階的に確認します。"
+  },
+  "每次练习时，你可以先写一句模块标题，再补一段说明，最后思考这一段内容在页面里承担的是\"建立认知\"\"增强信任\"还是\"促成行动\"的作用。": {
+    "en_US": "Each time you practice, you can write a module title, add a paragraph, and finally consider whether this paragraph is responsible for \"building awareness\", \"enhancing trust\", or \"promoting action\" on the page.",
+    "ko_KR": "연습할 때마다 모듈 제목을 작성하고, 단락을 추가하고, 마지막으로 이 단락이 페이지에서 \"인식 구축\", \"신뢰 강화\" 또는 \"행동 촉진\" 에 대한 책임이 있는지 여부를 고려할 수 있습니다.",
+    "ja_JP": "練習するたびに、モジュールのタイトルを書いて段落を追加し、最後にこの段落がページ上の「意識を高める」、「信頼を高める」、または「行動を促進する」の責任があるかどうかを検討することができます。"
+  },
+  "建议你先完整浏览本页内容，再结合自己的项目或学习目标重点阅读对应章节。遇到关键知识点时，可以同步记录案例拆解思路，后续复盘会更高效。": {
+    "en_US": "It is recommended that you first go through the contents of this page, and then focus on reading the corresponding chapters in conjunction with your project or learning objectives. When encountering key knowledge points, you can simultaneously record the case disassembly ideas, and subsequent review will be more efficient.",
+    "ko_KR": "먼저 이 페이지의 내용을 살펴본 다음 프로젝트 또는 학습 목표와 함께 해당 장을 읽는 데 집중하는 것이 좋습니다. 주요 지식 포인트를 접할 때 케이스 분해 아이디어를 동시에 기록할 수 있으며, 후속 검토가 더 효율적입니다.",
+    "ja_JP": "最初にこのページの内容を確認してから、プロジェクトや学習目標に関連して対応する章を読むことに集中することをお勧めします。重要な知識ポイントに遭遇した場合、ケースの分解アイデアを同時に記録することができ、その後のレビューがより効率的になります。"
+  },
+  "这是一套围绕专题内容页搭建思路展开的实战课程，你将从页面结构、信息层级与转化表达三个维度，快速建立一套清晰、耐看的内容页表达方式。": {
+    "en_US": "This is a set of practical courses built around the idea of topic content pages. You will quickly establish a clear and resilient content page expression from the three dimensions of page structure, information hierarchy and translation expression.",
+    "ko_KR": "이 과정은 주제 콘텐츠 페이지에 대한 아이디어를 기반으로 구축된 실습 과정입니다. 페이지 구조, 정보 계층 구조 및 번역 표현의 세 가지 차원에서 명확하고 탄력적인 콘텐츠 페이지 표현을 신속하게 수립할 수 있습니다.",
+    "ja_JP": "これは、トピックコンテンツページのアイデアを中心に構築された実践的なコースのセットです。ページ構造、情報階層、翻訳表現の3つの次元から、明確で回復力のあるコンテンツページ表現をすばやく確立します。"
+  },
+  "建议你边看边改，把每一个知识点都对应到自己正在做的页面中。课程更强调\"即学即用\"，所以每一段内容都可以直接迁移到你的专题页结构里。": {
+    "en_US": "It is recommended that you look at it and map each knowledge point to the page you are working on. The curriculum puts more emphasis on \"learning to use\", so each piece of content can be migrated directly into your topic page structure.",
+    "ko_KR": "각 지식 포인트를 보고 작업 중인 페이지에 매핑하는 것이 좋습니다. 커리큘럼은 \"사용법 배우기\" 에 더 중점을 두어 각 콘텐츠를 주제 페이지 구조로 직접 마이그레이션할 수 있습니다.",
+    "ja_JP": "それを見て、各ナレッジポイントを作業中のページにマッピングすることをお勧めします。カリキュラムは「使い方を学ぶ」ことに重点を置いているため、各コンテンツをトピックページ構造に直接移行できます。"
+  },
+  "课程内容围绕实际页面案例展开，涵盖结构规划、信息排布、视觉节奏与转化引导等关键环节，适合希望快速提升专题页表达力的运营与内容团队。": {
+    "en_US": "The course content revolves around actual page cases, covering key links such as structural planning, information layout, visual rhythm, and transformation guidance, and is suitable for operations and content teams who want to quickly improve the expressiveness of thematic pages.",
+    "ko_KR": "강의 내용은 구조 계획, 정보 레이아웃, 시각적 리듬 및 변형 지침과 같은 주요 링크를 다루는 실제 페이지 사례를 중심으로 진행되며 주제별 페이지의 표현력을 빠르게 개선하고자 하는 운영 및 콘텐츠 팀에 적합합니다.",
+    "ja_JP": "コース内容は、構造計画、情報レイアウト、ビジュアルリズム、変換ガイダンスなどの主要リンクを網羅した実際のページケースを中心に展開されており、テーマ別ページの表現力を素早く向上させたい運用チームやコンテンツチームに適しています。"
+  },
+  "希望你在学习过程中，不只是完成页面搭建，更能逐步形成自己的内容组织方式。真正有效的表达，不在于堆砌信息，而在于让用户一眼看懂重点。": {
+    "en_US": "I hope that during the learning process, you will not only complete the page construction, but also gradually form your own content organization. The real effective expression is not in piling up information, but in making the user understand the key points at a glance.",
+    "ko_KR": "학습 과정에서 페이지 구성을 완료할 뿐만 아니라 점차적으로 자신만의 콘텐츠 조직을 구성할 수 있기를 바랍니다. 실제 효과적인 표현은 정보를 쌓아두는 것이 아니라 사용자가 핵심 사항을 한눈에 이해할 수 있도록 하는 것입니다.",
+    "ja_JP": "学習の過程で、ページ構築を完了するだけでなく、徐々に独自のコンテンツ組織を形成していくことを願っています。本当の効果的な表現は、情報を積み重ねることではなく、ユーザーにキーポイントを一目で理解させることです。"
+  },
+  "本节课程以真实页面改造思路为主，不只讲视觉样式，更强调内容排序、标题语义、信息分层与阅读节奏，让页面\"看起来顺\"也\"讲得明白\"。": {
+    "en_US": "This section of the course focuses on the idea of real page transformation, not only talking about visual styles, but also emphasizing content sorting, title semantics, information hierarchy and reading rhythm, so that the page \"looks sequential\" and \"speaks clearly\".",
+    "ko_KR": "이 섹션에서는 비주얼 스타일뿐만 아니라 콘텐츠 정렬, 제목 의미, 정보 계층 구조 및 읽기 리듬을 강조하여 페이지가 \"순차적으로 보입니다\" 및 \"명확하게 말합니다\" 라는 실제 페이지 변환에 대한 아이디어에 중점을 둡니다.",
+    "ja_JP": "このセクションでは、実際のページ変換のアイデアに焦点を当て、ビジュアルスタイルだけでなく、コンテンツの並べ替え、タイトルの意味論、情報の階層性、読書のリズムを強調して、ページが「連続して見える」「はっきりと話す」ようにします。"
+  },
+  "适合正在准备课程落地页、活动专题页、社群训练营招募页的运营、讲师与内容团队使用，也适合想优化现有专题表达方式的设计与产品同学。": {
+    "en_US": "It is suitable for the operation of the landing page of the course, the activity topic page, the recruitment page of the community training camp, the use of the instructor and the content team, and also for the design and product students who want to optimize the existing topic expression.",
+    "ko_KR": "과정의 랜딩 페이지, 활동 주제 페이지, 커뮤니티 트레이닝 캠프의 모집 페이지, 강사와 콘텐츠 팀의 사용 및 기존 주제 표현을 최적화하려는 디자인 및 제품 학생에게 적합합니다.",
+    "ja_JP": "コースのランディングページ、アクティビティトピックページ、コミュニティトレーニングキャンプの募集ページ、インストラクターとコンテンツチームの利用、既存のトピック表現を最適化したいデザインと製品の学生に適しています。"
+  },
+  "建议带着真实项目一起学习。无论你是在做课程页、活动页还是专题页，只要能同步替换自己的内容，学习效果都会比单纯浏览示例更明显。": {
+    "en_US": "It is recommended to study together with a real project. Whether you're working on a course page, an activity page, or a feature page, replacing your content in sync is more effective than simply browsing through examples.",
+    "ko_KR": "실제 프로젝트와 함께 공부하는 것이 좋습니다. 과정 페이지, 활동 페이지 또는 기능 페이지에서 작업하든, 동기화에서 콘텐츠를 대체하는 것은 단순히 예제를 탐색하는 것보다 효과적입니다.",
+    "ja_JP": "実際のプロジェクトと一緒に勉強することをお勧めします。コースページ、アクティビティページ、または機能ページのいずれで作業している場合でも、単に例を参照するよりも、コンテンツを同期して置き換える方が効果的です。"
+  },
+  "建议提前准备好学习笔记、案例素材和页面草稿。若你准备在课程中同步实操，也可以提前整理自己的项目背景与内容目标，方便边学边改。": {
+    "en_US": "It is recommended to prepare notes, case materials, and page drafts well in advance. If you are ready to practice in the course, you can also organize your project background and content objectives in advance to make it easier to change while learning.",
+    "ko_KR": "메모, 사례 자료 및 페이지 초안을 미리 준비하는 것이 좋습니다. 이 과정에서 연습할 준비가 되었다면 프로젝트 배경과 콘텐츠 목표를 미리 구성하여 학습하는 동안 쉽게 변경할 수 있습니다.",
+    "ja_JP": "メモ、ケース資料、ページの下書きは事前に準備することをお勧めします。コースで練習する準備ができている場合は、プロジェクトの背景とコンテンツの目標を事前に整理して、学習中に変更しやすくすることもできます。"
+  },
+  "本次公开课将围绕专题页内容组织、页面节奏与报名转化展开，适合希望快速优化课程介绍页、活动招募页与内容专题页的团队报名参与。": {
+    "en_US": "This open class will focus on the content organization of the special page, page rhythm and enrollment transformation, which is suitable for teams who want to quickly optimize the course introduction page, activity recruitment page and content special page.",
+    "ko_KR": "이 공개 수업은 특별 페이지의 콘텐츠 구성, 페이지 리듬 및 등록 변환에 중점을 둡니다. 이는 과정 소개 페이지, 활동 모집 페이지 및 콘텐츠 특별 페이지를 신속하게 최적화하려는 팀에 적합합니다.",
+    "ja_JP": "このオープンクラスでは、コース紹介ページ、アクティビティ採用ページ、コンテンツスペシャルページを迅速に最適化したいチームに適した、特別ページのコンテンツ構成、ページリズム、登録変換に焦点を当てます。"
+  },
+  "当页面信息较多时，优先把最能打动用户的部分放在前面，再用案例、说明和服务承诺去补充细节，而不是一开始就把所有内容全部展开。": {
+    "en_US": "When there is a lot of information on the page, prioritize the part that most impresses the user, and then use the case, description, and service promise to add details, rather than expanding everything from the beginning.",
+    "ko_KR": "페이지에 정보가 많을 때는 사용자에게 가장 깊은 인상을 주는 부분의 우선순위를 지정한 다음, 케이스, 설명 및 서비스 약속을 사용하여 처음부터 모든 것을 확장하는 대신 세부 정보를 추가합니다.",
+    "ja_JP": "ページに多くの情報がある場合は、最初からすべてを拡張するのではなく、ユーザーに最も印象的な部分に優先順位を付け、ケース、説明、サービスの約束を使用して詳細を追加します。"
+  },
+  "本课程强调“先搭结构，再补细节”的内容设计方法，帮助你用更清晰的逻辑组织专题页面，让重点信息更容易被用户看见、理解并记住。": {
+    "en_US": "This course emphasizes the \"structure first, then details\" content design method to help you organize the topic page with clearer logic, so that key information can be more easily seen, understood and remembered by users.",
+    "ko_KR": "이 과정에서는 사용자가 주요 정보를 보다 쉽게 보고, 이해하고, 기억할 수 있도록 주제 페이지를 보다 명확한 논리로 구성하는 데 도움이 되는 \"구조 우선, 세부 사항\" 콘텐츠 디자인 방법을 강조합니다.",
+    "ja_JP": "このコースでは、トピックページをより明確なロジックで整理し、重要な情報をユーザーがより簡単に見て、理解し、記憶できるようにするために、「構造化してから詳細にする」コンテンツ設計方法を強調しています。"
+  },
+  "你将看到从主题设定、内容提炼到模块组合的完整思路，既能作为课程学习材料，也适合作为活动页、训练营页或专题宣传页的排版参考。": {
+    "en_US": "You will see the complete idea from theme setting, content refinement to module composition, which can be used as a course learning material, as well as a typographic reference for activity pages, camp pages, or special promotional pages.",
+    "ko_KR": "코스 학습 자료로 사용할 수 있는 테마 설정, 콘텐츠 구체화, 모듈 구성에 대한 전체 아이디어와 활동 페이지, 캠프 페이지 또는 특별 프로모션 페이지에 대한 타이포그래피 참조를 볼 수 있습니다.",
+    "ja_JP": "テーマ設定、コンテンツの絞り込みからモジュールの構成まで、コースの学習教材として使用できる完全なアイデアと、アクティビティページ、キャンプページ、または特別なプロモーションページのタイポグラフィリファレンスが表示されます。"
+  },
+  "本期课程将于 6 月 18 日正式开营，建议提前完成报名与资料领取。开课后可按课程节奏学习，也可结合自己的项目同步实操。": {
+    "en_US": "This course will be officially opened on June 18. It is recommended to complete the registration and material collection in advance. After the class, you can learn at the pace of the course, or you can synchronize the practice with your own project.",
+    "ko_KR": "이 과정은 6월 18일에 정식으로 개설됩니다. 사전에 등록 및 자료 수집을 완료하는 것이 좋습니다. 수업이 끝나면 과정의 속도로 학습하거나 실습을 자신의 프로젝트와 동기화 할 수 있습니다.",
+    "ja_JP": "このコースは6月18日に正式に開講されます。事前に登録と資料収集を完了することをお勧めします。授業の後は、コースのペースで学ぶことも、練習を自分のプロジェクトと同期させることもできます。"
+  },
+  "本专题聚焦内容页搭建中的常见问题，例如信息堆叠、重点不突出、阅读路径混乱等，帮助你从用户视角重新梳理页面内容与展示层级。": {
+    "en_US": "This topic focuses on common issues in building content pages, such as information stacking, not focusing, and confusing reading paths, to help you rearrange the page content and presentation level from the user's perspective.",
+    "ko_KR": "이 주제는 사용자의 관점에서 페이지 콘텐츠와 프레젠테이션 수준을 재정렬하는 데 도움이 되는 정보 스태킹, 집중하지 않음, 읽기 경로 혼동과 같은 콘텐츠 페이지 구축의 일반적인 문제에 중점을 둡니다.",
+    "ja_JP": "このトピックでは、ユーザーの視点からページコンテンツとプレゼンテーションレベルを再配置するのに役立つ、情報の積み重ね、フォーカスしていない、混乱した読み取りパスなど、コンテンツページを構築する際の一般的な問題に焦点を当てています。"
+  },
+  "每一个内容模块都应承担明确任务，例如建立认知、说明亮点、展示收获或推动报名，避免多个模块表达同一件事却没有形成递进关系。": {
+    "en_US": "Each content module should take on clear tasks, such as building awareness, highlighting highlights, showcasing gains, or facilitating enrollment, to avoid multiple modules expressing the same thing without forming a progressive relationship.",
+    "ko_KR": "각 콘텐츠 모듈은 점진적인 관계를 형성하지 않고 동일한 것을 표현하는 여러 모듈을 피하기 위해 인식 구축, 하이라이트 강조, 이득 표시 또는 등록 촉진과 같은 명확한 작업을 수행해야 합니다.",
+    "ja_JP": "各コンテンツモジュールは、進歩的な関係を形成せずに同じことを表現する複数のモジュールを避けるために、意識を高める、ハイライトを強調する、利益を紹介する、登録を促進するなどの明確なタスクを引き受ける必要があります。"
+  },
+  "课程围绕真实场景展开讲解，从内容框架、页面表达、转化信息到落地细节逐步拆解，帮助你更高效地完成一页式课程或专题内容设计。": {
+    "en_US": "The course focuses on real-world scenarios, from content frames, page expressions, transforming information to flooring details, to help you complete one-page course or topic content design more efficiently.",
+    "ko_KR": "이 과정은 콘텐츠 프레임, 페이지 표현, 정보 변환에서 바닥재 세부 사항에 이르기까지 실제 시나리오에 중점을 두어 한 페이지 과정 또는 주제 콘텐츠 디자인을보다 효율적으로 완료하는 데 도움이됩니다.",
+    "ja_JP": "このコースでは、コンテンツフレーム、ページ表現、情報のフローリングの詳細への変換など、実際のシナリオに焦点を当てて、1ページのコースやトピックのコンテンツデザインをより効率的に完了できるようにします。"
+  },
+  "本课程聚焦课程页与专题页的内容表达方式，帮助你从零梳理页面结构、提炼卖点信息，并用更清晰的层次呈现核心内容与行动引导。": {
+    "en_US": "This course focuses on the content expression of the course page and the topic page to help you sort out the page structure from scratch, refine the selling point information, and present the core content and action guidance at a clearer level.",
+    "ko_KR": "이 과정은 과정 페이지와 주제 페이지의 내용 표현에 중점을 두어 페이지 구조를 처음부터 정리하고, 판매 포인트 정보를 구체화하고, 핵심 내용과 조치 지침을 보다 명확한 수준으로 제시하는 데 도움이 됩니다.",
+    "ja_JP": "このコースでは、コースページとトピックページのコンテンツ表現に焦点を当て、ページ構造を一から整理し、セールスポイント情報を洗練し、コアコンテンツとアクションガイダンスをより明確なレベルで提示するのに役立ちます。"
+  },
+  "本溯源码为一物一码，出厂时唯一绑定。多次扫码属正常现象，但若短时间内出现多地扫码或状态存疑，建议立即联系客服通道核验。": {
+    "en_US": "This source tracing code is one thing and one code, and it is uniquely bound when it leaves the factory. Scanning the code multiple times is a normal phenomenon, but if you have scanned the code multiple times or have doubts about the status in a short period of time, it is recommended to contact customer service for channel verification immediately.",
+    "ko_KR": "이 소스 추적 코드는 하나의 코드이며 공장을 떠날 때 고유하게 바인딩됩니다. 코드를 여러 번 스캔하는 것은 일반적인 현상이지만, 코드를 여러 번 스캔했거나 단기간에 상태가 의심스러운 경우 즉시 고객 서비스에 연락하여 채널 확인을 받는 것이 좋습니다.",
+    "ja_JP": "このソーストレースコードは、1つのものと1つのコードであり、工場出荷時に一意にバインドされます。コードを複数回スキャンするのは正常な現象ですが、コードを複数回スキャンした場合や、短期間でステータスに疑問がある場合は、すぐにカスタマーサービスに連絡してチャネル確認を行うことをお勧めします。"
+  },
+  "活动期间将开放试听片段、资料包领取与答疑互动等环节，帮助用户在正式报名或深入学习前，先快速建立对内容价值的直观感受。": {
+    "en_US": "During the event, audition clips, package collection, Q&A and other links will be opened to help users quickly establish an intuitive feeling of the value of the content before formally signing up or studying in depth.",
+    "ko_KR": "이벤트 기간 동안 오디션 클립, 패키지 컬렉션, Q&A 및 기타 링크가 열려 사용자가 정식으로 가입하거나 심층적으로 공부하기 전에 콘텐츠의 가치를 직관적으로 파악할 수 있습니다.",
+    "ja_JP": "イベント中には、オーディションクリップ、パッケージコレクション、Q&Aなどのリンクが開かれ、正式にサインアップしたり、詳細に勉強したりする前に、ユーザーがコンテンツの価値について直感的な感覚を素早く確立できるようになります。"
+  },
+  "好的内容页不是信息越多越好，而是能让用户快速看懂重点、愿意继续阅读，并自然完成报名、领取资料或深入了解下一步行动。": {
+    "en_US": "A good content page is not the more information the better, but allows users to quickly understand the key points, be willing to continue reading, and naturally complete the registration, receive materials, or learn more about the next steps.",
+    "ko_KR": "좋은 콘텐츠 페이지는 정보가 많을수록 좋은 것이 아니라 사용자가 핵심 사항을 빠르게 이해하고, 계속 읽을 의향이 있으며, 자연스럽게 등록을 완료하고, 자료를 받거나, 다음 단계에 대해 자세히 알 수 있습니다.",
+    "ja_JP": "優れたコンテンツページは、情報が多いほど優れているわけではありませんが、ユーザーが重要なポイントをすばやく理解し、読み続け、自然に登録を完了したり、資料を受け取ったり、次のステップについて学んだりすることができます。"
+  },
+  "适合正在搭建课程页、活动页、专题页的运营同学，也适合希望提升内容包装能力、优化页面表达结构的创作者与讲师团队。": {
+    "en_US": "It is suitable for the operating students who are building course pages, activity pages, and feature pages, as well as for the team of creators and instructors who want to improve the content packaging ability and optimize the page expression structure.",
+    "ko_KR": "과정 페이지, 활동 페이지 및 기능 페이지를 구축하는 운영 학생뿐만 아니라 콘텐츠 패키징 기능을 개선하고 페이지 표현 구조를 최적화하려는 크리에이터 및 강사 팀에 적합합니다.",
+    "ja_JP": "コースページ、アクティビティページ、フィーチャーページを作成している運用学生や、コンテンツパッケージング能力を向上させ、ページ表現構造を最適化したいクリエイターやインストラクターのチームに適しています。"
+  },
+  "本节配套资料包含课程讲义、示例模板、练习清单与回放入口。建议学习完成后统一下载保存，方便在后续复盘时反复查看。": {
+    "en_US": "This section contains course handouts, sample templates, practice checklists, and playback entrances. It is recommended to download and save it uniformly after learning, so that it can be viewed repeatedly during subsequent review.",
+    "ko_KR": "이 섹션에는 강의 유인물, 샘플 템플릿, 연습 체크리스트 및 재생 입구가 포함되어 있습니다. 후속 검토 시 반복해서 볼 수 있도록 학습 후 균일하게 다운로드하여 저장하는 것이 좋습니다.",
+    "ja_JP": "このセクションには、コースの配布資料、サンプルテンプレート、練習チェックリスト、再生の入り口が含まれています。その後のレビュー中に繰り返し閲覧できるように、学習後に一様にダウンロードして保存することをお勧めします。"
+  },
+  "适合课程运营、内容策划、品牌宣传、活动页搭建等岗位使用，也适合想快速提升页面表达效率的个人创作者与小型团队。": {
+    "en_US": "It is suitable for course operation, content planning, branding, event page building, etc. It is also suitable for individual creators and small teams who want to quickly improve the efficiency of page expression.",
+    "ko_KR": "강좌 운영, 콘텐츠 기획, 브랜딩, 이벤트 페이지 구축 등에 적합하며, 페이지 표현의 효율성을 빠르게 높이고자 하는 개인 창작자나 소규모 팀에게도 적합합니다.",
+    "ja_JP": "コース運営、コンテンツ企画、ブランディング、イベントページ構築などに適しています。また、ページ表現の効率を素早く向上させたい個々のクリエイターや小規模なチームにも適しています。"
+  },
+  "好的专题页不是信息越多越好，而是能在有限阅读时间内，把\"这是什么、适合谁、为什么值得看\"快速传递给目标用户。": {
+    "en_US": "A good feature page is not the more information the better, but can quickly deliver \"what is it, who is it suitable for, and why is it worth watching\" to the target user in a limited reading time.",
+    "ko_KR": "좋은 기능 페이지는 정보가 많을수록 좋은 것이 아니라 제한된 읽기 시간 내에 대상 사용자에게 \"무엇이고, 누구에게 적합하며, 왜 시청할 가치가 있는지\" 를 신속하게 전달할 수 있습니다.",
+    "ja_JP": "良いフィーチャーページは、情報が多いほど良いわけではなく、限られた読書時間内にターゲットユーザーに「何をしているのか、誰に適しているのか、なぜ見る価値があるのか」を素早く伝えることができます。"
+  },
+  "页面中的信息不需要一次讲完，先讲最重要的结论，再逐步展开细节，往往比堆满所有说明更容易让用户理解和继续阅读。": {
+    "en_US": "The information on the page does not need to be completed once, the most important conclusions are first stated, and then the details are gradually expanded, which is often easier for users to understand and continue reading than piling up all the instructions.",
+    "ko_KR": "페이지의 정보는 한 번 작성할 필요가 없으며, 가장 중요한 결론이 먼저 명시된 다음 세부 정보가 점차 확장되어 모든 지침을 쌓는 것보다 사용자가 이해하고 계속 읽기 쉬운 경우가 많습니다.",
+    "ja_JP": "ページ上の情報は一度に完了する必要はなく、最も重要な結論が最初に述べられ、次いで詳細が徐々に拡大され、これは多くの場合、すべての指示を積み重ねるよりもユーザーが理解して読み続けやすくなる。"
+  },
+  "好的内容页不是把所有信息都摆出来，而是把用户最关心的价值、最容易理解的结构和最顺手的行动入口依次放到前面。": {
+    "en_US": "A good content page does not put out all the information, but puts the values that the user cares about the most, the structure that is easiest to understand, and the most convenient action portal first.",
+    "ko_KR": "좋은 콘텐츠 페이지는 모든 정보를 내놓지는 않지만, 사용자가 가장 중요하게 생각하는 가치, 가장 이해하기 쉬운 구조, 가장 편리한 액션 포털을 먼저 내놓습니다.",
+    "ja_JP": "良いコンテンツページは、すべての情報を出すわけではありませんが、ユーザーが最も気にする価値観、最も理解しやすい構造、そして最も便利なアクションポータルを最初に置きます。"
+  },
+  "学完后你可以更快梳理页面信息层级，把课程亮点、适合人群、学习路径和转化入口整理成一页可直接上线的内容结构。": {
+    "en_US": "By the end of the lesson, you can sort through the page information hierarchy faster, and organize the course highlights, suitable for the crowd, learning paths, and conversion entrances into a one-page content structure that can be directly online.",
+    "ko_KR": "수업이 끝나면 페이지 정보 계층 구조를 더 빠르게 정렬하고 군중, 학습 경로 및 전환 입구에 적합한 과정 하이라이트를 온라인에서 바로 사용할 수 있는 원페이지 콘텐츠 구조로 구성할 수 있습니다.",
+    "ja_JP": "レッスンの終わりまでに、ページ情報の階層をすばやくソートし、群衆、学習パス、コンバージョンの入り口に適したコースのハイライトを、直接オンラインにできる1ページのコンテンツ構造に整理することができます。"
+  },
+  "一个帮你持续输出、找到同路人的内容社群。每月主题共创、每周答疑、每季线下见面，留下你的信息，我们一起开始。": {
+    "en_US": "A content community to help you continuously output and find people on your way. Monthly theme co-creation, weekly Q&A, quarterly offline meetings, leave your message and we'll get started.",
+    "ko_KR": "지속적으로 결과물을 내고 이동 중인 사람들을 찾는 데 도움이 되는 콘텐츠 커뮤니티입니다. 월간 테마 공동 제작, 주간 Q&A, 분기별 오프라인 미팅, 메시지를 남겨주시면 시작하겠습니다.",
+    "ja_JP": "継続的にアウトプットし、途中で人を見つけるのに役立つコンテンツコミュニティ。毎月のテーマの共同作成、毎週のQ&A、四半期ごとのオフラインミーティング、メッセージを残してください。"
+  },
+  "本节内容将先带你快速了解课程目标、学习方式与核心收获，再通过案例拆解帮助你建立对整套内容结构的清晰认识。": {
+    "en_US": "This section will first give you a quick understanding of the course objectives, learning methods and core learnings, and then help you build a clear understanding of the entire content structure through case disassembly.",
+    "ko_KR": "이 섹션에서는 먼저 과정 목표, 학습 방법 및 핵심 학습 내용을 빠르게 이해하고 케이스 분해를 통해 전체 콘텐츠 구조를 명확하게 이해하는 데 도움이 됩니다.",
+    "ja_JP": "このセクションでは、まずコースの目的、学習方法、主要な学習内容を簡単に理解し、次にケースの分解を通じてコンテンツ構造全体を明確に理解するのに役立ちます。"
+  },
+  "本讲将探讨人工智能领域的最新研究成果与发展趋势。选择专栏后，此处将展示当前讲座的摘要内容与核心观点...": {
+    "en_US": "This talk will explore the latest research results and development trends in the field of artificial intelligence. After selecting the column, the summary of the current lecture and the core ideas will be displayed here...",
+    "ko_KR": "이 강연에서는 인공지능 분야의 최신 연구 결과와 개발 동향에 대해 알아봅니다. 열을 선택한 후 현재 강의 요약과 핵심 아이디어가 여기에 표시됩니다...",
+    "ja_JP": "このトークでは、人工知能の分野における最新の研究成果と開発動向を探ります。列を選択した後、現在の講義の概要とコアアイデアがここに表示されます..."
+  },
+  "可以。课程会优先讲内容组织和页面结构，只要你能判断信息的重要程度，就能做出更清楚、更容易被阅读的页面。": {
+    "en_US": "Yes, the course will prioritize content organization and page structure, and as long as you can judge the importance of the information, you can make pages that are clearer and easier to read.",
+    "ko_KR": "예, 이 과정은 콘텐츠 구성과 페이지 구조를 우선시하며, 정보의 중요성을 판단할 수 있는 한 더 명확하고 읽기 쉬운 페이지를 만들 수 있습니다.",
+    "ja_JP": "はい、コースはコンテンツの構成とページ構造を優先し、情報の重要性を判断できる限り、より明確で読みやすいページを作成できます。"
+  },
+  "适合正在搭建课程页、活动页或专题页的运营、内容策划与设计同学，也适合希望优化页面表达方式的项目负责人。": {
+    "en_US": "It is suitable for students who are building course pages, activity pages or feature pages for operation, content planning and design, and also for project leaders who want to optimize the expression of the page.",
+    "ko_KR": "운영, 콘텐츠 기획 및 디자인을 위해 과정 페이지, 활동 페이지 또는 기능 페이지를 구축하는 학생과 페이지의 표현을 최적화하려는 프로젝트 리더에게 적합합니다.",
+    "ja_JP": "これは、運用、コンテンツ計画、デザインのためのコースページ、アクティビティページ、または特集ページを構築している学生、およびページの表現を最適化したいプロジェクトリーダーに適しています。"
+  },
+  "本章节将深入讲解神经网络的核心原理与实践技巧。选择专栏后，此处将展示当前章节的精华内容与学习重点...": {
+    "en_US": "This chapter will provide an in-depth introduction to the core principles and practical skills of neural networks. After selecting the column, here you will see the highlights of the current chapter and the focus of your study...",
+    "ko_KR": "이 장에서는 신경망의 핵심 원리와 실용적인 기술을 심층적으로 소개합니다. 열을 선택한 후, 여기에서 현재 장의 주요 내용과 학습의 초점을 볼 수 있습니다...",
+    "ja_JP": "この章では、ニューラルネットワークのコア原理と実践スキルについて詳しく紹介します。列を選択した後、ここに現在の章のハイライトと研究の焦点が表示されます..."
+  },
+  "从 2012 年的小工作室到今天的品牌故事馆，我们相信好的产品有记忆、有态度，也值得被认真地讲述。": {
+    "en_US": "From the small studio in 2012 to the brand story pavilion today, we believe that good products have memories, have attitudes, and deserve to be told seriously.",
+    "ko_KR": "2012년의 작은 스튜디오에서부터 오늘날의 브랜드 스토리 파빌리온에 이르기까지, 우리는 좋은 제품에는 추억이 있고, 태도가 있으며, 진지하게 말해 마땅하다고 믿습니다.",
+    "ja_JP": "2012年の小さなスタジオから今日のブランドストーリーパビリオンまで、良い製品には思い出があり、態度があり、真剣に語られる価値があると信じています。"
+  },
+  "从页面目标、用户需求和内容层级入手，明确这一页应该先讲什么、后讲什么，以及哪些信息需要突出呈现。": {
+    "en_US": "Starting with the page's goals, user needs, and content hierarchy, identify what the page should say first, what should be said later, and what information needs to be highlighted.",
+    "ko_KR": "페이지의 목표, 사용자 요구 사항 및 콘텐츠 계층 구조부터 시작하여 페이지가 먼저 무엇을 말해야 하는지, 나중에 무엇을 말해야 하는지, 어떤 정보를 강조해야 하는지 파악합니다.",
+    "ja_JP": "ページの目標、ユーザーのニーズ、コンテンツ階層から始めて、ページが最初に何を言うべきか、後で何を言うべきか、どの情報を強調表示する必要があるかを特定します。"
+  },
+  "通过现成模块组合课程导语、亮点介绍、常见问题和引导信息，快速形成一套可直接复用的专题内容页框架。": {
+    "en_US": "Quickly form a set of directly reusable thematic content page frameworks through ready-made module combinations of course introductions, highlights, FAQs, and guidance information.",
+    "ko_KR": "코스 소개, 하이라이트, FAQ 및 지침 정보의 기성 모듈 조합을 통해 직접 재사용 가능한 주제별 콘텐츠 페이지 프레임워크 세트를 빠르게 형성합니다.",
+    "ja_JP": "コースの紹介、ハイライト、FAQ、ガイダンス情報の既製のモジュールの組み合わせを通じて、直接再利用可能なテーマ別コンテンツページフレームワークのセットをすばやく形成します。"
+  },
+  "弱化硬性售卖感，把报名、咨询、领取资料等动作放进内容链路中，让页面更像专题内容而不是商品详情。": {
+    "en_US": "Weaken the hard selling feeling, put the registration, consultation, collection of information and other actions into the content link, so that the page is more like the topic content rather than the product details.",
+    "ko_KR": "딱딱한 판매 느낌을 약화시키고, 등록, 상담, 정보 수집 및 기타 작업을 콘텐츠 링크에 넣어서 페이지가 제품 세부 정보보다는 주제 콘텐츠에 가깝도록 합니다.",
+    "ja_JP": "ハードセールスの感覚を弱め、登録、相談、情報収集などのアクションをコンテンツリンクに入れて、ページが製品の詳細ではなくトピックコンテンツのようになるようにします。"
+  },
+  "内容策划不是把所有信息一次性堆满页面，而是帮助用户先理解价值，再决定是否继续阅读、咨询或报名。": {
+    "en_US": "Instead of piling up all the information on the page at once, content planning helps users understand the value before deciding whether to continue reading, consulting, or signing up.",
+    "ko_KR": "콘텐츠 기획은 페이지의 모든 정보를 한 번에 쌓아두는 대신 사용자가 읽거나, 상담하거나, 가입할지를 결정하기 전에 가치를 이해하는 데 도움이 됩니다.",
+    "ja_JP": "コンテンツプランニングは、ページ上のすべての情報を一度に積み重ねるのではなく、ユーザーが読み続けるか、コンサルティングするか、サインアップするかを決定する前に価値を理解するのに役立ちます。"
+  },
+  "一场关于产品力的深度对话，限量席位开放预约，预约成功后我们将在发布前 24 小时发送参与链接。": {
+    "en_US": "An in-depth conversation about product power, limited seats are open for booking, and we will send a participation link 24 hours before release after the appointment is successful.",
+    "ko_KR": "제품 성능, 제한된 좌석에 대한 심층적인 대화는 예약이 가능하며, 예약이 완료된 후 출시 24시간 전에 참여 링크를 보내드립니다.",
+    "ja_JP": "製品のパワー、限られた座席が予約可能であり、アポイントメントが成功した後、リリースの24時間前に参加リンクを送信します。"
+  },
+  "两类场景都适合。课程页更强调收获与服务，活动页更强调时间、流程和报名理由，核心方法是一致的。": {
+    "en_US": "Suitable for both types of scenarios. The course page puts more emphasis on harvesting and service, the activity page puts more emphasis on time, process and reason for enrollment, and the core approach is consistent.",
+    "ko_KR": "두 가지 유형의 시나리오에 모두 적합합니다. 과정 페이지는 수확과 봉사에 더 중점을 두고, 활동 페이지는 시간, 과정 및 등록 사유에 더 중점을 두며, 핵심 접근 방식은 일관적입니다.",
+    "ja_JP": "両方のタイプのシナリオに適しています。コースページは収穫とサービスに重点を置き、アクティビティページは登録の時間、プロセス、理由に重点を置き、コアアプローチは一貫しています。"
+  },
+  "每个模块都可以直接替换成你的课程介绍、活动主题、专题说明或资料领取场景，复制后就能继续编辑。": {
+    "en_US": "Each module can be directly replaced with your course description, activity topic, topic description, or material pickup scenario, which can be copied and edited.",
+    "ko_KR": "각 모듈은 복사 및 편집할 수 있는 과정 설명, 활동 주제, 주제 설명 또는 재료 픽업 시나리오로 직접 대체할 수 있습니다.",
+    "ja_JP": "各モジュールは、コースの説明、アクティビティのトピック、トピックの説明、または資料のピックアップシナリオに直接置き換えることができます。これらはコピーして編集できます。"
+  },
+  "15 年算法研究经验，前 Google 高级工程师，曾主导多个亿级用户产品推荐系统架构设计。": {
+    "en_US": "15 years of algorithmic research experience, former senior engineer at Google, has led the design of multiple billion-level user product recommendation system architecture.",
+    "ko_KR": "Google의 전 수석 엔지니어인 15년의 알고리즘 연구 경험은 수십억 수준의 사용자 제품 추천 시스템 아키텍처 설계를 이끌었습니다.",
+    "ja_JP": "15年間のアルゴリズム研究経験、Googleの元シニアエンジニアは、複数の10億レベルのユーザー製品推奨システムアーキテクチャの設計を主導してきました。"
+  },
+  "适合作为课程首页头图模块，承接标题、卖点摘要与主按钮，也可以切换成活动页或专题页的主视觉。": {
+    "en_US": "It is suitable as a header picture module for the first page of the course, undertaking the title, selling point summary and main button, and can also be switched to the main visual of the activity page or the feature page.",
+    "ko_KR": "제목, 판매 포인트 요약 및 메인 버튼을 수행하는 과정의 첫 페이지에 대한 헤더 그림 모듈로 적합하며 활동 페이지 또는 기능 페이지의 주요 시각 자료로 전환할 수도 있습니다.",
+    "ja_JP": "これは、タイトル、セールスポイントの概要、およびメインボタンを引き受けるコースの最初のページのヘッダー画像モジュールとして適しており、アクティビティページまたは機能ページのメインビジュアルに切り替えることもできます。"
+  },
+  "阳光好棉，云朵般柔软。吸湿透气，抗皱性好。环保印染，健康舒适。四件套纯棉，现优惠价￥488": {
+    "en_US": "Sunny cotton and soft clouds. It is moisture-absorbing and breathable, and has good wrinkle resistance. Environmentally friendly printing and dyeing, healthy and comfortable. Four-piece cotton set, now ￥488 off",
+    "ko_KR": "화창한 면화와 부드러운 구름. 습기를 흡수하고 통기성이 뛰어나며, 주름에 대한 저항력이 우수합니다. 환경 친화적인 인쇄 및 염색, 건강하고 편안함. 4피스 면 세트, 지금 ￥ 488 할인",
+    "ja_JP": "日当たりの良いコットンと柔らかい雲。吸湿性・通気性があり、しわになりにくいです。環境に優しい印刷と染色、健康で快適。ピュアコットン4点セット割引価格￥ 488"
+  },
+  "可以，课程中的很多模块都能直接替换成你的业务内容，尤其适合拿来优化已有的专题页和招募页。": {
+    "en_US": "Yes, many modules in the course can be directly replaced with your business content, which is especially suitable for optimizing existing feature pages and recruitment pages.",
+    "ko_KR": "예, 이 과정의 많은 모듈을 비즈니스 콘텐츠로 직접 대체할 수 있으며, 이는 기존 기능 페이지 및 채용 페이지를 최적화하는 데 특히 적합합니다.",
+    "ja_JP": "はい、コースの多くのモジュールをビジネスコンテンツに直接置き換えることができます。これは、既存の特集ページや採用ページの最適化に特に適しています。"
+  },
+  "学习过程中如遇到理解难点，可在直播互动或集中答疑环节提交问题，帮助你及时梳理关键知识点。": {
+    "en_US": "If you encounter difficulties in understanding during the learning process, you can submit questions in the live interaction or centralized Q&A session to help you sort out key knowledge points in a timely manner.",
+    "ko_KR": "학습 과정에서 이해하는 데 어려움이 있는 경우 실시간 대화 또는 중앙 집중식 질의응답 세션에서 질문을 제출하여 주요 지식 포인트를 적시에 정리할 수 있습니다.",
+    "ja_JP": "学習プロセス中に理解に困難が発生した場合は、ライブインタラクションまたは一元化されたQ ＆ Aセッションで質問を提出し、重要な知識ポイントをタイムリーに整理するのに役立てることができます。"
+  },
+  "课程配有清单、模板或案例资料，方便你在观看内容之后直接复盘和动手练习，减少重复整理时间。": {
+    "en_US": "Courses come with checklists, templates, or case materials that allow you to review and practice directly after viewing content, reducing repetition time.",
+    "ko_KR": "코스는 콘텐츠를 본 후 직접 검토하고 연습할 수 있는 체크리스트, 템플릿 또는 사례 자료와 함께 제공되므로 반복 시간을 줄일 수 있습니다.",
+    "ja_JP": "コースにはチェックリスト、テンプレート、またはケース資料が付属しており、コンテンツを閲覧した後に直接確認して練習できるため、繰り返しの時間を短縮できます。"
+  },
+  "百雀羚来自东方，源于中国，讲究东方美学的平衡和谐之道。让属于你的现代东方之美，自然散发。": {
+    "en_US": "Peacock antelope comes from the East and originates from China. It pays attention to the balance and harmony of Oriental aesthetics. Let your modern Oriental beauty come naturally.",
+    "ko_KR": "공작 영양은 동양에서 유래했으며 중국에서 유래했습니다. 동양 미학의 균형과 조화에 주목합니다. 현대적인 동양의 아름다움을 자연스럽게 느껴보세요.",
+    "ja_JP": "孔雀のアンテロープは東洋から来ており、中国に由来し、東洋の美学のバランスと調和に注意を払っています。モダンなオリエンタルの美しさが自然に生まれます。"
+  },
+  "从导语、亮点、适合人群到报名转化，帮助你快速搭建一套更适合课程与专题页的内容表达节奏。": {
+    "en_US": "From introduction, highlights, suitable for the crowd to enrollment conversion, help you quickly set up a set of content expression rhythm that is more suitable for the course and topic pages.",
+    "ko_KR": "군중에게 적합한 소개, 하이라이트부터 등록 전환에 이르기까지 과정 및 주제 페이지에 더 적합한 일련의 콘텐츠 표현 리듬을 빠르게 설정하는 데 도움이 됩니다.",
+    "ja_JP": "はじめに、ハイライト、クラウドに適した登録コンバージョンから、コースやトピックページに適したコンテンツ表現リズムのセットをすばやく設定するのに役立ちます。"
+  },
+  "通过学习群打卡、交流和反馈，帮助学员把阶段性输入转化成可执行动作，提升完成率与持续感。": {
+    "en_US": "Help learners turn stage inputs into actionable actions through group punch, communication, and feedback to improve completion rates and a sense of continuity.",
+    "ko_KR": "학습자가 그룹 펀치, 커뮤니케이션, 피드백을 통해 단계별 의견을 실행 가능한 행동으로 전환하여 완료율과 연속성을 높일 수 있도록 돕습니다.",
+    "ja_JP": "グループパンチ、コミュニケーション、フィードバックを通じて、学習者がステージのインプットを実行可能なアクションに変換し、完了率と継続性を向上させるのに役立ちます。"
+  },
+  "内置初始化向导与示例数据，按步骤完成环境与首条数据同步，多数团队当天即可跑通核心流程。": {
+    "en_US": "The built-in initialization wizard and sample data synchronize the environment with the first data step by step, and most teams can run through the core process on the same day.",
+    "ko_KR": "내장된 초기화 마법사와 샘플 데이터는 환경을 첫 번째 데이터와 단계별로 동기화하며, 대부분의 팀은 같은 날 핵심 프로세스를 실행할 수 있습니다.",
+    "ja_JP": "組み込みの初期化ウィザードとサンプルデータは、最初のデータと環境を段階的に同期させ、ほとんどのチームは同じ日にコアプロセスを実行できます。"
+  },
+  "适合新手入门、团队培训、项目汇报、活动宣传等场景，也适合作为专题页里的过渡说明模块。": {
+    "en_US": "It is suitable for beginners, team training, project debriefing, event promotion and other scenarios, and is also suitable for the transition explanation module in the special page.",
+    "ko_KR": "초보자, 팀 교육, 프로젝트 디브리핑, 이벤트 프로모션 및 기타 시나리오에 적합하며 특별 페이지의 전환 설명 모듈에도 적합합니다.",
+    "ja_JP": "初心者、チームトレーニング、プロジェクトデブリーフィング、イベントプロモーションなどのシナリオに適しており、特別ページの移行説明モジュールにも適しています。"
+  },
+  "把课程页、活动页和专题页里常见的信息模块逐一拆开，帮助你理解每一段内容为什么存在。": {
+    "en_US": "Break down common information modules on course pages, activity pages, and topic pages to help you understand why each piece of content exists.",
+    "ko_KR": "과정 페이지, 활동 페이지 및 주제 페이지에 있는 일반적인 정보 모듈을 분석하여 각 콘텐츠가 존재하는 이유를 이해하는 데 도움이 됩니다.",
+    "ja_JP": "コースページ、アクティビティページ、トピックページの一般的な情報モジュールを分解して、各コンテンツが存在する理由を理解するのに役立ちます。"
+  },
+  "适合希望系统提升内容策划、活动运营与转化表达的个人创作者、品牌团队和项目负责人。": {
+    "en_US": "Suitable for individual creators, brand teams, and project leaders who want to systematically enhance content planning, event operation, and conversion expression.",
+    "ko_KR": "콘텐츠 기획, 이벤트 운영, 전환율 표현을 체계적으로 개선하고자 하는 개인 크리에이터, 브랜드 팀, 프로젝트 리더에게 적합합니다.",
+    "ja_JP": "コンテンツプランニング、イベント運営、コンバージョン表現を体系的に強化したい個々のクリエイター、ブランドチーム、プロジェクトリーダーに適しています。"
+  },
+  "可用于介绍老师背景、擅长方向、过往案例或授课风格，让整页内容更有信任感和人物感。": {
+    "en_US": "It can be used to introduce the teacher's background, direction, past cases, or teaching style to make the whole page feel more trusting and personable.",
+    "ko_KR": "교사의 배경, 방향, 과거 사례 또는 교수 스타일을 소개하여 페이지 전체가 더 신뢰할 수 있고 개성 있게 느껴지도록 할 수 있습니다.",
+    "ja_JP": "教師の背景、方向性、過去の事例、または指導スタイルを紹介して、ページ全体をより信頼でき、個性的に感じさせるために使用できます。"
+  },
+  "把分散指标汇总到同一视图，支持按时间、渠道下钻对比，用趋势说话而不是凭感觉拍板。": {
+    "en_US": "Summarize the dispersion indicators into the same view, support drilling down comparison by time and channel, and speak with trends instead of feeling.",
+    "ko_KR": "분산 지표를 동일한 보기로 요약하고, 시간 및 채널별로 드릴다운 비교를 지원하며, 느낌 대신 트렌드에 대해 이야기합니다.",
+    "ja_JP": "分散インジケータを同じビューにまとめ、時間とチャネル別のドリルダウン比較をサポートし、感情ではなくトレンドで話す。"
+  },
+  "功能与用量可平滑升级，关键数据支持导出与对接；不绑架业务，随时可评估迁移与扩容。": {
+    "en_US": "Features and usage can be upgraded smoothly, key data can be exported and docked, and migration and expansion can be evaluated at any time without kidnapping the business.",
+    "ko_KR": "기능과 사용법을 원활하게 업그레이드하고, 주요 데이터를 내보내고 도킹할 수 있으며, 비즈니스를 납치하지 않고도 언제든지 마이그레이션과 확장을 평가할 수 있습니다.",
+    "ja_JP": "機能と使用法をスムーズにアップグレードし、キーデータをエクスポートしてドッキングすることができ、ビジネスを誘拐することなくいつでも移行と拡張を評価することができます。"
+  },
+  "不只讲原则，也会结合真实页面的表达方式，让你更容易把方法迁移到自己的项目中。": {
+    "en_US": "Not only the principles, but also the way the real page is expressed will make it easier for you to migrate your approach to your project.",
+    "ko_KR": "원칙뿐만 아니라 실제 페이지가 표현되는 방식도 프로젝트에 대한 접근 방식을 쉽게 마이그레이션할 수 있습니다.",
+    "ja_JP": "原則だけでなく、実際のページの表現方法も、アプローチをプロジェクトに簡単に移行できるようになります。"
+  },
+  "适合用于课程介绍、专题开场或活动导览页，帮助用户快速理解内容价值与学习收益。": {
+    "en_US": "Ideal for course introductions, topic introductions, or activity guide pages to help users quickly understand the value of content and learning benefits.",
+    "ko_KR": "사용자가 콘텐츠와 학습 혜택의 가치를 빠르게 이해할 수 있도록 과정 소개, 주제 소개 또는 활동 가이드 페이지에 이상적입니다.",
+    "ja_JP": "コースの紹介、トピックの紹介、またはアクティビティガイドページに最適で、ユーザーがコンテンツの価値と学習のメリットをすばやく理解できるようにします。"
+  },
+  "用规则与模板接手重复操作：审批、同步与定时报表自动跑完，减少漏单与反复确认。": {
+    "en_US": "Repeat the operation with rules and templates: the approval, synchronization and timing reports are automatically completed to reduce missed orders and repeated confirmation.",
+    "ko_KR": "규칙 및 템플릿으로 작업을 반복합니다. 승인, 동기화 및 시간 보고서는 누락된 주문 및 반복 확인을 줄이기 위해 자동으로 완료됩니다.",
+    "ja_JP": "ルールとテンプレートを使用して操作を繰り返します。承認、同期、タイミングレポートが自動的に完了し、不成立となった注文と繰り返しの確認を減らします。"
+  },
+  "请双击模块或插入后在弹窗中选择已创建的采集模板；虚线边框呼应活动票据/邀请函": {
+    "en_US": "Please double-click the module or insert it and select the created acquisition template in the pop-up window; the dotted border corresponds to the event ticket/invitation",
+    "ko_KR": "모듈을 두 번 클릭하거나 삽입하고 팝업 창에서 생성된 획득 템플릿을 선택하십시오. 점선 테두리는 이벤트 티켓/초대에 해당합니다.",
+    "ja_JP": "モジュールをダブルクリックするか、挿入してポップアップウィンドウで作成した取得テンプレートを選択してください。点線の枠線はイベントチケット/招待状に対応しています"
+  },
+  "深棕金斜纹 × 衬线中英 + 溯源码条，奢品 / 酒水 / 保健品扫码页": {
+    "en_US": "Dark brown gold twill × serial Chinese and English + trace code bar, luxury goods/drinks/health care products scanning page",
+    "ko_KR": "다크 브라운 골드 트윌 × 시리얼 중국어 및 영어 + 추적 코드 바, 명품/음료/건강 관리 제품 스캔 페이지",
+    "ja_JP": "ダークブラウンゴールドツイル×シリアル中国語と英語+トレースコードバー、ラグジュアリーグッズ/ドリンク/ヘルスケア製品スキャンページ"
+  },
+  "适合承接课程页前半段，帮助用户快速了解老师风格、内容节奏和课程表达方式。": {
+    "en_US": "It is suitable for the first half of the course page to help users quickly understand the teacher's style, content rhythm and course expression.",
+    "ko_KR": "사용자가 교사의 스타일, 내용 리듬 및 과정 표현을 빠르게 이해할 수 있도록 과정 페이지의 전반부에 적합합니다.",
+    "ja_JP": "ユーザーが教師のスタイル、コンテンツのリズム、コース表現をすばやく理解できるように、コースページの前半に適しています。"
+  },
+  "适合产品导购、功能演示和课程导览，上方补充重点文案，下方全宽展示主视频。": {
+    "en_US": "Perfect for product walkthroughs, feature demonstrations, and course tours, with key copy added above and a full-width display of the main video below.",
+    "ko_KR": "제품 설명, 기능 데모 및 코스 투어에 적합하며, 위에 키 카피가 추가되고 아래 메인 동영상이 전체 너비로 표시됩니다.",
+    "ja_JP": "製品のウォークスルー、機能デモ、コースツアーに最適です。上にキーコピーが追加され、下にメインビデオの全幅表示が追加されています。"
+  },
+  "请双击模块或插入后在弹窗中选择已创建的采集模板；左侧主题色条突出信息层级": {
+    "en_US": "Please double click on the module or insert it and select the created acquisition template in the pop-up window; the left theme color bar highlights the information level",
+    "ko_KR": "모듈을 두 번 클릭하거나 삽입하고 팝업 창에서 생성된 획득 템플릿을 선택하십시오. 왼쪽 테마 색상 막대는 정보 수준을 강조 표시합니다.",
+    "ja_JP": "モジュールをダブルクリックするか、挿入してポップアップウィンドウで作成した取得テンプレートを選択してください。左側のテーマカラーバーは情報レベルを強調表示します"
+  },
+  "左侧时间锚 + 竖向连线 + 节点描述，旅游 / 会议 / 直播时间表": {
+    "en_US": "Left Time Anchor + Vertical Connection + Node Description, Tour/Meeting/Live Schedule",
+    "ko_KR": "좌측 앵커 + 수직 연결 + 노드 설명, 투어/미팅/라이브 일정",
+    "ja_JP": "残り時間のアンカー+垂直接続+ノードの説明、ツアー/ミーティング/ライブスケジュール"
+  },
+  "深色渐变 × 巨幅宋体 + 金线英文，文旅 / 城市特辑 / 栏目开篇": {
+    "en_US": "Dark Gradient x Giant Arial + Gold Line English, Cultural Tourism/Urban Special/Column Opening",
+    "ko_KR": "다크 그라데이션 x 자이언트 에리얼 + 골드 라인 영어, 문화 관광/도시 스페셜/칼럼 오프닝",
+    "ja_JP": "ダークグラデーションxジャイアントアリアル+ゴールドライン英語、文化観光/アーバンスペシャル/コラムオープニング"
+  },
+  "白天沙发、夜晚拉开即成双人床；小户型客厅与客卧两用，一人即可展开收纳。": {
+    "en_US": "A sofa during the day and a double bed at night; a small living room and a guest bedroom can be opened and stored by one person.",
+    "ko_KR": "낮에는 소파, 밤에는 더블 침대, 작은 거실과 게스트 침실은 한 사람이 열고 보관할 수 있습니다.",
+    "ja_JP": "昼間はソファ、夜はダブルベッド。小さなリビングルームとゲストベッドルームは1人で開閉して収納できます。"
+  },
+  "主色渐变 × 福字水印 + 圆角白底按钮，到店 / 福利 / 预定转化": {
+    "en_US": "Main color gradient × Fuzi watermark + rounded white bottom button, to the store/benefits/scheduled conversion",
+    "ko_KR": "메인 컬러 그라데이션 × Fuzi 워터마크 + 둥근 흰색 하단 버튼, 매장/혜택/예약 전환까지",
+    "ja_JP": "メインカラーグラデーション×浮子透かし+丸みを帯びた白いボトムボタン、店舗へ/特典/予定変換"
+  },
+  "这套版式适合放反馈、评价、复盘摘要，也适合用来承接课程后的学习成果。": {
+    "en_US": "This layout is suitable for feedback, reviews, review summaries, and for taking on post-course learning outcomes.",
+    "ko_KR": "이 레이아웃은 피드백, 검토, 검토 요약 및 과정 후 학습 결과에 적합합니다.",
+    "ja_JP": "このレイアウトは、フィードバック、レビュー、レビューの要約、およびコース後の学習成果の取得に適しています。"
+  },
+  "适合作为专题页末尾的补充模块，也能和课程介绍卡、讲师介绍卡组合使用。": {
+    "en_US": "It is suitable as a supplementary module at the end of the feature page, and can also be used in combination with the course introduction card and the instructor introduction card.",
+    "ko_KR": "기능 페이지 마지막에 있는 보충 모듈로 적합하며 과정 소개 카드 및 강사 소개 카드와 함께 사용할 수도 있습니다.",
+    "ja_JP": "特集ページ末尾の補足モジュールとして適しており、コース紹介カードやインストラクター紹介カードと組み合わせて使用することもできます。"
+  },
+  "很适合作为页面结尾段，用来承接报名、加群、领取资料或关注下一期课程。": {
+    "en_US": "Perfect as an end-of-page segment for enrolling, grouping, receiving materials, or following the next course.",
+    "ko_KR": "등록, 그룹화, 자료 수신 또는 다음 과정을 위한 페이지 끝 세그먼트로 적합합니다.",
+    "ja_JP": "登録、グループ化、資料の受領、または次のコースのフォローのためのページの終わりのセグメントとして最適です。"
+  },
+  "深底金标题 + 虚线分隔 × 左缩略右价格的菜单条目，西餐 / 酒吧": {
+    "en_US": "Deep Gold Title + Dashed Separator × Left Abbreviated Right Price Menu Entry, Western/Bar",
+    "ko_KR": "딥 골드 타이틀 + 파선 구분 기호 × 왼쪽 축약 적정 가격 메뉴 항목, 웨스턴/바",
+    "ja_JP": "ディープゴールドタイトル+破線区切り×左略称右価格メニューエントリー、西洋/バー"
+  },
+  "用一段主视觉视频快速承接活动氛围，也支持替换成课程、宣传片或品牌片。": {
+    "en_US": "Use a main visual video to quickly take on the atmosphere of the event, and it is also supported to replace it with a course, promotional video, or brand video.",
+    "ko_KR": "메인 비주얼 비디오를 사용하여 행사의 분위기를 빠르게 포착할 수 있으며, 코스, 홍보 비디오 또는 브랜드 비디오로 대체할 수도 있습니다.",
+    "ja_JP": "メインビジュアルビデオを使用してイベントの雰囲気をすばやく捉え、コース、プロモーションビデオ、またはブランドビデオに置き換えることもサポートされています。"
+  },
+  "选择课程专栏后，这里将自动展示当前课时的详细内容介绍和学习要点...": {
+    "en_US": "After selecting the course column, the detailed description and learning points of the current lesson will be automatically displayed here...",
+    "ko_KR": "과정 열을 선택하면 현재 수업의 자세한 설명과 학습 포인트가 여기에 자동으로 표시됩니다...",
+    "ja_JP": "コース列を選択すると、現在のレッスンの詳細な説明と学習ポイントがここに自動的に表示されます..."
+  },
+  "首页/内容/资料/咨询四栏导航，适合课程、内训、服务矩阵与案例转化页": {
+    "en_US": "Home/Content/Resources/Consulting Four Column Navigation for Courses, Internal Training, Service Matrix and Case Conversion Pages",
+    "ko_KR": "홈/콘텐츠/리소스/컨설팅 과정, 내부 교육, 서비스 매트릭스 및 케이스 전환 페이지를 위한 4열 탐색",
+    "ja_JP": "ホーム/コンテンツ/リソース/コース、社内トレーニング、サービスマトリックス、ケースコンバージョンページの4カラムナビゲーションコンサルティング"
+  },
+  "请双击模块或插入后在弹窗中选择已创建的采集模板；手机端观众填写后提交": {
+    "en_US": "Please double-click the module or insert it and select the created acquisition template in the pop-up window; the mobile audience fills in and submits",
+    "ko_KR": "모듈을 두 번 클릭하거나 삽입하고 팝업 창에서 생성된 획득 템플릿을 선택하십시오. 모바일 잠재고객이 입력하고 제출합니다.",
+    "ja_JP": "モジュールをダブルクリックするか、挿入して、ポップアップウィンドウで作成した取得テンプレートを選択してください。モバイルオーディエンスが入力して送信します"
+  },
+  "顶部引导条 + 四角边框取景 QR 卡，公众号引流 / 官方指南关注": {
+    "en_US": "Top Guide Bar + Four Corner Frame Frame QR Card, Official Account Drainage/Official Guide Attention",
+    "ko_KR": "상단 가이드 바 + 네 모서리 프레임 QR 카드, 공식 계정 배수/공식 가이드 주의",
+    "ja_JP": "トップガイドバー+フォーコーナーフレームQRカード、公式アカウント排水/公式ガイド注意"
+  },
+  "空心圆点 + 宋体中文 + 金线英文，文旅 / 专题 / 文章分节": {
+    "en_US": "Hollow dots + Arial Chinese + Golden line English, cultural tourism/topic/article section",
+    "ko_KR": "빈 점 + 아리얼 중국어 + 골든 라인 영어, 문화 관광/주제/기사 섹션",
+    "ja_JP": "ホロードット+ Arial中国語+ゴールデンライン英語、文化観光/トピック/記事セクション"
+  },
+  "小圆图标 + 标签值对的三行信息列表，溯源 / 账户 / 履约统计": {
+    "en_US": "Small circle icon + three-line information list of label value pairs, traceability/account/performance statistics",
+    "ko_KR": "작은 원 아이콘 + 라벨 값 쌍의 세 줄 정보 목록, 추적 가능성/계정/성능 통계",
+    "ja_JP": "小さな円のアイコン+ラベル値ペアの3行の情報リスト、トレーサビリティ/アカウント/パフォーマンス統計"
+  },
+  "主色柔光底 × 衬线双行标题，品牌故事 / 企业理念 / 栏目开场": {
+    "en_US": "Main color soft light bottom × serif double line title, brand story/business idea/column opening",
+    "ko_KR": "메인 컬러 소프트 라이트 하단 × 세리프 더블 라인 제목, 브랜드 스토리/사업 아이디어/칼럼 오프닝",
+    "ja_JP": "メインカラーソフトライトボトム×セリフダブルラインタイトル、ブランドストーリー/ビジネスアイデア/コラムオープニング"
+  },
+  "适合放在课程详情页中后段，承接用户兴趣并推动报名、咨询或预约试听。": {
+    "en_US": "Suitable to be placed in the back of the course details page to take on user interest and drive enrollment, consultation, or audition appointments.",
+    "ko_KR": "사용자의 관심을 끌고 등록, 상담 또는 오디션 예약을 유도하기 위해 과정 세부 정보 페이지의 뒷면에 배치하기에 적합합니다.",
+    "ja_JP": "ユーザーの関心を引き、登録、相談、またはオーディションの予約を促進するために、コースの詳細ページの背面に配置するのに適しています。"
+  },
+  "请双击模块或插入后在弹窗中选择已创建的采集模板；顶部色带承接主题色": {
+    "en_US": "Please double-click the module or insert it and select the created acquisition template in the pop-up window; the top ribbon takes over the theme color",
+    "ko_KR": "모듈을 두 번 클릭하거나 삽입하고 팝업 창에서 생성된 획득 템플릿을 선택하십시오. 상단 리본이 테마 색상을 차지합니다.",
+    "ja_JP": "モジュールをダブルクリックするか、挿入して、ポップアップウィンドウで作成した取得テンプレートを選択してください。上部のリボンがテーマの色を引き継ぎます"
+  },
+  "虚线边框 × 主色勾选图标，承诺声明 / 品质保障 / 规则说明": {
+    "en_US": "Dashed border x main color check icon, commitment statement/quality assurance/rule description",
+    "ko_KR": "파선 테두리 x 기본 색상 확인 아이콘, 약속 진술서/품질 보증/규칙 설명",
+    "ja_JP": "破線ボーダーxメインカラーチェックアイコン、コミットメントステートメント/品質保証/ルールの説明"
+  },
+  "全屏背景图 × 叠加头像条，社群 / 训练营 / 共创招募主视觉": {
+    "en_US": "Fullscreen background image x overlay avatar strip, community/bootcamp/co-creation recruitment master vision",
+    "ko_KR": "전체 화면 배경 이미지 x 오버레이 아바타 스트립, 커뮤니티/부트캠프/공동 창작 모집 마스터 비전",
+    "ja_JP": "フルスクリーン背景画像xオーバーレイアバターストリップ、コミュニティ/ブートキャンプ/共創募集マスタービジョン"
+  },
+  "双色波纹店招 × 描边大字，餐饮老店 / 节日开业 / 周年活动": {
+    "en_US": "Two-color corrugated shop strokes × large strokes, old restaurants/festive openings/anniversary activities",
+    "ko_KR": "2색 골판지 숍 스트로크 × 대형 스트로크, 오래된 레스토랑/축제 개장/기념일 활동",
+    "ja_JP": "2色段ボール店のストローク×大型ストローク、古いレストラン/お祭りのオープニング/記念日のアクティビティ"
+  },
+  "深黑金 × 衬线中英双语，西餐厅 / 精致小馆 / 酒吧主题菜单": {
+    "en_US": "Dark Black Gold x Serif Chinese-English Bilingual, Western Restaurant/Sophisticated Saloon/Bar Theme Menu",
+    "ko_KR": "다크 블랙 골드 x 세리프 중국어-영어 이중언어, 서양식 레스토랑/세련된 살롱/바 테마 메뉴",
+    "ja_JP": "ダークブラックゴールドxセリフ中国語-英語バイリンガル、洋食レストラン/洗練されたサルーン/バーテーマメニュー"
+  },
+  "可以替换为学员感受、活动评价、项目复盘摘要，增强内容页的可信度。": {
+    "en_US": "It can be replaced with trainee feelings, activity reviews, and project review summaries to enhance the credibility of the content page.",
+    "ko_KR": "교육생의 느낌, 활동 검토 및 프로젝트 검토 요약으로 대체하여 콘텐츠 페이지의 신뢰도를 높일 수 있습니다.",
+    "ja_JP": "内容ページの信頼性を高めるために、研修生の気持ち、アクティビティレビュー、プロジェクトレビューの要約に置き換えることができます。"
+  },
+  "灯臂多向调节，桌面不留死角；无频闪、三档色温，阅读与加班都舒适。": {
+    "en_US": "The lamp arm is multi-directionally adjusted, leaving no dead corners on the desktop; no stroboscopic, three-stage color temperature, comfortable reading and overtime work.",
+    "ko_KR": "램프 암은 다방향으로 조정되어 바탕 화면에 죽은 구석이 없습니다. 스트로보스코프, 3단계 색온도, 편안한 독서 및 초과 근무가 없습니다.",
+    "ja_JP": "ランプアームは多方向に調整されており、デスクトップにデッドコーナーを残すことはありません。ストロボ、3段階の色温度、快適な読書と残業はありません。"
+  },
+  "木纹贴面自然温润，体量轻巧好挪动；沙发旁、床头边随手置物都合适。": {
+    "en_US": "The wood grain veneer is naturally warm, lightweight and easy to move; the sofa and bedside are suitable for placing things at hand.",
+    "ko_KR": "우드 그레인 베니어는 자연적으로 따뜻하고 가벼우며 이동하기 쉽습니다. 소파와 침대 옆은 물건을 놓기에 적합합니다.",
+    "ja_JP": "木目調のベニヤは、自然に暖かく、軽量で動きやすく、ソファとベッドサイドは手元に置くのに適しています。"
+  },
+  "深色主图 × 底部渐变浮层 + 金色价格，餐饮招牌 / 单品推荐": {
+    "en_US": "Dark Main Image x Gradient Float Bottom + Gold Price, Food & Beverage Sign/Item Recommendation",
+    "ko_KR": "어두운 메인 이미지 x 그라데이션 플로트 하단 + 골드 가격, 식음료 표지판/아이템 추천",
+    "ja_JP": "ダークメイン画像xグラデーションフロートボトム+ゴールド価格、フード＆ドリンクサイン/アイテム推奨"
+  },
+  "适合人物访谈、案例复盘、直播回放摘要，也可以替换为客户证言视频。": {
+    "en_US": "Suitable for character interviews, case replays, live playback summaries, and can also be replaced with customer testimonial videos.",
+    "ko_KR": "캐릭터 인터뷰, 케이스 리플레이, 라이브 재생 요약에 적합하며 고객 후기 동영상으로 대체할 수도 있습니다.",
+    "ja_JP": "キャラクターインタビュー、ケースリプレイ、ライブ再生の要約に適しており、顧客の声ビデオに置き換えることもできます。"
+  },
+  "选择培训专栏后，此处将显示当前培训视频的讲解要点和学习目标...": {
+    "en_US": "After selecting the training column, the talking points and learning objectives of the current training video will be displayed here...",
+    "ko_KR": "교육 열을 선택하면 현재 교육 동영상의 요점과 학습 목표가 여기에 표시됩니다...",
+    "ja_JP": "トレーニング列を選択すると、現在のトレーニングビデオのトークポイントと学習目標がここに表示されます..."
+  },
+  "请双击模块或插入后在弹窗中选择已创建的采集模板；柔光光晕聚焦视觉": {
+    "en_US": "Please double-click the module or insert it and select the created acquisition template in the pop-up window; the soft light halo focuses the vision",
+    "ko_KR": "모듈을 두 번 클릭하거나 삽입하고 팝업 창에서 생성된 획득 템플릿을 선택하십시오. 부드러운 빛의 후광은 시야를 집중시킵니다.",
+    "ja_JP": "モジュールをダブルクリックするか、挿入して、ポップアップウィンドウで作成した取得テンプレートを選択してください。ソフトライトハローがビジョンに焦点を合わせます"
+  },
+  "先明确这一阶段要学什么、能解决什么问题，帮助用户快速进入状态。": {
+    "en_US": "Begin by clarifying what needs to be learned and what problems can be solved at this stage to help the user quickly enter the state.",
+    "ko_KR": "이 단계에서 학습해야 할 내용과 해결할 수 있는 문제를 명확히 하여 사용자가 신속하게 상태에 진입할 수 있도록 도와줍니다.",
+    "ja_JP": "ユーザーがすばやく状態に入るのに役立つように、この段階で何を学ぶ必要があり、どのような問題を解決できるかを明確にすることから始めます。"
+  },
+  "清新薄荷色 × 斜向箭头图形，产品指南 / 公告 / 官方说明": {
+    "en_US": "Fresh mint color x diagonal arrow graphic, product guide/announcement/official description",
+    "ko_KR": "신선한 민트 색상 x 대각선 화살표 그래픽, 제품 가이드/발표/공식 설명",
+    "ja_JP": "新鮮なミントカラーx斜めの矢印グラフィック、製品ガイド/お知らせ/公式説明"
+  },
+  "从拆解需求到生成高质量结果，适合运营、市场与内容团队快速上手。": {
+    "en_US": "From dismantling needs to generating high-quality results, it's a great fit for operations, marketing, and content teams to get up to speed quickly.",
+    "ko_KR": "해체 작업에서부터 고품질 결과 생성에 이르기까지 운영, 마케팅 및 콘텐츠 팀이 신속하게 업무를 처리하는 데 적합합니다.",
+    "ja_JP": "ニーズの解体から高品質な結果の生成まで、オペレーションチーム、マーケティングチーム、コンテンツチームが迅速に対応するのに最適です。"
+  },
+  "“让复杂内容变得更容易理解，是视频模块最适合承接的表达方式。”": {
+    "en_US": "“Making complex content easier to understand is the best expression for a video module to take on.”",
+    "ko_KR": "\"복잡한 콘텐츠를 이해하기 쉽게 만드는 것이 동영상 모듈이 취할 수 있는 가장 좋은 표현입니다.\"",
+    "ja_JP": "「複雑なコンテンツを理解しやすくすることは、ビデオモジュールが取り組むのに最適な表現です。」"
+  },
+  "深色衬线 × 金色光点装饰，盛典 / 晚宴 / 邀请函主视觉": {
+    "en_US": "Dark serif x gold dot decoration, festivals/dinners/invitations main visual",
+    "ko_KR": "다크 세리프 x 골드 도트 장식, 축제/저녁 식사/초대장 메인 비주얼",
+    "ja_JP": "ダークセリフxゴールドドットデコレーション、フェスティバル/ディナー/招待状メインビジュアル"
+  },
+  "高弹海绵坐垫，外套可拆洗；坐深适中，适合客厅观影与亲友小聚。": {
+    "en_US": "High elastic sponge cushion, detachable and washable coat; suitable for sitting in the living room, watching movies and gathering with family and friends.",
+    "ko_KR": "고탄성 스펀지 쿠션, 탈착식 및 세탁 가능한 코트. 거실에 앉아 영화를 보고 가족 및 친구들과 모이기에 적합합니다.",
+    "ja_JP": "高弾性スポンジクッション、取り外し可能で洗濯可能なコート。リビングルームに座ったり、映画を見たり、家族や友人と集まったりするのに適しています。"
+  },
+  "烤漆面板易清洁，上下分区收纳；窄深设计，小餐厅也能收得整齐。": {
+    "en_US": "The paint panels are easy to clean, and the upper and lower partitions can be stored; the narrow and deep design allows the small dining room to be neatly stored.",
+    "ko_KR": "페인트 패널은 청소하기 쉽고 상부 및 하부 파티션을 보관할 수 있습니다. 좁고 깊은 디자인으로 작은 식당을 깔끔하게 보관할 수 있습니다.",
+    "ja_JP": "塗装パネルは清掃しやすく、上下の仕切りを収納でき、細くて深いデザインで、小さなダイニングルームをきれいに収納できます。"
+  },
+  "通过可复用的案例演示，把抽象内容变成更容易理解的实际操作。": {
+    "en_US": "Turn abstract content into easier-to-understand real-world actions with reusable case demonstrations.",
+    "ko_KR": "재사용 가능한 사례 시연을 통해 추상적인 콘텐츠를 더 이해하기 쉬운 실제 행동으로 전환하세요.",
+    "ja_JP": "再利用可能なケースデモンストレーションを使用して、抽象的なコンテンツをより理解しやすい現実世界のアクションに変換します。"
+  },
+  "结合作业和资料总结重点，形成自己后续可继续使用的内容资产。": {
+    "en_US": "Combine the work and data summary priorities to form content assets that you can continue to use in the future.",
+    "ko_KR": "작업 및 데이터 요약 우선 순위를 결합하여 향후 계속 사용할 수 있는 콘텐츠 자산을 구성합니다.",
+    "ja_JP": "作業とデータのサマリーの優先順位を組み合わせて、今後も使用できるコンテンツアセットを形成します。"
+  }
+}

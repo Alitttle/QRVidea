@@ -1,0 +1,472 @@
+{
+  "您": { "en_US": "you", "ko_KR": "여러분", "ja_JP": "皆様" },
+  "旅": { "en_US": "travel", "ko_KR": "여행", "ja_JP": "旅" },
+  "膳": { "en_US": "dining", "ko_KR": "미식", "ja_JP": "食膳" },
+  "标题": { "en_US": "Title", "ko_KR": "제목", "ja_JP": "タイトル" },
+  "老店": {
+    "en_US": "Established shop",
+    "ko_KR": "오래된 가게",
+    "ja_JP": "老舗"
+  },
+  "公司简介": {
+    "en_US": "Company profile",
+    "ko_KR": "회사 소개",
+    "ja_JP": "会社概要"
+  },
+  "产品说明": {
+    "en_US": "Product description",
+    "ko_KR": "제품 설명",
+    "ja_JP": "製品説明"
+  },
+  "企业文化": {
+    "en_US": "Corporate culture",
+    "ko_KR": "기업 문화",
+    "ja_JP": "企業文化"
+  },
+  "产品特点": {
+    "en_US": "Product highlights",
+    "ko_KR": "제품 특징",
+    "ja_JP": "製品の特長"
+  },
+  "企业介绍": {
+    "en_US": "Company introduction",
+    "ko_KR": "기업 소개",
+    "ja_JP": "企業紹介"
+  },
+  "招聘信息": {
+    "en_US": "Recruitment",
+    "ko_KR": "채용 정보",
+    "ja_JP": "採用情報"
+  },
+  "活动介绍": {
+    "en_US": "Event overview",
+    "ko_KR": "행사 소개",
+    "ja_JP": "イベント紹介"
+  },
+  "会议主题": {
+    "en_US": "Meeting topic",
+    "ko_KR": "회의 주제",
+    "ja_JP": "会議テーマ"
+  },
+  "标题内容": {
+    "en_US": "Heading content",
+    "ko_KR": "제목 내용",
+    "ja_JP": "見出し内容"
+  },
+  "操作说明": {
+    "en_US": "Instructions",
+    "ko_KR": "조작 안내",
+    "ja_JP": "操作説明"
+  },
+  "产品分类": {
+    "en_US": "Product categories",
+    "ko_KR": "제품 분류",
+    "ja_JP": "製品カテゴリ"
+  },
+  "匠心工艺": {
+    "en_US": "Craftsmanship",
+    "ko_KR": "장인 정신",
+    "ja_JP": "匠の技"
+  },
+  "简约舒适": {
+    "en_US": "Simple & comfortable",
+    "ko_KR": "심플하고 편안함",
+    "ja_JP": "シンプルで快適"
+  },
+  "品质匠心": {
+    "en_US": "Quality craftsmanship",
+    "ko_KR": "품질과 장인 정신",
+    "ja_JP": "品質と匠"
+  },
+  "企业宣传": {
+    "en_US": "Corporate promotion",
+    "ko_KR": "기업 홍보",
+    "ja_JP": "企業プロモーション"
+  },
+  "项目名称": {
+    "en_US": "Project name",
+    "ko_KR": "프로젝트 이름",
+    "ja_JP": "プロジェクト名"
+  },
+  "项目说明": {
+    "en_US": "Project description",
+    "ko_KR": "프로젝트 설명",
+    "ja_JP": "プロジェクト説明"
+  },
+  "产品介绍": {
+    "en_US": "Product introduction",
+    "ko_KR": "제품 소개",
+    "ja_JP": "製品紹介"
+  },
+  "其他信息": {
+    "en_US": "Other information",
+    "ko_KR": "기타 정보",
+    "ja_JP": "その他の情報"
+  },
+  "员工信息": {
+    "en_US": "Staff information",
+    "ko_KR": "직원 정보",
+    "ja_JP": "スタッフ情報"
+  },
+  "产品展示": {
+    "en_US": "Product showcase",
+    "ko_KR": "제품 전시",
+    "ja_JP": "製品展示"
+  },
+  "新品推荐": {
+    "en_US": "New arrivals",
+    "ko_KR": "신상 추천",
+    "ja_JP": "新商品のおすすめ"
+  },
+  "品质生活": {
+    "en_US": "Quality living",
+    "ko_KR": "품질 있는 생활",
+    "ja_JP": "クオリティライフ"
+  },
+  "景区介绍": {
+    "en_US": "Scenic area intro",
+    "ko_KR": "관광지 소개",
+    "ja_JP": "観光地紹介"
+  },
+  "景点介绍": {
+    "en_US": "Attractions",
+    "ko_KR": "명소 소개",
+    "ja_JP": "スポット紹介"
+  },
+  "旅游行程": { "en_US": "Itinerary", "ko_KR": "여행 일정", "ja_JP": "旅程" },
+  "办事指南": {
+    "en_US": "Service guide",
+    "ko_KR": "업무 안내",
+    "ja_JP": "手続きガイド"
+  },
+  "操作指南": {
+    "en_US": "User guide",
+    "ko_KR": "사용 안내",
+    "ja_JP": "操作ガイド"
+  },
+  "商品标题": {
+    "en_US": "Product title",
+    "ko_KR": "상품 제목",
+    "ja_JP": "商品タイトル"
+  },
+  "商品介绍": {
+    "en_US": "Product details",
+    "ko_KR": "상품 소개",
+    "ja_JP": "商品紹介"
+  },
+  "商品参数": {
+    "en_US": "Specifications",
+    "ko_KR": "상품 사양",
+    "ja_JP": "商品スペック"
+  },
+  "党员会议": {
+    "en_US": "Party member meeting",
+    "ko_KR": "당원 회의",
+    "ja_JP": "党員会議"
+  },
+  "党员活动": {
+    "en_US": "Party activities",
+    "ko_KR": "당원 활동",
+    "ja_JP": "党員活動"
+  },
+  "中秋晚会": {
+    "en_US": "Mid-Autumn gala",
+    "ko_KR": "중추절 행사",
+    "ja_JP": "中秋の晩会"
+  },
+  "节日活动": {
+    "en_US": "Holiday events",
+    "ko_KR": "명절 행사",
+    "ja_JP": "イベント"
+  },
+  "中式标题": {
+    "en_US": "Chinese-style title",
+    "ko_KR": "차이니즈 스타일 제목",
+    "ja_JP": "チャイニーズタイトル"
+  },
+  "课程介绍": {
+    "en_US": "Course overview",
+    "ko_KR": "강좌 소개",
+    "ja_JP": "コース紹介"
+  },
+  "口碑店铺": {
+    "en_US": "Trusted store",
+    "ko_KR": "입소문 가게",
+    "ja_JP": "評判の店"
+  },
+  "欢迎光临": {
+    "en_US": "Welcome",
+    "ko_KR": "환영합니다",
+    "ja_JP": "ようこそ"
+  },
+  "十年口碑": {
+    "en_US": "10 years of trust",
+    "ko_KR": "10년 입소문",
+    "ja_JP": "10年の信頼"
+  },
+  "口碑商家": {
+    "en_US": "Trusted merchant",
+    "ko_KR": "신뢰 가맹점",
+    "ja_JP": "信頼の店"
+  },
+  "今日菜单": {
+    "en_US": "Today’s menu",
+    "ko_KR": "오늘의 메뉴",
+    "ja_JP": "本日のメニュー"
+  },
+  "技术新升级": {
+    "en_US": "New tech upgrade",
+    "ko_KR": "기술 업그레이드",
+    "ja_JP": "技術アップグレード"
+  },
+  "儿童节目表": {
+    "en_US": "Kids program schedule",
+    "ko_KR": "어린이 프로그램표",
+    "ja_JP": "子ども番組表"
+  },
+  "幼儿园招生": {
+    "en_US": "Kindergarten enrollment",
+    "ko_KR": "유치원 모집",
+    "ja_JP": "幼稚園の募集"
+  },
+  "下一个未来": {
+    "en_US": "The next future",
+    "ko_KR": "다음 미래",
+    "ja_JP": "次の未来"
+  },
+  "从这里出发": {
+    "en_US": "Start here",
+    "ko_KR": "여기서 출발",
+    "ja_JP": "ここから"
+  },
+  "把喜欢的事": {
+    "en_US": "What you love",
+    "ko_KR": "좋아하는 일을",
+    "ja_JP": "好きなことを"
+  },
+  "迷雾小东江": {
+    "en_US": "Misty Xiaodongjiang",
+    "ko_KR": "안개 낀 샤오둥장",
+    "ja_JP": "霧の小東江"
+  },
+  "企鹅牌红酒": {
+    "en_US": "Penguin brand wine",
+    "ko_KR": "펭귄 브랜드 와인",
+    "ja_JP": "ペンギンワイン"
+  },
+  "企业工作汇报": {
+    "en_US": "Work report",
+    "ko_KR": "업무 보고",
+    "ja_JP": "業務報告"
+  },
+  "工作会议记录": {
+    "en_US": "Meeting minutes",
+    "ko_KR": "회의록",
+    "ja_JP": "議事録"
+  },
+  "极简通用标题": {
+    "en_US": "Minimal universal title",
+    "ko_KR": "미니멀 범용 제목",
+    "ja_JP": "ミニマル汎用見出し"
+  },
+  "企业文化建设": {
+    "en_US": "Culture building",
+    "ko_KR": "기업 문화 구축",
+    "ja_JP": "文化づくり"
+  },
+  "创造幸福生活": {
+    "en_US": "Create a happy life",
+    "ko_KR": "행복한 삶 창조",
+    "ja_JP": "幸せな暮らしを"
+  },
+  "成就美好未来": {
+    "en_US": "Build a better future",
+    "ko_KR": "아름다운 미래",
+    "ja_JP": "明るい未来へ"
+  },
+  "产品信息介绍": {
+    "en_US": "Product information",
+    "ko_KR": "제품 정보 소개",
+    "ja_JP": "製品情報"
+  },
+  "一起做得更好": {
+    "en_US": "Do better together",
+    "ko_KR": "함께 더 잘하기",
+    "ja_JP": "一緒にもっと良く"
+  },
+  "用热爱和温度": {
+    "en_US": "With passion & warmth",
+    "ko_KR": "열정과 온도로",
+    "ja_JP": "熱意と温度で"
+  },
+  "十年口碑老店": {
+    "en_US": "10-year trusted shop",
+    "ko_KR": "10년 입소문 가게",
+    "ja_JP": "10年評判の店"
+  },
+  "丰收卫士农业": {
+    "en_US": "Harvest Guard Agri",
+    "ko_KR": "풍년 수호 농업",
+    "ja_JP": "豊作ガード農業"
+  },
+  "全新智能黑科技": {
+    "en_US": "Smart black tech",
+    "ko_KR": "스마트 블랙테크",
+    "ja_JP": "スマート新技術"
+  },
+  "新品发布主视觉": {
+    "en_US": "Launch hero visual",
+    "ko_KR": "신제품 히어로 비주얼",
+    "ja_JP": "新発売メインビジュアル"
+  },
+  "🎁 专属周边": {
+    "en_US": "🎁 Exclusive merch",
+    "ko_KR": "🎁 한정 굿즈",
+    "ja_JP": "🎁 限定グッズ"
+  },
+  "社群招募主视觉": {
+    "en_US": "Community recruit hero",
+    "ko_KR": "커뮤니티 모집 비주얼",
+    "ja_JP": "コミュニティ募集ビジュアル"
+  },
+  "品牌故事主视觉": {
+    "en_US": "Brand story hero",
+    "ko_KR": "브랜드 스토리 비주얼",
+    "ja_JP": "ブランドストーリービジュアル"
+  },
+  "企鹅牌红酒溯源": {
+    "en_US": "Wine traceability",
+    "ko_KR": "와인 이력 추적",
+    "ja_JP": "ワインのトレーサビリティ"
+  },
+  "溯源品牌主视觉": {
+    "en_US": "Traceability hero",
+    "ko_KR": "이력 추적 비주얼",
+    "ja_JP": "溯源ブランドビジュアル"
+  },
+  "使用指南主视觉": {
+    "en_US": "User guide hero",
+    "ko_KR": "이용 가이드 비주얼",
+    "ja_JP": "利用ガイドビジュアル"
+  },
+  "餐厅菜单主视觉": {
+    "en_US": "Menu hero visual",
+    "ko_KR": "메뉴 비주얼",
+    "ja_JP": "メニュービジュアル"
+  },
+  "操作方面智能快速": {
+    "en_US": "Smart & fast controls",
+    "ko_KR": "스마트하고 빠른 조작",
+    "ja_JP": "スマートで素早い操作"
+  },
+  "盛典邀请函主视觉": {
+    "en_US": "Gala invitation hero",
+    "ko_KR": "초대장 비주얼",
+    "ja_JP": "招待状ビジュアル"
+  },
+  "致 · 最特别的": {
+    "en_US": "To someone special",
+    "ko_KR": "특별한 분께",
+    "ja_JP": "特別なあなたへ"
+  },
+  "文旅目的地主视觉": {
+    "en_US": "Destination hero",
+    "ko_KR": "여행지 비주얼",
+    "ja_JP": "観光地ビジュアル"
+  },
+  "湘南旅行路线介绍": {
+    "en_US": "Xiangnan travel route",
+    "ko_KR": "샹난 여행 코스",
+    "ja_JP": "湘南旅行ルート"
+  },
+  "老字号店招主视觉": {
+    "en_US": "Heritage storefront hero",
+    "ko_KR": "전통 간판 비주얼",
+    "ja_JP": "老舗看板ビジュアル"
+  },
+  "农药产品使用指南": {
+    "en_US": "Pesticide user guide",
+    "ko_KR": "농약 사용 안내",
+    "ja_JP": "農薬使用ガイド"
+  },
+  "精益求精，品质升华": {
+    "en_US": "Excellence in quality",
+    "ko_KR": "품질 향상",
+    "ja_JP": "品質の追求"
+  },
+  "致 · 最特别的您": {
+    "en_US": "To you, someone special",
+    "ko_KR": "특별한 고객님께",
+    "ja_JP": "特別なあなたへ"
+  },
+  "📡 全球同步直播": {
+    "en_US": "📡 Global livestream",
+    "ko_KR": "📡 글로벌 생중계",
+    "ja_JP": "📡 世界同時配信"
+  },
+  "今日菜单 Menu": {
+    "en_US": "Today’s menu",
+    "ko_KR": "오늘의 메뉴",
+    "ja_JP": "本日のメニュー"
+  },
+  "讲好每一个产品的故事": {
+    "en_US": "Tell every product story",
+    "ko_KR": "제품 이야기를 전합니다",
+    "ja_JP": "製品の物語を伝える"
+  },
+  "下一个未来 从这里出发": {
+    "en_US": "Next future starts here",
+    "ko_KR": "다음 미래는 여기서",
+    "ja_JP": "次の未来はここから"
+  },
+  "把喜欢的事一起做得更好": {
+    "en_US": "Do what you love, better together",
+    "ko_KR": "좋아하는 일을 함께",
+    "ja_JP": "好きなことを一緒に"
+  },
+  "用热爱和温度 讲好故事": {
+    "en_US": "Stories with passion & warmth",
+    "ko_KR": "열정으로 이야기",
+    "ja_JP": "熱意と温度で語る"
+  },
+  "诚邀您出席本年度品牌之夜": {
+    "en_US": "Join our brand night",
+    "ko_KR": "브랜드의 밤에 초대",
+    "ja_JP": "ブランドナイトにご招待"
+  },
+  "NEW · 新品线上预约": {
+    "en_US": "NEW · Online pre-order",
+    "ko_KR": "NEW · 온라인 사전예약",
+    "ja_JP": "NEW · オンライン予約"
+  },
+  "创造幸福生活，成就美好未来": {
+    "en_US": "Happy life, brighter future",
+    "ko_KR": "행복한 삶, 밝은 미래",
+    "ja_JP": "幸せな暮らし、明るい未来"
+  },
+  "多重核心功能，开启智能生活": {
+    "en_US": "Core features, smarter life",
+    "ko_KR": "핵심 기능으로 스마트 생활",
+    "ja_JP": "コア機能でスマート生活"
+  },
+  "享受居家时光，体验精致生活": {
+    "en_US": "Enjoy refined home life",
+    "ko_KR": "집에서의 여유",
+    "ja_JP": "上質なホームライフ"
+  },
+  "· 社群共创 · 第三期招募": {
+    "en_US": "· Co-create · Cohort 3",
+    "ko_KR": "· 커뮤니티 3기 모집",
+    "ja_JP": "· コミュニティ第3期募集"
+  },
+  "已有 1,200+ 伙伴加入": {
+    "en_US": "1,200+ members joined",
+    "ko_KR": "1,200명 이상 참여",
+    "ja_JP": "1,200人以上が参加"
+  },
+  "留下您的信息，我们为您保留席位": {
+    "en_US": "Leave your info — we’ll hold a seat",
+    "ko_KR": "정보를 남겨주시면 좌석 확보",
+    "ja_JP": "情報を残して席を確保"
+  }
+}

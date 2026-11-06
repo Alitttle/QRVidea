@@ -1,0 +1,36 @@
+.management-view .page-head {margin-bottom:18px}
+.management-view .page-head h1 {font-size:26px;line-height:1.25}
+.management-links {display:flex;flex-wrap:wrap;gap:12px 24px;margin:12px 0 24px}
+.management-links a {color:var(--green,#075647);text-underline-offset:5px;min-height:44px;display:inline-flex;align-items:center}
+.management-toolbar {display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin:12px 0}
+.management-toolbar label,.management-label {display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.management-toolbar input:not([type=checkbox]),.management-toolbar select,.management-label select {min-height:44px;max-width:100%;border:1px solid #bccac2;border-radius:8px;background:#fff;padding:9px 12px;font:inherit}
+.management-label select {min-width:200px}
+.management-check input,.management-row input[type=checkbox] {width:20px;height:20px;accent-color:#075647}
+.management-check {min-height:44px}
+.management-row {display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:start;border-top:1px solid #d5ddd6;padding:18px 0;overflow-wrap:anywhere} /* taste-skill-ignore: functional selectable data rows, matching the existing audience list */
+.management-select {display:grid;place-items:center;min-width:44px;min-height:44px;cursor:pointer}
+.management-row h3 {font-size:16px;margin:0 0 8px}
+.management-row p {margin:6px 0;line-height:1.55}
+.management-row .management-actions {display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.management-row a {display:inline-flex;align-items:center;min-height:44px;color:#075647;text-underline-offset:4px}
+.management-record {border-top:1px solid #d5ddd6;padding:16px 0;overflow-wrap:anywhere} /* taste-skill-ignore: boundaries between independently expandable submitted records */
+.management-record summary {cursor:pointer;min-height:44px;line-height:1.7}
+.management-record dl {display:grid;grid-template-columns:minmax(90px,1fr) minmax(0,2fr);gap:8px 20px}
+.management-record dd {margin:0;white-space:pre-wrap}
+.management-view h2 {font-size:20px;margin-top:30px}
+.management-view [role=status] {min-height:24px;overflow-wrap:anywhere}
+#cm-filter-disclosure>summary {cursor:pointer;min-height:44px;line-height:44px}
+#cm-confirm-list {max-height:50vh;overflow:auto;overscroll-behavior:contain}
+#cm-confirm-list .management-record p {margin:5px 0}
+.management-view [hidden],#cm-confirm-dialog [hidden] {display:none!important}
+@media(max-width:600px){
+ .management-view .page-head h1 {font-size:24px}
+ .management-toolbar {align-items:stretch;gap:8px}
+ .management-row {grid-template-columns:44px minmax(0,1fr)}
+ .management-row .management-actions {grid-column:2}
+ .management-row input[type=checkbox] {margin-top:12px}
+ .management-label {display:block}.management-label select {width:100%;margin-top:8px;min-width:0}
+ .management-record dl {grid-template-columns:1fr;gap:4px}.management-record dd {margin-bottom:10px}
+ #cm-category-label {width:100%}#cm-category {flex:1;min-width:0}
+}

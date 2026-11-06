@@ -1,0 +1,73 @@
+{{- if eq .Values.mode "standalone" }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "rustfs.fullname" . }}
+  namespace: {{ include "rustfs.namespace" . }}
+  labels:
+    {{- include "rustfs.labels" . | nindent 4 }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      {{- include "rustfs.selectorLabels" . | nindent 6 }}
+  # 单卷 SNSD + RWO PVC：滚动更新会同时挂两处 → 用 Recreate
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        {{- include "rustfs.selectorLabels" . | nindent 8 }}
+    spec:
+      securityContext:
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+      containers:
+        - name: rustfs
+          image: "{{ .Values.image.rustfs.repository }}:{{ .Values.image.rustfs.tag }}"
+          imagePullPolicy: {{ .Values.image.rustfs.pullPolicy }}
+          # 官方 chart 同样显式走二进制；配置全部来自 env（ConfigMap + Secret）
+          command: ["/usr/bin/rustfs"]
+          envFrom:
+            - configMapRef:
+                name: {{ include "rustfs.fullname" . }}-config
+            - secretRef:
+                name: {{ include "rustfs.secretName" . }}
+          ports:
+            - name: endpoint
+              containerPort: {{ .Values.service.endpoint.port }}
+            - name: console
+              containerPort: {{ .Values.service.console.port }}
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: logs
+              mountPath: {{ .Values.config.rustfs.obs_log_directory | default "/logs" }}
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          # 注意：RustFS 的健康端点是 :9000/health（不是对象存储路径）
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: endpoint
+            initialDelaySeconds: 10
+            periodSeconds: 5
+            failureThreshold: 12
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: endpoint
+            initialDelaySeconds: 30
+            periodSeconds: 10
+      volumes:
+        - name: data
+          {{- if .Values.persistence.enabled }}
+          persistentVolumeClaim:
+            claimName: {{ include "rustfs.fullname" . }}-data
+          {{- else }}
+          emptyDir: {}
+          {{- end }}
+        - name: logs
+          emptyDir: {}
+{{- end }}

@@ -1,0 +1,99 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# Kingsway 项目 Cursor Rules
+
+## 规则文件概览
+
+本项目的开发规则分为以下几个部分：
+
+### 📋 [项目架构规则](mdc:kingsway-project-rules.mdc)
+- 项目整体架构说明
+- 技术栈和目录结构
+- 命名规范和组织方式
+- 移动端适配策略
+
+### 🔧 [Vue 组件开发规则](mdc:vue-component-rules.mdc)
+- Vue 3 + TypeScript 组件开发规范
+- Script Setup 结构和顺序
+- Props 和 Emits 定义方式
+- 组件复用性和拆分原则
+
+### 🎨 [CSS 样式规则](mdc:css-styling-rules.mdc)
+- **⚠️ 扁平化 CSS 写法（重要）**
+- BEM 命名方法论
+- 样式架构和变量管理
+- 响应式设计规范
+
+### 📝 [TypeScript 开发规则](mdc:typescript-rules.mdc)
+- 类型定义和接口规范
+- Hooks 和 Store 类型安全
+- 泛型和类型约束
+- 严格模式配置
+
+### 🔄 [API 和数据管理规则](mdc:api-data-rules.mdc)
+- API 请求 Hooks 模式
+- Pinia 状态管理规范
+- 数据流和缓存策略
+- 错误处理机制
+
+### 🚀 [开发指南和最佳实践](mdc:development-guidelines.mdc)
+- 代码质量标准
+- 性能优化指南
+- 安全最佳实践
+- 测试和部署策略
+
+## 核心规则摘要
+
+### 🚨 必须遵循的规则
+
+1. **CSS 扁平化写法**：严禁使用嵌套 CSS，所有样式类都应该水平书写
+2. **TypeScript 严格模式**：所有代码必须有明确的类型定义
+3. **组件命名规范**：遵循 BEM 方法论和项目前缀系统
+4. **移动端适配**：支持响应式设计，PC 和移动端组件分离
+5. **Hook 模式**：复杂逻辑抽离为 Composable Hooks
+
+### 🎯 推荐的开发模式
+
+- 使用 `useRequestApi` 进行 API 请求管理
+- 使用 Pinia 进行状态管理
+- 使用 Element Plus 作为 UI 组件库
+- 使用 `@nuxtjs/i18n` 进行国际化
+- 使用 SCSS 进行样式开发
+
+### 📁 项目结构快速导航
+
+```
+kingsway-front/
+├── components/          # 组件库
+│   ├── common/         # 通用组件
+│   ├── channel/        # 频道组件
+│   └── video/          # 视频组件
+├── hooks/              # 复用逻辑
+├── stores/             # 状态管理
+├── interface/          # 类型定义
+├── views/              # 页面视图
+├── assets/styles/      # 样式文件
+└── i18n/               # 国际化
+```
+
+## 开发环境设置
+
+确保你的开发环境已经配置了：
+- Node.js 18+
+- Vue 3 + TypeScript 支持
+- ESLint + Prettier 代码格式化
+- Volar 插件（VSCode）
+
+## 快速开始
+
+1. 阅读 [README.md](mdc:README.md) 了解项目基本信息
+2. 查看 [kingsway-project-rules.mdc](mdc:kingsway-project-rules.mdc) 了解项目架构
+3. 根据开发任务查看相应的规则文件
+4. 参考现有组件和代码进行开发
+
+---
+
+**注意**：这些规则是为了确保代码质量和团队协作效率，请在开发过程中严格遵循。

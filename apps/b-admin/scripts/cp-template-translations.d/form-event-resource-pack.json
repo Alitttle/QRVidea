@@ -1,0 +1,122 @@
+{
+  "活动报名资料包": {
+    "en_US": "Event signup & resource pack",
+    "ja_JP": "イベント参加申込＆資料パック",
+    "ko_KR": "행사 참가 신청·자료 패키지"
+  },
+  "活动前报名，活动中看议程嘉宾，活动后继续下载资料和观看会后回放。": {
+    "en_US": "RSVP before the event, follow the agenda and speakers live, then download materials and watch the replay after.",
+    "ja_JP": "開催前に参加申込、当日はアジェンダと登壇者をチェック。終了後は資料ダウンロードとオンデマンド視聴でフォロー。",
+    "ko_KR": "행사 전 참가 신청, 당일에는 아젠다와 연사를 확인하고, 종료 후에는 자료 다운로드와 리플레이 시청까지 한 페이지에서."
+  },
+  "立即报名": {
+    "en_US": "Register now",
+    "ja_JP": "参加申込",
+    "ko_KR": "신청하기"
+  },
+  "下载资料": {
+    "en_US": "Download materials",
+    "ja_JP": "資料ダウンロード",
+    "ko_KR": "자료 다운로드"
+  },
+  "活动议程": {
+    "en_US": "Agenda",
+    "ja_JP": "タイムテーブル",
+    "ko_KR": "행사 일정"
+  },
+  "报名签到与资料领取": {
+    "en_US": "Check-in & materials pickup",
+    "ja_JP": "受付チェックインと資料受取",
+    "ko_KR": "등록·체크인 및 자료 수령"
+  },
+  "嘉宾分享 · 会后回放": {
+    "en_US": "Speaker sessions · Watch replay",
+    "ja_JP": "登壇セッション・オンデマンド視聴",
+    "ko_KR": "연사 세션·리플레이 시청"
+  },
+  "嘉宾介绍 / 活动亮点": {
+    "en_US": "Speakers & event highlights",
+    "ja_JP": "登壇者紹介／イベントの見どころ",
+    "ko_KR": "연사 소개 / 행사 하이라이트"
+  },
+  "主题分享": {
+    "en_US": "Themed talks",
+    "ja_JP": "テーマ別セッション",
+    "ko_KR": "테마 발표"
+  },
+  "资料包": {
+    "en_US": "Resource pack",
+    "ja_JP": "資料パック",
+    "ko_KR": "자료 패키지"
+  },
+  "会后回放": {
+    "en_US": "Post-event replay",
+    "ja_JP": "アーカイブ視聴",
+    "ko_KR": "사후 리플레이"
+  },
+  "立即报名表单": {
+    "en_US": "Registration form",
+    "ja_JP": "参加申込フォーム",
+    "ko_KR": "참가 신청 폼"
+  },
+  "姓名、手机号、公司、参会人数，字段不超过 5 个。": {
+    "en_US": "Name, phone, company, headcount — keep fields to 5 or fewer.",
+    "ja_JP": "氏名・電話・会社名・参加人数など、項目は5件以内で構成。",
+    "ko_KR": "이름, 휴대전화, 회사명, 참가 인원 등 필드는 5개 이하로 구성."
+  },
+  "资料下载": {
+    "en_US": "Downloads",
+    "ja_JP": "資料ダウンロード",
+    "ko_KR": "자료 다운로드"
+  },
+  "会议课件": {
+    "en_US": "Session decks",
+    "ja_JP": "講演スライド",
+    "ko_KR": "세션 자료"
+  },
+  "可替换为文件、链接、视频或专栏资料": {
+    "en_US": "Replace with files, links, video, or column content.",
+    "ja_JP": "ファイル・リンク・動画・コラム資料へ差し替え可能。",
+    "ko_KR": "파일, 링크, 영상, 칼럼형 자료로 바꿀 수 있습니다."
+  },
+  "领取": {
+    "en_US": "Claim",
+    "ja_JP": "受け取る",
+    "ko_KR": "받기"
+  },
+  "白皮书": {
+    "en_US": "White paper",
+    "ja_JP": "ホワイトペーパー",
+    "ko_KR": "화이트페이퍼"
+  },
+  "回放链接": {
+    "en_US": "Replay link",
+    "ja_JP": "視聴リンク",
+    "ko_KR": "리플레이 링크"
+  },
+  "活动结束后继续承接回看和资料留存。": {
+    "en_US": "After the event, keep momentum with replay and archived downloads.",
+    "ja_JP": "終了後もオンデマンド視聴と資料アーカイブで継続的にフォロー。",
+    "ko_KR": "행사 종료 후에도 리플레이와 자료 보관으로 리드를 이어갑니다."
+  },
+  "保存活动入口 QR": {
+    "en_US": "Save the event entry QR",
+    "ja_JP": "イベント入口QRを保存",
+    "ko_KR": "행사 입장 QR 저장"
+  },
+  "用于邀请海报、签到台、会后资料包和回放投放。": {
+    "en_US": "Use on invite posters, check-in desks, post-event packs, and replay promos.",
+    "ja_JP": "招待ポスター、受付、会後パック、リプレイ配信に最適。",
+    "ko_KR": "초대 포스터, 체크인 데스크, 사후 자료 패키지, 리플레이 홍보에 활용."
+  },
+  "\" alt=\"二维码\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>": {
+    "en_US": "\" alt=\"QR code\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>",
+    "ja_JP": "\" alt=\"QRコード\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>",
+    "ko_KR": "\" alt=\"QR 코드\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>"
+  },
+  "二维码": {
+    "en_US": "QR code",
+    "ja_JP": "QRコード",
+    "ko_KR": "QR 코드"
+  }
+}

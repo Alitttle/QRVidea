@@ -1,0 +1,137 @@
+{
+  "薄荷箭头 Hero": {
+    "en_US": "Mint diagonal-arrow hero",
+    "ja_JP": "ミント斜め矢印ヒーロー",
+    "ko_KR": "민트 대각선 화살표 히어로"
+  },
+  "产品简介欢迎语": {
+    "en_US": "Welcome — quick product intro",
+    "ja_JP": "ご挨拶・製品のご紹介",
+    "ko_KR": "환영 인사·제품 소개"
+  },
+  "使用三步流程": {
+    "en_US": "Three-step how-to",
+    "ja_JP": "3ステップの流れ",
+    "ko_KR": "3단계 이용 흐름"
+  },
+  "公众号关注四角取景 QR": {
+    "en_US": "WeChat OA follow · corner-bracket QR",
+    "ja_JP": "公式アカウント・四隅フレームでQRをスキャン",
+    "ko_KR": "공식 계정 팔로우·코너 프레임 QR 스캔"
+  },
+  "官方联系方式": {
+    "en_US": "Official contact",
+    "ja_JP": "公式の連絡先",
+    "ko_KR": "공식 연락처"
+  },
+  "丰收卫士农业": {
+    "en_US": "Harvest Guardian Agriculture",
+    "ja_JP": "豊収ガード農業",
+    "ko_KR": "풍수 가드 농업"
+  },
+  "农药产品使用指南": {
+    "en_US": "Pesticide product usage guide",
+    "ja_JP": "農薬製品の取扱ガイド",
+    "ko_KR": "농약 제품 사용 안내"
+  },
+  "寄语": {
+    "en_US": "A note from us",
+    "ja_JP": "ひとこと",
+    "ko_KR": "전하는 말"
+  },
+  "这节内容更适合想把页面表达做得更清楚的人。你不需要先有复杂的设计基础，只要愿意从用户阅读的角度重新整理信息，就能明显提升专题页的完成度。": {
+    "en_US": "This section is for anyone who wants clearer page storytelling. You don’t need heavy design skills—reordering information from the reader’s perspective alone can noticeably improve a landing page.",
+    "ja_JP": "この章は、ページの伝え方をもっとはっきりさせたい方向けです。高度なデザイン力は不要で、読者目線で情報を整えるだけでも、特集ページの完成度は大きく上がります。",
+    "ko_KR": "이 절은 페이지 표현을 더 분명하게 하고 싶은 분께 잘 맞습니다. 복잡한 디자인 기초가 없어도, 사용자가 읽는 관점에서 정보만 다시 정리해도 기획 페이지 완성도가 눈에 띄게 올라갑니다."
+  },
+  "产品使用三步": {
+    "en_US": "Three steps to use the product",
+    "ja_JP": "製品の使い方3ステップ",
+    "ko_KR": "제품 사용 3단계"
+  },
+  "按比例稀释": {
+    "en_US": "Dilute to the stated ratio",
+    "ja_JP": "規定倍率で希釈",
+    "ko_KR": "표기 비율에 맞게 희석"
+  },
+  "1:500 清水稀释": {
+    "en_US": "1:500 dilution in clean water",
+    "ja_JP": "1:500 清水で希釈",
+    "ko_KR": "1:500 청수 희석"
+  },
+  "喷雾均匀": {
+    "en_US": "Spray evenly",
+    "ja_JP": "均一に散布",
+    "ko_KR": "고르게 분무"
+  },
+  "叶面正反两侧": {
+    "en_US": "Cover front and back of each leaf",
+    "ja_JP": "葉の表裏両面",
+    "ko_KR": "잎 앞뒤 양면"
+  },
+  "观察 48h": {
+    "en_US": "Observe for 48h",
+    "ja_JP": "48時間観察",
+    "ko_KR": "48시간 관찰"
+  },
+  "注意风向与温度": {
+    "en_US": "Mind wind direction and temperature",
+    "ja_JP": "風向と気温に注意",
+    "ko_KR": "풍향과 온도에 주의"
+  },
+  "更多内容请前往公众号查看": {
+    "en_US": "More on our official account",
+    "ja_JP": "詳細は公式アカウントへ",
+    "ko_KR": "공식 계정에서 더 보기"
+  },
+  "\" alt=\"二维码\" data-cp-qrcode-img=\"1\" style=\"width: 150px; height: 150px; min-width: 150px; min-height: 150px; max-width: 150px; max-height: 150px; aspect-ratio: 1; object-fit: contain; display: block;\"/>": {
+    "en_US": "\" alt=\"QR code\" data-cp-qrcode-img=\"1\" style=\"width: 150px; height: 150px; min-width: 150px; min-height: 150px; max-width: 150px; max-height: 150px; aspect-ratio: 1; object-fit: contain; display: block;\"/>",
+    "ja_JP": "\" alt=\"QRコード\" data-cp-qrcode-img=\"1\" style=\"width: 150px; height: 150px; min-width: 150px; min-height: 150px; max-width: 150px; max-height: 150px; aspect-ratio: 1; object-fit: contain; display: block;\"/>",
+    "ko_KR": "\" alt=\"QR 코드\" data-cp-qrcode-img=\"1\" style=\"width: 150px; height: 150px; min-width: 150px; min-height: 150px; max-width: 150px; max-height: 150px; aspect-ratio: 1; object-fit: contain; display: block;\"/>"
+  },
+  "长按识别二维码添加": {
+    "en_US": "Long press the QR · scan to add",
+    "ja_JP": "QRを長押しして読み取り・追加",
+    "ko_KR": "QR 길게 눌러 인식·추가"
+  },
+  "报名方式": {
+    "en_US": "How to sign up",
+    "ja_JP": "お申し込み方法",
+    "ko_KR": "신청 방법"
+  },
+  "咨询助教：": {
+    "en_US": "Questions? Contact the TA:",
+    "ja_JP": "質問はTAへ：",
+    "ko_KR": "문의·조교:"
+  },
+  "添加微信后领取开课说明": {
+    "en_US": "Add WeChat to receive the class brief",
+    "ja_JP": "WeChat追加で開講案内を受け取る",
+    "ko_KR": "위챗 추가 후 개강 안내 받기"
+  },
+  "资料领取：": {
+    "en_US": "Materials pickup:",
+    "ja_JP": "資料の受け取り：",
+    "ko_KR": "자료 수령:"
+  },
+  "报名后可获取模板与案例包": {
+    "en_US": "After signup: templates & sample pack",
+    "ja_JP": "お申し込み後にテンプレートと事例パックを入手",
+    "ko_KR": "신청 후 템플릿·사례 패키지 제공"
+  },
+  "开课提醒：": {
+    "en_US": "Class reminders:",
+    "ja_JP": "開講のお知らせ：",
+    "ko_KR": "개강 알림:"
+  },
+  "建议提前进群，避免错过直播通知": {
+    "en_US": "Join the group early so you don’t miss live alerts",
+    "ja_JP": "事前にグループへご参加のうえ、ライブ通知をお見逃しなく",
+    "ko_KR": "미리 단톡에 들어와 라이브 알림을 놓치지 마세요"
+  },
+  "二维码": {
+    "en_US": "QR code",
+    "ja_JP": "QRコード",
+    "ko_KR": "QR 코드"
+  }
+}

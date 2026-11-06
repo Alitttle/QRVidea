@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>QRVeo · Editor</title>
+    <link rel="stylesheet" href="/custom-page/grapes.min.css" />
+    <link rel="stylesheet" href="/custom-page/main.css" />
+    <link rel="stylesheet" href="/response-manager.css" />
+    <script src="/response-manager.js" defer></script>
+    <script src="/i18n.js" defer></script>
+    <script src="/content-categories.js" defer></script>
+    <script src="/custom-page/main.js" defer></script>
+  </head>
+  <body>
+    <header class="host-header">
+      <a href="/pages" class="brand"><img src="/logo.png" alt="QRVeo" /></a
+      ><a href="/pages" data-copy="back"></a><span id="workspace"></span
+      ><select id="language" aria-label="Language">
+        <option value="es-MX">Español</option>
+        <option value="en">English</option>
+        <option value="zh-CN">简体中文</option>
+      </select>
+    </header>
+    <main>
+      <section class="editor-header">
+        <div class="title-wrap">
+          <label for="page-title" data-copy="pageTitle"></label
+          ><input id="page-title" maxlength="120" autocomplete="off" /><span
+            id="save-state"
+          ></span>
+        </div>
+        <div class="actions">
+          <button id="templates" data-copy="templates"></button
+          ><button id="preview" data-copy="preview"></button
+          ><button id="save" data-copy="save"></button
+          ><button id="publish" class="primary" data-copy="publish"></button
+          ><a
+            id="published-link"
+            target="_blank"
+            rel="noopener"
+            hidden
+            data-copy="view"
+          ></a>
+        </div>
+      </section>
+      <p id="status" role="status" aria-live="polite"></p>
+      <section class="workbar">
+        <div>
+          <button id="layers-toggle" data-copy="layers"></button
+          ><button id="export-project" data-copy="export"></button
+          ><label class="file-button"
+            ><span data-copy="import"></span
+            ><input
+              id="import-project"
+              type="file"
+              accept="application/json,.json"
+              hidden
+          /></label>
+        </div>
+        <div class="canvas-controls">
+          <button id="undo" class="history-button" type="button" data-copy-label="undo" aria-label="Deshacer" title="Deshacer">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11a9 9 0 1 1 9 9c-2.5 0-4.9-1-6.6-2.6L3 15M3 3v8h8" /></svg>
+          </button>
+          <button id="redo" class="history-button" type="button" data-copy-label="redo" aria-label="Rehacer" title="Rehacer">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 11a9 9 0 1 0-9 9c2.5 0 4.9-1 6.6-2.6L21 15M21 3v8h-8" /></svg>
+          </button>
+          <select id="device" aria-label="Device">
+            <option value="mobile" data-copy="mobile"></option>
+            <option value="tablet" data-copy="tablet"></option>
+            <option value="desktop" data-copy="desktop"></option>
+          </select>
+        </div>
+      </section>
+      <nav class="mobile-panes" aria-label="Editor panels">
+        <button data-pane="library" data-copy="library"></button
+        ><button data-pane="canvas" data-copy="canvas"></button
+        ><button data-pane="settings" data-copy="properties"></button>
+      </nav>
+      <div class="editor-layout" data-pane="canvas">
+        <aside class="library-pane">
+          <div class="pane-heading">
+            <h1 data-copy="presets"></h1>
+            <span id="preset-count"></span>
+          </div>
+          <input id="preset-search" type="search" data-placeholder="search" />
+          <div id="category-tabs" role="tablist"></div>
+          <div id="preset-cards"></div>
+          <button id="more-presets" hidden data-copy="more"></button>
+          <details id="layer-details">
+            <summary data-copy="layers"></summary>
+            <div id="layers"></div>
+          </details>
+        </aside>
+        <section class="canvas-pane">
+          <div class="insert-toolbar" id="media-tools">
+            <button data-media="video" data-copy="video"></button
+            ><button data-media="image" data-copy="image"></button
+            ><button data-media="audio" data-copy="audio"></button
+            ><button data-media="pdf">PDF</button
+            ><button id="insert-text" data-copy="text"></button
+            ><button id="insert-link" data-copy="link"></button>
+          </div>
+          <div id="rte-toolbar">
+            <button data-rte="bold"><b>B</b></button
+            ><button data-rte="italic"><i>I</i></button
+            ><button data-rte="underline"><u>U</u></button
+            ><button data-rte="insertUnorderedList">≡</button
+            ><button data-rte="justifyLeft" data-copy="left"></button
+            ><button data-rte="justifyCenter" data-copy="center"></button
+            ><button data-rte="justifyRight" data-copy="right"></button
+            ><select id="font-size" aria-label="Font size">
+              <option value="">Aa</option>
+              <option value="2">14</option>
+              <option value="3">16</option>
+              <option value="4">18</option>
+              <option value="5">24</option>
+              <option value="6">32</option></select
+            ><input
+              id="text-color"
+              type="color"
+              value="#064e3b"
+              aria-label="Text color"
+            /><button id="rte-link" data-copy="link"></button>
+          </div>
+          <div id="grapes"></div>
+          <p class="canvas-hint" data-copy="canvasHint"></p>
+        </section>
+        <aside class="settings-pane">
+          <h2 data-copy="properties"></h2>
+          <p id="selected-label" data-copy="selectHint"></p>
+          <p id="category-binding-hint" data-copy="categoryBindingHint" hidden></p>
+          <div class="selection-actions">
+            <button id="duplicate" data-copy="duplicate"></button
+            ><button id="delete" data-copy="delete"></button
+            ><button id="move-up" data-copy="up"></button
+            ><button id="move-down" data-copy="down"></button>
+          </div>
+          <div id="traits"></div>
+          <label id="plain-text-label"
+            ><span data-copy="selectedText"></span
+            ><textarea id="selected-text" rows="3"></textarea>
+          </label>
+          <div id="business-actions">
+            <button id="bind-image" data-copy="replaceMedia"></button
+              ><button id="video-options" data-copy="videoOptions" hidden></button
+              ><button id="bind-column" data-copy="chooseColumn"></button
+            ><button id="bind-category" data-copy="chooseCategory"></button
+            ><button id="bind-form" data-copy="chooseForm"></button>
+          </div>
+            <fieldset id="category-options" hidden><legend data-copy="categoryDisplay"></legend><label><span data-copy="categoryPageSize"></span><select id="category-size"><option value="6">6</option><option value="12">12</option><option value="24">24</option></select></label><label><span data-copy="categoryChildren"></span><select id="category-children"><option value="1" data-copy="categoryInclude"></option><option value="0" data-copy="categoryOnly"></option></select></label><p data-copy="categoryDisplayHint"></p></fieldset>
+            <details open>
+            <summary data-copy="appearance"></summary>
+            <div id="styles"></div>
+          </details>
+          <details id="page-settings">
+            <summary data-copy="pageSettings"></summary>
+            <label for="content-language"><span data-copy="contentLanguage"></span>
+              <select id="content-language">
+                <option value="es-MX">Español</option>
+                <option value="en">English</option>
+                <option value="zh-CN">简体中文</option>
+              </select>
+            </label>
+            <label
+              ><span data-copy="description"></span
+              ><textarea
+                id="page-description"
+                maxlength="1000"
+                rows="3"
+              ></textarea></label
+            ><label
+              ><span data-copy="theme"></span
+              ><select id="theme"></select></label
+            ><label
+              ><span data-copy="background"></span
+              ><input
+                id="page-background"
+                type="color"
+                value="#ffffff" /></label
+            ><button id="background-image" data-copy="backgroundImage"></button
+            ><button id="background-clear" data-copy="clearBackground"></button
+            ><label
+              ><span data-copy="padding"></span
+              ><input
+                id="page-padding"
+                type="number"
+                min="0"
+                max="100"
+                value="16"
+            /></label>
+          </details>
+          <details>
+            <summary data-copy="sharing"></summary>
+            <p id="qr-hint" data-copy="qrHint"></p>
+            <img id="page-qr" alt="QR" hidden /><a
+              id="download-qr"
+              hidden
+              data-copy="downloadQr"
+            ></a
+            ><div class="response-actions"><button id="responses" data-copy="responses"></button
+            ><button
+              id="export-responses"
+              hidden
+              data-copy="exportResponses"
+            ></button></div>
+          </details>
+        </aside>
+      </div>
+    </main>
+    <dialog id="picker">
+      <div class="dialog-heading">
+        <h2 id="picker-title"></h2>
+        <button id="picker-close" data-copy="close"></button>
+      </div>
+      <input id="picker-search" type="search" data-placeholder="search" />
+      <p id="picker-status" role="status"></p>
+      <div id="picker-content"></div>
+      <div id="upload-area" hidden>
+        <label class="file-button"
+          ><span data-copy="upload"></span
+          ><input id="upload-input" type="file" hidden /></label
+        ><button id="retry-picker" data-copy="retry"></button>
+      </div>
+    </dialog>
+    <dialog id="block-preview" aria-labelledby="block-preview-title">
+      <div class="dialog-heading">
+        <h2 id="block-preview-title"></h2>
+        <button id="block-preview-close" data-copy="close"></button>
+      </div>
+      <div id="block-preview-content"></div>
+      <button
+        id="block-preview-insert"
+        class="primary"
+        data-copy="insert"
+      ></button>
+    </dialog>
+    <dialog id="preview-dialog">
+      <div class="dialog-heading">
+        <h2 data-copy="preview"></h2>
+        <button id="preview-close" data-copy="close"></button>
+      </div>
+      <iframe
+        id="preview-frame"
+        title="Page preview"
+          sandbox="allow-scripts allow-forms allow-same-origin"
+      ></iframe>
+    </dialog>
+    <dialog id="confirm-dialog">
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-copy"></p>
+      <div class="actions">
+        <button id="confirm-cancel" data-copy="cancel"></button
+        ><button id="confirm-ok" class="primary" data-copy="confirm"></button>
+      </div>
+    </dialog>
+    <link rel="stylesheet" href="/video-options.css"><script src="/video-options.js" defer></script>
+  </body>
+</html>

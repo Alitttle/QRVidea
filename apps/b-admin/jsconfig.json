@@ -1,0 +1,15 @@
+{
+  "vueCompilerOptions": {
+    "target": 2.7,
+    "strictTemplates": false
+  },
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@project/*": ["./src-project/*"],
+      "@utils/*": ["./node_modules/@polyv/utils/es/*"]
+    }
+  },
+  "exclude": ["node_modules", "dist"]
+}

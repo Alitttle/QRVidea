@@ -1,0 +1,202 @@
+{
+  "培训课程目录": {
+    "en_US": "Training course hub",
+    "ja_JP": "研修コースハブ",
+    "ko_KR": "교육 과정 허브"
+  },
+  "章节目录、授权观看、学习进度、资料下载和咨询入口统一在一个学习控制台里。": {
+    "en_US": "Chapter catalog, entitled playback, progress, downloads, and contact—unified in one learning console.",
+    "ja_JP": "章立て・権限視聴・進捗・資料DL・問合せをひとつの学習コンソールに集約。",
+    "ko_KR": "챕터 목록, 권한 재생, 학습 진행률, 자료 다운로드, 문의까지 한 학습 콘솔에서 제공합니다."
+  },
+  "学习进度": {
+    "en_US": "Learning progress",
+    "ja_JP": "学習進捗",
+    "ko_KR": "학습 진행률"
+  },
+  "申请学习权限": {
+    "en_US": "Request learning access",
+    "ja_JP": "学習権限の申請",
+    "ko_KR": "학습 권한 신청"
+  },
+  "查看章节目录": {
+    "en_US": "View chapter catalog",
+    "ja_JP": "章立てを見る",
+    "ko_KR": "챕터 목록 자세히 보기"
+  },
+  "授权观看说明": {
+    "en_US": "Entitled playback",
+    "ja_JP": "権限視聴の案内",
+    "ko_KR": "권한 재생 안내"
+  },
+  "密码/指定用户": {
+    "en_US": "Password / named users",
+    "ja_JP": "パスワード／指定ユーザー",
+    "ko_KR": "비밀번호·지정 사용자"
+  },
+  "未授权时给申请入口，不只展示错误。": {
+    "en_US": "When unauthorized, show an apply path—not only an error.",
+    "ja_JP": "未許可時は申請導線を提示。エラーのみにしない。",
+    "ko_KR": "권한이 없을 때는 오류만이 아니라 신청 경로를 제공합니다."
+  },
+  "资料下载": {
+    "en_US": "Resource downloads",
+    "ja_JP": "資料ダウンロード",
+    "ko_KR": "자료 다운로드"
+  },
+  "讲义、附件、回放和章节目录集中管理。": {
+    "en_US": "Handouts, attachments, replays, and the chapter catalog—managed in one place.",
+    "ja_JP": "講義・添付・再生・章立てを一元管理。",
+    "ko_KR": "강의안, 첨부, 다시보기, 챕터 목록을 한곳에서 관리합니다."
+  },
+  "章节目录": {
+    "en_US": "Chapter catalog",
+    "ja_JP": "章立て",
+    "ko_KR": "챕터 목록"
+  },
+  "选择专栏后承接系统课程、授权课程和学习进度。": {
+    "en_US": "After you pick a column, surface system courses, entitled courses, and progress.",
+    "ja_JP": "コラム選択後にシステム講座・権限講座・進捗を接続。",
+    "ko_KR": "칼럼 선택 후 시스템 강의, 권한 강의, 학습 진행률로 이어집니다."
+  },
+  "课程内容": {
+    "en_US": "Course content",
+    "ja_JP": "コースコンテンツ",
+    "ko_KR": "강의 콘텐츠"
+  },
+  "课程按章节、阶段或分类组织，支持试看与授权状态表达。": {
+    "en_US": "Courses by chapter, phase, or category—with previews and clear entitlement states.",
+    "ja_JP": "章・段階・分類で構成。試聴と権限状態の表現に対応。",
+    "ko_KR": "챕터·단계·분류로 구성되며, 맛보기와 권한 상태를 표시할 수 있습니다."
+  },
+  "学习提醒": {
+    "en_US": "Study reminders",
+    "ja_JP": "学習リマインド",
+    "ko_KR": "학습 알림"
+  },
+  "未授权怎么办？": {
+    "en_US": "What if I’m blocked?",
+    "ja_JP": "未許可のときは？",
+    "ko_KR": "권한이 없으면 어떻게 하나요?"
+  },
+  "提交申请后管理员会开通课程权限。": {
+    "en_US": "After you submit, an admin will grant course access.",
+    "ja_JP": "申請後に管理者が講座権限を付与。",
+    "ko_KR": "신청 후 관리자가 강의 권한을 열어 드립니다."
+  },
+  "如何继续学习？": {
+    "en_US": "How do I keep learning?",
+    "ja_JP": "学習の続き方",
+    "ko_KR": "학습을 이어가려면?"
+  },
+  "回到学习进度，进入下一课。": {
+    "en_US": "Return to your progress and open the next lesson.",
+    "ja_JP": "進捗に戻り次のレッスンへ。",
+    "ko_KR": "진행률로 돌아가 다음 강의로 이동하세요."
+  },
+  "课程资料下载": {
+    "en_US": "Course resource downloads",
+    "ja_JP": "コース資料DL",
+    "ko_KR": "강의 자료 다운로드"
+  },
+  "讲义资料": {
+    "en_US": "Handout materials",
+    "ja_JP": "講義資料",
+    "ko_KR": "강의안 자료"
+  },
+  "可替换为文件、链接、视频或专栏资料": {
+    "en_US": "Swap in files, links, videos, or column assets.",
+    "ja_JP": "ファイル・リンク・動画・コラム資料に差替可。",
+    "ko_KR": "파일, 링크, 영상, 칼럼 자료로 바꿀 수 있습니다."
+  },
+  "领取": {
+    "en_US": "Claim",
+    "ja_JP": "受取",
+    "ko_KR": "받기"
+  },
+  "练习附件": {
+    "en_US": "Practice attachments",
+    "ja_JP": "演習添付",
+    "ko_KR": "연습 첨부 파일"
+  },
+  "回放入口": {
+    "en_US": "Replay entry",
+    "ja_JP": "再生入口",
+    "ko_KR": "다시보기"
+  },
+  "保存学习入口 QR": {
+    "en_US": "Save learning entry QR",
+    "ja_JP": "学習入口QR保存",
+    "ko_KR": "학습 입장 QR 저장"
+  },
+  "用于海报、社群和纸质资料投放。": {
+    "en_US": "Use on posters, communities, and print handouts.",
+    "ja_JP": "ポスター・コミュニティ・紙資料配布向け。",
+    "ko_KR": "포스터, 커뮤니티, 인쇄 자료 배포에 활용하세요."
+  },
+  "\" alt=\"二维码\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>": {
+    "en_US": "\" alt=\"QR code\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>",
+    "ja_JP": "\" alt=\"QRコード\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>",
+    "ko_KR": "\" alt=\"QR 코드\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>"
+  },
+  "需要开通课程权限？": {
+    "en_US": "Need course access?",
+    "ja_JP": "講座権限が必要？",
+    "ko_KR": "강의 권한이 필요하신가요?"
+  },
+  "留下姓名、手机号和课程需求，管理员会尽快联系你。": {
+    "en_US": "Leave your name, phone, and course needs—an admin will reach out soon.",
+    "ja_JP": "氏名・電話・要望を記入。管理者が順次連絡。",
+    "ko_KR": "이름, 휴대전화, 요청 사항을 남기시면 관리자가 빠르게 연락드립니다."
+  },
+  "提交申请": {
+    "en_US": "Submit request",
+    "ja_JP": "申請を送信",
+    "ko_KR": "신청하기"
+  },
+  "权限申请表单": {
+    "en_US": "Access request form",
+    "ja_JP": "権限申請フォーム",
+    "ko_KR": "권한 신청 양식"
+  },
+  "用于申请学习权限和订阅更新提醒。": {
+    "en_US": "For learning access and subscription update alerts.",
+    "ja_JP": "学習権限申請と更新通知の購読に。",
+    "ko_KR": "학습 권한 신청과 업데이트 알림 구독에 사용합니다."
+  },
+  "咨询顾问二维码": {
+    "en_US": "Advisor QR code",
+    "ja_JP": "相談アドバイザーQR",
+    "ko_KR": "상담 QR 코드"
+  },
+  "扫码联系课程管理员。": {
+    "en_US": "Scan to reach the course admin.",
+    "ja_JP": "スキャンで講座管理者に連絡。",
+    "ko_KR": "스캔해 강의 관리자에게 문의하세요."
+  },
+  "首页": {
+    "en_US": "Home",
+    "ja_JP": "ホーム",
+    "ko_KR": "홈"
+  },
+  "内容": {
+    "en_US": "Content",
+    "ja_JP": "コンテンツ",
+    "ko_KR": "콘텐츠"
+  },
+  "资料": {
+    "en_US": "Resources",
+    "ja_JP": "資料",
+    "ko_KR": "자료"
+  },
+  "咨询": {
+    "en_US": "Contact",
+    "ja_JP": "問合せ",
+    "ko_KR": "문의"
+  },
+  "二维码": {
+    "en_US": "QR code",
+    "ja_JP": "QRコード",
+    "ko_KR": "QR 코드"
+  }
+}

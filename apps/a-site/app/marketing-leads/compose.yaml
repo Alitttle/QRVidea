@@ -1,0 +1,34 @@
+name: qrveo-marketing
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: qrveo-marketing-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: qrveo_marketing
+      MYSQL_USER: qrveo_marketing
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    ports:
+      - "127.0.0.1:13308:3306"
+    volumes:
+      - marketing_mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "--silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: qrveo-marketing-mailpit
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:1026:1025"
+      - "127.0.0.1:8026:8025"
+    environment:
+      MP_DATABASE: /data/mailpit.db
+    volumes:
+      - marketing_mail:/data
+volumes:
+  marketing_mysql:
+  marketing_mail:

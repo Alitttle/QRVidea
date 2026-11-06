@@ -1,0 +1,51 @@
+{
+	"name": "@kingsway/vod-player",
+	"version": "2.0.5",
+	"type": "module",
+	"main": "./dist/esm/vod-player.js",
+	"scripts": {
+		"dev": "vite --mode dev",
+		"build:test": "vite build --mode test && vite build --config vite.hls.config.ts --mode test && vite build --config vite.extras.config.ts --mode test && vite build --config vite.shop.config.ts --mode test && node ./build/build-package.mjs --mode=test",
+		"build:pre": "vite build --mode pre && vite build --config vite.hls.config.ts --mode pre && vite build --config vite.extras.config.ts --mode pre && vite build --config vite.shop.config.ts --mode pre && pnpm build-package",
+		"build:prod": "vite build --mode prod && vite build --config vite.hls.config.ts --mode prod && vite build --config vite.extras.config.ts --mode prod && vite build --config vite.shop.config.ts --mode prod && pnpm build-package",
+		"build-package": "node ./build/build-package.mjs",
+		"preview": "vite preview",
+		"check": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings --compiler-warnings \"a11y-click-events-have-key-events:ignore,a11y-no-static-element-interactions:ignore,a11y-mouse-events-have-key-events:ignore,a11y-no-noninteractive-element-interactions:ignore\"",
+		"tsc": "tsc --noEmit",
+		"lint": "npm run tsc && npm run lint:style",
+		"lint:script": "eslint . --ext .js,.ts,.svelte --cache",
+		"lint:style": "stylelint \"./src/**/*.{css,scss,svelte}\"",
+		"lint-fix": "npm run lint-fix:script",
+		"lint-fix:script": "npm run lint:script -- --fix",
+		"lint-fix:style": "npm run lint:style -- --fix",
+		"format": "prettier --write \"src\"",
+		"publish:test": "plv-publish --src ./dist --env ksw-front-test --package ./package.json --os --osDirname cuplayer-vod-player --versionDir",
+		"publish:pre": "plv-publish --src ./dist --env ksw-front-pre --package ./package.json --os --osDirname cuplayer-vod-player --versionDir",
+		"publish:prod": "plv-publish --src ./dist --env ksw-front-prod --package ./package.json --os --osDirname cuplayer-vod-player --versionDir"
+	},
+	"keywords": [
+		"player",
+		"vod-player",
+		"kingsway"
+	],
+	"devDependencies": {
+		"@polyv/publish": "1.6.0-beta.1",
+		"@sveltejs/vite-plugin-svelte": "^3.0.2",
+		"@tsconfig/svelte": "^5.0.2",
+		"@types/node": "^20.11.20",
+		"svelte": "^4.2.11",
+		"svelte-check": "^3.6.4",
+		"terser": "^5.28.1",
+		"tslib": "^2.6.2",
+		"typescript": "^5.2.2",
+		"vite": "^5.1.4",
+		"vite-bundle-analyzer": "^0.15.2",
+		"vite-plugin-dts": "^3.7.3"
+	},
+	"dependencies": {
+		"@just4/querystring": "^2.0.0",
+		"@kingsway/player": "workspace:*",
+		"@polyv/utils": "^2.8.0",
+		"subtitle": "^2.0.3"
+	}
+}

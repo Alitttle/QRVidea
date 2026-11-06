@@ -1,0 +1,34 @@
+import { Module } from '@nestjs/common';
+import { JwtModule } from '@nestjs/jwt';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import config from '../config';
+import { EncoderController } from './encoder.controller';
+import { EncoderService } from './encoder.service';
+import { EncodeQueueService } from './encode-queue.service';
+import { K8sJobRunner } from './k8s-job-runner';
+import { K8sJobService } from '../k8s-job/k8s-job.service';
+import { UploadVideoQueue } from '../video/entity/video_pool.entity';
+import { VideoLog } from '../video/entity/video_log.entity';
+import { InternalAuthGuard } from '../auth/guards/internal-auth.guard';
+import { CosCoreModule } from '../cos/cos-core.module';
+
+@Module({
+  imports: [
+    JwtModule.register({
+      secret: config.jwtConfig.secret,
+      signOptions: { expiresIn: config.jwtConfig.expireTime },
+    }),
+    TypeOrmModule.forFeature([UploadVideoQueue, VideoLog], 'polyv'),
+    CosCoreModule,
+  ],
+  controllers: [EncoderController],
+  providers: [
+    EncoderService,
+    EncodeQueueService,
+    K8sJobRunner,
+    K8sJobService,
+    InternalAuthGuard,
+  ],
+  exports: [EncoderService, EncodeQueueService, K8sJobRunner, K8sJobService],
+})
+export class EncoderModule {}

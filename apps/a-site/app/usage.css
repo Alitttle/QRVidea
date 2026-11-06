@@ -1,0 +1,44 @@
+/* Approved QRveo top navigation and brand; no marketing decoration in settings. */
+.usage-view #upload-queue { display: none; } /* The usage view has its own scoped reservations list. */
+#view-usage .page-head { padding: 24px 0 0; border: 0; margin-bottom: 16px; align-items: center; }
+#view-usage h1 { font-size: 28px; line-height: 1.2; }
+#view-usage h2 { font-size: 18px; margin: 0; }
+.usage-note { color: var(--muted, #52615b); font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
+.usage-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+/* Two columns + 24px = the existing canvas; phone becomes one column. */
+.usage-resources { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+.usage-resource:first-child { grid-column: 1 / -1; }
+.usage-resource { padding: 20px 0; border-bottom: 1px solid #e0e6e1; min-width: 0; }
+.usage-resource-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.usage-resource-head a { font-size: 14px; min-height: 44px; display: inline-flex; align-items: center; flex-shrink: 0; }
+.usage-value { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; margin: 8px 0 12px; font-variant-numeric: tabular-nums; }
+.usage-value strong { font-size: 24px; font-weight: 500; }
+.usage-resource:first-child .usage-value strong { font-size: 32px; }
+.usage-value span { color: var(--muted, #52615b); font-size: 14px; }
+.usage-track { height: 8px; background: #e0e8e2; display: flex; overflow: hidden; border-radius: 4px; }
+.usage-used { background: #176b59; }
+.usage-held { background: #83aa9e; }
+.usage-warning { color: #92400e; font-size: 14px; line-height: 1.6; }
+.usage-panel { padding: 20px; border: 1px solid #e0e6e1; border-radius: 8px; background: #fff; min-width: 0; margin-bottom: 16px; }
+.usage-detail-row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #eef1ef; font-size: 14px; }
+.usage-detail-row dd { margin: 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.usage-detail-row dt { color: var(--muted, #52615b); }
+.usage-upload { display: flex; align-items: start; justify-content: space-between; gap: 16px; border-bottom: 1px solid #e0e6e1; padding: 12px 0; }
+.usage-upload strong { font-size: 14px; overflow-wrap: anywhere; }
+.usage-upload > div { min-width: 0; }
+.usage-upload button { flex-shrink: 0; min-height: 44px; }
+#usage-status { min-height: 24px; overflow-wrap: anywhere; }
+#usage-status.is-error { color: #a33324; }
+#usage-updated { font-variant-numeric: tabular-nums; }
+#usage-owner-settings { margin-top: 24px; border-top: 1px solid #e0e6e1; padding-top: 16px; }
+#usage-owner-settings summary { cursor: pointer; min-height: 44px; font-weight: 600; }
+.usage-inputs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 20px 0; }
+.usage-inputs label { display: grid; gap: 8px; font-size: 14px; min-width: 0; }
+.usage-inputs input { width: 100%; margin: 0; min-height: 44px; padding: 8px 10px; border: 1px solid #b8c7be; border-radius: 6px; font: inherit; background: #fff; color: #1f2925; }
+@media (max-width: 1100px) { .usage-layout { grid-template-columns: 1fr; } .usage-inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  #view-usage h1 { font-size: 24px; }
+  .usage-resources, .usage-inputs { grid-template-columns: 1fr; }
+  .usage-upload { flex-direction: column; gap: 0; }
+  .usage-resource-head h2 { font-size: 16px; }
+}

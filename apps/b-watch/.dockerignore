@@ -1,0 +1,14 @@
+# Nuxt / 私有化镜像上下文
+node_modules
+.output
+.nuxt
+.nitro
+dist
+.git
+.env
+.env.*
+!.env.example
+*.log
+lighthouse-*.json
+coverage
+.DS_Store

@@ -1,0 +1,26 @@
+/* This stylesheet is loaded only by the same-origin embedded column route. */
+html,body { margin:0; min-width:0; background:#fff; }
+.viewer .view-wrap { width:100%; max-width:none; margin:0; padding:16px; box-sizing:border-box; }
+.view-logo,.kicker,.view-wrap>small { display:none; }
+.view-wrap>h1 { font-size:clamp(22px,4vw,30px); margin:8px 0 12px; }
+.view-wrap>p { overflow-wrap:anywhere; }
+.view-wrap>p:empty { display:none; }
+.viewer section.column-inline-player { min-width:0; margin:16px 0; padding:0; border:0; }
+.column-inline-player [hidden] { display:none !important; }
+#column-player-screen section { margin:0; padding:0; border:0; }
+#column-player-screen h2 { font-size:18px; margin:12px 0; overflow-wrap:anywhere; }
+#column-player-screen video { display:block; width:100%; max-height:60vh; aspect-ratio:16/9; background:#16251f; object-fit:contain; border-radius:8px; }
+.column-player-controls { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:8px; margin:12px 0; }
+.column-player-controls button { min-width:0; justify-self:start; overflow-wrap:anywhere; }
+.column-player-controls button:last-child { justify-self:end; }
+.column-player-controls button,.column-episode-list button { min-height:44px; padding:10px 12px; border:1px solid #dce4de; border-radius:6px; color:#064e3b; background:#fff; font:inherit; cursor:pointer; }
+.column-player-controls button:disabled { opacity:.45; cursor:default; }
+.column-player-controls output { font-size:13px; }
+.column-episode-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.column-episode-list button { text-align:start; overflow-wrap:anywhere; }
+.column-episode-list button[aria-pressed=true] { background:#e7efea; border-color:#064e3b; font-weight:600; }
+.column-inline-player button:focus-visible { outline:2px solid #064e3b; outline-offset:2px; }
+.viewer-access { margin-top:24px; }
+.column-account { margin:16px 0 0; }
+.column-account>summary { min-height:44px; padding:12px 0; color:#064e3b; cursor:pointer; }
+@media(max-width:420px) { .column-episode-list { grid-template-columns:1fr; } .column-player-controls { font-size:13px; } }

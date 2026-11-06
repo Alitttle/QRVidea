@@ -1,0 +1,12 @@
+# 私有化镜像构建：减小上下文，并避免误拷本地密钥文件
+node_modules
+dist
+coverage
+.git
+.env
+.env.*
+!.env.example
+*.pem
+!keys/license-public.pem
+credentials*
+**/license-private*

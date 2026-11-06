@@ -1,0 +1,61 @@
+# 私有化 API/Worker 镜像（slim + multi-stage）
+# 用法（优先走 private-deploy/scripts/BUILD-IMAGES.sh，会注入 keys/license-public.pem）:
+#   docker build -f Dockerfile.private -t vod-private/polyv-cuplayer-node:0.1.0 .
+# Worker 与 API 共用同一镜像，运行时设 NODE_SERVER_TYPE=worker
+
+ARG NODE_IMAGE=node:24-bookworm-slim
+
+# ---- build ----
+FROM ${NODE_IMAGE} AS builder
+WORKDIR /app
+
+# 部分原生依赖编译可能需要
+RUN apt-get -o Acquire::Retries=5 update \
+  && apt-get -o Acquire::Retries=5 install -y --no-install-recommends python3 make g++ ca-certificates \
+  && rm -rf /var/lib/apt/lists/*
+
+COPY package.json package-lock.json ./
+# 构建需要 @nestjs/cli / typescript（devDependencies）；跳过 husky prepare
+RUN npm ci --ignore-scripts
+
+COPY . .
+
+# 公钥由 BUILD-IMAGES.sh 注入；缺文件则构建失败
+RUN test -f keys/license-public.pem \
+  || (echo "ERROR: missing keys/license-public.pem (run BUILD-IMAGES.sh)" >&2 && exit 1)
+
+# bytenode：dist/license + main.js + worker.js（全量 dist 会破坏 Nest DI，勿用 all）
+RUN chmod +x scripts/sanitize-config-for-private-image.sh \
+  && ./scripts/sanitize-config-for-private-image.sh \
+  && npm run build \
+  && BYTENODE_SCOPE=entry node scripts/compile-dist-bytenode.js \
+  && npm prune --omit=dev \
+  && npm cache clean --force
+
+# ---- runtime ----
+FROM ${NODE_IMAGE} AS runtime
+WORKDIR /data/cuplayer-mexico-server
+
+ENV DEPLOY_MODE=private
+ENV NODE_ENV=production
+ENV NODE_LOG_DIR=/data/logs/cuplayer-mexico-server
+# 默认 API；worker 部署覆盖为 worker
+ENV NODE_SERVER_TYPE=app
+
+# 上传后 API 进程内 ffprobe 探测源片（fluent-ffmpeg）；与 encoder-worker 镜像对齐
+RUN apt-get -o Acquire::Retries=5 update \
+  && apt-get -o Acquire::Retries=5 install -y --no-install-recommends ffmpeg ca-certificates \
+  && rm -rf /var/lib/apt/lists/* \
+  && ffprobe -version >/dev/null \
+  && ffmpeg -version >/dev/null
+
+COPY --from=builder /app/package.json /app/package-lock.json ./
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/dist ./dist
+# 烘焙公钥（路径写死；不可被挂载/env 覆盖换钥）
+COPY --from=builder /app/keys/license-public.pem /etc/vod-private/keys/license-public.pem
+
+EXPOSE 3015
+EXPOSE 3016
+
+ENTRYPOINT ["sh", "-c", "npm run start:${NODE_SERVER_TYPE}:prod"]

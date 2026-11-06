@@ -1,0 +1,272 @@
+[
+  {
+    "id": "heading-simple",
+    "name": "产品介绍标题",
+    "names": {
+      "es-MX": "Presentación de producto",
+      "en": "Product introduction",
+      "zh-CN": "产品介绍标题"
+    },
+    "category": "标题",
+    "html": "<div style=\"width:100%;min-width:0;box-sizing:border-box;overflow-wrap:anywhere;padding:8px 0;\">\n<h2 data-preset-field=\"title\" style=\"font-size:clamp(18px,3vw,28px);line-height:1.3;margin:0;color:inherit;\">Del jardín a tu taza</h2>\n</div>",
+    "fields": {
+      "title": {
+        "label": "title",
+        "limit": 160,
+        "default": {
+          "es-MX": "Del jardín a tu taza",
+          "en": "From the garden to your cup",
+          "zh-CN": "从茶园到你的茶杯"
+        }
+      }
+    },
+    "image_count": 0
+  },
+  {
+    "id": "heading-center",
+    "name": "企业介绍标题",
+    "names": {
+      "es-MX": "Presentación del negocio",
+      "en": "Business introduction",
+      "zh-CN": "企业介绍标题"
+    },
+    "category": "标题",
+    "html": "<div style=\"width:100%;min-width:0;box-sizing:border-box;overflow-wrap:anywhere;text-align:center;padding:16px 8px;\">\n<h2 data-preset-field=\"title\" style=\"font-size:clamp(18px,3vw,28px);line-height:1.3;margin:0;color:inherit;\">Conoce nuestro taller de té</h2>\n<p data-preset-field=\"subtitle\" style=\"font-size:14px;line-height:1.65;margin:8px 0 0;white-space:pre-wrap;\">Nuestro equipo, el origen del té y las formas de disfrutarlo.</p>\n</div>",
+    "fields": {
+      "title": {
+        "label": "title",
+        "limit": 160,
+        "default": {
+          "es-MX": "Conoce nuestro taller de té",
+          "en": "Meet our tea studio",
+          "zh-CN": "走进我们的茶工作室"
+        }
+      },
+      "subtitle": {
+        "label": "body",
+        "limit": 4000,
+        "default": {
+          "es-MX": "Nuestro equipo, el origen del té y las formas de disfrutarlo.",
+          "en": "Meet the team, explore the origin of tea and learn how to enjoy it.",
+          "zh-CN": "认识团队，了解茶叶产地与日常品饮方式。"
+        }
+      }
+    },
+    "image_count": 0
+  },
+  {
+    "id": "heading-accent",
+    "name": "培训课程标题",
+    "names": {
+      "es-MX": "Curso y capacitación",
+      "en": "Course and training",
+      "zh-CN": "培训课程标题"
+    },
+    "category": "标题",
+    "html": "<div style=\"width:100%;min-width:0;box-sizing:border-box;overflow-wrap:anywhere;border-left:3px solid #438874;padding:8px 12px;\">\n<h2 data-preset-field=\"title\" style=\"font-size:clamp(18px,3vw,28px);line-height:1.3;margin:0;color:inherit;\">Taller de té: de la hoja a la infusión</h2>\n<p data-preset-field=\"subtitle\" style=\"font-size:14px;line-height:1.65;margin:8px 0 0;white-space:pre-wrap;\">Conoce los utensilios, practica la preparación y consulta la guía del taller.</p>\n</div>",
+    "fields": {
+      "title": {
+        "label": "title",
+        "limit": 160,
+        "default": {
+          "es-MX": "Taller de té: de la hoja a la infusión",
+          "en": "Tea workshop: from leaf to brew",
+          "zh-CN": "茶艺体验课：从识茶到冲泡"
+        }
+      },
+      "subtitle": {
+        "label": "body",
+        "limit": 4000,
+        "default": {
+          "es-MX": "Conoce los utensilios, practica la preparación y consulta la guía del taller.",
+          "en": "Explore the utensils, practise brewing and keep the workshop guide.",
+          "zh-CN": "认识茶具、练习冲泡，并查看课程配套指南。"
+        }
+      }
+    },
+    "image_count": 0
+  },
+  {
+    "id": "text-intro",
+    "name": "品牌与产品简介",
+    "names": {
+      "es-MX": "Historia de la marca",
+      "en": "Brand and product story",
+      "zh-CN": "品牌与产品简介"
+    },
+    "category": "正文",
+    "html": "<div style=\"width:100%;min-width:0;box-sizing:border-box;overflow-wrap:anywhere;padding:8px 0;\">\n<p data-preset-field=\"body\" style=\"font-size:14px;line-height:1.65;margin:8px 0 0;white-space:pre-wrap;\">En nuestro taller compartimos el origen de cada té, sus aromas y distintas formas de prepararlo. Explora los productos y consulta la guía de infusión antes de elegir tu próxima taza.</p>\n</div>",
+    "fields": {
+      "body": {
+        "label": "body",
+        "limit": 4000,
+        "default": {
+          "es-MX": "En nuestro taller compartimos el origen de cada té, sus aromas y distintas formas de prepararlo. Explora los productos y consulta la guía de infusión antes de elegir tu próxima taza.",
+          "en": "At our studio, we share each tea’s origin, aromas and brewing methods. Explore the products and read the brewing guide before choosing your next cup.",
+          "zh-CN": "在我们的茶工作室，你可以了解茶叶产地、香气与不同冲泡方式。浏览茶品介绍，查看冲泡指南，再挑选适合自己的茶。"
+        }
+      }
+    },
+    "image_count": 0
+  },
+  {
+    "id": "text-notice",
+    "name": "体验前须知",
+    "names": {
+      "es-MX": "Antes de la experiencia",
+      "en": "Before your visit",
+      "zh-CN": "体验前须知"
+    },
+    "category": "正文",
+    "html": "<div style=\"width:100%;min-width:0;box-sizing:border-box;overflow-wrap:anywhere;padding:14px;background:#e8f0ec;border-radius:6px;color:#203e32;\">\n<p data-preset-field=\"body\" style=\"font-size:14px;line-height:1.65;margin:8px 0 0;white-space:pre-wrap;\">Antes de asistir al taller, confirma la fecha y el número de participantes con nuestro equipo. Avísanos si tienes alguna restricción alimentaria y ten cuidado al manipular agua caliente.</p>\n</div>",
+    "fields": {
+      "body": {
+        "label": "body",
+        "limit": 4000,
+        "default": {
+          "es-MX": "Antes de asistir al taller, confirma la fecha y el número de participantes con nuestro equipo. Avísanos si tienes alguna restricción alimentaria y ten cuidado al manipular agua caliente.",
+          "en": "Before visiting the workshop, confirm the date and group size with our team. Tell us about any dietary restrictions and take care when handling hot water.",
+          "zh-CN": "参加体验前，请与团队确认日期和人数。如有饮食限制，请提前说明；操作热水时注意安全。"
+        }
+      }
+    },
+    "image_count": 0
+  },
+  {
+    "id": "text-steps",
+    "name": "体验预约流程",
+    "names": {
+      "es-MX": "Cómo reservar el taller",
+      "en": "Workshop booking steps",
+      "zh-CN": "体验预约流程"
+    },
+    "category": "正文",
+    "html": "<div style=\"width:100%;min-width:0;box-sizing:border-box;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:10px;padding:8px 0;\">\n<div style=\"display:flex;gap:8px;min-width:0;align-items:baseline;\"><span style=\"color:#438874;flex:none;\">01</span>\n<p data-preset-field=\"step1\" style=\"font-size:14px;line-height:1.5;margin:0;min-width:0;\">Elige la experiencia y consulta lo que incluye.</p>\n</div>\n<div style=\"display:flex;gap:8px;min-width:0;align-items:baseline;\"><span style=\"color:#438874;flex:none;\">02</span>\n<p data-preset-field=\"step2\" style=\"font-size:14px;line-height:1.5;margin:0;min-width:0;\">Contacta al equipo para confirmar fecha y participantes.</p>\n</div>\n<div style=\"display:flex;gap:8px;min-width:0;align-items:baseline;\"><span style=\"color:#438874;flex:none;\">03</span>\n<p data-preset-field=\"step3\" style=\"font-size:14px;line-height:1.5;margin:0;min-width:0;\">Consulta la ubicación y las indicaciones antes de tu visita.</p>\n</div>\n</div>",
+    "fields": {
+      "step1": {
+        "label": "body",
+        "limit": 4000,
+        "default": {
+          "es-MX": "Elige la experiencia y consulta lo que incluye.",
+          "en": "Choose an experience and see what is included.",
+          "zh-CN": "选择体验内容，了解课程包含的项目。"
+        }
+      },
+      "step2": {
+        "label": "body",
+        "limit": 4000,
+        "default": {
+          "es-MX": "Contacta al equipo para confirmar fecha y participantes.",
+          "en": "Contact the team to confirm the date and group size.",
+          "zh-CN": "联系团队，确认日期与参加人数。"
+        }
+      },
+      "step3": {
+        "label": "body",
+        "limit": 4000,
+        "default": {
+          "es-MX": "Consulta la ubicación y las indicaciones antes de tu visita.",
+          "en": "Check the location and instructions before your visit.",
+          "zh-CN": "到店前查看地址和参与说明。"
+        }
+      }
+    },
+    "image_count": 0
+  },
+  {
+    "id": "img-feature",
+    "name": "茶品与器具展示",
+    "names": {
+      "es-MX": "Té y utensilios",
+      "en": "Tea and utensils",
+      "zh-CN": "茶品与器具展示"
+    },
+    "category": "图片",
+    "html": "<div style=\"width:100%;min-width:0;box-sizing:border-box;overflow-wrap:anywhere;display:grid;grid-template-columns:repeat(1,minmax(0,1fr));gap:8px;padding:8px 0;\">\n<figure style=\"margin:0;min-width:0;\">\n<img data-preset-image=\"0\" src=\"/preset-media/tea-product.webp\" alt=\"\" style=\"display:block;width:100%;max-width:100%;height:auto;object-fit:contain;border-radius:5px;\">\n<p data-preset-field=\"caption1\" style=\"font-size:12px;line-height:1.5;margin:6px 0 0;white-space:pre-wrap;\">Explora el té y sus utensilios</p>\n</figure>\n</div>",
+    "fields": {
+      "caption1": {
+        "label": "caption",
+        "limit": 4000,
+        "default": {
+          "es-MX": "Explora el té y sus utensilios",
+          "en": "Explore the tea and its utensils",
+          "zh-CN": "认识茶品与冲泡器具"
+        }
+      }
+    },
+    "image_count": 1
+  },
+  {
+    "id": "img-grid-2",
+    "name": "产地与冲泡体验",
+    "names": {
+      "es-MX": "Origen y preparación",
+      "en": "Origin and brewing",
+      "zh-CN": "产地与冲泡体验"
+    },
+    "category": "图片",
+    "html": "<div style=\"width:100%;min-width:0;box-sizing:border-box;overflow-wrap:anywhere;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px 0;\">\n<figure style=\"margin:0;min-width:0;\">\n<img data-preset-image=\"0\" src=\"/preset-media/tea-workshop.webp\" alt=\"\" style=\"display:block;width:100%;max-width:100%;height:auto;object-fit:contain;border-radius:5px;\">\n<p data-preset-field=\"caption1\" style=\"font-size:12px;line-height:1.5;margin:6px 0 0;white-space:pre-wrap;\">Conoce el origen</p>\n</figure>\n<figure style=\"margin:0;min-width:0;\">\n<img data-preset-image=\"1\" src=\"/preset-media/tea-practice.webp\" alt=\"\" style=\"display:block;width:100%;max-width:100%;height:auto;object-fit:contain;border-radius:5px;\">\n<p data-preset-field=\"caption2\" style=\"font-size:12px;line-height:1.5;margin:6px 0 0;white-space:pre-wrap;\">Prepara tu infusión</p>\n</figure>\n</div>",
+    "fields": {
+      "caption1": {
+        "label": "caption",
+        "limit": 4000,
+        "default": {
+          "es-MX": "Conoce el origen",
+          "en": "Discover the origin",
+          "zh-CN": "走近茶叶产地"
+        }
+      },
+      "caption2": {
+        "label": "caption",
+        "limit": 4000,
+        "default": {
+          "es-MX": "Prepara tu infusión",
+          "en": "Brew your own tea",
+          "zh-CN": "体验手作冲泡"
+        }
+      }
+    },
+    "image_count": 2
+  },
+  {
+    "id": "img-grid-3",
+    "name": "茶艺课程亮点",
+    "names": {
+      "es-MX": "Lo que incluye el taller",
+      "en": "Workshop highlights",
+      "zh-CN": "茶艺课程亮点"
+    },
+    "category": "图片",
+    "html": "<div style=\"width:100%;min-width:0;box-sizing:border-box;overflow-wrap:anywhere;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px 0;\">\n<figure style=\"margin:0;min-width:0;\">\n<img data-preset-image=\"0\" src=\"/preset-media/tea-product.webp\" alt=\"\" style=\"display:block;width:100%;max-width:100%;height:auto;object-fit:contain;border-radius:5px;\">\n<p data-preset-field=\"caption1\" style=\"font-size:12px;line-height:1.5;margin:6px 0 0;white-space:pre-wrap;\">Lo que aprenderás</p>\n</figure>\n<figure style=\"margin:0;min-width:0;\">\n<img data-preset-image=\"1\" src=\"/preset-media/tea-workshop.webp\" alt=\"\" style=\"display:block;width:100%;max-width:100%;height:auto;object-fit:contain;border-radius:5px;\">\n<p data-preset-field=\"caption2\" style=\"font-size:12px;line-height:1.5;margin:6px 0 0;white-space:pre-wrap;\">Práctica guiada</p>\n</figure>\n<figure style=\"margin:0;min-width:0;\">\n<img data-preset-image=\"2\" src=\"/preset-media/tea-practice.webp\" alt=\"\" style=\"display:block;width:100%;max-width:100%;height:auto;object-fit:contain;border-radius:5px;\">\n<p data-preset-field=\"caption3\" style=\"font-size:12px;line-height:1.5;margin:6px 0 0;white-space:pre-wrap;\">Materiales del taller</p>\n</figure>\n</div>",
+    "fields": {
+      "caption1": {
+        "label": "caption",
+        "limit": 4000,
+        "default": {
+          "es-MX": "Lo que aprenderás",
+          "en": "What you will learn",
+          "zh-CN": "课程收获"
+        }
+      },
+      "caption2": {
+        "label": "caption",
+        "limit": 4000,
+        "default": {
+          "es-MX": "Práctica guiada",
+          "en": "Guided practice",
+          "zh-CN": "实操案例"
+        }
+      },
+      "caption3": {
+        "label": "caption",
+        "limit": 4000,
+        "default": {
+          "es-MX": "Materiales del taller",
+          "en": "Workshop materials",
+          "zh-CN": "配套资料"
+        }
+      }
+    },
+    "image_count": 3
+  }
+]

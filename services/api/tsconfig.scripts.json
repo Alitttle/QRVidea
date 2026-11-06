@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true
+  },
+  "ts-node": {
+    "files": true
+  },
+  "_comment_ts_node_files": "ts-node 默认不把 tsconfig 的 include 全量拉进 program，src/types/*.d.ts 不会生效，会报 ctrip-apollo 等 TS7016；files:true 与 tsc 行为一致",
+  "include": ["src/**/*.ts", "src/**/*.d.ts", "scripts/**/*.ts"],
+  "exclude": ["node_modules", "dist", "src/**/*.spec.ts", "test/**/*"]
+}

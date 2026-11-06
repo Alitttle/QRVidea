@@ -1,0 +1,373 @@
+.pa-page {
+  max-width: 1480px;
+  margin: 0 auto;
+}
+
+.pa-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.pa-head__eyebrow {
+  color: #0f766e;
+  font-size: 9px;
+  font-weight: 760;
+  letter-spacing: 0.13em;
+}
+
+.pa-head h1 {
+  margin: 8px 0 0;
+  color: #172554;
+  font-size: clamp(30px, 3vw, 44px);
+  font-weight: 720;
+  letter-spacing: -0.045em;
+}
+
+.pa-head p {
+  margin: 9px 0 0;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.pa-btn {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 14px;
+  border: 1px solid #99f6e4;
+  border-radius: 10px;
+  background: #f0fdfa;
+  color: #0f766e;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    transform 150ms ease;
+}
+
+.pa-btn:hover:not(:disabled) {
+  border-color: #14b8a6;
+  background: #e7f5f3;
+  transform: translateY(-1px);
+}
+
+.pa-btn--primary {
+  border-color: #0f766e;
+  background: #0f766e;
+  color: #fff;
+}
+
+.pa-btn--primary:hover:not(:disabled) {
+  border-color: #115e59;
+  background: #115e59;
+}
+
+.pa-btn--danger {
+  border-color: #fecaca;
+  background: #fff7f7;
+  color: #dc2626;
+}
+
+.pa-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.pa-error {
+  margin-top: 16px;
+  padding: 11px 13px;
+  border: 1px solid #fed7aa;
+  border-radius: 10px;
+  background: #fff7ed;
+  color: #c2410c;
+  font-size: 11px;
+}
+
+.pa-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.pa-kpi {
+  display: grid;
+  min-height: 116px;
+  align-content: center;
+  gap: 6px;
+  padding: 17px;
+  border: 1px solid #e7f5f3;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 12px 34px rgb(17 94 89 / 4%);
+}
+
+.pa-kpi span {
+  color: #64748b;
+  font-size: 9.5px;
+}
+
+.pa-kpi strong {
+  color: #172554;
+  font-size: 27px;
+  font-weight: 720;
+}
+
+.pa-kpi small {
+  color: #94a3b8;
+  font-size: 8.5px;
+}
+
+.pa-panel {
+  margin-top: 13px;
+  overflow: hidden;
+  border: 1px solid #e7f5f3;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 12px 34px rgb(17 94 89 / 4%);
+}
+
+.pa-toolbar {
+  display: flex;
+  min-height: 58px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 15px;
+  border-bottom: 1px solid #edf6f3;
+  background: #fbfdfc;
+}
+
+.pa-toolbar__tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.pa-toolbar__tabs button {
+  min-height: 33px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #64748b;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 620;
+  cursor: pointer;
+}
+
+.pa-toolbar__tabs button.is-active {
+  background: #e7f5f3;
+  color: #0f766e;
+}
+
+.pa-search {
+  display: flex;
+  flex: 0 0 min(390px, 44%);
+  gap: 7px;
+}
+
+.pa-search input,
+.pa-filter {
+  width: 100%;
+  min-width: 0;
+  height: 34px;
+  padding: 0 11px;
+  border: 1px solid #dcebe7;
+  border-radius: 9px;
+  background: #fff;
+  color: #172554;
+  font-family: inherit;
+  font-size: 10.5px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.pa-search input:focus,
+.pa-filter:focus {
+  border-color: #14b8a6;
+  box-shadow: 0 0 0 3px rgb(15 118 110 / 8%);
+}
+
+.pa-search .pa-btn {
+  flex: 0 0 auto;
+  padding-right: 12px;
+  padding-left: 12px;
+  white-space: nowrap;
+}
+
+.pa-table-wrap {
+  overflow-x: auto;
+}
+
+.pa-table {
+  width: 100%;
+  min-width: 900px;
+  border-collapse: collapse;
+}
+
+.pa-table th {
+  padding: 10px 13px;
+  border-bottom: 1px solid #edf6f3;
+  background: #f8fafc;
+  color: #94a3b8;
+  font-size: 8.5px;
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.pa-table td {
+  padding: 12px 13px;
+  border-bottom: 1px solid #edf6f3;
+  color: #475569;
+  font-size: 10px;
+  vertical-align: middle;
+}
+
+.pa-table tbody tr:hover {
+  background: #fbfdfc;
+}
+
+.pa-table strong {
+  color: #334155;
+  font-size: 10.5px;
+  font-weight: 640;
+}
+
+.pa-table small {
+  display: block;
+  margin-top: 3px;
+  color: #94a3b8;
+  font-size: 8.5px;
+}
+
+.pa-pill {
+  display: inline-flex;
+  min-height: 23px;
+  align-items: center;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #64748b;
+  font-size: 8.5px;
+  font-weight: 680;
+  white-space: nowrap;
+}
+
+.pa-pill--good,
+.pa-pill--published,
+.pa-pill--active {
+  background: #ecfdf5;
+  color: #0f766e;
+}
+
+.pa-pill--warn,
+.pa-pill--pending {
+  background: #fff7ed;
+  color: #c2410c;
+}
+
+.pa-pill--bad,
+.pa-pill--failed,
+.pa-pill--blocked {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.pa-progress {
+  width: 92px;
+  height: 5px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #edf2f1;
+}
+
+.pa-progress i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #14b8a6;
+}
+
+.pa-progress i.is-warn {
+  background: #f97316;
+}
+
+.pa-empty {
+  display: grid;
+  min-height: 220px;
+  place-items: center;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.pa-pagination {
+  display: flex;
+  min-height: 54px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 15px;
+  border-top: 1px solid #edf6f3;
+  color: #94a3b8;
+  font-size: 9.5px;
+}
+
+.pa-pagination > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pa-tag {
+  display: inline-flex;
+  min-height: 22px;
+  align-items: center;
+  padding: 0 7px;
+  border-radius: 7px;
+  background: #f0fdfa;
+  color: #0f766e;
+  font-size: 8.5px;
+}
+
+@media (width <= 1100px) {
+  .pa-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width <= 760px) {
+  .pa-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .pa-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .pa-search {
+    flex-basis: auto;
+  }
+
+  .pa-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width <= 520px) {
+  .pa-kpis {
+    grid-template-columns: 1fr;
+  }
+}

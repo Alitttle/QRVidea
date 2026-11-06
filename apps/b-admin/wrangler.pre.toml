@@ -1,0 +1,5 @@
+# Cloudflare Pages 预发管理端（静态 SPA）
+# 由 scripts/deploy-cf-pages.mjs 复制为 wrangler.toml 后再部署（Pages 不支持 -c）
+name = "qrveo-admin-pre"
+compatibility_date = "2025-03-12"
+pages_build_output_dir = "dist"

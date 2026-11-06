@@ -1,0 +1,219 @@
+{
+  "Tab切换式分类导航": {
+    "en_US": "Tabbed category navigation",
+    "ko_KR": "탭 카테고리 내비",
+    "ja_JP": "タブ式カテゴリナビ"
+  },
+  "一级分类-Tab": {
+    "en_US": "Level-1 · Tabs",
+    "ko_KR": "1차·탭",
+    "ja_JP": "第1階・タブ"
+  },
+  "一级分类-Tab导航": {
+    "en_US": "Level-1 tab nav",
+    "ko_KR": "1차 탭 내비",
+    "ja_JP": "第1階タブナビ"
+  },
+  "一级分类-列表": {
+    "en_US": "Level-1 list",
+    "ko_KR": "1차 목록",
+    "ja_JP": "第1階リスト"
+  },
+  "一级分类-列表样式": {
+    "en_US": "Level-1 list style",
+    "ko_KR": "1차 리스트 스타일",
+    "ja_JP": "第1階リスト様式"
+  },
+  "一级分类-网格": {
+    "en_US": "Level-1 grid",
+    "ko_KR": "1차 그리드",
+    "ja_JP": "第1階グリッド"
+  },
+  "一级分类-网格卡片": {
+    "en_US": "Level-1 grid cards",
+    "ko_KR": "1차 그리드 카드",
+    "ja_JP": "第1階グリッドカード"
+  },
+  "一级分类图文列表，分类较少的内容页": {
+    "en_US": "Level-1 image list — few categories",
+    "ko_KR": "1차 이미지 리스트",
+    "ja_JP": "第1階図文リスト"
+  },
+  "一级分类网格卡片，频道入口快速分流": {
+    "en_US": "Level-1 grid cards — quick channel split",
+    "ko_KR": "1차 그리드 채널",
+    "ja_JP": "第1階チャネル分岐"
+  },
+  "三级分类-侧边栏": {
+    "en_US": "Level-3 sidebar",
+    "ko_KR": "3차 사이드바",
+    "ja_JP": "第3階サイドバー"
+  },
+  "三级分类侧边导航，层级较深的知识库": {
+    "en_US": "Level-3 side nav — deep knowledge base",
+    "ko_KR": "3차 사이드 내비",
+    "ja_JP": "第3階サイドナビ"
+  },
+  "专栏 · 共 12 节": {
+    "en_US": "Column · 12 sections",
+    "ko_KR": "칼럼·총 12절",
+    "ja_JP": "コラム・全12節"
+  },
+  "二级分类-分组": {
+    "en_US": "Level-2 groups",
+    "ko_KR": "2차 그룹",
+    "ja_JP": "第2階グループ"
+  },
+  "二级分类-分组展示": {
+    "en_US": "Level-2 grouped layout",
+    "ko_KR": "2차 그룹 표시",
+    "ja_JP": "第2階グループ表示"
+  },
+  "二级分类分组展示，按主题聚合查找": {
+    "en_US": "Level-2 clusters — browse by theme",
+    "ko_KR": "2차 주제별 묶음",
+    "ja_JP": "第2階テーマ集約"
+  },
+  "产品知识": {
+    "en_US": "Product knowledge",
+    "ko_KR": "제품 지식",
+    "ja_JP": "製品知識"
+  },
+  "企业培训": {
+    "en_US": "Corporate training",
+    "ko_KR": "기업 교육",
+    "ja_JP": "企業研修"
+  },
+  "公司制度": {
+    "en_US": "Company policies",
+    "ko_KR": "사내 제도",
+    "ja_JP": "社内規程"
+  },
+  "分类视频列表": {
+    "en_US": "Category video list",
+    "ko_KR": "분류 영상 목록",
+    "ja_JP": "カテゴリ動画一覧"
+  },
+  "分类视频长列表，同类视频连续浏览": {
+    "en_US": "Long category list — binge same topic",
+    "ko_KR": "긴 분류 영상 목록",
+    "ja_JP": "長一覧・同カテゴリ連続"
+  },
+  "培训视频第一集": {
+    "en_US": "Training video · Ep.1",
+    "ko_KR": "교육 영상 1화",
+    "ja_JP": "研修動画 第1回"
+  },
+  "培训视频第三集": {
+    "en_US": "Training video · Ep.3",
+    "ko_KR": "교육 영상 3화",
+    "ja_JP": "研修動画 第3回"
+  },
+  "培训视频第二集": {
+    "en_US": "Training video · Ep.2",
+    "ko_KR": "교육 영상 2화",
+    "ja_JP": "研修動画 第2回"
+  },
+  "培训视频第四集": {
+    "en_US": "Training video · Ep.4",
+    "ko_KR": "교육 영상 4화",
+    "ja_JP": "研修動画 第4回"
+  },
+  "基础功能": { "en_US": "Basics", "ko_KR": "기본 기능", "ja_JP": "基本機能" },
+  "安全生产": {
+    "en_US": "Workplace safety",
+    "ko_KR": "안전 생산",
+    "ja_JP": "安全生産"
+  },
+  "客户案例": {
+    "en_US": "Customer stories",
+    "ko_KR": "고객 사례",
+    "ja_JP": "顧客事例"
+  },
+  "岗位技能": {
+    "en_US": "Role skills",
+    "ko_KR": "직무 스킬",
+    "ja_JP": "職種スキル"
+  },
+  "推荐": { "en_US": "Recommended", "ko_KR": "추천", "ja_JP": "おすすめ" },
+  "操作规范": {
+    "en_US": "Operating standards",
+    "ko_KR": "작업 규범",
+    "ja_JP": "操作規範"
+  },
+  "教育机构": {
+    "en_US": "Education",
+    "ko_KR": "교육 기관",
+    "ja_JP": "教育機関"
+  },
+  "新员工入职": {
+    "en_US": "New hire onboarding",
+    "ko_KR": "신입 입사",
+    "ja_JP": "新入社員オンボーディング"
+  },
+  "时长 08:00 · 2026-03-15": {
+    "en_US": "Runtime 08:00 · 2026-03-15",
+    "ko_KR": "08:00·2026-03-15",
+    "ja_JP": "08:00・2026-03-15"
+  },
+  "时长 12:45 · 2026-03-18": {
+    "en_US": "Runtime 12:45 · 2026-03-18",
+    "ko_KR": "12:45·2026-03-18",
+    "ja_JP": "12:45・2026-03-18"
+  },
+  "时长 15:30 · 2026-03-20": {
+    "en_US": "Runtime 15:30 · 2026-03-20",
+    "ko_KR": "15:30·2026-03-20",
+    "ja_JP": "15:30・2026-03-20"
+  },
+  "时长 20:10 · 2026-03-12": {
+    "en_US": "Runtime 20:10 · 2026-03-12",
+    "ko_KR": "20:10·2026-03-12",
+    "ja_JP": "20:10・2026-03-12"
+  },
+  "最佳实践": {
+    "en_US": "Best practices",
+    "ko_KR": "모범 사례",
+    "ja_JP": "ベストプラクティス"
+  },
+  "月度学习": {
+    "en_US": "Monthly learning",
+    "ko_KR": "월간 학습",
+    "ja_JP": "月次学習"
+  },
+  "消防知识": {
+    "en_US": "Fire safety knowledge",
+    "ko_KR": "소방 지식",
+    "ja_JP": "消防知識"
+  },
+  "点击查看内容 →": {
+    "en_US": "View content →",
+    "ko_KR": "내용 보기 →",
+    "ja_JP": "内容を見る →"
+  },
+  "点击进入查看内容 →": {
+    "en_US": "Tap in to view →",
+    "ko_KR": "탭하여 보기 →",
+    "ja_JP": "タップして表示 →"
+  },
+  "燃气集团": {
+    "en_US": "Gas utility group",
+    "ko_KR": "가스 그룹",
+    "ja_JP": "ガスグループ"
+  },
+  "示例专栏": {
+    "en_US": "Sample column",
+    "ko_KR": "예시 칼럼",
+    "ja_JP": "サンプルコラム"
+  },
+  "选择分类后将展示该分类下的视频和专栏内容": {
+    "en_US": "Pick a category to show its videos & columns.",
+    "ko_KR": "분류 선택 시 영상·칼럼 표시",
+    "ja_JP": "カテゴリ選択で動画とコラム"
+  },
+  "高级功能": {
+    "en_US": "Advanced features",
+    "ko_KR": "고급 기능",
+    "ja_JP": "高度な機能"
+  }
+}

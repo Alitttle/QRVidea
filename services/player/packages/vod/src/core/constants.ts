@@ -1,0 +1,1 @@
+export const VOD_FORM_COMPLETED_LOCAL_KEY = 'VOD_FORM_COMPLETED' // 表单完成记录localstory key

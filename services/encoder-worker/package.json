@@ -1,0 +1,58 @@
+{
+  "name": "pseudo",
+  "version": "1.0.0",
+  "description": "pseudo live",
+  "main": "app.js",
+  "scripts": {
+    "dev": "cross-env NODE_ENV=development nodemon --inspect ./src/app.ts",
+    "build": "npx tsc && node ./dist/moveSource.js && npm run echo",
+    "echo": "echo 'A POLYV project was successfully build.'",
+    "test": "mocha -r ts-node/register ./test/queue-consumer.test.ts ./test/storage-provider.test.ts ./test/logger-prefix.test.ts",
+    "test:legacy": "mocha ./test/*.js",
+    "eslint": "eslint ./ --fix --ext .ts --ext .js",
+    "debug": "npm run buildDocker && npm run runDocker",
+    "buildDocker": "docker build . -t yangxigui/globalliveencoder",
+    "runDocker": "docker run -e NODE_ENV=development -e \"sourceUrl=https://video-source.kingswayvideo.com/104663822060547331834/vod/video/p5qk80jkml.mp4\" -e codecName=h264 -e width=1080 -e height=1920 -e vedioBitrate=2000 -e audioBitrate=120 -e name=测试视频编码 -e toEncode=Y -e id=8b6dc260-d127-11ee-8d95-4302caf9d080 -e accountId=KRNFK2e1 -e token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6Iua1i-ivleinhumikee8lueggSIsInVzZXJJZCI6InRQOUloNUlGIiwicm9sZSI6Im1hbmFnZXIiLCJqd3RUeXBlIjoiaW50ZXJuYWwiLCJpYXQiOjE3MDg1ODUzNDV9.2p-lVQv90lfG5js7AMKXfFiyBd0d9UayeojIBbwGOXM -e failCount=0 -e startProgress=20 -e duration=18 -it --rm yangxigui/globalliveencoder",
+    "dockerTag": "git pull && npm run buildDocker && docker image tag yangxigui/globalliveencoder uswccr.ccs.tencentyun.com/kingsway-live/vod-encoder:${npm_config_tag} && docker push uswccr.ccs.tencentyun.com/kingsway-live/vod-encoder:${npm_config_tag}"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://git-internal.polyv.net/node/global-vod-encoder.git"
+  },
+  "author": "yangxigui",
+  "license": "ISC",
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.758.0",
+    "@aws-sdk/lib-storage": "^3.758.0",
+    "axios": "^1.6.7",
+    "cos-nodejs-sdk-v5": "^2.13.1",
+    "express": "^4.17.1",
+    "fluent-ffmpeg": "^2.1.2",
+    "got": "^11.8.2",
+    "ioredis": "^4.27.6",
+    "qcloud-cos-sts": "^3.1.0",
+    "sharp": "^0.33.3",
+    "socket.io-client": "^2.*",
+    "typescript": "^5.8.3",
+    "uuid": "^11.1.0",
+    "winston": "^3.3.3"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.11",
+    "@types/fluent-ffmpeg": "^2.1.17",
+    "@types/ioredis": "^4.26.5",
+    "@types/mocha": "^8.2.2",
+    "@types/node": "^14.14.41",
+    "@types/socket.io-client": "^1.4.36",
+    "@typescript-eslint/eslint-plugin": "^4.22.0",
+    "@typescript-eslint/parser": "^4.22.0",
+    "babel-eslint": "^10.1.0",
+    "cross-env": "^7.0.3",
+    "eslint": "^7.24.0",
+    "eslint-plugin-sonarjs": "^0.6.0",
+    "husky": "^3.1.0",
+    "mocha": "^8.3.2",
+    "nodemon": "^2.0.7",
+    "ts-node": "^9.1.1"
+  }
+}

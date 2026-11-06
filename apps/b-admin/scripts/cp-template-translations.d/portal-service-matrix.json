@@ -1,0 +1,207 @@
+{
+  "一页讲清服务矩阵": {
+    "en_US": "Your service matrix on one page",
+    "ja_JP": "サービスマトリクスを1ページで",
+    "ko_KR": "한 페이지로 서비스 매트릭스"
+  },
+  "服务分类、适用客户、客户案例、合作流程和商务咨询都用地图式结构串起来。": {
+    "en_US": "Service categories, ideal customers, case studies, engagement steps, and business inquiry—connected in a SOLUTION MAP layout.",
+    "ja_JP": "サービス分類、対象顧客、導入事例、協業フロー、商談までをマップ型で一気通貫に整理します。",
+    "ko_KR": "서비스 분류, 적합 고객, 고객 사례, 협업 프로세스, 비즈니스 문의까지 SOLUTION MAP 구조로 연결합니다."
+  },
+  "预约商务咨询": {
+    "en_US": "Talk to sales",
+    "ja_JP": "商談のお問い合わせ",
+    "ko_KR": "상담 신청"
+  },
+  "查看客户案例": {
+    "en_US": "View case study",
+    "ja_JP": "導入事例を見る",
+    "ko_KR": "자세히 보기"
+  },
+  "服务矩阵": {
+    "en_US": "Service matrix",
+    "ja_JP": "サービスマトリクス",
+    "ko_KR": "서비스 매트릭스"
+  },
+  "诊断咨询 → 方案落地": {
+    "en_US": "Discovery → solution delivery",
+    "ja_JP": "診断コンサル → ソリューション実装",
+    "ko_KR": "진단 컨설팅 → 솔루션 도입"
+  },
+  "识别问题，匹配服务组合，进入交付实施。": {
+    "en_US": "Pinpoint needs, align the right service mix, and move into delivery.",
+    "ja_JP": "課題を特定し、最適なサービス組み合わせを提案し、実行フェーズへ移行します。",
+    "ko_KR": "이슈를 파악하고 서비스 조합을 맞춘 뒤, 실행·도입 단계로 이어집니다."
+  },
+  "客户案例 → 合作流程": {
+    "en_US": "Case studies → engagement process",
+    "ja_JP": "導入事例 → 協業フロー",
+    "ko_KR": "고객 사례 → 협업 프로세스"
+  },
+  "用案例建立信任，再承接商务咨询。": {
+    "en_US": "Earn trust with proof, then convert to qualified sales conversations.",
+    "ja_JP": "事例で信頼を醸成し、商談・お問い合わせへつなげます。",
+    "ko_KR": "사례로 신뢰를 쌓은 뒤 비즈니스 상담으로 연결합니다."
+  },
+  "需要组合方案？": {
+    "en_US": "Need a bundled solution?",
+    "ja_JP": "サービスを組み合わせたいですか？",
+    "ko_KR": "통합 솔루션이 필요하신가요?"
+  },
+  "留下需求，顾问会按行业和阶段给出服务组合建议。": {
+    "en_US": "Share your requirements—our consultants will recommend a service mix by industry and maturity stage.",
+    "ja_JP": "ニーズをご入力ください。業種・フェーズに応じたサービス組み合わせをコンサルタントがご提案します。",
+    "ko_KR": "요구사항을 남겨 주시면 업종·단계에 맞는 서비스 조합을 컨설턴트가 제안합니다."
+  },
+  "商务咨询": {
+    "en_US": "Business inquiry",
+    "ja_JP": "お問い合わせ",
+    "ko_KR": "비즈니스 문의"
+  },
+  "服务分类": {
+    "en_US": "Service categories",
+    "ja_JP": "サービス分類",
+    "ko_KR": "서비스 분류"
+  },
+  "诊断咨询": {
+    "en_US": "Discovery consulting",
+    "ja_JP": "診断コンサル",
+    "ko_KR": "진단 컨설팅"
+  },
+  "可替换为文件、链接、视频或专栏资料": {
+    "en_US": "Swap in files, links, video, or column content",
+    "ja_JP": "資料・リンク・動画・コラムなどに差し替え可能",
+    "ko_KR": "파일, 링크, 영상, 칼럼 자료로 교체 가능"
+  },
+  "领取": {
+    "en_US": "Get",
+    "ja_JP": "受取",
+    "ko_KR": "받기"
+  },
+  "方案落地": {
+    "en_US": "Implementation",
+    "ja_JP": "ソリューション実装",
+    "ko_KR": "솔루션 도입"
+  },
+  "持续运营": {
+    "en_US": "Ongoing operations",
+    "ja_JP": "継続運用",
+    "ko_KR": "지속 운영"
+  },
+  "合作流程": {
+    "en_US": "Engagement process",
+    "ja_JP": "協業フロー",
+    "ko_KR": "협업 프로세스"
+  },
+  "第一步": {
+    "en_US": "Step 1",
+    "ja_JP": "ステップ1",
+    "ko_KR": "1단계"
+  },
+  "需求沟通和现状诊断。": {
+    "en_US": "Align on goals and assess the current state.",
+    "ja_JP": "要件すり合わせと現状診断。",
+    "ko_KR": "요구사항 공유 및 현황 진단."
+  },
+  "第二步": {
+    "en_US": "Step 2",
+    "ja_JP": "ステップ2",
+    "ko_KR": "2단계"
+  },
+  "方案确认、交付实施和复盘。": {
+    "en_US": "Scope sign-off, delivery execution, and retrospective.",
+    "ja_JP": "スコープ確定、実行・導入、振り返り。",
+    "ko_KR": "범위 확정, 실행·도입, 회고."
+  },
+  "客户案例": {
+    "en_US": "Customer stories",
+    "ja_JP": "導入事例",
+    "ko_KR": "고객 사례"
+  },
+  "行业案例": {
+    "en_US": "Industry cases",
+    "ja_JP": "業界事例",
+    "ko_KR": "업종 사례"
+  },
+  "复购客户": {
+    "en_US": "Repeat customers",
+    "ja_JP": "リピート顧客",
+    "ko_KR": "재구매 고객"
+  },
+  "线索沉淀": {
+    "en_US": "Lead capture",
+    "ja_JP": "リードの蓄積",
+    "ko_KR": "리드 축적"
+  },
+  "案例讲解": {
+    "en_US": "Case walkthrough",
+    "ja_JP": "事例解説",
+    "ko_KR": "사례 설명"
+  },
+  "展示行业背景、执行过程和成果数据。": {
+    "en_US": "Surface industry context, execution, and outcome metrics.",
+    "ja_JP": "業界背景、実行プロセス、成果指標を提示します。",
+    "ko_KR": "업종 배경, 실행 과정, 성과 지표를 보여 줍니다."
+  },
+  "获取服务组合建议": {
+    "en_US": "Get a service mix recommendation",
+    "ja_JP": "サービス組み合わせのご提案を受ける",
+    "ko_KR": "서비스 조합 제안 받기"
+  },
+  "告诉我们行业、规模和当前目标，顾问会给出适合的服务路径。": {
+    "en_US": "Share industry, company size, and goals—we’ll map the right service path.",
+    "ja_JP": "業種・規模・目標をご入力ください。最適なサービスパスをコンサルタントがご提案します。",
+    "ko_KR": "업종, 규모, 목표를 알려 주시면 맞는 서비스 경로를 컨설턴트가 제안합니다."
+  },
+  "商务咨询表单": {
+    "en_US": "Sales inquiry form",
+    "ja_JP": "お問い合わせフォーム",
+    "ko_KR": "상담 신청 폼"
+  },
+  "收集行业、规模、目标和联系方式。": {
+    "en_US": "Captures industry, scale, objectives, and contact details.",
+    "ja_JP": "業種、規模、目標、連絡先を収集します。",
+    "ko_KR": "업종, 규모, 목표, 연락처를 수집합니다."
+  },
+  "商务顾问二维码": {
+    "en_US": "Sales advisor QR",
+    "ja_JP": "営業担当QR",
+    "ko_KR": "영업 담당 QR"
+  },
+  "扫码联系商务顾问。": {
+    "en_US": "Scan to connect with a sales advisor.",
+    "ja_JP": "スキャンで営業担当へご連絡ください。",
+    "ko_KR": "스캔하여 영업 담당과 연결하세요."
+  },
+  "\" alt=\"二维码\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>": {
+    "en_US": "\" alt=\"QR code\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>",
+    "ja_JP": "\" alt=\"QRコード\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>",
+    "ko_KR": "\" alt=\"QR 코드\" data-cp-qrcode-img=\"1\" style=\"width:96px;height:96px;min-width:96px;min-height:96px;max-width:96px;max-height:96px;aspect-ratio:1;object-fit:contain;display:block;\"/>"
+  },
+  "首页": {
+    "en_US": "Home",
+    "ja_JP": "ホーム",
+    "ko_KR": "홈"
+  },
+  "内容": {
+    "en_US": "Content",
+    "ja_JP": "内容",
+    "ko_KR": "콘텐츠"
+  },
+  "资料": {
+    "en_US": "Docs",
+    "ja_JP": "資料",
+    "ko_KR": "자료"
+  },
+  "咨询": {
+    "en_US": "Sales",
+    "ja_JP": "問い合わせ",
+    "ko_KR": "상담"
+  },
+  "二维码": {
+    "en_US": "QR code",
+    "ja_JP": "QRコード",
+    "ko_KR": "QR 코드"
+  }
+}

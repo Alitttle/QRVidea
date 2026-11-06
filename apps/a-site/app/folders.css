@@ -1,0 +1,55 @@
+.folder-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+.folder-toolbar > label:first-child { flex: 1; min-width: 180px; max-width: 440px; }
+.folder-toolbar select, .bulk-toolbar select, .library-dialog select { min-height: 44px; width: 100%; min-width: 0; background: #fff; border: 1px solid #b9c4bd; border-radius: 6px; padding: 10px 12px; color: var(--ink); font: inherit; font-size: 14px; }
+.folder-toolbar .text-button { min-height: 44px; }
+.folder-checkbox { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; font-size: 13px; cursor: pointer; }
+.folder-checkbox input, .asset-select input { width: 18px; height: 18px; margin: 0; accent-color: var(--green); flex: none; }
+.folder-breadcrumb, .folder-children { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; min-width: 0; margin-bottom: 10px; }
+.folder-breadcrumb:empty, .folder-children:empty { display: none; }
+.folder-breadcrumb button { overflow-wrap: anywhere; text-align: left; max-width: 100%; }
+.folder-breadcrumb [aria-current] { color: var(--ink); }
+.folder-separator { font-size: 12px; color: var(--muted); }
+.folder-children .folder-child { border: 1px solid var(--line); min-height: 44px; overflow-wrap: anywhere; text-align: left; max-width: 100%; }
+.extra-filters { margin: 6px 0; }
+.extra-filters summary { cursor: pointer; font-size: 13px; color: var(--green); padding: 10px 0; min-height: 44px; }
+.extra-filters .library-toolbar { padding: 6px 0 12px; }
+.extra-filters .library-toolbar label { flex: 1; max-width: 300px; font-size: 13px; display: grid; gap: 6px; }
+.bulk-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; position: sticky; top: 0; z-index: 2; background: var(--cream); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 10px 0; font-size: 13px; }
+.bulk-toolbar > p { flex-basis: 100%; margin: 0; }
+#bulk-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-left: auto; }
+#bulk-actions label { min-width: 140px; }
+#bulk-actions .text-button { border: 1px solid var(--line); min-height: 44px; }
+.asset-select { display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; cursor: pointer; flex: none; }
+.asset-row.is-selected { background: #edf2ee; }
+.asset-row .asset-folder-path { margin-top: 6px; color: #456455; font-size: 12px; }
+#batch-names { padding-left: 20px; font-size: 14px; line-height: 1.8; overflow-wrap: anywhere; }
+#batch-folder-fields, #batch-tags-fields { display: grid; gap: 10px; }
+#delete-folder { display: block; margin-top: 22px; min-height: 44px; border: 1px solid var(--line); }
+.primary.danger { background: #843e33; border-color: #843e33; color: #fff; }
+[role=status].is-error { color: #963f34; }
+#library-status:empty { display: none; }
+.library-dialog select { font-size: 16px; }
+.upload-queue.is-complete { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 0; }
+.upload-queue.is-complete h2 { margin: 0; font-size: 14px; }
+.upload-queue.is-complete > .library-note { display: none; }
+.upload-completed { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; }
+.upload-completed button { min-height: 44px; }
+@media (max-width: 620px) {
+  #view-assets .library-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 20px 0; }
+  #view-assets .library-head h1 { font-size: 23px; }
+  #view-assets .library-head p { display: none; }
+  #view-assets .library-head .primary { margin: 0; width: auto; padding: 10px 12px; min-height: 44px; }
+  .folder-toolbar > label:first-child { flex-basis: 100%; max-width: none; }
+  .folder-toolbar select, .bulk-toolbar select { font-size: 16px; }
+  .folder-children { display: none; }
+  #view-assets > .library-toolbar { display: flex; }
+  #view-assets > .library-toolbar .library-search { flex: 1; min-width: 0; }
+  #view-assets > .library-toolbar label:last-child { flex: 0 0 114px; min-width: 0; }
+  #view-assets .library-results { margin: 0; }
+  #library-upload-hint { font-size: 12px; }
+  .extra-filters .library-toolbar label { max-width: none; }
+  #bulk-actions { margin-left: 0; flex-basis: 100%; }
+  #bulk-actions label { flex: 1; }
+  .asset-select { min-width: 32px; }
+  .asset-identity { gap: 8px; }
+}

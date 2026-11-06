@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mysql-data
+  namespace: vod-private
+  labels:
+    app: mysql
+    app.kubernetes.io/part-of: vod-private
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 50Gi
+  # storageClassName: 由 install.sh 探测后注入；留空则用集群默认

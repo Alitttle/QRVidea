@@ -1,0 +1,50 @@
+.kplayer {
+  .kwplayer-control,
+  .kwplayer-control__mask,
+  .kwplayer-control__top,
+  .kwplayer-control__progress,
+  .kwplayer-control__bottom,
+  .kwplayer-control__pendant {
+    transition: .3s;
+  }
+
+  // fade 过渡
+  &[data-ctrl-transition='fade'] {
+    &[data-ctrl-hidden='true'] {
+      .kwplayer-control__mask,
+      .kwplayer-control__top,
+      .kwplayer-control__progress,
+      .kwplayer-control__bottom {
+        opacity: 0;
+      }
+
+      &.kplayer--pc {
+        .kwplayer-control__pendant {
+          transform: translate3d(0, 55px, 0);
+        }
+      }
+      &.kplayer--mobile {
+        .kwplayer-control__pendant {
+          transform: translate3d(0, 25px, 0);
+        }
+      }
+    }
+  }
+
+  // move 过渡
+  &[data-ctrl-transition='move'] {
+    &[data-ctrl-hidden='true'] {
+      .kwplayer-control__progress,
+      .kwplayer-control__bottom {
+        opacity: 0;
+      }
+
+      .kwplayer-control--pc {
+        transform: translateY(50px);
+      }
+      .kwplayer-control--mobile {
+        transform: translateY(30px);
+      }
+    }
+  }
+}

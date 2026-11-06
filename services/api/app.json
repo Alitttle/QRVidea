@@ -1,0 +1,35 @@
+{
+  "apps" : [{
+    "name"       : "cuplayer-mexico-server",
+    "script"     : "./dist/main.js",
+    "instances"  : 1,
+    "exec_mode"  : "cluster",
+    "instance_var": "INSTANCE_ID",
+    "out_file" : "./logs/polyv-cuplayer-node/polyv-cuplayer-node.log",
+    "error_file" : "./logs/polyv-cuplayer-node/polyv-cuplayer-node_error.log",
+    "interpreter_args": "--nouse-idle-notification --max-old-space-size=1024",
+    "end": {
+      "NODE_ENV": "production",
+      "PORT": 3015
+    },
+    "env_development": {
+      "NODE_ENV": "development",
+      "PORT": 3015,
+      "FRONT_END_URL": "https://test-mexico-admin.kingswayvideo.com",
+      "API_HOST": "https://test-mexico.kingswayvideo.com",
+      "GOOGLE_REDIRECT_URI": "https://test-mexico.kingswayvideo.com/oauth2/redirect/google"
+    },
+    "env_local": {
+      "NODE_ENV": "local",
+      "PORT": 3015
+    },
+    "env_production": {
+      "NODE_ENV": "production",
+      "PORT": 3015
+    },
+    "env_preRelease": {
+      "NODE_ENV": "preRelease",
+      "PORT": 3015
+    }
+  }]
+}

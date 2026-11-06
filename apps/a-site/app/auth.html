@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>QRveo</title>
+  <link rel="icon" href="/logo.png" type="image/png">
+  <link rel="stylesheet" href="/app.css?v=20261029-auth-nav">
+  <link rel="stylesheet" href="/security.css">
+  <link rel="stylesheet" href="/auth.css?v=20261029-2">
+  <script src="/i18n.js?v=20261029-trial-benefits-v1" defer></script>
+  <script src="/backend.js?v=20261029-trial-session-v2" defer></script>
+  <script src="/auth.js?v=20261029-trial-session-v2" defer></script>
+  <script src="/password-controls.js" defer></script>
+</head>
+<body class="auth-page">
+  <header class="site-header">
+    <a href="/" class="brand" aria-label="QRveo"><img src="/logo.png" alt="QRveo"></a>
+    <div class="auth-header-actions">
+      <a href="/" class="header-home" data-i18n="home">Inicio</a>
+      <label class="language-control">
+        <span class="sr-only" data-i18n="language">Idioma</span>
+        <select data-language-select aria-label="Idioma">
+          <option value="es-MX">Español</option>
+          <option value="en">English</option>
+          <option value="zh-CN">简体中文</option>
+        </select>
+      </label>
+    </div>
+  </header>
+  <main class="auth-shell">
+    <section class="auth-wrap">
+      <p class="eyebrow" data-i18n="yourWorkspace">TU ESPACIO</p>
+      <h1 id="auth-title"></h1>
+      <p id="auth-intro"></p>
+      <form id="auth-form">
+        <label for="email" data-i18n="email">Correo electrónico</label>
+        <input id="email" type="email" maxlength="254" autocomplete="username" required>
+        <label for="password" data-i18n="password">Contraseña</label>
+        <div class="password-field">
+          <input id="password" type="password" maxlength="128" autocomplete="current-password" required>
+          <button type="button" class="text-button" data-toggle-password="password" aria-controls="password" aria-pressed="false" data-i18n="showPassword">Mostrar</button>
+        </div>
+        <p id="auth-password-hint" class="library-note" data-i18n="passwordPolicy" hidden>Entre 8 y 20 caracteres.</p>
+        <button class="primary" type="submit" id="auth-submit"></button>
+      </form>
+      <p id="auth-status" role="status" aria-live="polite"></p>
+      <div class="auth-meta">
+        <a id="forgot-password" class="auth-recovery-link" href="/recover" data-i18n="forgotPassword">¿Olvidaste tu contraseña?</a>
+        <p><a id="auth-switch"></a></p>
+      </div>
+      <div class="trial-divider"><span data-i18n="or">o</span></div>
+      <button id="try-now" class="outline-button" data-i18n="tryNow">Probar sin registrarme</button>
+      <p class="trial-note" data-i18n="trialNote">Prueba por 14 días: una página con varios archivos, hasta 100 MB por archivo. Regístrate para conservar el trabajo.</p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kingsway VodPlayer embed test</title>
+  </head>
+
+  <body>
+    <p>data-kingsway-player embed code:</p>
+    <div id="plv_k1aa93ba48c1a0555d5dc2b9f625bdf9"></div>
+
+    <p>iframe embed code:</p>
+    <iframe
+      style="width: 600px; height: 338px"
+      frameborder="no"
+      allowfullscreen
+      mozallowfullscreen
+      webkitallowfullscreen
+      src="//test-m.kingswayvideo.com/videos/k1aa93ba48c1a0555d5dc2b9f625bdf9_k"
+    ></iframe>
+
+    <script src="//test-m-assets.kingswayvideo.com/cuplayer-vod-player/cu-dev/vod-player.min.js"></script>
+    <script>
+      new VodPlayer('#plv_k1aa93ba48c1a0555d5dc2b9f625bdf9', {
+        vid: 'k1aa93ba48c1a0555d5dc2b9f625bdf9',
+        width: '600',
+        height: '338',
+        apiDomain: 'https://test-mexico.kingswayvideo.com'
+      });
+    </script>
+  </body>
+</html>

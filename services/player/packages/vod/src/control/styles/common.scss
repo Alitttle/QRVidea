@@ -1,0 +1,48 @@
+@import './transition.scss';
+
+.kwplayer-control {
+  width: 100%;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 75;
+}
+.kwplayer-control--locked {
+  pointer-events: none;
+}
+
+.kwplayer-control__top {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.kwplayer-control__top-item {
+  margin-top: 8px;
+}
+
+.kwplayer-control__pendant {
+  height: 0;
+  position: relative;
+  transition: 0.3s;
+  // iOS Safari: 避免 hidden/visible 时 transform 从 none ⇄ translateY 导致合成层重建闪烁
+  // 始终保持 transform 存在，让挂件区一直在同一合成层上
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.kwplayer-control__pendant__content {
+  position: absolute;
+	bottom: 0;
+	right: 12px;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+  line-height: 18px;
+
+  & > div {
+    flex-shrink: 0;
+    margin-top: 12px;
+  }
+}

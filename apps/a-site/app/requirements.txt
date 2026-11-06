@@ -1,0 +1,4 @@
+# Optional QR PDF export, installed in the bundled local runtime used for verification.
+reportlab==4.4.9
+bleach==6.2.0
+tinycss2==1.4.0

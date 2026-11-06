@@ -1,0 +1,297 @@
+{
+  "01 模块定位": {
+    "en_US": "01 · module placement",
+    "ko_KR": "01 · 모듈 위치",
+    "ja_JP": "01 · モジュール位置"
+  },
+  "1. 理清课程或专题页的内容结构。": {
+    "en_US": "1. Clarify the content structure of a course or topic page.",
+    "ko_KR": "1. 강좌·특집 페이지의 콘텐츠 구조를 정리합니다.",
+    "ja_JP": "1. コース／特集ページの内容構成を整理します。"
+  },
+  "1:500 清水稀释": {
+    "en_US": "Dilute 1:500 with clean water",
+    "ko_KR": "정수 500배 희석(1:500)",
+    "ja_JP": "水で1:500に希釈"
+  },
+  "1、先明确页面目标与目标用户": {
+    "en_US": "1) Define the page goal and target users",
+    "ko_KR": "1) 페이지 목표와 타깃 사용자를 먼저 정합니다.",
+    "ja_JP": "1）ページの目的と対象ユーザーを明確にする"
+  },
+  "1、先理解专题页的目标与阅读路径": {
+    "en_US": "1) Understand the topic page goal and reading path",
+    "ko_KR": "1) 특집 페이지 목표와 읽기 경로를 먼저 이해합니다.",
+    "ja_JP": "1）特集ページの目的と読み進め方を把握する"
+  },
+  "1、建议先观看导学部分，快速了解本节重点。": {
+    "en_US": "1) Watch the intro first to grasp the key points.",
+    "ko_KR": "1) 오리엔테이션을 먼저 시청해 핵심을 파악하세요.",
+    "ja_JP": "1）まずガイドを視聴し、要点を掴みましょう。"
+  },
+  "1、建议按页面顺序学习，先建立整体认知，再深入细节模块。": {
+    "en_US": "1) Follow the page order: big picture first, then details.",
+    "ko_KR": "1) 페이지 순서대로 학습해 전체를 잡은 뒤 세부로 들어갑니다.",
+    "ja_JP": "1）ページ順に学び、全体像の後に詳細へ。"
+  },
+  "1、没有设计基础，也能学会搭建内容页吗？": {
+    "en_US": "1) Can I build content pages without a design background?",
+    "ko_KR": "1) 디자인 기초 없이도 콘텐츠 페이지를 만들 수 있나요?",
+    "ja_JP": "1）デザイン未経験でもコンテンツページは作れますか？"
+  },
+  "2. 掌握图文信息的组织方式与表达节奏。": {
+    "en_US": "2. Master how to organize copy & visuals and control pacing.",
+    "ko_KR": "2. 텍스트·이미지 구성과 리듬을 익힙니다.",
+    "ja_JP": "2. 文と画像の組み方とテンポを身につける。"
+  },
+  "2、再拆分页面中常见的标题、说明与转化模块": {
+    "en_US": "2) Break the page into headings, body, and conversion blocks",
+    "ko_KR": "2) 제목·설명·전환 모듈로 페이지를 나눕니다.",
+    "ja_JP": "2）見出し・説明・CVモジュールに分解する"
+  },
+  "2、再梳理用户最关心的价值信息": {
+    "en_US": "2) Prioritize the value users care about most",
+    "ko_KR": "2) 사용자가 가장 궁금한 가치 정보를 정리합니다.",
+    "ja_JP": "2）ユーザーが最も知りたい価値を整理する"
+  },
+  "2、如果你准备实操套用，可以边看边替换为自己的主题内容。": {
+    "en_US": "2) If you’ll apply it live, swap in your own topic as you go.",
+    "ko_KR": "2) 실습 적용 시 보면서 주제를 바꿔 넣으세요.",
+    "ja_JP": "2）実践するなら見ながら自テーマに差し替えましょう。"
+  },
+  "2、正式学习时可暂停记录关键案例与方法。": {
+    "en_US": "2) Pause during study to note key cases and methods.",
+    "ko_KR": "2) 학습 중 멈춰 핵심 사례·방법을 기록하세요.",
+    "ja_JP": "2）本学習では一時停止して事例・手法をメモ。"
+  },
+  "2、课程更适合课程页还是活动页？": {
+    "en_US": "2) Is this better for a course page or a campaign page?",
+    "ko_KR": "2) 강좌 페이지와 이벤트 페이지 중 어느 쪽에 맞나요?",
+    "ja_JP": "2）コースページとキャンペーンどちら向き？"
+  },
+  "3. 学会将课程亮点、适合人群与转化信息自然串联。": {
+    "en_US": "3. Learn to connect highlights, audience fit, and CTAs smoothly.",
+    "ko_KR": "3. 하이라이트·대상·전환 정보를 자연스럽게 연결합니다.",
+    "ja_JP": "3. 強み・対象・CTAを自然につなぐ。"
+  },
+  "3、学习完成后，再回看总结模块进行复盘。": {
+    "en_US": "3) After finishing, revisit the summary module to review.",
+    "ko_KR": "3) 학습 후 요약 모듈로 복습하세요.",
+    "ja_JP": "3）学習後にまとめで振り返る。"
+  },
+  "3、学完之后可以直接套用到现有页面吗？": {
+    "en_US": "3) Can I apply this to my existing pages right away?",
+    "ko_KR": "3) 학습 후 기존 페이지에 바로 적용할 수 있나요?",
+    "ja_JP": "3）学習後すぐ既存ページに使えますか？"
+  },
+  "3、根据阅读顺序组合标题、说明与转化模块": {
+    "en_US": "3) Arrange headings, explanations, and conversion by reading order",
+    "ko_KR": "3) 읽기 순서에 맞춰 제목·설명·전환을 배치합니다.",
+    "ja_JP": "3）読み順に見出し・説明・CVを並べる"
+  },
+  "3、结合案例优化文案密度与视觉节奏": {
+    "en_US": "3) Tune copy density and visual rhythm with cases",
+    "ko_KR": "3) 사례로 카피 밀도와 비주얼 리듬을 다듬습니다.",
+    "ja_JP": "3）事例で文案密度と視覚リズムを調整"
+  },
+  "4、最后完成一版适合课程推广的内容页结构": {
+    "en_US": "4) Finish a course-ready content page structure",
+    "ko_KR": "4) 강좌 홍보에 맞는 콘텐츠 페이지 구조를 완성합니다.",
+    "ja_JP": "4）コースPR向けのページ構成を完成させる"
+  },
+  "4、补充报名理由、服务承诺与行动入口": {
+    "en_US": "4) Add reasons to sign up, service promises, and clear CTAs",
+    "ko_KR": "4) 신청 이유·서비스 약속·행동 버튼을 보완합니다.",
+    "ja_JP": "4）申込理由・約束・CTAを補足"
+  },
+  "KEY · 重点结论": {
+    "en_US": "KEY · key takeaway",
+    "ko_KR": "KEY · 핵심 결론",
+    "ja_JP": "KEY · 重要な結論"
+  },
+  "NOTE · 课程须知": {
+    "en_US": "NOTE · course notes",
+    "ko_KR": "NOTE · 수강 안내",
+    "ja_JP": "NOTE · 受講の注意"
+  },
+  "Pill 周次 + 时间轴节点，学习计划与项目排期": {
+    "en_US": "Pill week labels + timeline nodes — study plan & schedule",
+    "ko_KR": "필 주차+타임라인 — 학습·일정",
+    "ja_JP": "週ピル＋タイムライン — 学習計画"
+  },
+  "SUMMARY 徽章 × 底部光带，课程总结与内容收尾": {
+    "en_US": "SUMMARY badge × bottom glow — wrap-up & closing",
+    "ko_KR": "SUMMARY 배지+하단 라이트 — 마무리",
+    "ja_JP": "SUMMARYバッジ×下光 — 締めくくり"
+  },
+  "TIP · 实操说明": {
+    "en_US": "TIP · hands-on tips",
+    "ko_KR": "TIP · 실습 팁",
+    "ja_JP": "TIP · 実践ヒント"
+  },
+  "三栏柔边并列阶段卡，阶段说明与进度并列": {
+    "en_US": "3-column soft cards — phases & progress side by side",
+    "ko_KR": "3열 단계 카드 — 단계·진행",
+    "ja_JP": "3列ソフト段階カード"
+  },
+  "三步学习路径": {
+    "en_US": "Three-step learning path",
+    "ko_KR": "3단계 학습 경로",
+    "ja_JP": "3ステップ学習パス"
+  },
+  "三步操作流程": {
+    "en_US": "Three-step workflow",
+    "ko_KR": "3단계 작업 흐름",
+    "ja_JP": "3ステップ手順"
+  },
+  "三等分圆号步骤卡，使用指南 / 服务流程 / 办事步骤": {
+    "en_US": "3 equal numbered steps — guide / service / procedures",
+    "ko_KR": "3등분 번호 단계 — 안내·절차",
+    "ja_JP": "3等分番号ステップ — 案内／手続き"
+  },
+  "不只是排版更好看，也让用户更容易理解并行动": {
+    "en_US": "Not just prettier layout—clearer understanding and action",
+    "ko_KR": "보기 좋은 것을 넘어 이해와 행동을 돕습니다.",
+    "ja_JP": "見た目だけでなく理解と行動を促す。"
+  },
+  "专题亮点": {
+    "en_US": "Topic highlights",
+    "ko_KR": "특집 하이라이트",
+    "ja_JP": "特集の見どころ"
+  },
+  "专题活动": {
+    "en_US": "Topic campaign",
+    "ko_KR": "특집 이벤트",
+    "ja_JP": "特集キャンペーン"
+  },
+  "专题背景": {
+    "en_US": "Topic background",
+    "ko_KR": "특집 배경",
+    "ja_JP": "特集の背景"
+  },
+  "东江湖游船 · 鱼市集": {
+    "en_US": "Dongjiang Lake cruise · fish market",
+    "ko_KR": "둥장호 유람·어시장",
+    "ja_JP": "東江湖クルーズ・魚市"
+  },
+  "为什么要去这里？": {
+    "en_US": "Why visit here?",
+    "ko_KR": "왜 여기에 가야 하나요?",
+    "ja_JP": "なぜここ？"
+  },
+  "主色圆点 × 联系清单，报名方式与联系引导": {
+    "en_US": "Brand dots × contact list — signup & reach-out",
+    "ko_KR": "포인트+연락처 — 신청 안내",
+    "ja_JP": "ドット×連絡リスト — 申込案内"
+  },
+  "主色实心卡 + 白字泡泡，适合人群宣言感强": {
+    "en_US": "Solid brand card + white speech bubble — bold audience statement",
+    "ko_KR": "솔리드 카드+말풍선 — 대상 강조",
+    "ja_JP": "ソリッドカード＋白吹き出し"
+  },
+  "主色小标签 + 灰字说明，课程参数与基本资料": {
+    "en_US": "Small brand tag + grey notes — course meta & basics",
+    "ko_KR": "작은 태그+회색 설명 — 강좌 정보",
+    "ja_JP": "小タグ＋灰説明 — メタ情報"
+  },
+  "主色引号装饰柔底卡，核心结论与重点提醒": {
+    "en_US": "Quote mark on soft card — key takeaway & reminder",
+    "ko_KR": "인용부호 카드 — 핵심 알림",
+    "ja_JP": "引用デコ・ソフトカード"
+  },
+  "主色感叹号图标 + 提示卡，小提示与阅读引导": {
+    "en_US": "Exclamation icon + tip card — nudges & reading cues",
+    "ko_KR": "느낌표+팁 카드 — 읽기 안내",
+    "ja_JP": "！アイコン＋ヒントカード"
+  },
+  "主色标签 × 上下细横线，观看说明与学习建议": {
+    "en_US": "Brand tag × thin rules — viewing notes & study tips",
+    "ko_KR": "태그+가는 선 — 시청·학습 팁",
+    "ja_JP": "タグ×細線 — 視聴・学習のコツ"
+  },
+  "主色气泡 + 垂直渐变底，讲师寄语与结课感言": {
+    "en_US": "Speech bubble + vertical gradient — instructor closing words",
+    "ko_KR": "말풍선+그라데이션 — 강사 맺음말",
+    "ja_JP": "吹き出し＋縦グラデ — 講師メッセージ"
+  },
+  "主色软底内嵌色标记条，课程定位与场景说明": {
+    "en_US": "Soft tint with inset marker strip — course positioning & context",
+    "ko_KR": "소프트 배경+마커 — 과정 소개",
+    "ja_JP": "ソフト地＋マーカー — 位置づけ"
+  },
+  "了解课程目标": {
+    "en_US": "Understand the course goals",
+    "ko_KR": "강좌 목표 이해",
+    "ja_JP": "コース目標を把握"
+  },
+  "产品使用三步": {
+    "en_US": "Three steps to use the product",
+    "ko_KR": "제품 사용 3단계",
+    "ja_JP": "製品利用3ステップ"
+  },
+  "今日行程": {
+    "en_US": "Today’s itinerary",
+    "ko_KR": "오늘 일정",
+    "ja_JP": "本日の行程"
+  },
+  "体验渔民撒网 · 品当地鱼粉与小吃": {
+    "en_US": "Watch fishermen cast nets · taste local fish noodles & snacks",
+    "ko_KR": "어부 투망 체험·현지 먹거리",
+    "ja_JP": "漁の撒き網体験・地元粉麺"
+  },
+  "先把页面要表达的核心内容拆成几个清晰模块。": {
+    "en_US": "Split the core message into clear modules first.",
+    "ko_KR": "핵심 메시지를 몇 개의 모듈로 나눕니다.",
+    "ja_JP": "伝えたい核を明確なモジュールに分ける。"
+  },
+  "先确定这一页要服务课程介绍、专题说明还是报名转化。": {
+    "en_US": "Decide if this page sells a course, explains a topic, or drives sign-ups.",
+    "ko_KR": "강좌 소개·특집 설명·신청 전환 중 무엇인지 정합니다.",
+    "ja_JP": "紹介／特集説明／申込転換のどれかを決める。"
+  },
+  "先讲结论，再补充案例、说明和证明信息。": {
+    "en_US": "Lead with the conclusion, then add cases, explanation, and proof.",
+    "ko_KR": "결론 먼저, 뒤이어 사례·설명·근거.",
+    "ja_JP": "結論→事例・説明・根拠の順。"
+  },
+  "关键提醒": {
+    "en_US": "Important reminder",
+    "ko_KR": "핵심 알림",
+    "ja_JP": "重要な注意"
+  },
+  "内容与转化一起考虑": {
+    "en_US": "Plan content and conversion together",
+    "ko_KR": "콘텐츠와 전환을 함께 설계",
+    "ja_JP": "コンテンツとCVを一体設計"
+  },
+  "内容拆解": {
+    "en_US": "Content breakdown",
+    "ko_KR": "콘텐츠 분해",
+    "ja_JP": "内容の分解"
+  },
+  "内容策划不是堆砌…": {
+    "en_US": "Content planning isn’t stacking blocks…",
+    "ko_KR": "기획은 쌓기만이 아닙니다…",
+    "ja_JP": "企画は詰め込みではない…"
+  },
+  "内容策划不是把信息都放上去，而是帮助用户": {
+    "en_US": "Planning isn’t dumping everything—it helps users",
+    "ko_KR": "모든 정보를 올리는 게 아니라 사용자를 돕는 일",
+    "ja_JP": "全部載せではなくユーザーを導く"
+  },
+  "内容结构清晰": {
+    "en_US": "Clear content structure",
+    "ko_KR": "명확한 구조",
+    "ja_JP": "明快な構成"
+  },
+  "内容说明": {
+    "en_US": "Content description",
+    "ko_KR": "콘텐츠 설명",
+    "ja_JP": "内容説明"
+  },
+  "内容运营、课程策划、品牌专题负责人": {
+    "en_US": "Content ops, curriculum planning, brand topic owners",
+    "ko_KR": "콘텐츠 운영·기획·브랜드 특집 담당",
+    "ja_JP": "コンテンツ運用・企画・ブランド特集担当"
+  }
+}

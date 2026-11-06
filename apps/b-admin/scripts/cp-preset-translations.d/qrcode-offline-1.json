@@ -1,0 +1,283 @@
+{
+  "STEP 1 · 长按识别": {
+    "en_US": "STEP 1 · press & scan",
+    "ko_KR": "1단계·길게 눌러 인식",
+    "ja_JP": "STEP1・長押しで読取"
+  },
+  "STEP 2 · 添加好友": {
+    "en_US": "STEP 2 · add contact",
+    "ko_KR": "2단계·친구 추가",
+    "ja_JP": "STEP2・友だち追加"
+  },
+  "STEP 扫码": {
+    "en_US": "STEP · scan",
+    "ko_KR": "STEP·스캔",
+    "ja_JP": "STEP・スキャン"
+  },
+  "STEP1 / STEP2 双胶囊夹码，强化添加动作引导": {
+    "en_US": "STEP1/2 twin pills around QR — nudge to add",
+    "ko_KR": "1/2 캡슐+QR",
+    "ja_JP": "STEP1/2ピル＋QR"
+  },
+  "• 1 对 1 答疑": {
+    "en_US": "• 1:1 Q&A",
+    "ko_KR": "• 1:1 질의응답",
+    "ja_JP": "・1対1Q&A"
+  },
+  "• 学员内部交流": {
+    "en_US": "• Peer community chat",
+    "ko_KR": "• 수강생 교류",
+    "ja_JP": "・受講者交流"
+  },
+  "• 课程资料领取": {
+    "en_US": "• Course materials pickup",
+    "ko_KR": "• 강의 자료 수령",
+    "ja_JP": "・教材受取"
+  },
+  "专业顾问 · 9:00 - 22:00": {
+    "en_US": "Pro advisors · 9:00–22:00",
+    "ko_KR": "전문 상담·9–22시",
+    "ja_JP": "専門アドバイザー9–22時"
+  },
+  "专属顾问": {
+    "en_US": "Dedicated advisor",
+    "ko_KR": "전담 상담",
+    "ja_JP": "専属アドバイザー"
+  },
+  "主色铺满底色 × 悬浮白卡，高转化力扫码卡": {
+    "en_US": "Brand flood + floating white card — high-convert QR",
+    "ko_KR": "브랜드 배경+흰 카드",
+    "ja_JP": "ブランド地＋浮遊白カード"
+  },
+  "二维码": { "en_US": "QR code", "ko_KR": "QR 코드", "ja_JP": "QRコード" },
+  "免费咨询通道": {
+    "en_US": "Free consult channel",
+    "ko_KR": "무료 상담 채널",
+    "ja_JP": "無料相談窓口"
+  },
+  "关注不错过": {
+    "en_US": "Follow so you don’t miss out",
+    "ko_KR": "팔로우하고 놓치지 마세요",
+    "ja_JP": "フォローで見逃さない"
+  },
+  "关注我们 · 不错过每次上新": {
+    "en_US": "Follow us — never miss a drop",
+    "ko_KR": "팔로우·신상 알림",
+    "ja_JP": "フォローで新着を逃さない"
+  },
+  "加入 VIP 学员群": {
+    "en_US": "Join the VIP learner group",
+    "ko_KR": "VIP 학습 그룹",
+    "ja_JP": "VIP学習グループへ"
+  },
+  "加入学员群": {
+    "en_US": "Join the learner group",
+    "ko_KR": "학습 그룹 참여",
+    "ja_JP": "受講者グループへ"
+  },
+  "四角装饰 × 衬线大字，仪式感强的邀请函扫码": {
+    "en_US": "Corner decor × serif type — formal invite QR",
+    "ko_KR": "코너 장식·세리프 초대",
+    "ja_JP": "四隅装飾・セリフ招待状QR"
+  },
+  "对准二维码 · 快速识别": {
+    "en_US": "Align with the QR · quick scan",
+    "ko_KR": "QR 맞춤·빠른 인식",
+    "ja_JP": "QRに合わせて素早く読取"
+  },
+  "左文右码分栏 × 卖点列表，顾问咨询与私域引流": {
+    "en_US": "Copy left, QR right + bullets — advisor & private traffic",
+    "ko_KR": "좌문 우QR·리스트",
+    "ja_JP": "左文右QR・箇条書き"
+  },
+  "扫码关注 · 主色浸染": {
+    "en_US": "Scan to follow · brand wash",
+    "ko_KR": "스캔 팔로우·브랜드 틴트",
+    "ja_JP": "スキャンでフォロー・色浸し"
+  },
+  "扫码关注 · 光晕聚焦": {
+    "en_US": "Scan to follow · glow focus",
+    "ko_KR": "스캔·글로우 포커스",
+    "ja_JP": "スキャン・光暈フォーカス"
+  },
+  "扫码关注 · 双胶囊步骤": {
+    "en_US": "Scan to follow · twin pill steps",
+    "ko_KR": "스캔·이중 캡슐",
+    "ja_JP": "スキャン・二段ピル"
+  },
+  "扫码关注 · 四角取景": {
+    "en_US": "Scan to follow · corner brackets",
+    "ko_KR": "스캔·코너 뷰파인더",
+    "ja_JP": "スキャン・四隅フレーム"
+  },
+  "扫码关注 · 图文分栏": {
+    "en_US": "Scan to follow · split layout",
+    "ko_KR": "스캔·이미지+텍스트",
+    "ja_JP": "スキャン・図文分割"
+  },
+  "扫码关注 · 极简描边": {
+    "en_US": "Scan to follow · minimal outline",
+    "ko_KR": "스캔·미니멀 윤곽",
+    "ja_JP": "スキャン・極簡アウトライン"
+  },
+  "扫码关注 · 渐变横幅": {
+    "en_US": "Scan to follow · gradient banner",
+    "ko_KR": "스캔·그라데이션 배너",
+    "ja_JP": "スキャン・グラデバナー"
+  },
+  "扫码关注 · 相机取景": {
+    "en_US": "Scan to follow · camera viewfinder",
+    "ko_KR": "스캔·카메라 뷰파인더",
+    "ja_JP": "スキャン・カメラ枠"
+  },
+  "扫码关注 · 票据虚线": {
+    "en_US": "Scan to follow · ticket dashed frame",
+    "ko_KR": "스캔·티켓 점선",
+    "ja_JP": "スキャン・チケット破線"
+  },
+  "扫码关注 · 经典胶囊": {
+    "en_US": "Scan to follow · classic pill",
+    "ko_KR": "스캔·클래식 캡슐",
+    "ja_JP": "スキャン・クラシックピル"
+  },
+  "扫码关注 · 邀请函": {
+    "en_US": "Scan to follow · invitation",
+    "ko_KR": "스캔·초대장",
+    "ja_JP": "スキャン・招待状"
+  },
+  "扫码加微信": {
+    "en_US": "Scan to add WeChat",
+    "ko_KR": "스캔해 위챗 추가",
+    "ja_JP": "スキャンでWeChat追加"
+  },
+  "扫码加微信 免费体验3个月": {
+    "en_US": "Scan to add WeChat — 3 months free",
+    "ko_KR": "위챗 추가·3개월 무료",
+    "ja_JP": "WeChat追加で3ヶ月無料"
+  },
+  "扫码咨询": {
+    "en_US": "Scan to consult",
+    "ko_KR": "스캔 상담",
+    "ja_JP": "スキャンで相談"
+  },
+  "扫码咨询顾问": {
+    "en_US": "Scan to chat with an advisor",
+    "ko_KR": "스캔·상담사 연결",
+    "ja_JP": "スキャンでアドバイザー"
+  },
+  "扫码添加": {
+    "en_US": "Scan to add",
+    "ko_KR": "스캔 추가",
+    "ja_JP": "スキャンで追加"
+  },
+  "扫码添加 · 验证后发送资料": {
+    "en_US": "Scan to add · files after verification",
+    "ko_KR": "스캔·인증 후 자료",
+    "ja_JP": "スキャン・認証後に資料"
+  },
+  "扫码添加企业微信": {
+    "en_US": "Scan to add WeCom",
+    "ko_KR": "기업 위챗 추가",
+    "ja_JP": "企業WeChatを追加"
+  },
+  "扫码领取": {
+    "en_US": "Scan to claim",
+    "ko_KR": "스캔 수령",
+    "ja_JP": "スキャンで受取"
+  },
+  "描边小胶囊标签 + 大面积留白，极简商务扫码卡": {
+    "en_US": "Outlined pill + whitespace — minimal biz QR",
+    "ko_KR": "작은 캡슐+여백",
+    "ja_JP": "小ピル＋余白のQR"
+  },
+  "更多内容请前往公众号查看": {
+    "en_US": "More on our official account",
+    "ko_KR": "공식 계정에서 더 보기",
+    "ja_JP": "詳細は公式アカウントへ"
+  },
+  "每周一更新，干货内容持续输出": {
+    "en_US": "Fresh tips every Monday",
+    "ko_KR": "매주 월요일 업데이트",
+    "ja_JP": "毎週月曜更新"
+  },
+  "相机取景四角 × 英文主题，偏未来感的识别引导": {
+    "en_US": "Viewfinder corners × EN headline — futuristic scan cue",
+    "ko_KR": "뷰파인더·미래적 가이드",
+    "ja_JP": "ファインダー・未来的案内"
+  },
+  "等待扫描": {
+    "en_US": "Awaiting scan",
+    "ko_KR": "스캔 대기",
+    "ja_JP": "スキャン待ち"
+  },
+  "胶囊渐变标题 × 白卡 + 虚线分隔，经典扫码引流卡片": {
+    "en_US": "Gradient pill title × white card + dashed rule — classic QR",
+    "ko_KR": "캡슐 그라데이션·클래식 QR",
+    "ja_JP": "ピルグラデ・定番QR"
+  },
+  "获取直播提醒与专属课件": {
+    "en_US": "Get live alerts & exclusive slides",
+    "ko_KR": "라이브 알림·전용 자료",
+    "ja_JP": "ライブ通知と専用教材"
+  },
+  "虚线票据 + 侧边缺口装饰，适合福利券/活动兑换": {
+    "en_US": "Dashed ticket + notch — coupons & redemptions",
+    "ko_KR": "티켓형 점선 쿠폰",
+    "ja_JP": "破線チケット・クーポン向け"
+  },
+  "诚邀加入": {
+    "en_US": "You’re invited",
+    "ko_KR": "초대합니다",
+    "ja_JP": "ぜひご参加を"
+  },
+  "长按图片 · 保存到相册": {
+    "en_US": "Press image · save to album",
+    "ko_KR": "길게 눌러 앨범 저장",
+    "ja_JP": "長押しでアルバム保存"
+  },
+  "长按扫码 · 席位有限": {
+    "en_US": "Press to scan · limited seats",
+    "ko_KR": "길게 스캔·한정석",
+    "ja_JP": "長押しスキャン・限定席"
+  },
+  "长按识别 · 添加助教老师": {
+    "en_US": "Press & hold · add the TA",
+    "ko_KR": "길게 눌러 조교 추가",
+    "ja_JP": "長押しでTA追加"
+  },
+  "长按识别二维码 · 立即咨询": {
+    "en_US": "Press QR · chat now",
+    "ko_KR": "QR 인식·즉시 상담",
+    "ja_JP": "QR長押しで即相談"
+  },
+  "长按识别二维码关注": {
+    "en_US": "Press QR to follow",
+    "ko_KR": "QR로 팔로우",
+    "ja_JP": "QRでフォロー"
+  },
+  "长按识别二维码添加": {
+    "en_US": "Press QR to add",
+    "ko_KR": "QR로 추가",
+    "ja_JP": "QRで追加"
+  },
+  "限时福利 · 扫码领取": {
+    "en_US": "Limited perk · scan to claim",
+    "ko_KR": "한정 혜택·스캔",
+    "ja_JP": "期間限定・スキャン受取"
+  },
+  "顶部引导条 + 四角边框取景 QR 卡，公众号引流 / 官方指南关注": {
+    "en_US": "Top hint bar + bracketed QR — OA follow / guide",
+    "ko_KR": "상단 바+QR 프레임",
+    "ja_JP": "上バー＋枠付きQR"
+  },
+  "顶部径向光晕 × 悬浮白卡，品牌活动与公众号关注": {
+    "en_US": "Radial glow header × floating card — brand & OA follow",
+    "ko_KR": "방사광+흰 카드",
+    "ja_JP": "放射光＋浮遊白カード"
+  },
+  "顶部渐变横幅 × 下方白底码区，客服/咨询入口强转化": {
+    "en_US": "Gradient top banner × white QR zone — support CTA",
+    "ko_KR": "그라데이션 배너+QR",
+    "ja_JP": "上グラデ＋白QRゾーン"
+  }
+}

@@ -1,0 +1,12 @@
+apiVersion: v2
+name: rustfs
+description: RustFS chart for vod-private (standalone Deployment / distributed StatefulSet) + bucket init
+type: application
+version: 0.1.0
+appVersion: "1.0.1"
+keywords:
+  - rustfs
+  - object-storage
+  - s3
+maintainers:
+  - name: vod-private

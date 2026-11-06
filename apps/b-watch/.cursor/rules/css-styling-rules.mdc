@@ -1,0 +1,156 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# CSS 样式开发规则
+
+## CSS 扁平化写法规范 ⚠️
+
+**重要：项目采用扁平化的 CSS 写法，严禁使用嵌套 CSS**
+
+### ❌ 错误写法（禁止嵌套）
+```scss
+.kd-button {
+  background: #fff;
+  
+  &:hover {  // ❌ 禁止嵌套
+    background: #f0f0f0;
+  }
+  
+  .kd-button__icon {  // ❌ 禁止嵌套
+    margin-right: 8px;
+  }
+}
+```
+
+### ✅ 正确写法（扁平化）
+```scss
+.kd-button {
+  background: #fff;
+}
+
+.kd-button:hover {
+  background: #f0f0f0;
+}
+
+.kd-button__icon {
+  margin-right: 8px;
+}
+```
+
+## 样式架构
+
+### 全局样式文件
+- [assets/styles/main.scss](mdc:assets/styles/main.scss) - 主样式文件
+- [assets/styles/variables.scss](mdc:assets/styles/variables.scss) - 样式变量
+- [assets/styles/mixins.scss](mdc:assets/styles/mixins.scss) - 样式混入
+
+### CSS 变量使用
+项目使用 CSS 变量进行主题色管理：
+```scss
+:root {
+  --primary-text-color: #333;
+  --link-text-color: #5C00CB;
+  --brand-color: var(--brand-color);
+  --brand-text-color: var(--brand-text-color);
+}
+```
+
+## 样式命名规范
+
+### BEM 命名方法论
+- **Block**: 独立的功能块 `.kd-button`
+- **Element**: 块的组成部分 `.kd-button__icon`
+- **Modifier**: 块或元素的状态 `.kd-button--primary`
+
+### 前缀系统
+- `kd-` - 通用组件样式
+- `p-` - 页面级样式
+- `g-` - 全局工具样式
+- `is-` - 状态类
+
+### 示例
+```scss
+.kd-button {
+  /* 按钮基础样式 */
+}
+
+.kd-button--type-primary {
+  /* 主要按钮样式 */
+}
+
+.kd-button--size-large {
+  /* 大按钮样式 */
+}
+
+.kd-button__prefix-icon {
+  /* 按钮前缀图标样式 */
+}
+
+.kd-button.is-disabled {
+  /* 禁用状态样式 */
+}
+```
+
+## 响应式设计
+
+### 全局容器类
+```scss
+.g-page-container {
+  padding: 32px 96px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.g-layout--middle .g-page-container {
+  padding: 32px 48px;
+}
+
+.g-layout--mini .g-page-container {
+  padding: 16px;
+}
+```
+
+### 移动端适配
+- 使用独立的组件类区分移动端和PC端
+- 通过媒体查询或条件类名控制显示
+
+## 工具类
+
+### 通用工具类
+```scss
+.g-hidden-opacity {
+  opacity: 0;
+}
+
+.g-multi-truncate {
+  --line-clamp: 2;
+  overflow: hidden;
+  display: -webkit-box;
+  text-overflow: ellipsis;
+  -webkit-line-clamp: var(--line-clamp);
+  -webkit-box-orient: vertical;
+  word-break: break-all;
+}
+
+.g-hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.g-hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+```
+
+## Element Plus 样式覆盖
+
+当需要覆盖 Element Plus 组件样式时：
+- 创建独立的覆盖文件：`cover-element-plus.scss`
+- 使用扁平化写法，避免深层嵌套
+- 使用适当的选择器权重
+
+参考文件：
+- [components/common/dialog/cover-element-plus.scss](mdc:components/common/dialog/cover-element-plus.scss)
+- [components/common/toast/cover-element-plus.scss](mdc:components/common/toast/cover-element-plus.scss)

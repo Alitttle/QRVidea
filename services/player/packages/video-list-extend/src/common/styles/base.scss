@@ -1,0 +1,160 @@
+// 基础样式
+* {
+	box-sizing: border-box;
+}
+
+.video-list-extend {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	max-width: 90vw;
+	max-height: 85vh;
+	margin: auto;
+	font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+	font-size: 14px;
+	line-height: 1.4;
+	color: #fff;
+}
+
+.video-list-extend *,
+.video-list-extend *::before,
+.video-list-extend *::after {
+	box-sizing: border-box;
+	font-family: inherit;
+}
+
+.video-list-extend button,
+.video-list-extend .button,
+.video-list-extend input[type='button'],
+.video-list-extend input[type='submit'],
+.video-list-extend input[type='reset'] {
+	all: unset;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	font: inherit;
+	color: inherit;
+	background: none;
+	border: none;
+	padding: 0;
+	margin: 0;
+	line-height: 1;
+	cursor: pointer;
+	text-decoration: none;
+}
+
+.video-list-extend button:disabled,
+.video-list-extend input[type='button']:disabled,
+.video-list-extend input[type='submit']:disabled,
+.video-list-extend input[type='reset']:disabled {
+	cursor: not-allowed;
+	opacity: 0.5;
+}
+
+.video-list-extend svg {
+	fill: unset;
+}
+
+// 预览小窗样式
+.preview-overlay button,
+.preview-overlay .button,
+.preview-overlay input[type='button'],
+.preview-overlay input[type='submit'],
+.preview-overlay input[type='reset'] {
+	all: unset;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	font: inherit;
+	color: inherit;
+	background: none;
+	border: none;
+	padding: 0;
+	margin: 0;
+	line-height: 1;
+	cursor: pointer;
+	text-decoration: none;
+}
+
+.preview-overlay button:disabled,
+.preview-overlay input[type='button']:disabled,
+.preview-overlay input[type='submit']:disabled,
+.preview-overlay input[type='reset']:disabled {
+	cursor: not-allowed;
+	opacity: 0.5;
+}
+
+.preview-overlay svg {
+	fill: unset;
+}
+
+// 悬浮小窗
+.float-widget button,
+.float-widget .button,
+.float-widget input[type='button'],
+.float-widget input[type='submit'],
+.float-widget input[type='reset'] {
+	all: unset;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	font: inherit;
+	color: inherit;
+	background: none;
+	border: none;
+	padding: 0;
+	margin: 0;
+	line-height: 1;
+	cursor: pointer;
+	text-decoration: none;
+}
+
+.float-widget button:disabled,
+.float-widget input[type='button']:disabled,
+.float-widget input[type='submit']:disabled,
+.float-widget input[type='reset']:disabled {
+	cursor: not-allowed;
+	opacity: 0.5;
+}
+
+.float-widget svg {
+	fill: unset;
+}
+
+.vle-alert {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	padding: 12px 14px;
+	border-radius: 10px;
+	border: 1px solid transparent;
+	font-size: 14px;
+	line-height: 1.5;
+	font-weight: 600;
+
+	&.vle-alert--info {
+		color: #3f2168;
+		background: rgba(207, 87, 254, 0.1);
+	}
+
+	&.vle-alert--danger {
+		color: #7a1f1f;
+		background: rgba(#f74c4c, 0.1);
+	}
+}
+
+.vle-alert__icon {
+	width: 20px;
+	height: 20px;
+	margin-top: 1px;
+	flex: 0 0 auto;
+}
+
+.vle-alert__title {
+	display: inline-block;
+	word-break: break-word;
+	font-weight: bold;
+}

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="/qrveo-entry-bootstrap.js?v=20261102-dashboard-final-v2"></script>
+    <link rel="icon" href="/favicon.ico" />
+    <title>扫码即看·数据即见 | QRVeo</title>
+    <link rel="stylesheet" href="/qrveo-solution-heroes.css?v=20261029-hero-preload-v3" />
+    <link rel="stylesheet" href="/qrveo-home-layout.css?v=20261029-home-lift-v1" />
+    <script src="https://player.polyv.net/script/polyvplayer.min.js"></script>
+    <script src="/trial-integration.js?v=20261102-dashboard-final-v2" defer></script>
+    <link rel="stylesheet" href="/qrveo-a-theme.css?v=20261029-auth-route-v1" />
+  </head>
+
+  <body>
+    <div id="app">
+      <main class="app-boot-screen">
+        <span class="app-boot-screen__mark">Q</span>
+        <strong>正在加载 QRVeo</strong>
+        <small>Preparing your workspace…</small>
+      </main>
+    </div>
+    <style>
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: #f4fbf8;
+      }
+
+      .app-boot-screen {
+        display: flex;
+        min-height: 100vh;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        background:
+          radial-gradient(circle at 72% 24%, rgb(15 118 110 / 9%), transparent 30%),
+          #f4fbf8;
+        color: #172554;
+        font-family:
+          Inter,
+          'Microsoft YaHei',
+          sans-serif;
+      }
+
+      .app-boot-screen__mark {
+        display: inline-flex;
+        width: 48px;
+        height: 48px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 15px;
+        background: #0f766e;
+        box-shadow: 0 14px 32px rgb(15 118 110 / 18%);
+        color: #fff;
+        font-size: 20px;
+        font-weight: 800;
+        animation: app-boot-pulse 1.4s ease-in-out infinite;
+      }
+
+      .app-boot-screen strong {
+        margin-top: 16px;
+        font-size: 15px;
+      }
+
+      .app-boot-screen small {
+        margin-top: 6px;
+        color: #64748b;
+        font-size: 11px;
+      }
+
+      @keyframes app-boot-pulse {
+        50% {
+          opacity: 0.65;
+          transform: translateY(-2px);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .app-boot-screen__mark {
+          animation: none;
+        }
+      }
+    </style>
+  </body>
+</html>

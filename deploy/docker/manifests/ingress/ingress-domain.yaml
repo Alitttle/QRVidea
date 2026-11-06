@@ -1,0 +1,91 @@
+# 域名 Ingress 模板（Traefik / nginx Ingress 兼容）
+# 由 scripts/configure-domain.sh 渲染占位符后 apply：
+#   __NAMESPACE__  __DOMAIN__  __TLS_SECRET__  __INGRESS_CLASS__
+#
+# 子域约定：
+#   api.__DOMAIN__    → api:80
+#   admin.__DOMAIN__  → admin:80
+#   watch.__DOMAIN__  → front:80
+#   hls.__DOMAIN__    → nginx-vod:80
+#   player.__DOMAIN__ → player:80
+#   s3.__DOMAIN__     → rustfs:9000
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: vod-private
+  namespace: __NAMESPACE__
+  labels:
+    app.kubernetes.io/name: vod-private
+    app.kubernetes.io/component: ingress
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: web
+    # nginx Ingress 可改用：
+    # kubernetes.kubernetes.io/ingress.class: nginx
+spec:
+  ingressClassName: __INGRESS_CLASS__
+  rules:
+    - host: api.__DOMAIN__
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: api
+                port:
+                  number: 80
+    - host: admin.__DOMAIN__
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: admin
+                port:
+                  number: 80
+    - host: watch.__DOMAIN__
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: front
+                port:
+                  number: 80
+    - host: hls.__DOMAIN__
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: nginx-vod
+                port:
+                  number: 80
+    - host: player.__DOMAIN__
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: player
+                port:
+                  number: 80
+    - host: s3.__DOMAIN__
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: rustfs
+                port:
+                  number: 9000
+  # TLS：configure-domain.sh 在提供证书时追加 tls 段；占位保留注释
+  # tls:
+  #   - hosts: [api.__DOMAIN__, admin.__DOMAIN__, watch.__DOMAIN__, hls.__DOMAIN__, player.__DOMAIN__, s3.__DOMAIN__]
+  #     secretName: __TLS_SECRET__

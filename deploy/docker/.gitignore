@@ -1,0 +1,14 @@
+# Never commit real keys or customer licenses
+keys/license-private.pem
+keys/license-public.pem
+license.json
+license.sig
+docker-compose/license.json
+docker-compose/license.sig
+docker-compose/.env
+docker-compose/.env.generated
+dist/
+backups/
+diagnostics/
+*.pem
+!keys/license-public.pem.example

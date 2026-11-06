@@ -1,0 +1,15 @@
+@mixin set-control-padding-right($data-attribute) {
+  .kplayer[#{$data-attribute}='true'] {
+    .kwplayer-control__top-item {
+      padding-right: 54px;
+    }
+  }
+}
+
+@mixin multiline-text($lineCount: 2) {
+  display: -webkit-box;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: $lineCount;
+}

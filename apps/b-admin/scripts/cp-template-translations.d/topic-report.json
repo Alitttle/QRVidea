@@ -1,0 +1,162 @@
+{
+  "会议记录式主标题": {
+    "en_US": "Formal executive headline",
+    "ja_JP": "会議記録調・大見出し",
+    "ko_KR": "공식 경영 헤드라인"
+  },
+  "年度关键数据": {
+    "en_US": "Annual KPI overview",
+    "ja_JP": "年度主要指標",
+    "ko_KR": "연간 핵심 지표 개요"
+  },
+  "核心结论观点": {
+    "en_US": "Executive takeaways",
+    "ja_JP": "主要結論・論点",
+    "ko_KR": "핵심 결론 및 시사점"
+  },
+  "部门摘要卡": {
+    "en_US": "Department briefs",
+    "ja_JP": "部門サマリー",
+    "ko_KR": "부서 요약 카드"
+  },
+  "四图工作图集": {
+    "en_US": "Four-panel work gallery",
+    "ja_JP": "四枚ビジュアル・業務ギャラリー",
+    "ko_KR": "4컷 업무 비주얼 갤러리"
+  },
+  "成果展示组合": {
+    "en_US": "Results showcase module",
+    "ja_JP": "成果展示ブロック",
+    "ko_KR": "성과 전시 모듈"
+  },
+  "明年三步规划": {
+    "en_US": "Next-year three-pillar plan",
+    "ja_JP": "来年・三段階ロードマップ",
+    "ko_KR": "차년도 3단계 로드맵"
+  },
+  "汇报总结收尾": {
+    "en_US": "Closing summary",
+    "ja_JP": "報告の締めくくり",
+    "ko_KR": "보고 맺음말"
+  },
+  "工作会议记录": {
+    "en_US": "Work meeting minutes",
+    "ja_JP": "業務会議記録",
+    "ko_KR": "업무 회의록"
+  },
+  "学习时长(分)": {
+    "en_US": "Study time (minutes)",
+    "ja_JP": "学習時間（分）",
+    "ko_KR": "학습 시간(분)"
+  },
+  "在学课程": {
+    "en_US": "Courses in progress",
+    "ja_JP": "受講中コース",
+    "ko_KR": "수강 중 과정"
+  },
+  "获得证书": {
+    "en_US": "Certificates earned",
+    "ja_JP": "取得認定",
+    "ko_KR": "취득 인증서"
+  },
+  "好的内容页不是把所有信息都摆出来，而是把用户最关心的价值、最容易理解的结构和最顺手的行动入口依次放到前面。": {
+    "en_US": "A disciplined annual one-pager leads with stakeholder value, a legible narrative structure, and clear actions — Read full report, Download report — before supporting detail.",
+    "ja_JP": "優れた年次一枚レポートは情報の総覧ではなく、ステークホルダーが最重視する価値、理解しやすい構成、「全文を読む」「レポートをダウンロード」といった行動導線を順に前面化する。",
+    "ko_KR": "좋은 연간 원페이지는 모든 정보를 나열하지 않고, 이해관계자가 가장 중시하는 가치와 이해하기 쉬운 구조, 그리고 ‘전문 읽기(Read full report)’·‘보고서 다운로드(Download report)’ 같은 행동 순으로 앞에 둔다."
+  },
+  "安全部门工作总结": {
+    "en_US": "Safety department annual summary",
+    "ja_JP": "安全部門・年次総括",
+    "ko_KR": "안전 부문 연간 업무 요약"
+  },
+  "关于塔吊检修流程优化报告": {
+    "en_US": "Tower crane inspection & maintenance process optimization report",
+    "ja_JP": "タワークレーン点検保全プロセス最適化・報告",
+    "ko_KR": "타워크레인 점검·정비 프로세스 개선 보고"
+  },
+  "课程花絮": {
+    "en_US": "Program highlights",
+    "ja_JP": "取材・舞台裏ハイライト",
+    "ko_KR": "프로그램 하이라이트"
+  },
+  "直播现场": {
+    "en_US": "Live broadcast floor",
+    "ja_JP": "ライブ配信現場",
+    "ko_KR": "라이브 송출 현장"
+  },
+  "学员反馈": {
+    "en_US": "Stakeholder feedback",
+    "ja_JP": "関係者の声",
+    "ko_KR": "이해관계자 피드백"
+  },
+  "幕后记录": {
+    "en_US": "Behind-the-scenes documentation",
+    "ja_JP": "舞台裏記録",
+    "ko_KR": "비하인드 기록"
+  },
+  "你将完成这些成果": {
+    "en_US": "Target deliverables",
+    "ja_JP": "達成見込み成果物",
+    "ko_KR": "목표 성과물"
+  },
+  "学习结果": {
+    "en_US": "Learning outcomes",
+    "ja_JP": "学習成果",
+    "ko_KR": "학습 성과"
+  },
+  "完整页面成品": {
+    "en_US": "Full one-pager deliverable",
+    "ja_JP": "一枚レポート完成版",
+    "ko_KR": "원페이지 완성본"
+  },
+  "可复用内容模板": {
+    "en_US": "Reusable content template",
+    "ja_JP": "再利用可能テンプレート",
+    "ko_KR": "재사용 가능 콘텐츠 템플릿"
+  },
+  "实战案例归档": {
+    "en_US": "Case study archive",
+    "ja_JP": "実務ケース・アーカイブ",
+    "ko_KR": "실무 사례 아카이브"
+  },
+  "个人作品展示": {
+    "en_US": "Portfolio highlights",
+    "ja_JP": "ポートフォリオ展示",
+    "ko_KR": "포트폴리오 하이라이트"
+  },
+  "了解课程目标": {
+    "en_US": "Align on annual objectives",
+    "ja_JP": "年次目標の共有",
+    "ko_KR": "연간 목표 정렬"
+  },
+  "先明确这一阶段要学什么、能解决什么问题，帮助用户快速进入状态。": {
+    "en_US": "Open with the fiscal-year priorities and the business problems they address so readers quickly orient to the narrative.",
+    "ja_JP": "当年度の重点テーマと解決すべき課題を冒頭で明示し、読者の文脈理解を迅速化する。",
+    "ko_KR": "해당 연도의 중점 과제와 해결할 문제를 먼저 밝혀 독자가 빠르게 맥락에 들어가게 한다."
+  },
+  "完成案例实操": {
+    "en_US": "Execute priority initiatives",
+    "ja_JP": "重点施策の実行",
+    "ko_KR": "핵심 과제 실행"
+  },
+  "通过可复用的案例演示，把抽象内容变成更容易理解的实际操作。": {
+    "en_US": "Ground abstract KPIs in repeatable case vignettes that translate metrics into operational reality.",
+    "ja_JP": "再利用可能な事例で抽象指標を、現場の実務ストーリーへ翻訳する。",
+    "ko_KR": "재현 가능한 사례로 추상 지표를 현장 중심의 실행 스토리로 바꾼다."
+  },
+  "复盘并沉淀成果": {
+    "en_US": "Review and institutionalize outcomes",
+    "ja_JP": "振り返りと成果の定着",
+    "ko_KR": "회고 및 성과 체계화"
+  },
+  "结合作业和资料总结重点，形成自己后续可继续使用的内容资产。": {
+    "en_US": "Synthesize initiatives and source materials into durable reference assets for the next planning cycle.",
+    "ja_JP": "施策と根拠資料を統合し、次期計画でも参照可能なナレッジ資産とする。",
+    "ko_KR": "과제와 근거 자료를 결합해 차기 계획 주기에도 활용할 참고 자산으로 만든다."
+  },
+  "好的内容页不是信息越多越好，而是能让用户快速看懂重点、愿意继续阅读，并自然完成报名、领取资料或深入了解下一步行动。": {
+    "en_US": "A credible annual summary favors clarity over volume: headline priorities, scannable sections, and natural next steps — Read full report, Download report, or schedule a leadership briefing.",
+    "ja_JP": "信頼できる年次サマリーは量より明快さ。要点の即時把握、読み進めやすい章立て、「全文を読む」「レポートをダウンロード」、あるいは経営ブリーフィング予約への自然な導線が鍵。",
+    "ko_KR": "신뢰할 수 있는 연간 요약은 분량보다 명료함이다. 핵심을 빠르게 파악하고 읽기를 이어가며, ‘전문 읽기(Read full report)’·‘보고서 다운로드(Download report)’ 또는 경영 브리핑 예약으로 자연스럽게 이어지게 한다."
+  }
+}

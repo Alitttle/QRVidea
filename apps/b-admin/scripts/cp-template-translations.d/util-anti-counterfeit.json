@@ -1,0 +1,117 @@
+{
+  "深棕金品牌 Hero": {
+    "en_US": "Dark brown–gold brand hero",
+    "ja_JP": "ダークブラウン×ゴールドのブランドヒーロー",
+    "ko_KR": "다크 브라운·골드 브랜드 히어로"
+  },
+  "橙色异常告警条": {
+    "en_US": "Orange anomaly alert bar",
+    "ja_JP": "オレンジの異常アラートバー",
+    "ko_KR": "주황색 이상 알림 바"
+  },
+  "扫码统计三行": {
+    "en_US": "Three-line scan stats",
+    "ja_JP": "スキャン統計（3行）",
+    "ko_KR": "스캔 통계 3줄"
+  },
+  "品牌与产地简介": {
+    "en_US": "Brand & origin intro",
+    "ja_JP": "ブランド・産地の紹介",
+    "ko_KR": "브랜드·원산지 소개"
+  },
+  "防伪说明卡": {
+    "en_US": "Authenticity info card",
+    "ja_JP": "正規品確認・偽造防止の説明カード",
+    "ko_KR": "정품 확인·위조 방지 안내 카드"
+  },
+  "官方客服咨询 QR": {
+    "en_US": "Official support QR",
+    "ja_JP": "公式サポート窓口のQR",
+    "ko_KR": "공식 고객센터 상담 QR"
+  },
+  "企鹅牌红酒溯源": {
+    "en_US": "Penguin Wine — trace verification",
+    "ja_JP": "ペンギンワイン｜溯源・正規品確認",
+    "ko_KR": "펭귄 와인 추적·정품 확인"
+  },
+  "企鹅牌红酒": {
+    "en_US": "Penguin Wine",
+    "ja_JP": "ペンギンワイン",
+    "ko_KR": "펭귄 와인"
+  },
+  "扫码状态异常": {
+    "en_US": "Unusual scan activity",
+    "ja_JP": "スキャン状態に異常の可能性",
+    "ko_KR": "스캔 상태 이상 가능"
+  },
+  "存在多人扫码，扫码状态存疑，请联系官方客服进一步核实": {
+    "en_US": "Multiple scans detected — trace activity looks unusual. Contact official support to verify authenticity and trace details.",
+    "ja_JP": "複数人によるスキャンの可能性があり、状態に疑義があります。正規品確認のため、公式窓口まで詳細を確認してください。",
+    "ko_KR": "여러 명이 스캔한 정황이 있어 상태가 불명확합니다. 정품 확인 및 자세한 내용은 공식 고객센터로 문의하세요."
+  },
+  "扫码记录": {
+    "en_US": "Scan log",
+    "ja_JP": "スキャン記録",
+    "ko_KR": "스캔 기록"
+  },
+  "查询人数": {
+    "en_US": "Unique viewers",
+    "ja_JP": "照会人数",
+    "ko_KR": "조회 인원"
+  },
+  "查询次数": {
+    "en_US": "Total scans",
+    "ja_JP": "照会回数",
+    "ko_KR": "조회 횟수"
+  },
+  "首次查询地点": {
+    "en_US": "First scan location",
+    "ja_JP": "初回照会の地点",
+    "ko_KR": "최초 조회 지역"
+  },
+  "深圳": {
+    "en_US": "Shenzhen",
+    "ja_JP": "深セン",
+    "ko_KR": "선전"
+  },
+  "本课程聚焦\"内容如何被更好地呈现\"，适合用于课程介绍、活动说明、专题策划、训练营招募等场景，帮助你把页面从信息堆砌调整为更有阅读节奏的内容表达。": {
+    "en_US": "From vineyard to bottle, each unit is serialized for traceability. Scan to verify authentic distribution and review trace details aligned with beverages, food, luxury, and supplement QA standards.",
+    "ja_JP": "ブドウ畑からボトルまで、各単位をトレーサビリティ用にシリアル化しています。スキャンで正規流通を確認し、飲料・食品・ラグジュアリー・サプリ領域の品質基準に沿った詳細をご確認ください。",
+    "ko_KR": "포도밭부터 병입까지 단위별로 직렬화해 추적합니다. 스캔으로 정품 유통을 확인하고, 음료·식품·럭셔리·건기식 QA 기준에 맞는 자세한 추적 정보를 확인하세요."
+  },
+  "防伪说明": {
+    "en_US": "Authenticity notice",
+    "ja_JP": "正規品確認のご案内",
+    "ko_KR": "정품 확인 안내"
+  },
+  "本溯源码为一物一码，出厂时唯一绑定。多次扫码属正常现象，但若短时间内出现多地扫码或状态存疑，建议立即联系客服通道核验。": {
+    "en_US": "Each trace code is unique at manufacture. Multiple scans can be normal; if many regions appear in a short window or anything looks off, contact official support right away to verify.",
+    "ja_JP": "本溯源コードは出荷時に一点一コードで一意に紐付けられています。複数回のスキャンは正常な場合もありますが、短時間に複数地域からのスキャンや状態に疑義がある場合は、速やかに公式サポートで正規品確認を行ってください。",
+    "ko_KR": "이 추적 코드는 출고 시 제품마다 고유하게 연결됩니다. 여러 번 스캔되는 것은 정상일 수 있으나, 짧은 시간에 여러 지역에서 스캔되거나 이상이 의심되면 즉시 공식 고객센터로 정품 확인을 받으세요."
+  },
+  "免费咨询通道": {
+    "en_US": "Free consult channel",
+    "ja_JP": "無料相談窓口",
+    "ko_KR": "무료 상담 채널"
+  },
+  "专业顾问 · 9:00 - 22:00": {
+    "en_US": "Pro advisors · 9:00–22:00",
+    "ja_JP": "専門アドバイザー・9:00–22:00",
+    "ko_KR": "전문 상담·9:00–22:00"
+  },
+  "\" alt=\"二维码\" data-cp-qrcode-img=\"1\" style=\"width: 146px; height: 146px; min-width: 146px; min-height: 146px; max-width: 146px; max-height: 146px; aspect-ratio: 1; object-fit: contain; flex-shrink: 0; display: block; margin: 0 auto; border-radius: 8px;\"/>": {
+    "en_US": "\" alt=\"QR code\" data-cp-qrcode-img=\"1\" style=\"width: 146px; height: 146px; min-width: 146px; min-height: 146px; max-width: 146px; max-height: 146px; aspect-ratio: 1; object-fit: contain; flex-shrink: 0; display: block; margin: 0 auto; border-radius: 8px;\"/>",
+    "ja_JP": "\" alt=\"QRコード\" data-cp-qrcode-img=\"1\" style=\"width: 146px; height: 146px; min-width: 146px; min-height: 146px; max-width: 146px; max-height: 146px; aspect-ratio: 1; object-fit: contain; flex-shrink: 0; display: block; margin: 0 auto; border-radius: 8px;\"/>",
+    "ko_KR": "\" alt=\"QR 코드\" data-cp-qrcode-img=\"1\" style=\"width: 146px; height: 146px; min-width: 146px; min-height: 146px; max-width: 146px; max-height: 146px; aspect-ratio: 1; object-fit: contain; flex-shrink: 0; display: block; margin: 0 auto; border-radius: 8px;\"/>"
+  },
+  "长按识别二维码 · 立即咨询": {
+    "en_US": "Press & hold the QR · verify with support",
+    "ja_JP": "QRを長押しで読取・詳細を確認（公式サポート）",
+    "ko_KR": "QR 길게 눌러 인식·정품 확인(공식 상담)"
+  },
+  "二维码": {
+    "en_US": "QR code",
+    "ja_JP": "QRコード",
+    "ko_KR": "QR 코드"
+  }
+}

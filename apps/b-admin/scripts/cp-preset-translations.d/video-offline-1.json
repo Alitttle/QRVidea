@@ -1,0 +1,282 @@
+{
+  "1 年答疑": {
+    "en_US": "1 year of Q&A support",
+    "ko_KR": "1년 질의응답",
+    "ja_JP": "1年間のQ&A"
+  },
+  "1. 竖屏视频更适合移动端停留": {
+    "en_US": "1. Vertical video keeps mobile viewers longer.",
+    "ko_KR": "1. 세로 영상은 모바일 체류에 유리",
+    "ja_JP": "1. 縦動画はモバイル滞在に有利"
+  },
+  "12 章节 · 48 课时 · 配套源码": {
+    "en_US": "12 chapters · 48 lessons · source bundle",
+    "ko_KR": "12챕터·48강·소스",
+    "ja_JP": "12章・48講・ソース同梱"
+  },
+  "12年": { "en_US": "12 years", "ko_KR": "12년", "ja_JP": "12年" },
+  "2. 可与商品卡、按钮组合使用": {
+    "en_US": "2. Pairs with product cards & buttons.",
+    "ko_KR": "2. 상품 카드·버튼과 조합",
+    "ja_JP": "2. 商品カードやボタンと併用可"
+  },
+  "2026 春季新品发布会": {
+    "en_US": "Spring 2026 new product launch",
+    "ko_KR": "2026 봄 신제품 발표",
+    "ja_JP": "2026春の新製品発表"
+  },
+  "48 节视频课": {
+    "en_US": "48 video lessons",
+    "ko_KR": "48개 영상 강의",
+    "ja_JP": "48本の動画講義"
+  },
+  "50万+": { "en_US": "500k+", "ko_KR": "50만+", "ja_JP": "50万+" },
+  "Pandas 数据处理": {
+    "en_US": "Pandas data wrangling",
+    "ko_KR": "판다스 데이터 처리",
+    "ja_JP": "Pandasデータ処理"
+  },
+  "Python 基础": {
+    "en_US": "Python basics",
+    "ko_KR": "파이썬 기초",
+    "ja_JP": "Python基礎"
+  },
+  "Python 数据分析实战课": {
+    "en_US": "Hands-on Python data analytics",
+    "ko_KR": "파이썬 데이터 실전",
+    "ja_JP": "Pythonデータ分析実践"
+  },
+  "一个模块同时承载回放视频和补充信息": {
+    "en_US": "One module for replay plus extra notes",
+    "ko_KR": "재생+부가정보 한 모듈",
+    "ja_JP": "再生と補足を一モジュールに"
+  },
+  "一分钟看懂核心卖点": {
+    "en_US": "Sell the core value in one minute",
+    "ko_KR": "1분 핵심 요약",
+    "ja_JP": "1分で核心訴求"
+  },
+  "上文下视频导购卡，产品讲解与课程导览": {
+    "en_US": "Copy-top video-bottom — product walkthrough",
+    "ko_KR": "상문 하영상 가이드",
+    "ja_JP": "上文下動画ガイド"
+  },
+  "上方配置试看视频，下方列出章节重点或学习路径。": {
+    "en_US": "Preview on top; chapter highlights or learning path below.",
+    "ko_KR": "상단 시청·하단 챕터 요약",
+    "ja_JP": "上試看下要点"
+  },
+  "专家访谈": {
+    "en_US": "Expert interview",
+    "ko_KR": "전문가 인터뷰",
+    "ja_JP": "専門家インタビュー"
+  },
+  "专属学习群": {
+    "en_US": "Private study group",
+    "ko_KR": "전용 학습 그룹",
+    "ja_JP": "専用学習グループ"
+  },
+  "主推视频": {
+    "en_US": "Hero video",
+    "ko_KR": "메인 영상",
+    "ja_JP": "主推し動画"
+  },
+  "主题演讲": { "en_US": "Keynote", "ko_KR": "기조 연설", "ja_JP": "基調講演" },
+  "产品介绍视频": {
+    "en_US": "Product intro video",
+    "ko_KR": "제품 소개 영상",
+    "ja_JP": "製品紹介動画"
+  },
+  "从零基础到入职大厂": {
+    "en_US": "From zero to big-tech offers",
+    "ko_KR": "제로에서 빅테크까지",
+    "ja_JP": "ゼロから大手内定へ"
+  },
+  "企业宣传片": {
+    "en_US": "Corporate promo film",
+    "ko_KR": "기업 홍보 영상",
+    "ja_JP": "企業プロモーション映像"
+  },
+  "会议时间": {
+    "en_US": "Meeting time",
+    "ko_KR": "회의 시간",
+    "ja_JP": "会議時間"
+  },
+  "前后对比 / 双视角展示": {
+    "en_US": "Before/after · dual-angle",
+    "ko_KR": "전후 비교·듀얼 앵글",
+    "ja_JP": "前後比較／二視点"
+  },
+  "原价 ¥999": {
+    "en_US": "Was ¥999",
+    "ko_KR": "정가 ¥999",
+    "ja_JP": "定価 ¥999"
+  },
+  "双击配置视频": {
+    "en_US": "Double-click to set video",
+    "ko_KR": "더블클릭으로 영상 설정",
+    "ja_JP": "ダブルクリックで動画設定"
+  },
+  "双视频对比": {
+    "en_US": "Dual-video compare",
+    "ko_KR": "듀얼 영상 비교",
+    "ja_JP": "二動画比較"
+  },
+  "双视频对比布局，前后效果与双机位展示": {
+    "en_US": "Side-by-side video — before/after or two cameras",
+    "ko_KR": "듀얼 비교 레이아웃",
+    "ja_JP": "二画面比較レイアウト"
+  },
+  "可放在页面中段，适合作为关键转化节点的视频说明卡片。": {
+    "en_US": "Mid-page video explainer for key conversion beats.",
+    "ko_KR": "페이지 중간 전환 카드",
+    "ja_JP": "中段CV向け動画カード"
+  },
+  "可视化": { "en_US": "Visualization", "ko_KR": "시각화", "ja_JP": "可視化" },
+  "听听学长学姐怎么说": {
+    "en_US": "Hear from alumni",
+    "ko_KR": "선배들의 이야기",
+    "ja_JP": "先輩の声"
+  },
+  "和行业专家聊聊最新趋势": {
+    "en_US": "Chat trends with industry experts",
+    "ko_KR": "전문가와 트렌드 토크",
+    "ja_JP": "専門家と最新トレンド"
+  },
+  "品牌视频区域": {
+    "en_US": "Brand video zone",
+    "ko_KR": "브랜드 영상 구역",
+    "ja_JP": "ブランド動画ゾーン"
+  },
+  "商业案例分析": {
+    "en_US": "Business case studies",
+    "ko_KR": "비즈니스 사례",
+    "ja_JP": "ビジネスケース"
+  },
+  "四步成为数据分析专家": {
+    "en_US": "Four steps to analytics mastery",
+    "ko_KR": "4단계 데이터 전문가",
+    "ja_JP": "4ステップで分析エキスパート"
+  },
+  "回放 + 信息说明栏，会议直播留档展示": {
+    "en_US": "Replay + info rail — meeting archive",
+    "ko_KR": "다시보기+정보 바",
+    "ja_JP": "録画＋情報バー"
+  },
+  "图文导购": {
+    "en_US": "Shoppable editorial",
+    "ko_KR": "이미지+텍스트 쇼핑",
+    "ja_JP": "図文ショッピング"
+  },
+  "圆桌论坛": {
+    "en_US": "Roundtable",
+    "ko_KR": "원탁 토론",
+    "ja_JP": "円卓フォーラム"
+  },
+  "场景讲解": {
+    "en_US": "Scene walkthrough",
+    "ko_KR": "장면 설명",
+    "ja_JP": "シーン解説"
+  },
+  "基础入门": {
+    "en_US": "Foundations",
+    "ko_KR": "기초 입문",
+    "ja_JP": "基礎入門"
+  },
+  "大屏主视觉视频卡，发布会与品牌首屏": {
+    "en_US": "Large hero video — launch & brand opener",
+    "ko_KR": "대형 히어로 영상",
+    "ja_JP": "大型ヒーロー動画"
+  },
+  "字节 · 产品经理": {
+    "en_US": "ByteDance · PM",
+    "ko_KR": "바이트댄스·PM",
+    "ja_JP": "バイトダンス・PM"
+  },
+  "学习路径介绍视频": {
+    "en_US": "Learning path intro video",
+    "ko_KR": "학습 경로 소개 영상",
+    "ja_JP": "学習パス紹介動画"
+  },
+  "学习路径视频卡，进阶路线与课程规划": {
+    "en_US": "Path video card — progression & syllabus",
+    "ko_KR": "경로 영상 카드",
+    "ja_JP": "学習パス動画カード"
+  },
+  "学习路线图": {
+    "en_US": "Learning roadmap",
+    "ko_KR": "학습 로드맵",
+    "ja_JP": "学習ロードマップ"
+  },
+  "学习进阶路径": {
+    "en_US": "Advanced learning track",
+    "ko_KR": "심화 학습 경로",
+    "ja_JP": "上級学習パス"
+  },
+  "学员人数": {
+    "en_US": "Learner count",
+    "ko_KR": "수강 인원",
+    "ja_JP": "受講者数"
+  },
+  "学员分享视频": {
+    "en_US": "Student story video",
+    "ko_KR": "수강생 공유 영상",
+    "ja_JP": "受講者シェア動画"
+  },
+  "学员成果见证": {
+    "en_US": "Student outcomes proof",
+    "ko_KR": "성과 증명",
+    "ja_JP": "成果の証明"
+  },
+  "学员见证视频卡，成果案例与口碑转化": {
+    "en_US": "Testimonial video — proof & conversion",
+    "ko_KR": "후기 영상 카드",
+    "ja_JP": "体験談動画カード"
+  },
+  "实战项目": {
+    "en_US": "Capstone project",
+    "ko_KR": "실전 프로젝트",
+    "ja_JP": "実プロジェクト"
+  },
+  "实操案例拆解": {
+    "en_US": "Hands-on case teardown",
+    "ko_KR": "실습 사례 분해",
+    "ja_JP": "実例ディスカバリー"
+  },
+  "对比视频 A": {
+    "en_US": "Compare video A",
+    "ko_KR": "비교 영상 A",
+    "ja_JP": "比較動画A"
+  },
+  "对比视频 B": {
+    "en_US": "Compare video B",
+    "ko_KR": "비교 영상 B",
+    "ja_JP": "比較動画B"
+  },
+  "导学视频": {
+    "en_US": "Orientation video",
+    "ko_KR": "오리엔테이션 영상",
+    "ja_JP": "ガイド動画"
+  },
+  "工具掌握": {
+    "en_US": "Tooling mastery",
+    "ko_KR": "도구 숙련",
+    "ja_JP": "ツール習得"
+  },
+  "开营说明与学习目标": {
+    "en_US": "Kickoff briefing & goals",
+    "ko_KR": "개강 안내·목표",
+    "ja_JP": "開講説明と目標"
+  },
+  "张伟": { "en_US": "Zhang Wei", "ko_KR": "장웨이", "ja_JP": "張偉" },
+  "张教授 · 清华大学计算机系": {
+    "en_US": "Prof. Zhang · Tsinghua CS",
+    "ko_KR": "장 교수·칭화 CS",
+    "ja_JP": "張教授・清華大学CS"
+  },
+  "悬浮说明卡": {
+    "en_US": "Floating explainer card",
+    "ko_KR": "플로팅 설명 카드",
+    "ja_JP": "浮遊説明カード"
+  }
+}

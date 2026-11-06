@@ -1,0 +1,99 @@
+{{- if eq .Values.mode "distributed" }}
+{{- $replicas := int .Values.replicas }}
+{{- if lt $replicas 4 }}
+{{- fail "distributed mode requires replicas >= 4 (each Pod needs its own physical disk)" }}
+{{- end }}
+{{- $fullname := include "rustfs.fullname" . }}
+{{- $headless := printf "%s-headless" $fullname }}
+{{- $ns := include "rustfs.namespace" . }}
+{{- $port := .Values.service.endpoint.port }}
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ $fullname }}
+  namespace: {{ $ns }}
+  labels:
+    {{- include "rustfs.labels" . | nindent 4 }}
+spec:
+  serviceName: {{ $headless }}
+  replicas: {{ $replicas }}
+  podManagementPolicy: Parallel
+  selector:
+    matchLabels:
+      {{- include "rustfs.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "rustfs.selectorLabels" . | nindent 8 }}
+    spec:
+      securityContext:
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+      containers:
+        - name: rustfs
+          image: "{{ .Values.image.rustfs.repository }}:{{ .Values.image.rustfs.tag }}"
+          imagePullPolicy: {{ .Values.image.rustfs.pullPolicy }}
+          command: ["/usr/bin/rustfs"]
+          envFrom:
+            - configMapRef:
+                name: {{ $fullname }}-config
+            - secretRef:
+                name: {{ include "rustfs.secretName" . }}
+          ports:
+            - name: endpoint
+              containerPort: {{ $port }}
+            - name: console
+              containerPort: {{ .Values.service.console.port }}
+          volumeMounts:
+            # 每 Pod 一个独立 PV（volumeClaimTemplates），RUSTFS_VOLUMES 跨 Pod 组成纠删码集
+            - name: data
+              mountPath: /data
+            - name: logs
+              mountPath: {{ .Values.config.rustfs.obs_log_directory | default "/logs" }}
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: endpoint
+            initialDelaySeconds: 15
+            periodSeconds: 5
+            failureThreshold: 12
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: endpoint
+            initialDelaySeconds: 30
+            periodSeconds: 10
+      volumes:
+        - name: logs
+          emptyDir: {}
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        resources:
+          requests:
+            storage: {{ .Values.storageclass.dataStorageSize | default .Values.persistence.size }}
+        {{- if .Values.storageclass.name }}
+        storageClassName: {{ .Values.storageclass.name | quote }}
+        {{- end }}
+{{- if .Values.podDisruptionBudget.enabled }}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ $fullname }}
+  namespace: {{ $ns }}
+  labels:
+    {{- include "rustfs.labels" . | nindent 4 }}
+spec:
+  minAvailable: {{ .Values.podDisruptionBudget.minAvailable }}
+  selector:
+    matchLabels:
+      {{- include "rustfs.selectorLabels" . | nindent 6 }}
+{{- end }}
+{{- end }}

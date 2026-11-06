@@ -1,0 +1,1 @@
+{"name":"tmp-deps","private":true,"dependencies":{"@sveltejs/vite-plugin-svelte":"^3.0.2","@tsconfig/svelte":"^5.0.2","hls.js":"^1.5.7","picocolors":"^1.1.1","postcss":"^8.4.38","postcss-load-config":"^6.0.1","subtitle":"^2.0.3","svelte":"^4.2.12","svelte-preprocess":"^5.1.3","typescript":"^5.3.3"}}

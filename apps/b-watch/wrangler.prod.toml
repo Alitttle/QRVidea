@@ -1,0 +1,18 @@
+# 生产环境 Cloudflare Pages 项目
+# pages deploy 以本文件为 source of truth，控制台明文 Variables 会被覆盖；请把变量写在 [vars]
+# 由 scripts/deploy-cf-pages.mjs 复制为 wrangler.toml 后再部署（Pages 不支持 -c）
+name = "qrveo-front"
+compatibility_date = "2025-03-12"
+compatibility_flags = ["nodejs_compat", "no_nodejs_compat_v2"]
+pages_build_output_dir = "dist"
+
+[vars]
+NUXT_ENV_NAME = "prod"
+NUXT_CLIENT_API_DOMAIN = "https://api.qrveo.com"
+NUXT_PUBLIC_API_BASE_URL = "https://api.qrveo.com"
+NUXT_SERVICE_API_DOMAIN = "https://api.qrveo.com"
+NUXT_SERVICE_API_REFEER = "https://v.qrveo.com"
+NUXT_PUBLIC_WATCH_DOMAIN = "https://v.qrveo.com"
+NUXT_PUBLIC_PLAYER_SCRIPT_URL = "https://websdk.kingswayvideo.com/cuplayer-vod-player/latest/vod-player.min.js"
+NUXT_PUBLIC_PLAYER_WATCH_DOMAIN = "v.qrveo.com"
+NUXT_PUBLIC_MATERIAL_CDN_BASE = "https://static.kingswayvideo.com"

@@ -1,0 +1,147 @@
+{
+  "帮助中心主标题": {
+    "en_US": "Help center headline",
+    "ja_JP": "ヘルプセンターの見出し",
+    "ko_KR": "고객센터 메인 제목"
+  },
+  "FAQ 折叠列表": {
+    "en_US": "FAQ accordion list",
+    "ja_JP": "FAQ アコーディオン一覧",
+    "ko_KR": "FAQ 접이식 목록"
+  },
+  "常见问题快捷导航": {
+    "en_US": "FAQ quick navigation",
+    "ja_JP": "よくある質問のクイックナビ",
+    "ko_KR": "자주 묻는 질문 바로가기"
+  },
+  "温馨提醒": {
+    "en_US": "Friendly reminder",
+    "ja_JP": "ご案内",
+    "ko_KR": "안내"
+  },
+  "资料下载卡": {
+    "en_US": "Download card",
+    "ja_JP": "資料ダウンロードカード",
+    "ko_KR": "자료 다운로드 카드"
+  },
+  "悬浮视频教学": {
+    "en_US": "Floating video tutorial",
+    "ja_JP": "フローティング動画チュートリアル",
+    "ko_KR": "플로팅 동영상 안내"
+  },
+  "极简通用标题": {
+    "en_US": "Minimal universal title",
+    "ja_JP": "ミニマル汎用タイトル",
+    "ko_KR": "미니멀 공통 제목"
+  },
+  "1、没有设计基础，也能学会搭建内容页吗？": {
+    "en_US": "1) Can I build content pages without a design background?",
+    "ja_JP": "1）デザイン未経験でもコンテンツページは作れますか？",
+    "ko_KR": "1) 디자인 경험이 없어도 콘텐츠 페이지를 만들 수 있나요?"
+  },
+  "可以。课程会优先讲内容组织和页面结构，只要你能判断信息的重要程度，就能做出更清楚、更容易被阅读的页面。": {
+    "en_US": "Yes. The course focuses on content structure and page layout first. If you can judge what matters most, you can build clearer, easier-to-read pages.",
+    "ja_JP": "はい。講座ではまず情報の整理とページ構造を扱います。重要度を見極められれば、読みやすいページを作れます。",
+    "ko_KR": "네. 강의는 콘텐츠 구성과 페이지 구조를 우선 다룹니다. 정보의 중요도만 판단할 수 있으면 더 읽기 쉬운 페이지를 만들 수 있습니다."
+  },
+  "2、课程更适合课程页还是活动页？": {
+    "en_US": "2) Is the course better for course pages or campaign pages?",
+    "ja_JP": "2）講座はコースページとキャンペーンページのどちら向きですか？",
+    "ko_KR": "2) 강의는 강의 페이지와 이벤트 페이지 중 어느 쪽에 더 맞나요?"
+  },
+  "两类场景都适合。课程页更强调收获与服务，活动页更强调时间、流程和报名理由，核心方法是一致的。": {
+    "en_US": "Both work well. Course pages emphasize outcomes and service; campaign pages emphasize timing, flow, and reasons to sign up—the core approach is the same.",
+    "ja_JP": "どちらにも向いています。コースページは成果とサービス、キャンペーンは日程・流れ・申込理由が中心ですが、本質の組み立て方は同じです。",
+    "ko_KR": "둘 다 적합합니다. 강의 페이지는 성과와 서비스, 이벤트 페이지는 일정·흐름·신청 이유를 강조하지만 핵심 방법은 같습니다."
+  },
+  "3、学完之后可以直接套用到现有页面吗？": {
+    "en_US": "3) Can I apply what I learn directly to existing pages?",
+    "ja_JP": "3）学んだ内容を既存ページにすぐ使えますか？",
+    "ko_KR": "3) 배운 내용을 기존 페이지에 바로 적용할 수 있나요?"
+  },
+  "可以，课程中的很多模块都能直接替换成你的业务内容，尤其适合拿来优化已有的专题页和招募页。": {
+    "en_US": "Yes—many modules can be swapped for your own content, especially to improve existing feature pages and recruitment pages.",
+    "ja_JP": "はい。多くのモジュールは自社の内容に差し替え可能で、既存の特集ページや募集ページの改善に向いています。",
+    "ko_KR": "네. 많은 모듈을 비즈니스 콘텐츠로 바로 바꿀 수 있으며, 기존 기획 페이지·모집 페이지 개선에 특히 적합합니다."
+  },
+  "常见问题": {
+    "en_US": "FAQ",
+    "ja_JP": "よくある質問",
+    "ko_KR": "자주 묻는 질문"
+  },
+  "课程适合零基础吗？": {
+    "en_US": "Is the course suitable for beginners?",
+    "ja_JP": "初心者でも受講できますか？",
+    "ko_KR": "초보자도 수강할 수 있나요?"
+  },
+  "错过直播还能回看吗？": {
+    "en_US": "Can I watch the replay if I miss the live session?",
+    "ja_JP": "ライブを逃してもアーカイブは見られますか？",
+    "ko_KR": "라이브를 놓쳐도 다시 볼 수 있나요?"
+  },
+  "报名后能领取哪些资料？": {
+    "en_US": "What materials do I get after signing up?",
+    "ja_JP": "申込後に受け取れる資料は何ですか？",
+    "ko_KR": "신청 후 어떤 자료를 받을 수 있나요?"
+  },
+  "关键提醒": {
+    "en_US": "Key reminder",
+    "ja_JP": "重要なお知らせ",
+    "ko_KR": "핵심 안내"
+  },
+  "页面中的信息不需要一次讲完，先讲最重要的结论，再逐步展开细节，往往比堆满所有说明更容易让用户理解和继续阅读。": {
+    "en_US": "You don’t need to say everything at once. Lead with the key takeaway, then add detail—users understand and keep reading more than when every note is dumped on one screen.",
+    "ja_JP": "一度に全部書く必要はありません。まず結論を示し、詳細は段階的に。説明を詰め込むより、理解と継続読了につながりやすいです。",
+    "ko_KR": "한 번에 모두 말할 필요는 없습니다. 먼저 핵심 결론을 말하고 세부는 단계적으로 풀면, 설명을 한꺼번에 쌓는 것보다 이해와 이어 읽기에 유리합니다."
+  },
+  "领取配套资料与模板": {
+    "en_US": "Get handouts and templates",
+    "ja_JP": "教材・テンプレートを受け取る",
+    "ko_KR": "교재·템플릿 받기"
+  },
+  "适合在课程结尾放置下载入口、课件合集、作业模板或复盘文档。": {
+    "en_US": "Use at the end of a lesson for downloads, slide packs, assignment templates, or recap docs.",
+    "ja_JP": "講座の末尾にダウンロード、スライド集、課題テンプレ、振り返り資料を置くのに向いています。",
+    "ko_KR": "강의 말미에 다운로드, 강의자료 모음, 과제 템플릿, 회고 문서 링크를 두기에 적합합니다."
+  },
+  "立即领取": {
+    "en_US": "Get it now",
+    "ja_JP": "今すぐ受け取る",
+    "ko_KR": "지금 받기"
+  },
+  "推荐模块": {
+    "en_US": "Recommended module",
+    "ja_JP": "おすすめモジュール",
+    "ko_KR": "추천 모듈"
+  },
+  "产品介绍视频": {
+    "en_US": "Product intro video",
+    "ja_JP": "製品紹介動画",
+    "ko_KR": "제품 소개 영상"
+  },
+  "看完视频，再决定是否立即咨询": {
+    "en_US": "Watch the video, then decide whether to chat now",
+    "ja_JP": "動画を見てから、すぐ相談するか判断する",
+    "ko_KR": "영상을 본 뒤 바로 상담할지 결정하세요"
+  },
+  "可放在页面中段，适合作为关键转化节点的视频说明卡片。": {
+    "en_US": "Place mid-page as a video explainer card at a key conversion moment.",
+    "ja_JP": "ページ中段に置き、重要な転換ポイントでの動画説明カードに向いています。",
+    "ko_KR": "페이지 중간에 두어 핵심 전환 지점의 영상 설명 카드로 쓰기 좋습니다."
+  },
+  "没有找到答案？": {
+    "en_US": "Still need help?",
+    "ja_JP": "答えが見つかりませんか？",
+    "ko_KR": "원하는 답이 없나요?"
+  },
+  "在线客服 9:00-22:00 · 通常 1 分钟内回复": {
+    "en_US": "Live chat 9:00–22:00 · Usually replies within 1 minute",
+    "ja_JP": "チャットサポート 9:00–22:00・通常1分以内に返信",
+    "ko_KR": "온라인 상담 9:00–22:00 · 보통 1분 이내 응답"
+  },
+  "联系客服": {
+    "en_US": "Contact support",
+    "ja_JP": "サポートに連絡",
+    "ko_KR": "고객센터 문의"
+  }
+}
