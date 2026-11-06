@@ -16,7 +16,7 @@ RUN npm conf set registry https://registry.npmmirror.com \
   && (npm ci || npm install)
 
 COPY . .
-RUN npm run build \
+RUN npx tsc \
   && npm prune --omit=dev \
   && npm cache clean --force
 
