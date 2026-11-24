@@ -45,10 +45,21 @@ class PagePresetsTest(PageEditorFlow):
             policy = response.headers['Content-Security-Policy']
         self.assertIn(page_presets.STYLE_POLICY, policy)
         self.assertIn("style-src 'self';", policy)
-        self.assertNotIn("'unsafe-inline'", policy)
-        self.assertIn("script-src 'self';", policy)
+        self.assertNotIn("'unsafe-inline'", policy.split("style-src ", 1)[1].split(";", 1)[0])
+        self.assertIn("script-src 'self' 'unsafe-inline' https://www.googletagmanager.com", policy)
+        self.assertNotIn("'unsafe-eval'", policy)
         self.assertEqual(policy.count("'sha256-"), len(page_presets.STYLES))
         self.assertEqual(self.call('/preset-placeholder.svg')[0], 200)
+
+    def test_tag_manager_container_snippet_is_on_every_marketing_page(self):
+        for route in ('/', '/login', '/register', '/trial', '/privacy', '/terms', '/faq', '/viewer/login'):
+            with self.subTest(route=route):
+                status, body = self.call(route)
+                self.assertEqual(status, 200)
+                markup = body.decode()
+                self.assertIn('<head>\n<!-- Google Tag Manager -->', markup)
+                self.assertIn('src="https://www.googletagmanager.com/gtm.js?id=GTM-NTL9H4KJ"', markup)
+                self.assertIn("gtag('js', new Date());", markup)
 
     def test_scenario_photos_are_local_and_available_in_published_pages(self):
         manifest = json.loads((server.ROOT / 'preset-media' / 'manifest.json').read_text(encoding='utf-8'))

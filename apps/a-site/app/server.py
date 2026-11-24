@@ -60,6 +60,24 @@ MAX_BYTES = media_library.MAX_FILE_BYTES
 GUEST_SECONDS = trial_policy.SECONDS
 BACKEND_ADMIN_URL = os.getenv("QRVEO_BACKEND_ADMIN_URL", "http://127.0.0.1:8090").rstrip("/")
 BACKEND_API_URL = os.getenv("QRVEO_BACKEND_API_URL", "http://127.0.0.1:30015").rstrip("/")
+# Google Tag Manager (container GTM-NTL9H4KJ) requires the browser to reach these
+# Google origins from the marketing and account pages of this site.
+TAG_MANAGER_ORIGIN = "https://www.googletagmanager.com"
+TAG_SCRIPT_ORIGINS = f"{TAG_MANAGER_ORIGIN} https://www.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net"
+TAG_CONNECT_ORIGINS = f"{TAG_MANAGER_ORIGIN} https://*.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com"
+TAG_IMAGE_ORIGINS = f"{TAG_MANAGER_ORIGIN} https://www.google-analytics.com https://*.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://www.google.com.br https://www.google.com.mx"
+# Container tags inject inline configuration calls, so the site pages must allow
+# inline scripts; user-published pages keep the strict custom_pages policy.
+SITE_HTML_POLICY = (
+    "default-src 'self'; "
+    f"img-src 'self' data: {TAG_IMAGE_ORIGINS}; "
+    "media-src 'self'; "
+    "style-src 'self'; " + page_presets.STYLE_POLICY +
+    f"; connect-src 'self' {BACKEND_API_URL} {TAG_CONNECT_ORIGINS}; "
+    f"frame-src {BACKEND_ADMIN_URL}/ {TAG_MANAGER_ORIGIN}; "
+    f"script-src 'self' 'unsafe-inline' {TAG_SCRIPT_ORIGINS}; "
+    "object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+)
 AUTH_COOKIE_DOMAIN = os.getenv("QRVEO_AUTH_COOKIE_DOMAIN", "").strip()
 AUTH_COOKIE_SAME_SITE = os.getenv("QRVEO_AUTH_COOKIE_SAMESITE", "Lax").strip()
 if AUTH_COOKIE_SAME_SITE not in ("Lax", "Strict", "None"):
@@ -735,7 +753,8 @@ class Handler(BaseHTTPRequestHandler):
                         1,
                     )
                     body = markup.encode('utf-8')
-            return self.send_bytes(200, body, mime)
+            policy = SITE_HTML_POLICY if mime.startswith('text/html') else None
+            return self.send_bytes(200, body, mime, policy=policy)
         with connect() as db:
             parts = path.strip('/').split('/')
             if len(parts) == 4 and parts[:2] == ['api', 'pages'] and parts[3] == 'builder-qr.svg':

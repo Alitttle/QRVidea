@@ -22,7 +22,16 @@ const nav = home.match(/<div class="marketing-nav-shell">[\s\S]*?<\/header>\s*<\
 const footer = home.match(/<footer class="marketing-footer">[\s\S]*?<\/footer>/)?.[0];
 if (!nav || !footer) throw new Error('Marketing navigation/footer not found');
 const html = `<!doctype html>
-<html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="es-MX"><head>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NTL9H4KJ"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Preguntas frecuentes · QRVidea</title><meta name="description" content="Respuestas sobre códigos QR, archivos, plantillas, publicación y tu cuenta de QRVidea.">
 <link rel="canonical" href="https://videa.qrveo.com/faq">
 <link rel="icon" href="/qrvidea.svg#mark" type="image/svg+xml"><link rel="stylesheet" href="/app.css"><link rel="stylesheet" href="/marketing.css"><link rel="stylesheet" href="/marketing-v3.css"><link rel="stylesheet" href="/faq.css">
