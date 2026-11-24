@@ -27,7 +27,7 @@ test('vod player skips DataReportPlugin when disableDataReport is enabled', () =
   const core = fs.readFileSync(coreFile, 'utf8');
   assert.match(
     core,
-    /if\s*\(!this\.playerOptions\?\.disableDataReport\)\s*\{[\s\S]*DataReportPlugin/
+    /if\s*\(this\.playerOptions\?\.disableDataReport\)\s*\{\s*delete this\.plugins\[DataReportPlugin\.name\]/
   );
 });
 
@@ -46,11 +46,10 @@ test('qos helper does not request rtas.kingswayvideo.com', () => {
   assert.match(source, /no-op|\/\/ no-op/i);
 });
 
-test('vod pre/prod env API domains use qrveo not kingswayvideo pre/api', () => {
-  const preEnv = fs.readFileSync(path.join(root, 'packages/vod/.env.pre'), 'utf8');
-  const prodEnv = fs.readFileSync(path.join(root, 'packages/vod/.env.prod'), 'utf8');
-  assert.match(preEnv, /VITE_API_DOMAIN=https:\/\/pre-api\.qrveo\.com/);
-  assert.match(prodEnv, /VITE_API_DOMAIN=https:\/\/api\.qrveo\.com/);
-  assert.doesNotMatch(preEnv, /pre-api\.kingswayvideo\.com/);
-  assert.doesNotMatch(prodEnv, /(?<!test-mexico\.)api\.kingswayvideo\.com/);
+test('player API domain follows build/runtime configuration without a vendor fallback', () => {
+  const session = fs.readFileSync(path.join(root, 'packages/vod/src/core/session.ts'), 'utf8');
+  assert.match(session, /import\.meta\.env\.VITE_API_DOMAIN/);
+  assert.match(session, /typeof options\?\.apiDomain === 'string'/);
+  assert.match(session, /domain = options\.apiDomain/);
+  assert.doesNotMatch(session, /(?:pre-api|api)\.kingswayvideo\.com/);
 });

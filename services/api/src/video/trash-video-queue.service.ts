@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Optional } from '@nestjs/common';
 import { InjectDataSource, InjectRepository } from '@nestjs/typeorm';
 import { DataSource, EntityManager, In, Repository } from 'typeorm';
 import { outputLogger } from '../common/initLogger';
@@ -13,6 +13,7 @@ import {
 } from './entity/video_pool.entity';
 import { VideoSetting } from './entity/video_setting.entity';
 import { PermanentDeleteVideoRow } from './type';
+import { TrialService } from '../trial/trial.service';
 
 interface DeleteVideoQueueInsertRow {
   videoPoolId: string;
@@ -54,6 +55,7 @@ export class TrashVideoQueueService {
 
     private readonly cacheManagerService: CacheManagerService,
     private readonly materialService: MaterialService,
+    @Optional() private readonly trialService?: TrialService,
   ) {}
 
   /**
@@ -139,6 +141,8 @@ export class TrashVideoQueueService {
       await this.materialService.deleteMaterialByVideoPoolId(userId, [
         videoPoolId,
       ]);
+      // 只在彻底删除时回收；账本失败则保留队列项供幂等重试。
+      await this.trialService?.releaseUpload(userId, videoPoolId);
     }
 
     await this.deleteVideoQueueRepository.delete({ videoPoolId });

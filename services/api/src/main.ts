@@ -16,6 +16,7 @@ import {
 import { applySwaggerCircularDependencyPatch } from './common/swagger-circular-dependency-patch';
 import config from './config';
 import { resolveCorsOriginOption } from './config/cors-origin';
+import { publicPlayerCorsOptions } from './media/public-player-cors';
 import { assertPrivateLicenseOrExit } from './license/assert-private-license';
 import { resolveMaterialPreviewPageRedirect } from './material/material-preview-page-redirect';
 
@@ -45,6 +46,9 @@ const excludeInfo = [
   '/actuator/health',
 ];
 
+// OAuth callbacks contain an authorization code and a browser proof in the query.
+const googleOAuthPaths = new Set(['/auth/login/google', '/oauth2/redirect/google']);
+
 /**
  * 获取客户端 IP 地址
  * 考虑代理和负载均衡的情况
@@ -64,6 +68,9 @@ function getClientIp(req: Request): string {
 const middleCallback = (() => {
   return {
     errFun(error: Error, req: Request, res: Response, next: NextFunction) {
+      if (googleOAuthPaths.has(req.path.replace(/\/$/, '').toLowerCase())) {
+        return next(error);
+      }
       const ip = getClientIp(req);
       const source: unknown =
         JSON.stringify(req.query) === '{}' ? (req.body as unknown) : req.query;
@@ -97,8 +104,9 @@ const middleCallback = (() => {
     },
     middleFun(req: Request, res: Response, next: NextFunction) {
       const path: string = req.path || '';
+      const logRequest = !googleOAuthPaths.has(path.replace(/\/$/, '').toLowerCase());
       const ip = getClientIp(req);
-      if (!excludeInfo.includes(path)) {
+      if (logRequest && !excludeInfo.includes(path)) {
         inputLogger.info({
           body: req.body as unknown,
           query: req.query as unknown,
@@ -109,6 +117,7 @@ const middleCallback = (() => {
         });
       }
       req.on('error', (error: unknown) => {
+        if (!logRequest) return;
         const errCode = isObject(error)
           ? (error as { code?: string }).code
           : undefined;
@@ -135,6 +144,7 @@ const middleCallback = (() => {
         });
       });
       res.on('error', (error: unknown) => {
+        if (!logRequest) return;
         outputLogger.error({
           type: 'middleFunRes',
           error: error,
@@ -146,7 +156,7 @@ const middleCallback = (() => {
         });
       });
       res.on('finish', () => {
-        if (!excludeInfo.includes(path)) {
+        if (logRequest && !excludeInfo.includes(path)) {
           inputLogger.info({
             body: req.body as unknown,
             query: req.query as unknown,
@@ -213,14 +223,14 @@ async function bootstrap() {
     res.redirect(302, target);
   });
 
-  // 私有化：Admin/API 常为不同 LB IP → origin:true 反射请求 Origin
-  // 云端：保持 kingsway/cuplayer 等白名单
-  app.enableCors({
+  // Public embeds use no credentials, including published pages with an opaque origin.
+  // Authenticated routes keep the configured origin allowlist.
+  app.enableCors((req: Request, callback) => callback(null, publicPlayerCorsOptions(req) || {
     origin: resolveCorsOriginOption(),
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization', 'x-auth-token'],
-  });
+  }));
 
   // 配置全局验证管道
   app.useGlobalPipes(

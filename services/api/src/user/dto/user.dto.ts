@@ -1,9 +1,9 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { NEW_PASSWORD_PATTERN, NEW_PASSWORD_MESSAGE } from '../../auth/password-policy';
 import {
   IsNotEmpty,
   IsOptional,
   IsString,
-  MinLength,
   Matches,
 } from 'class-validator';
 
@@ -104,7 +104,7 @@ export class ChangeUserPasswordDto {
   @ApiProperty({ description: '新密码' })
   @IsNotEmpty()
   @IsString()
-  @MinLength(6, { message: '密码长度不能少于6位' })
+  @Matches(NEW_PASSWORD_PATTERN, { message: NEW_PASSWORD_MESSAGE })
   password: string;
 
   @ApiProperty({ description: '确认新密码' })
@@ -117,7 +117,7 @@ export class SetPasswordDto {
   @ApiProperty({ description: '新密码' })
   @IsNotEmpty()
   @IsString()
-  @MinLength(6, { message: '密码长度不能少于6位' })
+  @Matches(NEW_PASSWORD_PATTERN, { message: NEW_PASSWORD_MESSAGE })
   password: string;
 
   @ApiProperty({ description: '确认新密码' })

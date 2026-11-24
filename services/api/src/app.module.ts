@@ -1,4 +1,9 @@
 import { Global, Module, OnModuleInit } from '@nestjs/common';
+import { APP_INTERCEPTOR } from '@nestjs/core';
+import { TrialModule } from './trial/trial.module';
+import { MediaModule } from './media/media.module';
+import { MediaResponseInterceptor } from './media/media-response.interceptor';
+import { TrialWriteInterceptor } from './trial/trial-write.interceptor';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { UserController } from './user/user.controller';
@@ -145,6 +150,7 @@ import {
 @Global()
 @Module({
   imports: [
+    MediaModule,
     ConfigModule.forRoot({
       isGlobal: true, // 全局配置
     }),
@@ -244,6 +250,7 @@ import {
       'default',
     ),
     AuthModule,
+    TrialModule,
     VideoModule,
     EncoderModule,
     CosModule,
@@ -280,6 +287,8 @@ import {
     WhitelistController,
   ],
   providers: [
+    { provide: APP_INTERCEPTOR, useClass: TrialWriteInterceptor },
+    { provide: APP_INTERCEPTOR, useClass: MediaResponseInterceptor },
     AppService,
     AliyunSmsService,
     UserService,

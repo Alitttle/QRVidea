@@ -105,6 +105,7 @@ import { useUserInfoStore } from '@/store/user-info';
 import PageSectionHeader from '@/components/page-section-header.vue';
 import SecurePagePanel from '@/components/secure-page-panel.vue';
 import { useI18n } from '@/intl/i18n';
+import { isValidNewPassword } from '@/utils/password-policy';
 
 const userInfoStore = useUserInfoStore();
 const { t } = useI18n();
@@ -121,8 +122,7 @@ const newPasswordForm = ref({
 });
 
 async function onSave() {
-  const pwdRegex = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,16}$/;
-  if (!pwdRegex.test(form.value.newPassword)) {
+  if (!isValidNewPassword(form.value.newPassword)) {
     return Toast.error(t('account_password.err_pattern'));
   }
   if (form.value.newPassword !== form.value.ensureNewPassword) {
@@ -137,8 +137,7 @@ async function onSave() {
 }
 
 async function setPassword() {
-  const pwdRegex = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,16}$/;
-  if (!pwdRegex.test(newPasswordForm.value.password)) {
+  if (!isValidNewPassword(newPasswordForm.value.password)) {
     return Toast.error(t('account_password.err_pattern'));
   }
   if (

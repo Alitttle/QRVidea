@@ -50,7 +50,7 @@
             <i></i>
             <i></i>
             <i></i>
-            <span>QRVeo Page Studio</span>
+            <span>QRVidea</span>
           </div>
           <div class="template-visual-window__body">
             <div class="template-visual-sidebar">

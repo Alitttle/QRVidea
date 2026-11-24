@@ -1,24 +1,31 @@
-import * as fs from 'fs';
-import * as path from 'path';
+import 'reflect-metadata';
 
-describe('AuthModule GoogleStrategy optional registration', () => {
-  const root = path.join(__dirname, '../..');
+describe('optional GoogleStrategy registration', () => {
+  const original = process.env;
+  afterEach(() => { process.env = original; jest.resetModules(); });
 
-  it('only registers GoogleStrategy when clientId is set', () => {
-    const src = fs.readFileSync(
-      path.join(root, 'src/auth/auth.module.ts'),
-      'utf8',
-    );
-    expect(src).toMatch(
-      /config\.googleConfig\?\.clientId\s*\?\s*\[\s*GoogleStrategy\s*\]\s*:\s*\[\s*\]/,
-    );
+  it.each([
+    ['', '', '', false],
+    ['unit-client', '', 'https://login.example.test/callback', false],
+    ['unit-client', 'unit-secret', '', false],
+    ['', 'unit-secret', 'https://login.example.test/callback', false],
+    ['unit-client', 'unit-secret', 'https://login.example.test/callback', true],
+  ])('requires a complete OAuth configuration: client=%s secret=%s callback=%s', (clientId, clientSecret, redirectUri, enabled) => {
+    jest.isolateModules(() => {
+      const config = require('../../src/config').default;
+      Object.assign(config.googleConfig, { clientId, clientSecret, redirectUri });
+      const { AuthModule } = require('../../src/auth/auth.module');
+      const { GoogleStrategy } = require('../../src/auth/google.strategy');
+      const providers = Reflect.getMetadata('providers', AuthModule);
+      expect(providers.includes(GoogleStrategy)).toBe(enabled);
+    });
   });
 
-  it('private overlay clears Google OAuth client credentials', () => {
-    const src = fs.readFileSync(
-      path.join(root, 'src/config/private.ts'),
-      'utf8',
-    );
-    expect(src).toMatch(/googleConfig:\s*\{[\s\S]*clientId:\s*''/);
+  it('loads explicit OAuth credentials from the private runtime environment', () => {
+    process.env = { ...original, GOOGLE_CLIENT_ID: 'unit-client', GOOGLE_CLIENT_SECRET: 'unit-secret', GOOGLE_REDIRECT_URI: 'https://login.example.test/callback' };
+    jest.isolateModules(() => {
+      const overlay = require('../../src/config/private').default;
+      expect(overlay.googleConfig).toMatchObject({ clientId: 'unit-client', clientSecret: 'unit-secret', redirectUri: 'https://login.example.test/callback' });
+    });
   });
 });

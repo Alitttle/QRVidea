@@ -182,7 +182,7 @@ function renderOtherViews() {
   window.ColumnUI?.render();
   const viewLabel = t(view === 'pages' ? 'pagesAndQr' : view === 'categories' ? 'catTitle' : view === 'column-manager' ? 'cmTitle' : view === 'templates' ? 'tuTitle' : view);
   $('#breadcrumb').textContent = `${t('workspace')} / ${viewLabel}`;
-  document.title = `${viewLabel} · QRveo`;
+  document.title = `${viewLabel} · QRVidea`;
   const counts = [
     [t('summaryPages'), pages.filter(page => !page.archived_at).length], [t('summaryPublished'), pages.filter(page => page.state === 'published' && !page.archived_at).length],
     [t('summaryFiles'), libraryData.active_count],

@@ -1,4 +1,4 @@
-"""QRveo platform acquisition. Deliberately independent of SaaS users and workspaces."""
+"""QRVidea platform acquisition. Deliberately independent of SaaS users and workspaces."""
 import hashlib
 import csv
 import hmac
@@ -300,11 +300,11 @@ class Service:
                 for lead in db.fetchall():
                     try:
                         mail = EmailMessage()
-                        mail['From'] = 'QRveo <veo@qrveo.local>'
+                        mail['From'] = 'QRVidea <veo@qrveo.local>'
                         mail['To'] = self.config.get('notifyTo', 'marketing@qrveo.local')
-                        mail['Subject'] = f"QRveo marketing lead {lead['id']}"
+                        mail['Subject'] = f"QRVidea marketing lead {lead['id']}"
                         mail['Message-ID'] = f"<{lead['id']}@qrveo.local>"
-                        mail.set_content(f"QRveo platform consultation\nLead: {lead['id']}\nName: {lead['name']}\n"
+                        mail.set_content(f"QRVidea platform consultation\nLead: {lead['id']}\nName: {lead['name']}\n"
                                          f"Email: {lead['email']}\nWhatsApp: {lead['whatsapp']}\nQuestion:\n{lead['question']}\n"
                                          f"Consent: {lead['consent_version']}\nSource: {lead['source_path']}\n")
                         with smtplib.SMTP('127.0.0.1', int(self.config.get('mailpitPort', 1026)), timeout=4) as smtp:
@@ -424,7 +424,7 @@ def handle(handler, method, path, query, data_dir):
             handler.send_json(200, instance.leads(actor, offset=offset, filters=filters))
         elif path == '/platform-ops/api/leads/export' and method == 'POST':
             handler.send_bytes(200, instance.export(actor, body), 'text/csv; charset=utf-8',
-                               {'Content-Disposition': 'attachment; filename="qrveo-marketing-leads.csv"'})
+                               {'Content-Disposition': 'attachment; filename="qrvidea-marketing-leads.csv"'})
         elif path == '/platform-ops/api/operators' and method == 'GET':
             handler.send_json(200, instance.operators(actor))
         elif path == '/platform-ops/api/operators' and method == 'POST':

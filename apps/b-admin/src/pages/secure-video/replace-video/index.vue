@@ -41,7 +41,7 @@
         <li>{{ t('video_more_modal.replace_li6') }}</li>
       </ul>
       <div v-if="uploadFiles.length > 0" class="progress-info">
-        <cuplayer-progress :percentage="totalProgress" :show-text="true" />
+        <cuplayer-progress :percentage="totalProgress" :status="uploadStatus" :show-text="true" />
       </div>
       <div class="upload-btn-row">
         <cuplayer-upload-video
@@ -84,6 +84,7 @@ const emit = defineEmits(['input']);
 const uploadRef = ref();
 const uploadFiles = computed(() => uploadRef.value?.uploadFiles ?? []);
 const totalProgress = computed(() => uploadRef.value?.totalProgress ?? 0);
+const uploadStatus = computed(() => uploadRef.value?.uploadStatus ?? 'ready');
 
 function onVisibleChange(val: boolean) {
   emit('input', val);

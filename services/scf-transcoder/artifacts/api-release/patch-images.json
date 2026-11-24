@@ -1,0 +1,45 @@
+[
+  {
+    "service": "api",
+    "ref": "qrvidea/api:scf-20261112-r1",
+    "base_ref": "qrvidea/api:c6d267f",
+    "base_layers": [
+      "sha256:1d7b9dd8778ebc4d9bf2f64436dd358640718cb349f5640b33bebaea4ffd62c2",
+      "sha256:35ba73637985996601f74ed85dbb8dcddce83617c8794df268992470ff913735",
+      "sha256:726b606e916fc7058431eaec99b9072216b99b234b4297174b0df737d8a797df",
+      "sha256:5629b0a98f65be1b78b34f610a0eb4707199fd6816dd9692fe98d8d6d4ed194c",
+      "sha256:ed69dff2fef50b5dfd9ed3baa3d75129f2db1de5cbc233aeb4826ab48daee061",
+      "sha256:109ca86fc1ce5940c5546b1cc412699c8c826ef0aba357312761838d0b3950b1",
+      "sha256:8860cb9fbec7505f4ba7bf0c904d65a287b75297f507fef713e408bc5f9f4ecb",
+      "sha256:a9429d86f16dcfe002c36df46499445daa35f276cdb2f3f511e403110a3f92b0",
+      "sha256:3630f2e137f63bee7ef8821eedb15a6e65a26c72e73e06f1b0790f910d6a0609",
+      "sha256:13d50a02d9d9d0acf2e5e9ba366cdcd9998260edc7aa73091b60f74a9298192e",
+      "sha256:cbc68279996c7b9c7b5dc4c3f30d18c99503fc4f5897ce2521b31baceee271cc"
+    ],
+    "config_fields": {
+      "Env": [
+        "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "NODE_VERSION=24.22.2",
+        "YARN_VERSION=1.22.22",
+        "DEPLOY_MODE=private",
+        "NODE_ENV=production",
+        "NODE_LOG_DIR=/data/logs/cuplayer-mexico-server",
+        "NODE_SERVER_TYPE=app"
+      ],
+      "WorkingDir": "/data/cuplayer-mexico-server",
+      "Entrypoint": [
+        "sh",
+        "-c",
+        "npm run start:${NODE_SERVER_TYPE}:prod"
+      ],
+      "Cmd": null,
+      "User": null,
+      "ExposedPorts": {
+        "3015/tcp": {},
+        "3016/tcp": {}
+      },
+      "Volumes": null,
+      "Healthcheck": null
+    }
+  }
+]

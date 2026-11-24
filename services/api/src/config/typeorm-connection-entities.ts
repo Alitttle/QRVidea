@@ -82,6 +82,8 @@ import {
 /** cuplayer（default）连接实体，与 app.module 一致 */
 export const cuplayerConnectionEntities = [
   User,
+  // Billing commits quota changes in the same cross-database MySQL transaction.
+  AvailableTraffic,
   VideoSetting,
   Viewer,
   ViewerOAuth,

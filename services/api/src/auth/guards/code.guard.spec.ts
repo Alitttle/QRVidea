@@ -1,5 +1,6 @@
 import { ExecutionContext, HttpException, HttpStatus } from '@nestjs/common';
 import { CodeAuthGuard } from './code.guard';
+import { captchaError } from '../captcha-error';
 
 describe('CodeAuthGuard', () => {
   let guard: CodeAuthGuard;
@@ -50,7 +51,7 @@ describe('CodeAuthGuard', () => {
       (mockContext.switchToHttp().getRequest as jest.Mock).mockReturnValue(mockRequest);
 
       expect(() => guard.canActivate(mockContext)).toThrow(
-        new HttpException('图片验证码不能为空', HttpStatus.BAD_REQUEST),
+        new HttpException(captchaError('CAPTCHA_REQUIRED'), HttpStatus.BAD_REQUEST),
       );
     });
 
@@ -63,7 +64,7 @@ describe('CodeAuthGuard', () => {
       (mockContext.switchToHttp().getRequest as jest.Mock).mockReturnValue(mockRequest);
 
       expect(() => guard.canActivate(mockContext)).toThrow(
-        new HttpException('图片验证码不能为空', HttpStatus.BAD_REQUEST),
+        new HttpException(captchaError('CAPTCHA_REQUIRED'), HttpStatus.BAD_REQUEST),
       );
     });
 
@@ -76,7 +77,7 @@ describe('CodeAuthGuard', () => {
       (mockContext.switchToHttp().getRequest as jest.Mock).mockReturnValue(mockRequest);
 
       expect(() => guard.canActivate(mockContext)).toThrow(
-        new HttpException('图片验证码不能为空', HttpStatus.BAD_REQUEST),
+        new HttpException(captchaError('CAPTCHA_REQUIRED'), HttpStatus.BAD_REQUEST),
       );
     });
 
@@ -89,7 +90,7 @@ describe('CodeAuthGuard', () => {
       (mockContext.switchToHttp().getRequest as jest.Mock).mockReturnValue(mockRequest);
 
       expect(() => guard.canActivate(mockContext)).toThrow(
-        new HttpException('图片验证码不能为空', HttpStatus.BAD_REQUEST),
+        new HttpException(captchaError('CAPTCHA_REQUIRED'), HttpStatus.BAD_REQUEST),
       );
     });
 
@@ -102,7 +103,7 @@ describe('CodeAuthGuard', () => {
       (mockContext.switchToHttp().getRequest as jest.Mock).mockReturnValue(mockRequest);
 
       expect(() => guard.canActivate(mockContext)).toThrow(
-        new HttpException('图片验证码错误', HttpStatus.BAD_REQUEST),
+        new HttpException(captchaError('CAPTCHA_EXPIRED'), HttpStatus.BAD_REQUEST),
       );
     });
 
@@ -115,7 +116,7 @@ describe('CodeAuthGuard', () => {
       (mockContext.switchToHttp().getRequest as jest.Mock).mockReturnValue(mockRequest);
 
       expect(() => guard.canActivate(mockContext)).toThrow(
-        new HttpException('图片验证码错误', HttpStatus.BAD_REQUEST),
+        new HttpException(captchaError('CAPTCHA_EXPIRED'), HttpStatus.BAD_REQUEST),
       );
     });
 
@@ -128,7 +129,7 @@ describe('CodeAuthGuard', () => {
       (mockContext.switchToHttp().getRequest as jest.Mock).mockReturnValue(mockRequest);
 
       expect(() => guard.canActivate(mockContext)).toThrow(
-        new HttpException('图片验证码错误', HttpStatus.BAD_REQUEST),
+        new HttpException(captchaError('CAPTCHA_INVALID'), HttpStatus.BAD_REQUEST),
       );
     });
 
@@ -140,7 +141,7 @@ describe('CodeAuthGuard', () => {
       (mockContext.switchToHttp().getRequest as jest.Mock).mockReturnValue(mockRequest);
 
       expect(() => guard.canActivate(mockContext)).toThrow(
-        new HttpException('图片验证码错误', HttpStatus.BAD_REQUEST),
+        new HttpException(captchaError('CAPTCHA_EXPIRED'), HttpStatus.BAD_REQUEST),
       );
     });
 
@@ -152,7 +153,7 @@ describe('CodeAuthGuard', () => {
       (mockContext.switchToHttp().getRequest as jest.Mock).mockReturnValue(mockRequest);
 
       expect(() => guard.canActivate(mockContext)).toThrow(
-        new HttpException('图片验证码不能为空', HttpStatus.BAD_REQUEST),
+        new HttpException(captchaError('CAPTCHA_REQUIRED'), HttpStatus.BAD_REQUEST),
       );
     });
   });

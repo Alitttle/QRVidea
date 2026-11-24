@@ -1,6 +1,7 @@
 I18n.extend({
   'es-MX': {
     navVideo:'Contenido', assets:'Biblioteca',
+    footerNavigation:'Pie de página', footerSummary:'Comparte videos, imágenes y archivos con un código QR.', footerProduct:'Producto', footerLegal:'Legal', footerPrivacy:'Aviso de privacidad', footerTerms:'Términos de servicio', footerSocial:'Síguenos',
     v3SelectCode:'Seleccionar código', v3ViewContent:'Ver contenido', v3ProcessingShort:'Procesando', v3FailedShort:'Error de procesamiento',
     v3Help:'Ayuda', v3DashboardTitle:'Tu espacio de trabajo', v3DashboardIntro:'Continúa con tu contenido y revisa lo que necesita atención.',
     v3StartTitle:'Tu primer contenido empieza aquí.', v3StartIntro:'Sube un archivo, prepara tu página y comparte un código QR.', v3OpenLibrary:'Abrir biblioteca',
@@ -14,6 +15,7 @@ I18n.extend({
   },
   en: {
     navVideo:'Content', assets:'Library',
+    footerNavigation:'Footer', footerSummary:'Share videos, images and files with a QR code.', footerProduct:'Product', footerLegal:'Legal', footerPrivacy:'Privacy notice', footerTerms:'Terms of service', footerSocial:'Follow us',
     v3SelectCode:'Select code', v3ViewContent:'View content', v3ProcessingShort:'Processing', v3FailedShort:'Processing failed',
     v3Help:'Help', v3DashboardTitle:'Your workspace', v3DashboardIntro:'Pick up your content and see what needs attention.', v3StartTitle:'Your first content starts here.', v3StartIntro:'Upload a file, prepare your page, and share a QR code.', v3OpenLibrary:'Open library',
     v3StorageTitle:'Storage and uploads', v3OriginalStorage:'Retained original files', v3StorageHint:'Includes versions and trash. See Usage for processed copies.', v3PendingUploads:'Pending uploads: {count}', v3Processing:'Processing: {count}', v3Failed:'With errors: {count}', v3NeedsAttention:'Content that needs attention', v3LoadFailed:'We could not load this information. You can try again.',
@@ -26,6 +28,7 @@ I18n.extend({
   },
   'zh-CN': {
     navVideo:'内容管理', assets:'素材库',
+    footerNavigation:'页脚导航', footerSummary:'用一个二维码分享视频、图片和文件。', footerProduct:'产品', footerLegal:'法律', footerPrivacy:'隐私声明', footerTerms:'服务条款', footerSocial:'关注我们',
     v3SelectCode:'选择二维码', v3ViewContent:'查看内容', v3ProcessingShort:'处理中', v3FailedShort:'处理失败',
     v3Help:'帮助', v3DashboardTitle:'你的工作空间', v3DashboardIntro:'继续管理内容，查看需要处理的事项。', v3StartTitle:'从你的第一个内容开始。', v3StartIntro:'上传文件，准备内容页，再分享二维码。', v3OpenLibrary:'打开素材库',
     v3StorageTitle:'存储与上传', v3OriginalStorage:'保留的原始文件', v3StorageHint:'包含历史版本和回收站。处理生成的副本请在用量页查看。', v3PendingUploads:'待完成上传：{count}', v3Processing:'处理中：{count}', v3Failed:'处理失败：{count}', v3NeedsAttention:'需要处理的内容', v3LoadFailed:'暂时无法加载这些信息，可以重试。',
@@ -35,5 +38,20 @@ I18n.extend({
     v3FormatsTitle:'把不同文件，放进易于打开的内容页。', v3FormatsIntro:'分享产品目录、演示或培训资料，让客户扫码查看，无需安装应用。', v3FormatVideo:'视频', v3FormatImage:'图片', v3FormatAudio:'音频', v3FormatPdf:'PDF 文档',
     v3UseTitle:'从门店展示，到团队培训。', v3UseBusiness:'产品与服务', v3UseBusinessText:'在包装或柜台放置二维码，分享照片、产品演示与说明文档。', v3UseTraining:'团队培训', v3UseTrainingText:'用专辑或栏目整理视频，并在栏目中设置登录或审核后观看。', v3UseEvents:'活动与演示', v3UseEventsText:'把资料整理在同一个页面中，更新内容时保留已经印刷的链接。',
     v3FaqTitle:'分享之前，你可能想了解。', v3FaqTrial:'免注册试用包含什么？', v3FaqTrialAnswer:'从开始试用起 14 天，可创建 1 个页面，上传多个文件，单文件最大 100 MB。在到期前注册，可保留内容及原二维码。', v3FaqUpdate:'更新内容后，需要重新印刷二维码吗？', v3FaqUpdateAnswer:'不需要。在原页面编辑并重新发布后，二维码链接保持不变。需要时也可以暂停访问。', v3FaqPrivacy:'谁可以查看我的内容？', v3FaqPrivacyAnswer:'公开页面可通过链接查看；栏目可设置登录或审核后访问。仅持有链接不代表高安全私密。', v3FaqPrint:'如何下载和打印二维码？', v3FaqPrintAnswer:'发布后，在后台打开二维码管理。可以下载 PNG、SVG，生成 Carta 或 A4 打印 PDF，也可以导出选中内容。印刷前请用手机扫描样张。', v3FaqLocal:'本地开发时，可以用另一台手机扫码吗？', v3FaqLocalAnswer:'127.0.0.1 链接只能在运行项目的同一台电脑打开。手机测试请使用同一网络下的手机访问启动脚本，并使用手机可访问的本地地址。', v3FooterNote:'让你的内容，连接真实世界。', search:'搜索', status:'状态', refresh:'刷新', retry:'重试', loading:'正在加载…'
+  }
+});
+
+I18n.extend({
+  "es-MX": {
+    "v3FaqTrialAnswer": "14 días desde tu primer QR: 3 códigos, 500 MB en total, 100 MB por archivo, videos de hasta 3 minutos, 6 conversiones y 1,000 aperturas. Crear una cuenta no reinicia la prueba. Al vencer se pausa el acceso público y se conservan tus archivos; mejora el plan para reactivarlo.",
+    "guestLimit": "14 días desde tu primer QR: 3 códigos, 500 MB en total, 100 MB por archivo, videos de hasta 3 minutos, 6 conversiones y 1,000 aperturas. Crear una cuenta no reinicia la prueba. Al vencer se pausa el acceso público y se conservan tus archivos; mejora el plan para reactivarlo."
+  },
+  "en": {
+    "v3FaqTrialAnswer": "14 days from your first QR: 3 codes, 500 MB total, 100 MB per file, videos up to 3 minutes, 6 conversions and 1,000 page opens. Registering does not restart the trial. Public access pauses at expiry; files are retained and access resumes after upgrading.",
+    "guestLimit": "14 days from your first QR: 3 codes, 500 MB total, 100 MB per file, videos up to 3 minutes, 6 conversions and 1,000 page opens. Registering does not restart the trial. Public access pauses at expiry; files are retained and access resumes after upgrading."
+  },
+  "zh-CN": {
+    "v3FaqTrialAnswer": "从首个二维码创建起试用14天：3个码、总空间500 MB、单文件100 MB、视频最长3分钟、共6次转码及1,000次访问。注册不重置试用；到期暂停公开访问并保留文件，升级后恢复。",
+    "guestLimit": "从首个二维码创建起试用14天：3个码、总空间500 MB、单文件100 MB、视频最长3分钟、共6次转码及1,000次访问。注册不重置试用；到期暂停公开访问并保留文件，升级后恢复。"
   }
 });

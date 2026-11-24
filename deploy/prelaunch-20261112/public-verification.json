@@ -1,0 +1,90 @@
+[
+  {
+    "path": "/",
+    "status": 200,
+    "expected": 200,
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 20648,
+    "contains_QRVidea": true,
+    "lang": "es-MX"
+  },
+  {
+    "path": "/app/",
+    "status": 200,
+    "expected": 200,
+    "content_type": "text/html",
+    "bytes": 3013,
+    "contains_QRVidea": true,
+    "lang": "es-MX"
+  },
+  {
+    "path": "/app/images/qrvidea.svg",
+    "status": 200,
+    "expected": 200,
+    "content_type": "image/svg+xml",
+    "bytes": 1392269,
+    "valid_svg": true
+  },
+  {
+    "path": "/watch/qrvidea.svg",
+    "status": 200,
+    "expected": 200,
+    "content_type": "image/svg+xml",
+    "bytes": 1392269,
+    "valid_svg": true
+  },
+  {
+    "path": "/player/qrvidea.svg",
+    "status": 200,
+    "expected": 200,
+    "content_type": "image/svg+xml",
+    "bytes": 1392269,
+    "valid_svg": true
+  },
+  {
+    "path": "/player/vod-player.min.js",
+    "status": 200,
+    "expected": 200,
+    "content_type": "application/javascript; charset=utf-8",
+    "bytes": 381434
+  },
+  {
+    "path": "/privacy",
+    "status": 200,
+    "expected": 200,
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 5034,
+    "contains_QRVidea": true,
+    "lang": "es-MX"
+  },
+  {
+    "path": "/terms",
+    "status": 200,
+    "expected": 200,
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 4644,
+    "contains_QRVidea": true,
+    "lang": "es-MX"
+  },
+  {
+    "path": "/backend-api/auth/login/login-status",
+    "status": 403,
+    "expected": 403,
+    "content_type": "application/json; charset=utf-8",
+    "bytes": 69
+  },
+  {
+    "path": "/hls/vod-mp4/release-probe.mp4/index.m3u8",
+    "status": 403,
+    "expected": 403,
+    "content_type": "text/html",
+    "bytes": 153
+  },
+  {
+    "path": "/vod-material/release-probe",
+    "status": 403,
+    "expected": 403,
+    "content_type": "application/xml",
+    "bytes": 110
+  }
+]

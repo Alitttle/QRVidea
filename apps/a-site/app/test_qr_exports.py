@@ -68,7 +68,7 @@ class QrExportTest(unittest.TestCase):
         status, raw = self.export([first['id']])
         self.assertEqual(status, 200)
         with zipfile.ZipFile(io.BytesIO(raw)) as archive:
-            self.assertEqual(set(archive.namelist()), {f"qrveo-{first['slug']}.png", f"qrveo-{first['slug']}.svg"})
+            self.assertEqual(set(archive.namelist()), {f"qrvidea-{first['slug']}.png", f"qrvidea-{first['slug']}.svg"})
         status, raw = self.export([first['id']], 'csv', color='invalid style does not affect CSV')
         self.assertEqual(status, 200)
         rows = list(csv.DictReader(io.StringIO(raw.decode('utf-8-sig'))))

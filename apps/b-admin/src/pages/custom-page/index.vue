@@ -6,7 +6,7 @@
         <div class="page-workspace-hero__copy">
           <span class="page-workspace-hero__eyebrow">
             <i aria-hidden="true"></i>
-            QRVeo Page Studio
+            QRVidea
           </span>
           <h2>{{ t('custom_page_list.workspace_title') }}</h2>
           <p>{{ t('custom_page_list.workspace_desc') }}</p>

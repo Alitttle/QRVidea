@@ -1,6 +1,6 @@
 const recoverInvitation = location.hash.startsWith('#invite=') ? location.hash : '';
 document.querySelector('#recover-login').href = '/login' + recoverInvitation;
-const recoverTitle = () => { document.title = `${I18n.t('recoverTitle')} · QRveo`; };
+const recoverTitle = () => { document.title = `${I18n.t('recoverTitle')} · QRVidea`; };
 recoverTitle();
 I18n.subscribe(recoverTitle);
 document.querySelector('#recover-form').addEventListener('submit', async event => {

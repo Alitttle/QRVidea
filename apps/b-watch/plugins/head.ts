@@ -1,3 +1,5 @@
+import { withWatchBase } from "~/utils/watch-base";
+
 export default defineNuxtPlugin(() => {
   const runtimeConfig = useRuntimeConfig();
   const playerScriptUrl = runtimeConfig.public.playerScriptUrl;
@@ -16,7 +18,12 @@ export default defineNuxtPlugin(() => {
 
   // 使用 useHead 设置 head
   useHead({
-    link: playerScriptOrigin
+    link: [{
+      key: "site-favicon",
+      rel: "icon",
+      type: "image/svg+xml",
+      href: withWatchBase("/qrvidea.svg#mark", runtimeConfig.app.baseURL),
+    }, ...(playerScriptOrigin
       ? [
           {
             rel: "dns-prefetch",
@@ -25,10 +32,10 @@ export default defineNuxtPlugin(() => {
           {
             rel: "preconnect",
             href: playerScriptOrigin,
-            crossorigin: "",
+            crossorigin: "" as const,
           },
         ]
-      : [],
+      : [])],
     // script: [
     //   {
     //     src: playerScriptUrl as string,

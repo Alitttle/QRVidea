@@ -1,7 +1,7 @@
 (() => {
   const messages = {
     'es-MX': {
-      language: 'Idioma', primaryNavigation: 'Navegación principal', documentTitle: 'QRveo · Gestión de contenido', workspace: 'Espacio de trabajo', myCompany: 'Mi empresa', pagesAndQr: 'Páginas y QR', localVersion: 'Versión local de desarrollo',
+      language: 'Idioma', primaryNavigation: 'Navegación principal', documentTitle: 'QRVidea · Gestión de contenido', workspace: 'Espacio de trabajo', myCompany: 'Mi empresa', pagesAndQr: 'Páginas y QR', localVersion: 'Versión local de desarrollo',
       breadcrumb: 'Contenido / Páginas y QR', developmentView: 'Vista de desarrollo', shareKicker: 'CONTENIDO PARA COMPARTIR',
       headline: 'Convierte tus archivos en una página con QR.', intro: 'Crea una página, sube videos y otros archivos, y publica un enlace que puedes imprimir.',
       newPage: 'Nueva página', stepContent: 'PASO 01 / CONTENIDO', preparePage: 'Preparar página', close: 'Cerrar', pageTitle: 'Título de la página',
@@ -17,14 +17,14 @@
       uploaded: '{name} · {size} KB', publishedNotice: 'Página publicada. Descarga el QR y prueba el enlace antes de imprimir.', stateUpdated: 'Estado actualizado.',
       removedNotice: 'Archivo quitado del borrador. Si está publicado, vuelve a publicar los cambios.', draftSaved: 'Borrador guardado. Sube tus archivos.',
       changesSaved: 'Cambios guardados en el borrador. Publícalos cuando estén listos.', uploading: 'Subiendo {name}…', uploadDone: '{name} subido.',
-      sharedContent: 'CONTENIDO COMPARTIDO', viewerFooter: 'Estás viendo contenido publicado en QRveo.', openPdf: 'Abrir PDF: {name}', unavailable: 'Este contenido no está disponible.',
+      sharedContent: 'CONTENIDO COMPARTIDO', viewerFooter: 'Estás viendo contenido publicado en QRVidea.', openPdf: 'Abrir PDF: {name}', unavailable: 'Este contenido no está disponible.',
       errorTitle: 'Agrega un título.', errorPageNotFound: 'Página no encontrada.', errorAssetNotFound: 'Archivo no encontrado.',
       errorAssetUnavailable: 'Archivo no disponible.', errorFileInvalid: 'Formato no compatible o archivo inválido. Máximo 100 MB.',
       errorNoAssets: 'Sube al menos un archivo antes de publicar.', errorNotPublished: 'La página aún no está publicada.',
       errorBadRequest: 'Solicitud inválida.', errorTooLarge: 'El archivo o la solicitud supera el límite de 100 MB.',
       errorGeneric: 'No se pudo completar la operación.', errorAuth: 'Inicia sesión o prueba como invitado.', errorForbidden: 'No tienes acceso a este contenido.',
       errorGuestLimit: 'La prueba permite una página.', errorLogin: 'Correo o contraseña incorrectos.',
-      errorRegistration: 'Usa un correo válido y una contraseña de 8 a 20 caracteres.', errorEmailTaken: 'Este correo ya está registrado.',
+      errorRegistration: 'Usa un correo válido. Usa entre 8 y 20 caracteres con mayúsculas, minúsculas y números.', errorEmailTaken: 'Este correo ya está registrado.',
       dashboard: 'Resumen', assets: 'Archivos', analytics: 'Datos', account: 'Cuenta', dashboardKicker: 'TU ESPACIO', dashboardTitle: 'Tu contenido, de un vistazo.',
       dashboardIntro: 'Revisa tus páginas y continúa donde lo dejaste.', managePages: 'Gestionar páginas', recentPages: 'Páginas recientes', allPages: 'Ver todas',
       summaryPages: 'Páginas', summaryPublished: 'Publicadas', summaryFiles: 'Archivos', summaryOpens: 'Aperturas',
@@ -33,12 +33,12 @@
       analyticsIntro: 'Cuenta aperturas de página, no personas únicas ni escaneos confirmados.', opens: '{count} aperturas',
       accountKicker: 'CUENTA', accountTitle: 'Tu espacio de trabajo.', accountIntro: 'Consulta el acceso y los límites de este entorno local.',
       guestIdentity: 'Estás usando una prueba sin registro.', registeredIdentity: 'Sesión iniciada como {email}.',
-      guestLimit: 'La prueba dura 14 días y permite una página con varios archivos, hasta 100 MB por archivo.', registeredLimit: 'Cuenta registrada en este entorno local.',
+      guestLimit: 'La prueba dura 14 días desde tu primer QR: 3 códigos, 500 MB totales y 100 MB por archivo.', registeredLimit: 'Cuenta registrada en este entorno local.',
       registerToKeep: 'Crear cuenta para conservar tu trabajo', logout: 'Cerrar sesión',
       signIn: 'Iniciar sesión', register: 'Crear cuenta', home: 'Inicio', yourWorkspace: 'TU ESPACIO', email: 'Correo electrónico', password: 'Contraseña',
-      registerTitle: 'Crea tu cuenta.', registerIntro: 'Guarda tus páginas y continúa tu trabajo.', loginTitle: 'Bienvenido de nuevo.', loginIntro: 'Entra a tu espacio de QRveo.',
+      registerTitle: 'Crea tu cuenta.', registerIntro: 'Guarda tus páginas y continúa tu trabajo.', loginTitle: 'Bienvenido de nuevo.', loginIntro: 'Entra a tu espacio de QRVidea.',
       createAccount: 'Crear cuenta', haveAccount: '¿Ya tienes cuenta? Inicia sesión', needAccount: '¿No tienes cuenta? Regístrate', or: 'o',
-      tryNow: 'Probar sin registrarme', trialNote: 'Prueba de 14 días: incluye 30 GB de almacenamiento de video, 60 GB/mes de tráfico de visualización, 720 GB/año de tráfico anual y otros beneficios. Regístrate para conservar el contenido.',
+      tryNow: 'Probar sin registrarme', trialNote: "La prueba de 14 días empieza con tu primer QR. Al vencer, se pausa el acceso público; se conservan los archivos y se restablece el acceso al mejorar el plan. 3 códigos QR · 1,000 escaneos en total · 500 MB de espacio total · 100 MB por archivo · Videos de hasta 3 minutos · 6 conversiones en total",
       menu: 'Menú', features: 'Funciones', trialNav: 'Prueba', plansNav: 'Planes y cuotas', casesNav: 'Casos por sector', faqNav: 'Preguntas frecuentes', createQr: 'Crear QR', heroEyebrow: 'TU CONTENIDO, EN UN SOLO QR', heroLine1: 'Convierte tus videos, imágenes y más', heroLine2: 'en un código QR.', heroLead: 'Sube tu contenido, organízalo en una página y comparte un QR que puedes imprimir y actualizar.', firstQr: 'Crear mi primer QR', howItWorks: 'Cómo funciona', trialShort: '14 días · Varios archivos · Hasta 100 MB por archivo', workflowKicker: 'DE ARCHIVOS A UNA EXPERIENCIA', workflowTitle: 'Tu contenido, listo para el mundo físico.', workflowOne: 'Agrega videos y otros archivos a una página.', workflowTwo: 'El contenido se muestra en una página fácil de abrir desde el celular.', workflowThree: 'Imprime un código nítido que conserva su dirección al actualizar el contenido.', trialKicker: 'PRUEBA EL FLUJO', trialTitle: 'Empieza con un archivo pequeño.',
       welcomeKicker: 'VIDEOS PARA COMPARTIR', welcomeTitle: 'Un QR para mostrar lo que hace tu negocio.',
       welcomeIntro: 'Sube videos, imágenes, audio y PDF a una página que puedes actualizar sin cambiar el código impreso.',
@@ -46,7 +46,7 @@
       qrPreview: 'Código QR de esta página', trialQrNote: 'Este QR de prueba vence el {date}. Crea una cuenta para conservarlo.'
     },
     en: {
-      language: 'Language', primaryNavigation: 'Main navigation', documentTitle: 'QRveo · Content management', workspace: 'Workspace', myCompany: 'My company', pagesAndQr: 'Pages & QR', localVersion: 'Local development version',
+      language: 'Language', primaryNavigation: 'Main navigation', documentTitle: 'QRVidea · Content management', workspace: 'Workspace', myCompany: 'My company', pagesAndQr: 'Pages & QR', localVersion: 'Local development version',
       breadcrumb: 'Content / Pages & QR', developmentView: 'Development view', shareKicker: 'CONTENT TO SHARE',
       headline: 'Turn your files into a page with a QR code.', intro: 'Create a page, upload videos and other files, then publish a link you can print.',
       newPage: 'New page', stepContent: 'STEP 01 / CONTENT', preparePage: 'Prepare page', close: 'Close', pageTitle: 'Page title',
@@ -62,14 +62,14 @@
       uploaded: '{name} · {size} KB', publishedNotice: 'Page published. Download the QR code and test the link before printing.', stateUpdated: 'Status updated.',
       removedNotice: 'File removed from the draft. Publish the changes again if this page is live.', draftSaved: 'Draft saved. Upload your files.',
       changesSaved: 'Changes saved in the draft. Publish when ready.', uploading: 'Uploading {name}…', uploadDone: '{name} uploaded.',
-      sharedContent: 'SHARED CONTENT', viewerFooter: 'You are viewing content published on QRveo.', openPdf: 'Open PDF: {name}', unavailable: 'This content is unavailable.',
+      sharedContent: 'SHARED CONTENT', viewerFooter: 'You are viewing content published on QRVidea.', openPdf: 'Open PDF: {name}', unavailable: 'This content is unavailable.',
       errorTitle: 'Add a title.', errorPageNotFound: 'Page not found.', errorAssetNotFound: 'File not found.',
       errorAssetUnavailable: 'File unavailable.', errorFileInvalid: 'Unsupported format or invalid file. Maximum 100 MB.',
       errorNoAssets: 'Upload at least one file before publishing.', errorNotPublished: 'This page has not been published.',
       errorBadRequest: 'Invalid request.', errorTooLarge: 'The file or request exceeds the 100 MB limit.',
       errorGeneric: 'The operation could not be completed.', errorAuth: 'Sign in or try as a guest.', errorForbidden: 'You do not have access to this content.',
       errorGuestLimit: 'The trial allows one page.', errorLogin: 'Incorrect email or password.',
-      errorRegistration: 'Use a valid email and a password with 8–20 characters.', errorEmailTaken: 'This email is already registered.',
+      errorRegistration: 'Use a valid email. Use 8–20 characters with at least one uppercase letter, one lowercase letter and one number.', errorEmailTaken: 'This email is already registered.',
       dashboard: 'Overview', assets: 'Files', analytics: 'Analytics', account: 'Account', dashboardKicker: 'YOUR WORKSPACE', dashboardTitle: 'Your content at a glance.',
       dashboardIntro: 'Review your pages and pick up where you left off.', managePages: 'Manage pages', recentPages: 'Recent pages', allPages: 'View all',
       summaryPages: 'Pages', summaryPublished: 'Published', summaryFiles: 'Files', summaryOpens: 'Opens',
@@ -81,9 +81,9 @@
       guestLimit: 'The trial lasts 14 days and allows one page with multiple files, up to 100 MB each.', registeredLimit: 'Registered account in this local environment.',
       registerToKeep: 'Create an account to keep your work', logout: 'Sign out',
       signIn: 'Sign in', register: 'Create account', home: 'Home', yourWorkspace: 'YOUR WORKSPACE', email: 'Email', password: 'Password',
-      registerTitle: 'Create your account.', registerIntro: 'Save your pages and keep working.', loginTitle: 'Welcome back.', loginIntro: 'Enter your QRveo workspace.',
+      registerTitle: 'Create your account.', registerIntro: 'Save your pages and keep working.', loginTitle: 'Welcome back.', loginIntro: 'Enter your QRVidea workspace.',
       createAccount: 'Create account', haveAccount: 'Already have an account? Sign in', needAccount: 'No account? Register', or: 'or',
-      tryNow: 'Try without registering', trialNote: '14-day trial: includes 30 GB of video storage, 60 GB/month of viewing traffic, 720 GB/year of annual traffic and other benefits. Register to keep your content.',
+      tryNow: 'Try without registering', trialNote: "Your 14-day trial starts with your first QR code. At expiry, public access pauses; files remain and access resumes with a plan upgrade. 3 QR codes · 1,000 scans total · 500 MB total storage · 100 MB per file · Videos up to 3 minutes · 6 transcodes total",
       menu: 'Menu', features: 'Features', trialNav: 'Trial', plansNav: 'Plans & quotas', casesNav: 'Industry cases', faqNav: 'FAQ', createQr: 'Create QR', heroEyebrow: 'YOUR CONTENT, ONE QR CODE', heroLine1: 'Turn videos, images and more', heroLine2: 'into a QR code.', heroLead: 'Upload your content, organize it on a page, and share a QR code you can print and update.', firstQr: 'Create my first QR', howItWorks: 'How it works', trialShort: '14 days · Multiple files · Up to 100 MB each', workflowKicker: 'FROM FILES TO EXPERIENCE', workflowTitle: 'Bring your content into the physical world.', workflowOne: 'Add videos and other files to a page.', workflowTwo: 'Your content appears on a page that is easy to open on a phone.', workflowThree: 'Print a sharp code that keeps the same link as you update content.', trialKicker: 'TRY THE FLOW', trialTitle: 'Start with a small file.',
       welcomeKicker: 'VIDEOS TO SHARE', welcomeTitle: 'One QR code to show what your business does.',
       welcomeIntro: 'Upload videos, images, audio, and PDFs to a page you can update without changing the printed code.',
@@ -91,7 +91,7 @@
       qrPreview: 'QR code for this page', trialQrNote: 'This trial QR expires on {date}. Create an account to keep it.'
     },
     'zh-CN': {
-      language: '语言', primaryNavigation: '主导航', documentTitle: 'QRveo · 内容管理', workspace: '工作区', myCompany: '我的企业', pagesAndQr: '内容页与二维码', localVersion: '本地开发版',
+      language: '语言', primaryNavigation: '主导航', documentTitle: 'QRVidea · 内容管理', workspace: '工作区', myCompany: '我的企业', pagesAndQr: '内容页与二维码', localVersion: '本地开发版',
       breadcrumb: '内容 / 页面与二维码', developmentView: '开发预览', shareKicker: '便于分享的内容',
       headline: '把文件整理成可扫码访问的页面。', intro: '创建页面，上传视频等文件，发布可供打印的二维码链接。',
       newPage: '新建页面', stepContent: '第 01 步 / 内容', preparePage: '准备页面', close: '关闭', pageTitle: '页面标题',
@@ -107,14 +107,14 @@
       uploaded: '{name} · {size} KB', publishedNotice: '页面已发布。打印前请下载二维码并测试链接。', stateUpdated: '状态已更新。',
       removedNotice: '文件已从草稿移除。如果页面已发布，请再次发布修改。', draftSaved: '草稿已保存，请上传文件。',
       changesSaved: '修改已保存到草稿，准备好后再发布。', uploading: '正在上传 {name}…', uploadDone: '{name} 上传完成。',
-      sharedContent: '分享内容', viewerFooter: '你正在查看发布在 QRveo 上的内容。', openPdf: '打开 PDF：{name}', unavailable: '此内容暂不可用。',
+      sharedContent: '分享内容', viewerFooter: '你正在查看发布在 QRVidea 上的内容。', openPdf: '打开 PDF：{name}', unavailable: '此内容暂不可用。',
       errorTitle: '请填写标题。', errorPageNotFound: '找不到页面。', errorAssetNotFound: '找不到文件。',
       errorAssetUnavailable: '文件不可访问。', errorFileInvalid: '文件格式不支持或文件无效，最大 100 MB。',
       errorNoAssets: '发布前请至少上传一个文件。', errorNotPublished: '页面尚未发布。',
       errorBadRequest: '请求无效。', errorTooLarge: '文件或请求超过 100 MB 限制。',
       errorGeneric: '操作未能完成。', errorAuth: '请登录或免注册试用。', errorForbidden: '你没有权限访问此内容。',
       errorGuestLimit: '试用账户仅能创建一个页面。', errorLogin: '邮箱或密码错误。',
-      errorRegistration: '请填写有效邮箱和 8 至 20 个字符的密码。', errorEmailTaken: '该邮箱已注册。',
+      errorRegistration: '请输入有效邮箱。密码须为 8～20 位，并包含数字、大写和小写字母。', errorEmailTaken: '该邮箱已注册。',
       dashboard: '概览', assets: '文件', analytics: '数据', account: '账户', dashboardKicker: '你的工作区', dashboardTitle: '快速了解你的内容。',
       dashboardIntro: '查看页面并继续之前的工作。', managePages: '管理页面', recentPages: '最近的页面', allPages: '查看全部',
       summaryPages: '页面', summaryPublished: '已发布', summaryFiles: '文件', summaryOpens: '打开次数',
@@ -126,9 +126,9 @@
       guestLimit: '试用期 14 天，可创建一个页面并上传多个文件，单文件最大 100 MB。', registeredLimit: '已在此本地环境注册。',
       registerToKeep: '注册以保留试用内容', logout: '退出登录',
       signIn: '登录', register: '注册', home: '首页', yourWorkspace: '你的工作区', email: '电子邮箱', password: '密码',
-      registerTitle: '创建账户。', registerIntro: '保存页面并继续管理内容。', loginTitle: '欢迎回来。', loginIntro: '进入你的 QRveo 工作区。',
+      registerTitle: '创建账户。', registerIntro: '保存页面并继续管理内容。', loginTitle: '欢迎回来。', loginIntro: '进入你的 QRVidea 工作区。',
       createAccount: '创建账户', haveAccount: '已有账户？去登录', needAccount: '没有账户？去注册', or: '或',
-      tryNow: '免注册试用', trialNote: '试用期 14 天：可享受视频存储空间 30G、观看流量 60G/月、年度流量合计 720G/年等权益。注册后可保留内容。',
+      tryNow: '免注册试用', trialNote: "从创建首个二维码开始试用 14 天。到期暂停公开访问，保留文件，升级后恢复。 3 个二维码 · 共 1,000 次扫描 · 500 MB 总空间 · 单文件最大 100 MB · 视频最长 3 分钟 · 共 6 次转码",
       menu: '菜单', features: '功能', trialNav: '试用', plansNav: '套餐与额度', casesNav: '行业案例', faqNav: '常见问题', createQr: '创建二维码', heroEyebrow: '所有内容，一个二维码', heroLine1: '把视频、图片等内容', heroLine2: '变成二维码。', heroLead: '上传并整理内容，生成可打印、内容可更新的二维码。', firstQr: '创建我的第一个二维码', howItWorks: '了解流程', trialShort: '14 天 · 多文件上传 · 单文件最大 100 MB', workflowKicker: '从文件到分享体验', workflowTitle: '让线下客户轻松查看你的内容。', workflowOne: '将视频等文件添加到内容页。', workflowTwo: '手机扫码即可打开你发布的内容页。', workflowThree: '下载清晰的二维码；更新内容后无需重新打印。', trialKicker: '体验流程', trialTitle: '从一个小文件开始。',
       welcomeKicker: '分享企业视频', welcomeTitle: '用一个二维码展示你的企业内容。',
       welcomeIntro: '把视频、图片、音频和 PDF 整理成页面，更新内容时无需更换已打印的二维码。',
@@ -368,30 +368,30 @@
   });
   Object.assign(messages['es-MX'], {
     accountTitle: 'Tu cuenta, bajo control.', accountIntro: 'Administra tu contraseña, recuperación y sesiones.',
-    changePassword: 'Cambiar contraseña', passwordChangeHint: 'Las demás sesiones se cerrarán. Seguirás conectado aquí.', currentPassword: 'Contraseña actual', newPassword: 'Nueva contraseña', confirmPassword: 'Confirma la contraseña', passwordPolicy: 'Entre 8 y 20 caracteres. Puedes usar letras, números y símbolos.', savePassword: 'Guardar contraseña', showPassword: 'Mostrar', hidePassword: 'Ocultar', passwordChanged: 'Contraseña actualizada. Las demás sesiones se cerraron.', savingSecurity: 'Guardando…',
+    changePassword: 'Cambiar contraseña', passwordChangeHint: 'Las demás sesiones se cerrarán. Seguirás conectado aquí.', currentPassword: 'Contraseña actual', newPassword: 'Nueva contraseña', confirmPassword: 'Confirma la contraseña', passwordPolicy: 'Usa entre 8 y 20 caracteres con mayúsculas, minúsculas y números.', savePassword: 'Guardar contraseña', showPassword: 'Mostrar', hidePassword: 'Ocultar', passwordChanged: 'Contraseña actualizada. Las demás sesiones se cerraron.', savingSecurity: 'Guardando…',
     securityGuest: 'Crea una cuenta para configurar la seguridad y conservar tu contenido.', recoveryCodes: 'Códigos de recuperación', recoveryHint: 'Recupera tu cuenta sin correo usando uno de estos códigos. Guárdalos fuera de este navegador.', recoveryReplaceHint: 'Generar un nuevo juego invalida los códigos anteriores. Cada código sirve una sola vez.', recoveryRemaining: '{count} códigos disponibles.', recoveryNotSet: 'Aún no has guardado códigos de recuperación.', generateRecovery: 'Generar códigos', regenerateRecovery: 'Renovar códigos', recoveryHow: 'Ir a recuperación de cuenta', saveRecoveryCodes: 'Guarda tus códigos', recoveryOnce: 'Solo se muestran ahora. Quien tenga un código y tu correo podrá cambiar tu contraseña.', downloadRecovery: 'Descargar códigos',
     activeSessions: 'Sesiones activas', sessionsHint: 'Máximo 30 días, o 12 horas sin actividad. Los navegadores son aproximados; no representan dispositivos verificados.', refreshSessions: 'Actualizar', revokeOtherSessions: 'Cerrar otras sesiones', currentSession: 'Esta sesión', sessionStarted: 'Inicio: {date}', sessionLastSeen: 'Última actividad: {date}', revokeSession: 'Cerrar sesión', revokeSessionHint: 'Este navegador tendrá que iniciar sesión otra vez. Sus archivos y páginas se conservarán.', revokeOthersHint: 'Los demás navegadores tendrán que iniciar sesión otra vez. Continuarás conectado aquí.', sessionRevoked: 'Sesiones seleccionadas cerradas.', unknownBrowser: 'Navegador sin identificar',
     securityActivity: 'Actividad de seguridad', securityActivityHint: 'Últimos 20 inicios de sesión y cambios de seguridad de tu cuenta.', noSecurityActivity: 'Todavía no hay actividad registrada.', securityEvent_login: 'Inicio de sesión', securityEvent_password_changed: 'Contraseña actualizada', securityEvent_password_recovered: 'Contraseña recuperada', securityEvent_recovery_created: 'Códigos de recuperación renovados', securityEvent_sessions_revoked: 'Sesiones cerradas',
     forgotPassword: '¿Olvidaste tu contraseña?', recoverTitle: 'Recupera tu acceso.', recoverIntro: 'Usa tu correo y uno de los códigos que guardaste en tu cuenta.', recoveryCode: 'Código de recuperación', resetPassword: 'Restablecer contraseña', backToLogin: 'Volver a iniciar sesión', recoverNoCode: 'Si no guardaste un código, esta opción no podrá recuperar tu cuenta. Aún no hay recuperación por correo.', recoveryDone: 'Contraseña restablecida. Inicia sesión con tu nueva contraseña.',
-    errorPasswordMismatch: 'Las contraseñas no coinciden.', errorPasswordPolicy: 'Usa entre 8 y 20 caracteres para tu nueva contraseña.', errorPasswordUnchanged: 'Elige una contraseña diferente de la actual.', errorCurrentPassword: 'La contraseña actual no es correcta.', errorRecoveryCode: 'El correo o el código no es válido. El código podría haber sido usado o reemplazado.', errorLoginLimited: 'Demasiados intentos. Espera hasta 15 minutos y vuelve a intentarlo.', errorSessionNotFound: 'Esta sesión ya no está disponible. Actualiza la lista.', errorSecurityGuest: 'Crea una cuenta para configurar la seguridad.', errorRequestOrigin: 'La dirección de esta página no coincide con el servicio. Recarga la página e inténtalo de nuevo.', errorConnection: 'No se pudo conectar. Comprueba que QRveo siga abierto y vuelve a intentarlo.'
+    errorPasswordMismatch: 'Las contraseñas no coinciden.', errorPasswordPolicy: 'Usa entre 8 y 20 caracteres con mayúsculas, minúsculas y números.', errorPasswordUnchanged: 'Elige una contraseña diferente de la actual.', errorCurrentPassword: 'La contraseña actual no es correcta.', errorRecoveryCode: 'El correo o el código no es válido. El código podría haber sido usado o reemplazado.', errorLoginLimited: 'Demasiados intentos. Espera hasta 15 minutos y vuelve a intentarlo.', errorSessionNotFound: 'Esta sesión ya no está disponible. Actualiza la lista.', errorSecurityGuest: 'Crea una cuenta para configurar la seguridad.', errorRequestOrigin: 'La dirección de esta página no coincide con el servicio. Recarga la página e inténtalo de nuevo.', errorConnection: 'No se pudo conectar. Comprueba que QRVidea siga abierto y vuelve a intentarlo.'
   });
   Object.assign(messages.en, {
     accountTitle: 'Your account, in your hands.', accountIntro: 'Manage your password, recovery codes and sessions.',
-    changePassword: 'Change password', passwordChangeHint: 'Other sessions will be signed out. You will stay signed in here.', currentPassword: 'Current password', newPassword: 'New password', confirmPassword: 'Confirm password', passwordPolicy: 'Use 8–20 characters. Letters, numbers and symbols are allowed.', savePassword: 'Save password', showPassword: 'Show', hidePassword: 'Hide', passwordChanged: 'Password updated. Other sessions have been signed out.', savingSecurity: 'Saving…',
+    changePassword: 'Change password', passwordChangeHint: 'Other sessions will be signed out. You will stay signed in here.', currentPassword: 'Current password', newPassword: 'New password', confirmPassword: 'Confirm password', passwordPolicy: 'Use 8–20 characters with at least one uppercase letter, one lowercase letter and one number.', savePassword: 'Save password', showPassword: 'Show', hidePassword: 'Hide', passwordChanged: 'Password updated. Other sessions have been signed out.', savingSecurity: 'Saving…',
     securityGuest: 'Create an account to manage security and keep your content.', recoveryCodes: 'Recovery codes', recoveryHint: 'Recover your account without email using one of these codes. Store them outside this browser.', recoveryReplaceHint: 'Generating a new set replaces all previous codes. Each code can be used once.', recoveryRemaining: '{count} codes available.', recoveryNotSet: 'You have not set up recovery codes yet.', generateRecovery: 'Generate codes', regenerateRecovery: 'Replace codes', recoveryHow: 'Open account recovery', saveRecoveryCodes: 'Save your recovery codes', recoveryOnce: 'These are shown only now. Anyone with a code and your email can change your password.', downloadRecovery: 'Download codes',
     activeSessions: 'Active sessions', sessionsHint: 'Up to 30 days, or 12 hours without activity. Browser names are estimates, not verified devices.', refreshSessions: 'Refresh', revokeOtherSessions: 'Sign out other sessions', currentSession: 'This session', sessionStarted: 'Started: {date}', sessionLastSeen: 'Last active: {date}', revokeSession: 'Sign out', revokeSessionHint: 'This browser will need to sign in again. Its files and pages will be kept.', revokeOthersHint: 'Other browsers will need to sign in again. You will stay signed in here.', sessionRevoked: 'Selected sessions signed out.', unknownBrowser: 'Unidentified browser',
     securityActivity: 'Security activity', securityActivityHint: 'Your last 20 sign-ins and account security changes.', noSecurityActivity: 'No security activity recorded yet.', securityEvent_login: 'Signed in', securityEvent_password_changed: 'Password changed', securityEvent_password_recovered: 'Password recovered', securityEvent_recovery_created: 'Recovery codes replaced', securityEvent_sessions_revoked: 'Sessions signed out',
     forgotPassword: 'Forgot your password?', recoverTitle: 'Get back into your account.', recoverIntro: 'Use your email and a recovery code you saved from your account.', recoveryCode: 'Recovery code', resetPassword: 'Reset password', backToLogin: 'Back to sign in', recoverNoCode: 'If you did not save a code, this option cannot recover your account. Email recovery is not available yet.', recoveryDone: 'Password reset. Sign in with your new password.',
-    errorPasswordMismatch: 'The passwords do not match.', errorPasswordPolicy: 'Use 8–20 characters for your new password.', errorPasswordUnchanged: 'Choose a different password from your current one.', errorCurrentPassword: 'The current password is incorrect.', errorRecoveryCode: 'The email or code is invalid. The code may have been used or replaced.', errorLoginLimited: 'Too many attempts. Wait up to 15 minutes and try again.', errorSessionNotFound: 'This session is no longer available. Refresh the list.', errorSecurityGuest: 'Create an account to manage security.', errorRequestOrigin: 'This page address does not match the service. Reload the page and try again.', errorConnection: 'Could not connect. Check that QRveo is still running and try again.'
+    errorPasswordMismatch: 'The passwords do not match.', errorPasswordPolicy: 'Use 8–20 characters with at least one uppercase letter, one lowercase letter and one number.', errorPasswordUnchanged: 'Choose a different password from your current one.', errorCurrentPassword: 'The current password is incorrect.', errorRecoveryCode: 'The email or code is invalid. The code may have been used or replaced.', errorLoginLimited: 'Too many attempts. Wait up to 15 minutes and try again.', errorSessionNotFound: 'This session is no longer available. Refresh the list.', errorSecurityGuest: 'Create an account to manage security.', errorRequestOrigin: 'This page address does not match the service. Reload the page and try again.', errorConnection: 'Could not connect. Check that QRVidea is still running and try again.'
   });
   Object.assign(messages['zh-CN'], {
     accountTitle: '管理你的账户与安全。', accountIntro: '修改密码、保存恢复码，随时管理登录会话。',
-    changePassword: '修改密码', passwordChangeHint: '修改后将退出其他登录会话，当前会话会保持登录。', currentPassword: '当前密码', newPassword: '新密码', confirmPassword: '确认新密码', passwordPolicy: '使用 8～20 个字符，可使用字母、数字和符号。', savePassword: '保存新密码', showPassword: '显示', hidePassword: '隐藏', passwordChanged: '密码已更新，其他登录会话已退出。', savingSecurity: '正在保存…',
+    changePassword: '修改密码', passwordChangeHint: '修改后将退出其他登录会话，当前会话会保持登录。', currentPassword: '当前密码', newPassword: '新密码', confirmPassword: '确认新密码', passwordPolicy: '密码须为 8～20 位，并包含数字、大写和小写字母。', savePassword: '保存新密码', showPassword: '显示', hidePassword: '隐藏', passwordChanged: '密码已更新，其他登录会话已退出。', savingSecurity: '正在保存…',
     securityGuest: '注册账户后即可设置账户安全，并保留上传内容。', recoveryCodes: '账户恢复码', recoveryHint: '忘记密码时，可使用恢复码找回账户，无需邮件。请将恢复码保存在浏览器以外的安全位置。', recoveryReplaceHint: '重新生成会使全部旧恢复码失效；每个恢复码只能使用一次。', recoveryRemaining: '剩余 {count} 个可用恢复码。', recoveryNotSet: '尚未设置恢复码，建议现在生成并保存。', generateRecovery: '生成恢复码', regenerateRecovery: '重新生成恢复码', recoveryHow: '前往账户找回页面', saveRecoveryCodes: '请保存你的恢复码', recoveryOnce: '恢复码仅在此时显示。获得恢复码和你的邮箱的人可以重设密码，请妥善保管。', downloadRecovery: '下载恢复码',
     activeSessions: '登录会话', sessionsHint: '登录最长保留 30 天，连续 12 小时无活动将失效。浏览器名称为估计信息，不代表已验证的设备。', refreshSessions: '刷新列表', revokeOtherSessions: '退出其他登录会话', currentSession: '当前会话', sessionStarted: '登录时间：{date}', sessionLastSeen: '最近活动：{date}', revokeSession: '退出此会话', revokeSessionHint: '此浏览器需要重新登录，已有文件和页面会保留。', revokeOthersHint: '其他浏览器需要重新登录；你会在当前浏览器保持登录。', sessionRevoked: '已退出所选登录会话。', unknownBrowser: '未识别的浏览器',
     securityActivity: '账户安全记录', securityActivityHint: '最近 20 条账户登录和安全设置变更记录。', noSecurityActivity: '暂无账户安全记录。', securityEvent_login: '账户登录', securityEvent_password_changed: '修改账户密码', securityEvent_password_recovered: '使用恢复码重设密码', securityEvent_recovery_created: '生成新的恢复码', securityEvent_sessions_revoked: '退出登录会话',
     forgotPassword: '忘记密码？', recoverTitle: '找回你的账户。', recoverIntro: '填写账户邮箱和之前保存的恢复码，设置新密码。', recoveryCode: '账户恢复码', resetPassword: '重设密码', backToLogin: '返回登录', recoverNoCode: '如果之前没有保存恢复码，此方式将无法找回账户。目前尚未启用邮件找回。', recoveryDone: '密码已重设，请使用新密码登录。',
-    errorPasswordMismatch: '两次输入的新密码不一致。', errorPasswordPolicy: '新密码须为 8 至 20 个字符。', errorPasswordUnchanged: '新密码不能与当前密码相同。', errorCurrentPassword: '当前密码不正确。', errorRecoveryCode: '邮箱或恢复码无效，恢复码也可能已使用或被重新生成。', errorLoginLimited: '尝试次数过多，请最多等待 15 分钟后重试。', errorSessionNotFound: '此会话已不可用，请刷新列表。', errorSecurityGuest: '注册账户后即可管理账户安全。', errorRequestOrigin: '页面地址与服务不匹配，请刷新页面后重试。', errorConnection: '连接失败，请确认 QRveo 本地服务仍在运行后重试。'
+    errorPasswordMismatch: '两次输入的新密码不一致。', errorPasswordPolicy: '密码须为 8～20 位，并包含数字、大写和小写字母。', errorPasswordUnchanged: '新密码不能与当前密码相同。', errorCurrentPassword: '当前密码不正确。', errorRecoveryCode: '邮箱或恢复码无效，恢复码也可能已使用或被重新生成。', errorLoginLimited: '尝试次数过多，请最多等待 15 分钟后重试。', errorSessionNotFound: '此会话已不可用，请刷新列表。', errorSecurityGuest: '注册账户后即可管理账户安全。', errorRequestOrigin: '页面地址与服务不匹配，请刷新页面后重试。', errorConnection: '连接失败，请确认 QRVidea 本地服务仍在运行后重试。'
   });
   Object.assign(messages['es-MX'], {
     folder: 'Carpeta', allFolders: 'Todos los archivos', unfiled: 'Sin carpeta', newFolder: 'Nueva carpeta', editFolder: 'Editar carpeta', includeSubfolders: 'Incluir subcarpetas', folderPath: 'Ruta de la carpeta', openFolder: 'Abrir carpeta {name}', moreFoldersHint: '{count} carpetas más disponibles en el selector.', moreFilters: 'Categoría y etiquetas', folderName: 'Nombre de la carpeta', parentFolder: 'Carpeta superior', folderRoot: 'Nivel principal', folderHint: 'Hasta 8 niveles y 250 carpetas por empresa. Organizar carpetas no cambia tus códigos QR.', destinationFolder: 'Carpeta de destino', folderSaved: 'Carpeta guardada.', deleteFolder: 'Eliminar carpeta', deleteFolderHint: '¿Eliminar «{name}»? Sus archivos y subidas pendientes pasarán a «Sin carpeta». Los archivos, las páginas publicadas y los códigos QR se conservarán.', folderDeleted: 'Carpeta eliminada. Los archivos siguen disponibles en «Sin carpeta».',
@@ -888,7 +888,7 @@
       try {
         const value = JSON.parse(element.dataset.localizedText);
         element.textContent = value[locale] || value['es-MX'] || '';
-        if (element.hasAttribute('data-page-title')) document.title = `${element.textContent} · QRveo`;
+        if (element.hasAttribute('data-page-title')) document.title = `${element.textContent} · QRVidea`;
       } catch (_) { /* Keep the server-rendered Spanish text. */ }
     });
     document.querySelectorAll('[data-language-select]').forEach(element => { element.value = locale; element.setAttribute('aria-label', t('language')); });

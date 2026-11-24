@@ -9,7 +9,7 @@
     <!-- <breadcrumb /> -->
     <div class="right-bg">
       <div class="editor-workflow">
-        <span class="editor-workflow__studio">QRVeo Page Studio</span>
+        <span class="editor-workflow__studio">QRVidea</span>
         <div class="editor-workflow__steps">
           <span class="is-complete">
             <i>01</i>

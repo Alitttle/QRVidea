@@ -1113,6 +1113,14 @@ export class VideoColumnService {
         throw new HttpException('专栏不存在', HttpStatus.NOT_FOUND);
       }
 
+      if (await this.viewerService.checkIfBlocked({
+        rid,
+        viewerId: viewer.id,
+        phone: phone || viewer.phone,
+      })) {
+        throw new HttpException(VIEWER_BLOCKED_MESSAGE, HttpStatus.FORBIDDEN);
+      }
+
       if (
         videoColumn.accessType === 'password' &&
         videoColumn.accessPassword !== password

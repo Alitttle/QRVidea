@@ -12,11 +12,11 @@ function resolveMaterialCdnDomain(): string {
 
 export type CosUploadCredential = UploadCredential | MaterialUploadCredential;
 
-export function getCosRegion(credential: CosUploadCredential): string {
+export function getCosRegion(credential: Pick<CosUploadCredential, 'region' | 'endpoint'>): string {
   return credential.region || credential.endpoint;
 }
 
-export function createCosClient(credential: CosUploadCredential): COS {
+export function createCosClient(credential: Pick<CosUploadCredential, 'accessKeyId' | 'accessKeySecret' | 'securityToken'>): COS {
   return new COS({
     SecretId: credential.accessKeyId,
     SecretKey: credential.accessKeySecret,
@@ -27,7 +27,7 @@ export function createCosClient(credential: CosUploadCredential): COS {
 export function cosUploadFile(
   client: COS,
   options: {
-    credential: CosUploadCredential;
+    credential: Pick<CosUploadCredential, 'bucket' | 'region' | 'endpoint'>;
     key: string;
     body: File | Blob;
     timeout?: number;
@@ -93,8 +93,8 @@ export function buildCosPublicUrl(
       (credential.domain ? `http://${credential.domain}` : '') ||
       (credential.host ? `http://${credential.host}` : '')
     ).replace(/\/$/, '');
-    const key = objectKey.replace(/^\//, '');
-    return `${base}/${credential.bucket}/${key}`;
+    const key = objectKey.replace(/^\//, '').split('/').map(encodeURIComponent).join('/');
+    return `${base}/${encodeURIComponent(credential.bucket)}/${key}`;
   }
 
   const rawDomain =

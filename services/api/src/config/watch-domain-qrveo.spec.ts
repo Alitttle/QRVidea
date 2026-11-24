@@ -1,33 +1,15 @@
-/**
- * Run: NODE_ENV=preRelease npx jest src/config/watch-domain-qrveo.spec.ts --testTimeout=15000
- */
-describe('watchDomain QRVeo hosts', () => {
-  const originalEnv = process.env.NODE_ENV;
+describe('QRVidea private watch deployment URLs', () => {
+  const original = process.env;
+  beforeEach(() => { process.env = { ...original, DEPLOY_MODE: 'private' }; jest.resetModules(); });
+  afterEach(() => { process.env = original; jest.resetModules(); });
 
-  afterEach(() => {
-    process.env.NODE_ENV = originalEnv;
-    jest.resetModules();
+  it('uses the configured preRelease watch URL including its path', () => {
+    Object.assign(process.env, { NODE_ENV: 'preRelease', WATCH_DOMAIN: 'https://preview.example.test/watch' });
+    expect(require('./index').default.watchDomain).toBe('https://preview.example.test/watch');
   });
 
-  it('preRelease uses pre-v.qrveo.com', () => {
-    process.env.NODE_ENV = 'preRelease';
-    jest.resetModules();
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const { default: config } = require('./index') as {
-      default: { watchDomain: string };
-    };
-
-    expect(config.watchDomain).toBe('https://pre-v.qrveo.com');
-  });
-
-  it('production uses v.qrveo.com', () => {
-    process.env.NODE_ENV = 'production';
-    jest.resetModules();
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const { default: config } = require('./index') as {
-      default: { watchDomain: string };
-    };
-
-    expect(config.watchDomain).toBe('https://v.qrveo.com');
+  it('uses the configured production watch URL instead of a legacy host', () => {
+    Object.assign(process.env, { NODE_ENV: 'production', WATCH_DOMAIN: 'https://video.example.test/watch' });
+    expect(require('./index').default.watchDomain).toBe('https://video.example.test/watch');
   });
 });

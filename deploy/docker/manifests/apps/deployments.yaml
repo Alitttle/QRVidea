@@ -27,6 +27,16 @@ spec:
             - containerPort: 3000
               name: http
           env:
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: app-credentials
+                  key: JWT_SECRET
+            - name: MEDIA_INTERNAL_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: app-credentials
+                  key: MEDIA_INTERNAL_TOKEN
             - name: NODE_ENV
               value: production
             - name: DEPLOY_MODE
@@ -199,6 +209,16 @@ spec:
               value: k8s
             - name: NODE_SERVER_TYPE
               value: worker
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: app-credentials
+                  key: JWT_SECRET
+            - name: MEDIA_INTERNAL_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: app-credentials
+                  key: MEDIA_INTERNAL_TOKEN
             - name: LICENSE_PATH
               value: /etc/vod-private/license.json
             - name: LICENSE_SIG_PATH
@@ -418,29 +438,38 @@ spec:
           image: vod-private/mexico-official:0.1.0
           imagePullPolicy: IfNotPresent
           ports:
-            - containerPort: 80
+            - containerPort: 8765
               name: http
           env:
+            - name: QRVEO_BIND_HOST
+              value: "0.0.0.0"
+            - name: QRVEO_PORT
+              value: "8765"
+            - name: QRVEO_DATA_DIR
+              value: /data
             - name: DEPLOY_MODE
               value: private
-            - name: VOD_API_HOST
+            - name: QRVEO_BACKEND_API_URL
               valueFrom:
                 configMapKeyRef:
                   name: vod-private-config
                   key: apiHost
                   optional: true
-            - name: VOD_ADMIN_DOMAIN
+            - name: QRVEO_BACKEND_ADMIN_URL
               valueFrom:
                 configMapKeyRef:
                   name: vod-private-config
                   key: adminDomain
                   optional: true
-            - name: VOD_WATCH_DOMAIN
+            - name: QRVEO_PUBLIC_BASE_URL
               valueFrom:
                 configMapKeyRef:
                   name: vod-private-config
-                  key: watchDomain
-                  optional: true
+                  key: officialDomain
+                  optional: false
+          volumeMounts:
+            - name: official-data
+              mountPath: /data
           resources:
             requests:
               cpu: 50m
@@ -448,6 +477,21 @@ spec:
             limits:
               cpu: 500m
               memory: 256Mi
+      volumes:
+        - name: official-data
+          persistentVolumeClaim:
+            claimName: official-data
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: official-data
+  namespace: vod-private
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 1Gi
 ---
 apiVersion: v1
 kind: Service
@@ -460,7 +504,7 @@ spec:
   type: ClusterIP
   ports:
     - port: 80
-      targetPort: 80
+      targetPort: 8765
       name: http
   selector:
     app: official

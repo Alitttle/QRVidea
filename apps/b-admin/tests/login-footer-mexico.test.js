@@ -1,5 +1,5 @@
 /**
- * QRVeo Mexico: login/auth footers must not show China ICP / public-security filings.
+ * QRVidea Mexico: login/auth footers must not show China ICP / public-security filings.
  *
  * Run: node --test --test-timeout=10000 tests/login-footer-mexico.test.js
  */

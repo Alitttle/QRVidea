@@ -5,7 +5,13 @@ const PLATFORM_RESERVED_HOSTS = new Set([
   'pre-watch.52player.net',
   'watch.cuplayer.com',
   'test-watch.cuplayer.com',
+  'qrveo-front-pre.pages.dev',
+  'qrveo-front.pages.dev',
+  'pre-v.qrveo.com',
+  'v.qrveo.com',
+  'videa.qrveo.com',
   'localhost',
+  '127.0.0.1',
 ]);
 
 export function normalizeHost(host: string): string {

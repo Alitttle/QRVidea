@@ -12,7 +12,7 @@ export const Language = {
 } as const;
 
 /** 无系统设置时的默认语种 */
-export const DEFAULT_LANGUAGE = Language.ZH_CN;
+export const DEFAULT_LANGUAGE = Language.ES_ES;
 
 /** i18n 缺失 key 时的回退顺序（当前语种之后）：西班牙语 → 其它语种 */
 export const I18N_FALLBACK_LANGUAGES: Language[] = [

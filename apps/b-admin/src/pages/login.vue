@@ -12,8 +12,9 @@
           :href="BRAND_SITE_URL"
           :aria-label="t('login_page.back_official')"
         >
+          <img :src="BRAND_LOGO_URL" :alt="BRAND_NAME" />
           <span aria-hidden="true">←</span>
-          {{ t('login_page.back_official') }}
+          <span class="c-header__back-label">{{ t('login_page.back_official') }}</span>
         </a>
       </div>
       <div class="c-header__actions">
@@ -60,7 +61,7 @@
         <aside v-if="!onlyCard" class="c-main__left">
           <div class="c-main__left-glow" aria-hidden="true"></div>
           <div class="c-main__left-content">
-            <span class="c-main__kicker">QRVEO · CONTENT WORKSPACE</span>
+            <span class="c-main__kicker">QRVidea · {{ t('common_nav.workspace') }}</span>
             <h1 class="c-main__headline">
               <span>{{ t('home_page.hero_title') }}</span>
             </h1>
@@ -73,21 +74,21 @@
                 <span class="c-main__flow-index">01</span>
                 <div>
                   <strong>{{ t('home_page.signal_content') }}</strong>
-                  <small>VIDEO · PAGE · MEDIA</small>
+                  <small>{{ t('login_page.flow_content') }}</small>
                 </div>
               </div>
               <div class="c-main__flow-item">
                 <span class="c-main__flow-index">02</span>
                 <div>
                   <strong>{{ t('home_page.signal_audience') }}</strong>
-                  <small>QR CODE · CONNECT · CAPTURE</small>
+                  <small>{{ t('login_page.flow_share') }}</small>
                 </div>
               </div>
               <div class="c-main__flow-item">
                 <span class="c-main__flow-index">03</span>
                 <div>
                   <strong>{{ t('home_page.signal_insight') }}</strong>
-                  <small>TREND · CONVERSION · GROWTH</small>
+                  <small>{{ t('login_page.flow_data') }}</small>
                 </div>
               </div>
             </div>
@@ -95,15 +96,15 @@
             <div class="c-main__trust">
               <span>
                 <i class="is-blue"></i>
-                Content
+                {{ t('login_page.pillar_content') }}
               </span>
               <span>
                 <i class="is-violet"></i>
-                Audience
+                {{ t('login_page.pillar_audience') }}
               </span>
               <span>
                 <i class="is-green"></i>
-                Insight
+                {{ t('login_page.pillar_data') }}
               </span>
             </div>
           </div>
@@ -159,7 +160,7 @@
                 {{ t('login_page.title_register', { brand: BRAND_NAME }) }}
               </h4>
 
-              <template v-if="isLogin">
+              <template v-if="isLogin && googleLoginEnabled">
                 <button
                   type="button"
                   class="c-login__google"
@@ -384,6 +385,11 @@
               </button>
             </div>
 
+            <p class="c-login__footer">
+              <a :href="`${BRAND_SITE_URL.replace(/\/$/, '')}/privacy`" target="_blank" rel="noopener noreferrer">{{ t('login_page.legal_privacy') }}</a>
+              ·
+              <a :href="`${BRAND_SITE_URL.replace(/\/$/, '')}/terms`" target="_blank" rel="noopener noreferrer">{{ t('login_page.legal_terms') }}</a>
+            </p>
             <!-- 登录页脚 -->
             <div class="c-login__footer">
               <div
@@ -462,8 +468,9 @@ import {
   saveOfficialLoginQuery
 } from '@/utils/official-login-return';
 import { useUserInfoStore } from '@/store/user-info';
-import { BRAND_NAME, BRAND_SITE_URL } from '@/constants/brand';
+import { BRAND_NAME, BRAND_LOGO_URL, BRAND_SITE_URL } from '@/constants/brand';
 import { switchAppLanguage, useI18n } from '@/intl/i18n';
+import { isValidNewPassword } from '@/utils/password-policy';
 import { useSystemSettingStore, Language } from '@/store/system-setting';
 import { useDeployInfoStore } from '@/store/deploy-info';
 import { buildGoogleRedirectUrl } from '@/utils/oauth-callback';
@@ -480,7 +487,7 @@ const { t } = useI18n();
 const systemSettingStore = useSystemSettingStore();
 const { language: currentLanguage } = storeToRefs(systemSettingStore);
 const deployInfoStore = useDeployInfoStore();
-const { authProviders } = storeToRefs(deployInfoStore);
+const { googleLoginEnabled } = storeToRefs(deployInfoStore);
 const emailVerificationRequired = computed(
   () => deployInfoStore.emailVerificationRequired === true
 );
@@ -532,7 +539,7 @@ const handleGoogleLogin = () => {
   if (googleRedirecting.value) {
     return;
   }
-  if (!authProviders.value.includes('google')) {
+  if (!googleLoginEnabled.value) {
     Toast.error(t('login_page.toast_google_unavailable'));
     return;
   }
@@ -794,7 +801,7 @@ const handleRegister = async () => {
     Toast.error(t('login_page.toast_email_code_required'));
     return;
   }
-  if (password.length < 5 || password.length > 16) {
+  if (!isValidNewPassword(password)) {
     Toast.error(t('login_page.toast_password_length'));
     return;
   }
@@ -2003,6 +2010,7 @@ onUnmounted(() => {
 }
 
 @media (width <= 760px) {
+  .c-header__official-back > span { display: none; }
   .g-layout {
     padding: 86px 16px 28px;
   }

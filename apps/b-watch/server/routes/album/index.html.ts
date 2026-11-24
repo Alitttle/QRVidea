@@ -45,18 +45,18 @@ function renderAlbumPage(
   groups: ShareGroup[],
   apiBaseUrl: string,
 ): string {
-  const title = escapeHtml(album.title || '视频专辑')
+  const title = escapeHtml(album.title || 'Álbum de videos')
   const description = escapeHtml(album.ext?.describ || '')
   const cover = escapeHtml(album.ext?.coverContent || '')
   const themeColor = escapeHtml(album.ext?.themeColor || '#0f766e')
   const payload = JSON.stringify({
-    album: { ...album, title: album.title || '视频专辑' },
+    album: { ...album, title: album.title || 'Álbum de videos' },
     groups,
     apiBaseUrl,
   }).replace(/</g, '\\u003c')
 
   return `<!doctype html>
-<html lang="zh-CN">
+<html lang="es-MX">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -103,7 +103,7 @@ function renderAlbumPage(
   <main class="album-page">
     <header class="album-head">
       <div class="album-head__content">
-        <span class="album-kicker">QRVEO · VIDEO ALBUM</span>
+        <span class="album-kicker">QRVidea · Álbum de videos</span>
         <h1>${title}</h1>
         <p>${description}</p>
         <div class="album-meta"><span id="group-count"></span><span id="video-count"></span></div>
@@ -111,7 +111,7 @@ function renderAlbumPage(
       ${cover ? `<div class="album-cover"><img src="${cover}" alt="${title}"></div>` : ''}
     </header>
     <section id="album-groups" class="album-groups" aria-live="polite"></section>
-    <footer class="album-footer">Powered by QRVeo</footer>
+    <footer class="album-footer">Tecnología de QRVidea</footer>
   </main>
   <script id="album-data" type="application/json">${payload}</script>
   <script>
@@ -128,16 +128,16 @@ function renderAlbumPage(
         var head = document.createElement('div');
         head.className = 'album-group__head';
         var heading = document.createElement('h2');
-        heading.textContent = group.title || '未命名分组';
+        heading.textContent = group.title || 'Grupo sin nombre';
         var count = document.createElement('span');
         count.className = 'album-group__count';
-        count.textContent = videos.length + ' 个视频';
+        count.textContent = videos.length + ' videos';
         head.append(heading, count);
         section.appendChild(head);
         if (!videos.length) {
           var empty = document.createElement('div');
           empty.className = 'empty';
-          empty.textContent = '该分组暂无视频';
+          empty.textContent = 'Aún no hay videos en este grupo.';
           section.appendChild(empty);
         } else {
           var grid = document.createElement('div');
@@ -164,9 +164,9 @@ function renderAlbumPage(
             var copy = document.createElement('div');
             copy.className = 'video-copy';
             var name = document.createElement('strong');
-            name.textContent = video.title || '未命名视频';
+            name.textContent = video.title || 'Video sin título';
             var meta = document.createElement('small');
-            meta.textContent = (video.playCount || 0) + ' 次播放';
+            meta.textContent = (video.playCount || 0) + ' reproducciones';
             copy.append(name, meta);
             card.append(cover, copy);
             grid.appendChild(card);
@@ -178,11 +178,11 @@ function renderAlbumPage(
       if (!groups.length) {
         var empty = document.createElement('div');
         empty.className = 'empty';
-        empty.textContent = '该专辑暂无内容';
+        empty.textContent = 'Aún no hay contenido en este álbum.';
         container.appendChild(empty);
       }
-      document.getElementById('group-count').textContent = groups.length + ' 个分组';
-      document.getElementById('video-count').textContent = totalVideos + ' 个视频';
+      document.getElementById('group-count').textContent = groups.length + ' grupos';
+      document.getElementById('video-count').textContent = totalVideos + ' videos';
     })();
   </script>
 </body>
@@ -192,7 +192,7 @@ function renderAlbumPage(
 export default defineEventHandler(async (event) => {
   const albumId = String(getQuery(event).albumId || '').trim()
   if (!albumId) {
-    throw createError({ statusCode: 404, statusMessage: '专辑不存在' })
+    throw createError({ statusCode: 404, statusMessage: 'Álbum no disponible' })
   }
   const config = useRuntimeConfig()
   const apiBaseUrl = String(
@@ -208,7 +208,7 @@ export default defineEventHandler(async (event) => {
     data?: { album: ShareAlbum; groups: ShareGroup[] }
   }>(`${apiBaseUrl}/album/share/${encodeURIComponent(albumId)}`).catch(() => null)
   if (!response?.success || !response.data?.album) {
-    throw createError({ statusCode: 404, statusMessage: '专辑不存在' })
+    throw createError({ statusCode: 404, statusMessage: 'Álbum no disponible' })
   }
   setResponseHeader(event, 'Content-Type', 'text/html; charset=utf-8')
   setResponseHeader(event, 'Cache-Control', 'no-store')

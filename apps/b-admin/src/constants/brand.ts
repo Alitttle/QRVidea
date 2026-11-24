@@ -1,27 +1,27 @@
 import { resolveOfficialSiteUrl } from '@/utils/vod-private-runtime';
 
-export const BRAND_NAME = 'QRVeo';
+export const BRAND_NAME = 'QRVidea';
 
-export const BRAND_SLOGAN = '扫码即看·数据即见';
+export const BRAND_SLOGAN = 'Escanea y visualiza · Consulta tus datos';
 
-/** 品牌 Logo（public/images/image.png） */
-export const BRAND_LOGO_URL = '/images/image.png';
+/** Original supplied QRVidea artwork, with a tight SVG viewport. */
+export const BRAND_LOGO_URL = '/images/qrvidea.svg';
 
-export const BRAND_FOOTER_TEXT = `${BRAND_NAME} 提供技术支持`;
+export const BRAND_FOOTER_TEXT = `Tecnología de ${BRAND_NAME}`;
 
 const officialSiteDefault =
   typeof window !== 'undefined'
-    ? `${window.location.protocol}//${window.location.hostname}:8765/`
-    : 'http://127.0.0.1:8765/';
+    ? `${window.location.origin}/`
+    : '/';
 /**
  * 自有官网：运行时 __VOD_PRIVATE__.officialSiteUrl 优先，其次构建期
- * VITE_OFFICIAL_SITE_URL，最后回退到同主机本地 A 站。
+ * VITE_OFFICIAL_SITE_URL，最后回退到同源官网。
  */
 export const BRAND_SITE_URL =
   resolveOfficialSiteUrl(officialSiteDefault) || officialSiteDefault.replace(/\/+$/, '');
 
 /** 观看页 / 分享页页脚默认文案与链接 */
-export const SUPPORT_FOOTER_TEXT = `${BRAND_NAME}二维码提供技术支持`;
+export const SUPPORT_FOOTER_TEXT = `Tecnología de ${BRAND_NAME}`;
 export const SUPPORT_FOOTER_URL = BRAND_SITE_URL;
 
 const readEnv = (key: string): string => {

@@ -18,7 +18,7 @@
   }
   function render() {
     $('#viewer-title').textContent = t(account ? 'viewerMyContent' : registering ? 'viewerRegister' : 'viewerLogin');
-    document.title = `${$('#viewer-title').textContent} · QRveo`;
+    document.title = `${$('#viewer-title').textContent} · QRVidea`;
     $('#viewer-auth-submit').textContent = t(registering ? 'viewerRegister' : 'viewerLogin');
     $('#viewer-auth-switch').textContent = t(registering ? 'haveAccount' : 'needAccount');
     $('#viewer-auth-switch').href = `/viewer/${registering ? 'login' : 'register'}?next=${encodeURIComponent(destination)}`;

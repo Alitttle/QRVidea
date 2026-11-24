@@ -5,7 +5,8 @@ const authIntro = document.querySelector('#auth-intro');
 const authSubmit = document.querySelector('#auth-submit');
 const authSwitch = document.querySelector('#auth-switch');
 document.querySelector('#password').minLength = registering ? 8 : 1;
-document.querySelector('#password').maxLength = registering ? 16 : 128;
+document.querySelector('#password').maxLength = registering ? 20 : 128;
+if (registering) document.querySelector('#password').pattern = '(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{8,20}';
 document.querySelector('#password').autocomplete = registering ? 'new-password' : 'current-password';
 document.querySelector('#auth-password-hint').hidden = !registering;
 document.querySelector('#forgot-password').hidden = registering;
@@ -17,7 +18,7 @@ const syncAuth = () => {
   authSubmit.textContent = I18n.t(registering ? 'createAccount' : 'signIn');
   authSwitch.textContent = I18n.t(registering ? 'haveAccount' : 'needAccount');
   authSwitch.href = (registering ? '/login' : '/register') + invitationHash;
-  document.title = `${authTitle.textContent} · QRveo`;
+  document.title = `${authTitle.textContent} · QRVidea`;
   if (new URLSearchParams(location.search).get('recovered') === '1') document.querySelector('#auth-status').textContent = I18n.t('recoveryDone');
 };
 syncAuth();

@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { EntityManager, Repository } from 'typeorm';
 import { AvailableTraffic } from './entity/available-traffic.entity';
 import { Packagetype } from './entity/packagetype.entity';
 import { User } from './entity/user.entity';
@@ -91,15 +91,29 @@ export class UserPackageService {
     packagetype: Packagetype;
     amountCny: number;
     extendFromExistingExpiry?: boolean;
+    manager?: EntityManager;
   }): Promise<AvailableTraffic> {
     const {
       userId,
       packagetype,
       amountCny,
       extendFromExistingExpiry = true,
+      manager,
     } = options;
+    if (manager) {
+      const ordersDb = manager.connection.options;
+      const quotaDb = this.availableTrafficRepository.manager.connection.options;
+      if (ordersDb.type !== 'mysql' || quotaDb.type !== 'mysql' ||
+        ordersDb.replication || quotaDb.replication ||
+        ordersDb.host !== quotaDb.host || (ordersDb.port ?? 3306) !== (quotaDb.port ?? 3306) ||
+        ordersDb.socketPath !== quotaDb.socketPath) {
+        throw new Error('Atomic billing fulfillment requires quota and order databases on the same MySQL server');
+      }
+    }
+    const users = manager?.getRepository(User) ?? this.userRepository;
+    const quotas = manager?.getRepository(AvailableTraffic) ?? this.availableTrafficRepository;
     const now = new Date();
-    const existing = await this.availableTrafficRepository.findOne({
+    const existing = await quotas.findOne({
       where: { userid: userId, del: 0 },
     });
 
@@ -113,13 +127,13 @@ export class UserPackageService {
         : now;
     const expirationtime = addPackagetypeValidity(baseExpiry, packagetype);
 
-    await this.userRepository.update(
+    await users.update(
       { userId },
       { packagetypeId: packagetype.id },
     );
 
     if (existing) {
-      await this.availableTrafficRepository.update(
+      await quotas.update(
         { id: existing.id },
         {
           flow,
@@ -131,12 +145,12 @@ export class UserPackageService {
           datetime: now,
         },
       );
-      return (await this.availableTrafficRepository.findOne({
+      return (await quotas.findOne({
         where: { id: existing.id },
       }))!;
     }
 
-    const row = this.availableTrafficRepository.create({
+    const row = quotas.create({
       userid: userId,
       flow,
       space,
@@ -148,7 +162,7 @@ export class UserPackageService {
       del: 0,
       lastrecharge: now,
     });
-    return this.availableTrafficRepository.save(row);
+    return quotas.save(row);
   }
 
   async getAvailableTraffic(userId: string): Promise<AvailableTraffic | null> {

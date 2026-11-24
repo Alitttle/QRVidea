@@ -175,21 +175,28 @@
 
           <div class="platform-detail__body">
             <div class="platform-detail__preview">
-              <iframe
-                v-if="selected.watchUrl"
-                :key="selected.videoPoolId"
-                :src="selected.watchUrl"
-                title="视频审核预览"
-                frameborder="0"
-                allow="autoplay; fullscreen; encrypted-media"
-                allowfullscreen
-              ></iframe>
+              <span v-if="detailLoading">正在加载审核预览…</span>
+              <video
+                v-else-if="selected.playbackUrl && !previewError"
+                :key="selected.playbackUrl"
+                :src="selected.playbackUrl"
+                :poster="selected.coverUrl || undefined"
+                aria-label="视频审核预览"
+                controls
+                playsinline
+                preload="metadata"
+                @error="previewError = '视频预览加载失败，请刷新后重试。'"
+              ></video>
               <img
                 v-else-if="selected.coverUrl"
                 :src="selected.coverUrl"
                 :alt="selected.title"
               />
               <span v-else>暂无可播放视频</span>
+            </div>
+            <div v-if="previewError" role="alert" class="platform-operation__error">
+              {{ previewError }}
+              <button type="button" @click="openDetail(selected)">刷新预览</button>
             </div>
 
             <div class="platform-detail__title-row">
@@ -231,6 +238,12 @@
                 <dd>{{ selected.userid }}</dd>
               </div>
             </dl>
+
+            <section v-if="selected.moderation" class="platform-history" aria-label="内容检测结果">
+              <strong>内容检测</strong>
+              <p>{{ moderationMessage(selected.moderation.state, selected.moderation.reason) }}</p>
+              <small v-if="selected.moderation.taskId">检测任务：{{ selected.moderation.taskId }}</small>
+            </section>
 
             <section class="platform-history">
               <div class="platform-history__head">
@@ -365,6 +378,8 @@ const counts = reactive<Record<SuperVideoReviewFilter, number>>({
   all: 0
 });
 const detailOpen = ref(false);
+const detailLoading = ref(false);
+const previewError = ref('');
 const selected = ref<SuperVideoReviewItem | null>(null);
 const detail = ref<{
   history: SuperVideoReviewHistoryItem[];
@@ -423,6 +438,17 @@ function statusMeta(status: number) {
 
 function canReview(status: number): boolean {
   return [50, 51, 52].includes(status);
+}
+
+function moderationMessage(state: string, reason?: string): string {
+  if (state === 'published' || state === 'publishing') return '内容检测通过，已自动发布。';
+  if (['queued', 'submitting', 'checking'].includes(state)) return '正在检测内容，结果明确通过后自动发布。';
+  if (reason === 'provider_block') return '检测发现疑似违规内容，请人工查看后处理。';
+  if (reason === 'detection_timeout') return '内容检测超时，已转人工审核。';
+  if (state === 'manual') return '内容检测未能明确通过，请人工审核。';
+  if (state === 'superseded') return '视频内容或审核状态已改变，以当前人工审核结果为准。';
+  if (state === 'disabled') return '自动检测尚未启用，请人工审核。';
+  return '暂无可用检测结果，请人工审核。';
 }
 
 function formatDate(value: string | number | null): string {
@@ -501,26 +527,39 @@ function goPage(nextPage: number) {
 }
 
 async function openDetail(video: SuperVideoReviewItem) {
+  const request = ++detailRequest;
   selected.value = video;
   detail.value = { history: [] };
   detailOpen.value = true;
   operation.value = '';
   operationError.value = '';
   reason.value = '';
+  detailLoading.value = true;
+  previewError.value = '';
   try {
     const result = await getSuperVideoReviewDetailApi(video.videoPoolId);
+    if (request !== detailRequest || !detailOpen.value) return;
     selected.value = result;
     detail.value = { history: result.history || [] };
   } catch (error) {
+    if (request !== detailRequest || !detailOpen.value) return;
     const redirected = await handleAuthError(error);
     if (!redirected) {
       detail.value = { history: [] };
+      selected.value = { ...video, playbackUrl: '' };
+      previewError.value = '无法加载审核预览，请刷新后重试。';
     }
+  } finally {
+    if (request === detailRequest) detailLoading.value = false;
   }
 }
 
+let detailRequest = 0;
+
 function closeDetail() {
+  detailRequest++;
   detailOpen.value = false;
+  selected.value = null;
   operation.value = '';
   operationError.value = '';
   reason.value = '';
@@ -1084,7 +1123,7 @@ onMounted(loadList);
   font-size: 11px;
 }
 
-.platform-detail__preview iframe,
+.platform-detail__preview video,
 .platform-detail__preview img {
   width: 100%;
   height: 100%;

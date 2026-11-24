@@ -1,0 +1,16 @@
+{
+  "handler": "index.main_handler",
+  "runtime": "Nodejs18.15",
+  "bytes": 10492,
+  "sha256": "2db636c2987a09c34b7ca8a0b76c8d785e61a0877798eb53b6b3985735a14d63",
+  "files": {
+    "index.js": "738f85bb2f6e11e4773c8e1e094d8cb56d01d291b7e8f090b204c93559caff61",
+    "package.json": "047cc89278f89fd8fc29cad50c6549e2ad41e59a0fc1d3ac0f75969ce60b9c28",
+    "lib/http.js": "914da88c4b28d8dd08e55cca541366aa741e5fba781ecba49a371ba984d0888f",
+    "lib/process.js": "14285a0e805497c4ea2c1a5400621393f4e8e1f5e3e48f0d5d460899cd6c9180",
+    "lib/pull.js": "4e0d2fe486fe43a93f86e1f8ec1d872145a1844fa0407ab6540db4699da77c38",
+    "lib/presigned.js": "192f6c04404ab66a6ff2cf0d7c59b3ed29d4a29a0941cece6903f5c0d0e882d6",
+    "lib/protocol.js": "b0ad9bc5975f06206fec982c0fc48977c0ce52a17e2d24c90de37d9ba8149a33",
+    "lib/s3.js": "015bc7f16b881e18d2c00c0a65eabb7caf48ba797f02778dc84c4a18d3910a39"
+  }
+}

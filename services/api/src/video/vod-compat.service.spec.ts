@@ -56,6 +56,7 @@ describe('VodCompatService', () => {
     const videoService = {
       getVideoPoolByPoolId: jest.fn().mockResolvedValue({
         video_pool_id: 'video-1',
+        status: 60,
         title: 'demo',
         ext: JSON.stringify({ password: '123', playtime: 10 }),
         userid: 'user-1',
@@ -93,6 +94,7 @@ describe('VodCompatService', () => {
     const videoService = {
       getVideoPoolByPoolId: jest.fn().mockResolvedValue({
         video_pool_id: 'video-1',
+        status: 60,
         title: 'demo',
         ext: JSON.stringify({ password: '123', playtime: 10 }),
         userid: 'user-1',
@@ -122,7 +124,9 @@ describe('VodCompatService', () => {
 
     expect(result.statusCode).toBe(200);
     expect(result.data.passwordRequired).toBe(true);
-    expect(result.data.m3u8Url).toBeTruthy();
+    expect(result.data.m3u8Url).toBe('');
+    expect(result.data.sourceVideoUrl).toBe('');
+    expect(result.data.resolutions).toEqual([]);
   });
 
   function createService(overrides?: {
@@ -131,6 +135,7 @@ describe('VodCompatService', () => {
     const videoService = {
       getVideoPoolByPoolId: jest.fn().mockResolvedValue({
         video_pool_id: 'video-1',
+        status: 60,
         title: 'demo',
         ext: JSON.stringify({ playtime: 10 }),
         userid: 'user-1',
@@ -156,6 +161,28 @@ describe('VodCompatService', () => {
       service: new VodCompatService(videoService as any, userService as any),
     };
   }
+
+  it.each([-2, -1, 5, 20, 30, 50, 51, 52, 53, undefined])('rejects non-published status %s on every public detail/password path', async status => {
+    const { service, videoService } = createService();
+    videoService.getVideoPoolByPoolId.mockResolvedValue({ video_pool_id: 'video-1', userid: 'user-1', status, ext: '{}' } as any);
+    for (const result of [await service.getVideoDetailJson({ videoId: 'video-1' }), await service.getVideoDetailJsonNoCache({ videoId: 'video-1' }), await service.verifyVideoPassword({ videoId: 'video-1', password: 'anything' })]) {
+      expect(result.statusCode).toBe(404); expect(result.data).toBeUndefined();
+    }
+  });
+
+  it.each([60, 61, '60', '61'])('allows published status %s without a management login', async status => {
+    const { service, videoService } = createService();
+    const pool = await videoService.getVideoPoolByPoolId(); videoService.getVideoPoolByPoolId.mockResolvedValue({ ...pool, status } as any);
+    const result = await service.getVideoDetailJson({ videoId: 'video-1' }); expect(result.statusCode).toBe(200); expect(result.data.sourceVideoUrl).toBeTruthy();
+  });
+
+  it('never returns playback URLs for an incorrect viewing password', async () => {
+    const { service, videoService } = createService(); const pool = await videoService.getVideoPoolByPoolId();
+    videoService.getVideoPoolByPoolId.mockResolvedValue({ ...pool, ext: JSON.stringify({ password: 'correct' }) });
+    const detail = await service.getVideoDetailJson({ videoId: 'video-1' });
+    expect(detail.data).toMatchObject({ passwordRequired: true, sourceVideoUrl: '', m3u8Url: '', resolutions: [], pdfUrl: '' });
+    const failed = await service.verifyVideoPassword({ videoId: 'video-1', password: 'wrong' }); expect(failed.statusCode).toBe(4008); expect(failed.data).not.toHaveProperty('sourceVideoUrl');
+  });
 
   it('should reject QR preview when closeview is on', async () => {
     const { service, videoService } = createService({
@@ -195,6 +222,7 @@ describe('VodCompatService', () => {
     const videoService = {
       getVideoPoolByPoolId: jest.fn().mockResolvedValue({
         video_pool_id: 'video-1',
+        status: 60,
         title: 'demo',
         ext: JSON.stringify({
           playtime: 10,
@@ -234,6 +262,7 @@ describe('VodCompatService', () => {
     const videoService = {
       getVideoPoolByPoolId: jest.fn().mockResolvedValue({
         video_pool_id: 'video-1',
+        status: 60,
         title: 'demo',
         describ: '视频简介',
         ext: JSON.stringify({ playtime: 10 }),
@@ -276,6 +305,7 @@ describe('VodCompatService', () => {
     const videoService = {
       getVideoPoolByPoolId: jest.fn().mockResolvedValue({
         video_pool_id: 'video-1',
+        status: 60,
         title: 'demo',
         ext: JSON.stringify({ playtime: 10 }),
         userid: 'user-1',
@@ -307,6 +337,7 @@ describe('VodCompatService', () => {
     const videoService = {
       getVideoPoolByPoolId: jest.fn().mockResolvedValue({
         video_pool_id: 'video-1',
+        status: 60,
         title: 'demo',
         describ: '旧字段',
         ext: JSON.stringify({

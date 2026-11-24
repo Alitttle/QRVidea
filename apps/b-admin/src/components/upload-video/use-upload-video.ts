@@ -1,9 +1,10 @@
-import { ref, computed } from 'vue';
+import { ref, computed, reactive } from 'vue';
 import {
   getOssCredentialApi,
   uploadVideoApi,
   uploadVideoSuccessApi,
   uploadVideoFailApi,
+  cancelUploadApi,
   uploadHeartBeatApi
 } from '@/apis/secure-video';
 import {
@@ -51,6 +52,16 @@ export function useUploadVideo(options: {
     return (sum / (uploadFiles.value.length * 100)) * 100;
   });
 
+  const uploadStatus = computed(() => {
+    const files = uploadFiles.value;
+    if (files.some(file => file.status === 'error')) return 'error';
+    if (files.length && files.every(file => file.status === 'done')) return 'done';
+    if (files.some(file => file.status === 'uploading')) return 'uploading';
+    if (files.some(file => file.status === 'paused')) return 'paused';
+    if (files.length && files.every(file => file.status === 'cancelled')) return 'cancelled';
+    return 'ready';
+  });
+
   /**
    * 获取OSS凭证
    */
@@ -82,7 +93,7 @@ export function useUploadVideo(options: {
       }
       await uploadHeartBeatApi({
         videos: list.map((f) => ({ videoPoolId: f.videoPoolId! }))
-      });
+      }).catch(() => undefined);
     }, 2000);
   }
 
@@ -126,9 +137,9 @@ export function useUploadVideo(options: {
       return;
     }
     // 过滤出视频文件
-    let videoItems = Array.from(files)
-      .filter((file) => file.type.startsWith('video/'))
-      .map((file) => ({
+    const selectedFiles = Array.from(files).filter(file => file.type.startsWith('video/'));
+    if (!canUploadMore) selectedFiles.splice(1);
+    const videoItems = selectedFiles.map((file) => ({
         title: file.name.split('.').slice(0, -1).join('.'),
         filename: file.name,
         size: file.size,
@@ -141,20 +152,16 @@ export function useUploadVideo(options: {
     if (videoItems.length === 0) {
       return;
     }
-    // 如果不能多选，则只选择第一个视频
-    if (!canUploadMore) {
-      videoItems = videoItems.slice(0, 1);
-    }
     // 上传API预上传
     const res = await uploadVideoApi({ videos: videoItems });
     // 将上传结果映射为上传文件列表
-    const validFiles = Array.from(files)
+    const validFiles = selectedFiles
       .map((file, idx) => {
         const videoPoolId = res[idx];
         if (!videoPoolId) {
           return null;
         }
-        return {
+        return reactive({
           id: uploadFiles.value.length + idx,
           name: file.name.split('.').slice(0, -1).join('.'),
           format: file.type.split('/').pop() || '',
@@ -164,7 +171,7 @@ export function useUploadVideo(options: {
           status: 'ready',
           raw: file,
           videoPoolId
-        } as UploadFile;
+        }) as UploadFile;
       })
       .filter(Boolean) as UploadFile[];
     uploadFiles.value.push(...validFiles);
@@ -182,35 +189,44 @@ export function useUploadVideo(options: {
    * @param fileObj 上传文件对象
    */
   async function uploadAliOss(fileObj: UploadFile) {
+    // Controls can change the reactive status while credentials or storage are awaited.
+    const currentStatus = () => fileObj.status;
     try {
+      fileObj.status = 'uploading';
       const credential = await getOssCredential();
+      if (currentStatus() === 'cancelled') return;
       // 生成OSS文件名
       const key = credential.dir + fileObj.videoPoolId + `.${fileObj.format}`;
       // 设置上传文件状态为上传中
-      fileObj.status = 'uploading';
       // 私有化 RustFS：S3 PUT；云端：腾讯云 COS SDK（桶名须 appid 格式）
       fileObj.uploader = isRustfsUploadCredential(credential)
         ? createRustfsUploader(fileObj.raw, key, credential)
         : createAliOssUploader(fileObj.raw, key, credential);
+      if (currentStatus() === 'paused') fileObj.uploader.pause();
       // onProgress 可能在 100% 时多次触发；成功回调应在 start() resolve 后调用（全部分片已合并完成）
       await fileObj.uploader.start((progress: number) => {
-        fileObj.progress = Math.floor(progress * 100);
+        // Sending all bytes does not confirm storage acceptance or API finalization.
+        fileObj.progress = Math.min(99, Math.max(0, Math.floor(progress * 100)));
       });
+      if (currentStatus() === 'cancelled') return;
       const filePath = buildUploadedVideoUrl(credential, key);
       await uploadVideoSuccessApi({
         videoPoolId: fileObj.videoPoolId!,
         videoUrl: filePath
       });
-      fileObj.progress = 100;
-      fileObj.status = 'done';
+      if (currentStatus() !== 'cancelled') {
+        fileObj.progress = 100;
+        fileObj.status = 'done';
+      }
     } catch (error: any) {
+      if (fileObj.status === 'cancelled') return;
       fileObj.status = 'error';
       // 上传失败
       if (fileObj.videoPoolId) {
-        uploadVideoFailApi({
+        await uploadVideoFailApi({
           videoPoolId: fileObj.videoPoolId,
           failReason: error.message ? error.message : JSON.stringify(error)
-        });
+        }).catch(() => undefined); // Keep the original failed state if reporting also fails.
       }
     }
   }
@@ -226,9 +242,9 @@ export function useUploadVideo(options: {
     const fileObj = uploadFiles.value.find(
       (f) => f.videoPoolId === videoPoolId
     );
-    if (fileObj) {
-      fileObj.uploader?.pause();
+    if (fileObj && ['ready', 'uploading'].includes(fileObj.status)) {
       fileObj.status = 'paused';
+      fileObj.uploader?.pause();
     }
   }
 
@@ -243,7 +259,7 @@ export function useUploadVideo(options: {
     const fileObj = uploadFiles.value.find(
       (f) => f.videoPoolId === videoPoolId
     );
-    if (fileObj) {
+    if (fileObj?.status === 'paused') {
       fileObj.uploader?.resume();
       fileObj.status = 'uploading';
     }
@@ -260,9 +276,10 @@ export function useUploadVideo(options: {
     const fileObj = uploadFiles.value.find(
       (f) => f.videoPoolId === videoPoolId
     );
-    if (fileObj) {
-      fileObj.uploader?.cancel();
+    if (fileObj && ['ready', 'uploading', 'paused'].includes(fileObj.status)) {
       fileObj.status = 'cancelled';
+      fileObj.uploader?.cancel();
+      void cancelUploadApi({ videoPoolIdList: [videoPoolId] }).catch(() => undefined);
     }
   }
 
@@ -285,7 +302,7 @@ export function useUploadVideo(options: {
    */
   function cancelAll() {
     uploadFiles.value.forEach((file) => {
-      if (file.status === 'uploading' || file.status === 'paused') {
+      if (['ready', 'uploading', 'paused'].includes(file.status)) {
         cancel(file.videoPoolId);
       }
     });
@@ -389,6 +406,7 @@ export function useUploadVideo(options: {
     uploadFiles,
     uploadHighlight,
     totalProgress,
+    uploadStatus,
     handlerFile,
     pause,
     resume,

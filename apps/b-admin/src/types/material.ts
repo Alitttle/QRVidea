@@ -1,3 +1,5 @@
+import type { UploadCredential } from './secure-video';
+
 /**
  * 素材类型
  */
@@ -146,7 +148,8 @@ export interface MaterialReplaceCredential {
   tempKey: string;
   /** 允许上传的最大字节数 */
   maxFileSize: number;
-  upload: {
+  upload: (UploadCredential & { provider: 'rustfs' }) | {
+    provider?: 'tencent-cos';
     AccessKeyId: string;
     AccessKeySecret: string;
     SecurityToken: string;

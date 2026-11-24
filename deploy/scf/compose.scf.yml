@@ -1,0 +1,12 @@
+# Apply after your existing compose files; put API-only values in a protected qrvidea-scf.env.
+# This is an override, not a replacement compose project. Never run `down -v` during migration.
+services:
+  api:
+    env_file:
+      - ${QRVIDEA_SCF_ENV_FILE:?Set absolute path to protected qrvidea-scf.env}
+  worker:
+    env_file:
+      - ${QRVIDEA_SCF_ENV_FILE:?Set absolute path to protected qrvidea-scf.env}
+  encoder-worker:
+    # Excluded from a normal `up` after first explicitly stopping the existing local encoder.
+    profiles: [legacy-encoder]

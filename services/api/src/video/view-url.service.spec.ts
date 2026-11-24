@@ -22,22 +22,16 @@ import config from '../config';
 import { ViewUrlService } from './view-url.service';
 import { CustomDomain } from '../custom-domain/entity/custom-domain.entity';
 import { CustomDomainStatus } from '../custom-domain/enum/custom-domain-status.enum';
-import { UnionUserManager } from '../resource-check/union-user-manager.service';
 
 const CC_USER_ID = 'cc-user-1';
-const UNION_ID = 'union-1';
 const ALIAS = 'play.customer.com';
 
 describe('ViewUrlService（WS3：观看链接规则与 PC 完全一致）', () => {
   let service: ViewUrlService;
   let customDomainRepository: { findOne: jest.Mock };
-  let unionUserManager: { getUnionIdByVodUserId: jest.Mock };
 
   beforeEach(async () => {
     customDomainRepository = { findOne: jest.fn().mockResolvedValue(null) };
-    unionUserManager = {
-      getUnionIdByVodUserId: jest.fn().mockResolvedValue(UNION_ID),
-    };
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [
@@ -46,7 +40,6 @@ describe('ViewUrlService（WS3：观看链接规则与 PC 完全一致）', () =
           provide: getRepositoryToken(CustomDomain, 'polyv'),
           useValue: customDomainRepository,
         },
-        { provide: UnionUserManager, useValue: unionUserManager },
       ],
     }).compile();
 
@@ -110,7 +103,7 @@ describe('ViewUrlService（WS3：观看链接规则与 PC 完全一致）', () =
       );
       expect(customDomainRepository.findOne).toHaveBeenCalledWith(
         expect.objectContaining({
-          where: { userId: UNION_ID, status: CustomDomainStatus.ENABLED },
+          where: { userId: CC_USER_ID, status: CustomDomainStatus.ENABLED },
         }),
       );
     });
@@ -140,13 +133,8 @@ describe('ViewUrlService（WS3：观看链接规则与 PC 完全一致）', () =
       );
     });
 
-    it('custom_domain.user_id 存的是 unionid：先做 ccUserId → unionId 映射', async () => {
-      unionUserManager.getUnionIdByVodUserId.mockResolvedValue(null);
-
-      const viewUrl = await service.getViewUrl(CC_USER_ID, 'abc123');
-
-      expect(unionUserManager.getUnionIdByVodUserId).toHaveBeenCalledWith(CC_USER_ID);
-      // 拿不到 unionId 就不查自定义域名，直接用平台默认域
+    it('缺少账户ID时不查自定义域名，直接使用默认域', async () => {
+      const viewUrl = await service.getViewUrl('', 'abc123');
       expect(customDomainRepository.findOne).not.toHaveBeenCalled();
       expect(viewUrl).toBe(
         `https://${config.playerWatchDomain}/front/video/view?vid=abc123_a`,
@@ -167,6 +155,12 @@ describe('ViewUrlService（WS3：观看链接规则与 PC 完全一致）', () =
   });
 
   describe('视频列表批量补 viewUrl（get-video-list 的暴露方式，D8/§3.1）', () => {
+    it('域名查询失败时保留列表和默认观看地址', async () => {
+      customDomainRepository.findOne.mockRejectedValue(new Error('lookup unavailable'));
+      await expect(service.attachViewUrls(CC_USER_ID, [{ video_pool_id: 'abc123', title: 'Guía' }])).resolves.toEqual([
+        { video_pool_id: 'abc123', title: 'Guía', viewUrl: `https://${config.playerWatchDomain}/front/video/view?vid=abc123_a` },
+      ]);
+    });
     it('每一项都补上 viewUrl，且不改既有字段', async () => {
       const list = [
         { video_pool_id: 'abc123', title: '视频1' },
@@ -196,13 +190,29 @@ describe('ViewUrlService（WS3：观看链接规则与 PC 完全一致）', () =
 
       await service.attachViewUrls(CC_USER_ID, list);
 
-      expect(unionUserManager.getUnionIdByVodUserId).toHaveBeenCalledTimes(1);
       expect(customDomainRepository.findOne).toHaveBeenCalledTimes(1);
     });
 
     it('空列表原样返回，不查库', async () => {
       await expect(service.attachViewUrls(CC_USER_ID, [])).resolves.toEqual([]);
       expect(customDomainRepository.findOne).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('私有观看地址与后台分享入口一致', () => {
+    const original = { deployMode: config.deployMode, watchDomain: config.watchDomain, playerWatchDomain: config.playerWatchDomain };
+    afterEach(() => Object.assign(config, original));
+    it.each(['http://127.0.0.1:30112/watch', 'https://videa.qrveo.com/watch'])('保留 %s 的协议、端口和子路径', async base => {
+      config.deployMode = 'private';
+      config.watchDomain = `${base}/`;
+      config.playerWatchDomain = base.replace(/^https?:\/\//, '');
+      expect(await service.getViewUrl(CC_USER_ID, 'abc123')).toBe(`${base}/front/video/view?vid=abc123_a`);
+    });
+    it('显式独立视频域不被其他观看域的HTTP配置覆盖', () => {
+      config.deployMode = 'private';
+      config.watchDomain = 'http://127.0.0.1:30112/watch';
+      config.playerWatchDomain = 'video.customer.test';
+      expect(service.getDefaultWatchOrigin()).toBe('https://video.customer.test');
     });
   });
 

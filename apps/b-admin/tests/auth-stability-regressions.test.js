@@ -42,6 +42,17 @@ test('session expiry and permission failures are handled separately', () => {
   );
 });
 
+test('both Google sign-in entries require an advertised provider', () => {
+  const deployInfo = read('src/store/deploy-info.ts');
+  const loginPage = read('src/pages/login.vue');
+  const homeModal = read('src/pages/home/auth-entry-modal.vue');
+
+  assert.doesNotMatch(deployInfo, /authProviders:\s*\[[^\]]*'google'/);
+  assert.match(deployInfo, /loaded\.value\s*&&\s*!loadError\.value\s*&&\s*authProviders\.value\.includes\('google'\)/);
+  assert.match(loginPage, /v-if="isLogin && googleLoginEnabled"/);
+  assert.match(homeModal, /v-if="mode === 'login' && googleLoginEnabled"/);
+});
+
 test('expired sessions show a visible login notice instead of a raw 403', () => {
   const loginPage = read('src/pages/login.vue');
   assert.match(loginPage, /class="c-login__session-notice"/);

@@ -1,0 +1,57 @@
+{
+  "phase": "API_STAGED",
+  "release": "scf-20261112-r1",
+  "checks": [
+    {
+      "path": "/",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "path": "/app/",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "path": "/backend-api/vod/encoder/scf-callback",
+      "method": "POST",
+      "status": 401,
+      "expected": 401,
+      "passed": true
+    },
+    {
+      "path": "/backend-api/health/check-status",
+      "method": "GET",
+      "status": 400,
+      "expected": 400,
+      "passed": true
+    },
+    {
+      "path": "/backend-api/auth/login/login-status",
+      "method": "GET",
+      "status": 403,
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "path": "/hls/vod-mp4/release-probe.mp4/index.m3u8",
+      "method": "GET",
+      "status": 403,
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "path": "/vod-material/release-probe",
+      "method": "GET",
+      "status": 403,
+      "expected": 403,
+      "passed": true
+    }
+  ],
+  "scf_enabled": false,
+  "checked_at": "2026-11-12T15:31:37.6498801+08:00"
+}

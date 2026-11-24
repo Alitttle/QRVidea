@@ -105,8 +105,8 @@
 	{#if showPoweredBy && $layoutIsMobile && isMobile && $vipInfo && (!$vipInfo.isVip || $vipInfo.type === 'Free')}
 		<div class="kwplayer-powered-by">
 			Powered by
-			<a href="https://www.cuplayer.com/" target="_blank" rel="noopener noreferrer">
-				<span class="kwplayer-powered-brand">QRVeo</span>
+			<a href="/" target="_blank" rel="noopener noreferrer">
+				<span class="kwplayer-powered-brand">QRVidea</span>
 			</a>
 		</div>
 	{/if}

@@ -27,6 +27,10 @@ adjustField('types')
 
 fs.writeFileSync('./dist/package.json', JSON.stringify(packageJson, null, 2), 'utf-8')
 
+// Public brand artwork is loaded alongside the script, never embedded into JS.
+const brandAsset = resolve(rootDir, 'public/qrvidea.svg')
+fs.copyFileSync(brandAsset, resolve(rootDir, 'dist/qrvidea.svg'))
+
 // 自动复制 vod-player.min.js 到 example 目录
 // 用于本地测试嵌入
 const distFile = resolve(rootDir, 'dist/vod-player.min.js')
@@ -40,6 +44,9 @@ const modeArg = args.find((arg) => arg.startsWith('--mode='))?.split('=')[1]
 const currentMode = modeArg || process.env.MODE || process.env.VITE_ENV || process.env.NODE_ENV
 
 if (currentMode === 'test') {
+  for (const exampleDir of ['example', '../video-list-extend/example']) {
+    fs.copyFileSync(brandAsset, resolve(rootDir, exampleDir, 'qrvidea.svg'))
+  }
 	if (fs.existsSync(distFile)) {
 		try {
 			fs.copyFileSync(distFile, exampleFile)

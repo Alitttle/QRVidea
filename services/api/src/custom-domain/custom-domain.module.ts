@@ -34,6 +34,6 @@ import { EoConfigService } from './eo/eo-config.service';
     EoClientService,
     EoConfigService,
   ],
-  exports: [CustomDomainService, EoConfigService],
+  exports: [CustomDomainService, EoConfigService, WatchResolverService],
 })
 export class CustomDomainModule {}

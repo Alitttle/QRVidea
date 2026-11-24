@@ -1,0 +1,8 @@
+{
+  "name": "qrvidea-scf-transcoder",
+  "version": "1.0.0",
+  "private": true,
+  "description": "QRVidea Tencent SCF Node.js 18 event transcoder; FFmpeg supplied by existing Layer",
+  "engines": { "node": ">=18.15" },
+  "scripts": { "test": "node --test test/*.test.js", "package": "node scripts/package.js" }
+}

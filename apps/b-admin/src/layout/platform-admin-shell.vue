@@ -4,7 +4,7 @@
       <header class="platform-sidebar__brand">
         <span class="platform-sidebar__mark">Q</span>
         <div>
-          <strong>QRVeo Platform</strong>
+          <strong>QRVidea Platform</strong>
           <small>内容治理中心</small>
         </div>
       </header>

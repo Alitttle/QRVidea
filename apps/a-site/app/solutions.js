@@ -19,7 +19,7 @@
   });
 
   const labels = {
-    trial: 'Prueba de QRveo',
+    trial: 'Prueba de QRVidea',
     plans: '套餐与额度',
     cases: '行业案例'
   };

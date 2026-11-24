@@ -238,9 +238,9 @@ const words = {
   ],
   templateCount: ["plantillas", "templates", "套模板"],
   invalidImport: [
-    "El archivo no es un proyecto QRVeo válido.",
-    "This is not a valid QRVeo project file.",
-    "文件不是有效的 QRVeo 工程。",
+    "El archivo no es un proyecto QRVidea válido.",
+    "This is not a valid QRVidea project file.",
+    "文件不是有效的 QRVidea 工程。",
   ],
   restored: [
     "Proyecto importado. Revisa y guarda los cambios.",
@@ -1659,7 +1659,7 @@ $("#export-project").onclick = () => {
   const url = URL.createObjectURL(blob),
     link = el("a") as HTMLAnchorElement;
   link.href = url;
-  link.download = "qrveo-page.json";
+  link.download = "qrvidea-page.json";
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 };

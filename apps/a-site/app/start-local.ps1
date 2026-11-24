@@ -27,7 +27,7 @@ $mobileUrl = "http://${lanIp}:8765/"
 
 function Test-QRveo {
     try {
-        return (Invoke-WebRequest $serverUrl -UseBasicParsing -TimeoutSec 2).Content -like '*QRveo*'
+        return (Invoke-WebRequest $serverUrl -UseBasicParsing -TimeoutSec 2).Content -match '<title>[^<]*(?:QRVidea|QRveo)'
     } catch { return $false }
 }
 
@@ -50,7 +50,7 @@ if (-not (Test-QRveo)) {
         if (Test-QRveo) { break }
         Start-Sleep -Milliseconds 250
     }
-    if (-not (Test-QRveo)) { throw 'QRveo did not respond. See app/data/server-error.log.' }
+    if (-not (Test-QRVidea)) { throw 'QRVidea did not respond. See app/data/server-error.log.' }
 
     # 端口反查真正的 python 进程写进 server.pid（stop-local.ps1 依赖它校验路径）
     $listener = Get-NetTCPConnection -LocalPort 8765 -State Listen -ErrorAction SilentlyContinue | Select-Object -First 1
@@ -61,7 +61,7 @@ if (-not (Test-QRveo)) {
 
 Start-Process $serverUrl
 Write-Host ""
-Write-Host "QRveo 已启动" -ForegroundColor Green
+Write-Host "QRVidea 已启动" -ForegroundColor Green
 Write-Host "  电脑访问: $serverUrl" -ForegroundColor Cyan
 Write-Host "  手机访问: $mobileUrl" -ForegroundColor Yellow
 Write-Host "  (手机需连同一个 WiFi；首次可能弹防火墙提示，请点允许)" -ForegroundColor DarkGray

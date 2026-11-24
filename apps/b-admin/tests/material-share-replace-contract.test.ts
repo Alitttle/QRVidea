@@ -8,7 +8,7 @@
  *   - 替换弹窗：确认提示必须写明「链接与二维码不变」；同类型同扩展名限制；走三个替换接口；
  *     取消/失败清理临时对象；成功后刷新列表；
  *   - PDF 选择弹窗加「替换 PDF 后链接与二维码不变」提示；
- *   - i18n 全语种 key 对齐（本文件扫描 .vue 引用的 key 并要求 5 个语种都存在）。
+ *   - i18n 全语种 key 对齐（本文件扫描 .vue 引用的 key 并要求 6 个语种都存在）。
  *
  * 断言口径：只锁「行为契约」（用哪个字段/调哪个接口/文案说什么），不锁具体实现字符串。
  */
@@ -20,7 +20,7 @@ import test from 'node:test';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const repoRoot = join(__dirname, '..');
-const LOCALES = ['zh_CN', 'zh_TW', 'en_US', 'ko_KR', 'ja_JP'] as const;
+const LOCALES = ['zh_CN', 'zh_TW', 'en_US', 'es_ES', 'ko_KR', 'ja_JP'] as const;
 
 const readRepo = (relativePath: string) =>
   readFileSync(join(repoRoot, relativePath), 'utf8');

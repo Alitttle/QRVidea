@@ -4,6 +4,11 @@ import {
   getReportLogDownloadLinks,
 } from './wangsu-aksk.client';
 
+jest.mock('../config', () => ({
+  __esModule: true,
+  default: { wangsuConfig: { accessKey: 'unit-access-key', secretKey: 'unit-secret-key' } },
+}));
+
 describe('wangsu-aksk.client', () => {
   describe('getQueryStringForSign', () => {
     it('returns empty string for POST even when URI has query params (official SDK rule)', () => {

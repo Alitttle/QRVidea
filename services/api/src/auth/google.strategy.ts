@@ -7,6 +7,7 @@ import { Request } from 'express';
 import type { Agent } from 'http';
 import { GoogleOauthSessionUser } from './google-oauth.types';
 import { createLocalHttpsProxyAgent } from './google-oauth-proxy';
+import { createGoogleOAuthStateStore } from './google-oauth-state';
 
 @Injectable()
 export class GoogleStrategy extends PassportStrategy(Strategy, 'google') {
@@ -17,18 +18,12 @@ export class GoogleStrategy extends PassportStrategy(Strategy, 'google') {
       callbackURL: config.googleConfig.redirectUri,
       passReqToCallback: true,
       scope: ['profile', 'email'],
-      store: {
-        store: function (req: Request, cb: (err: null, data: string) => void) {
-          cb(null, JSON.stringify(req.query));
-        },
-        verify: function (
-          _req: Request,
-          _providedState: unknown,
-          cb: (err: null, data: boolean) => void,
-        ) {
-          cb(null, true);
-        },
-      },
+      pkce: 'S256',
+      store: createGoogleOAuthStateStore(
+        config.jwtConfig.secret,
+        config.googleConfig.redirectUri,
+        process.env.ADMIN_URL?.trim() || config.frontEndUrl,
+      ),
     } as StrategyOptionsWithRequest);
 
     if (env === 'local' && config.HTTPS_PROXY) {
@@ -67,17 +62,20 @@ export class GoogleStrategy extends PassportStrategy(Strategy, 'google') {
       id?: string;
       email?: string;
       given_name?: string;
-      name?: string;
+      email_verified?: boolean;
     },
   ): Promise<GoogleOauthSessionUser> {
     if (!profile.id) {
       throw new UnauthorizedException('Google profile id missing');
     }
+    if (profile.email_verified !== true) {
+      throw new UnauthorizedException('Google email is not verified');
+    }
 
     const email =
       profile.email?.trim() || profile.emails?.[0]?.value?.trim() || '';
     const username =
-      profile.displayName || profile.given_name || profile.name || '';
+      profile.displayName || profile.given_name || '';
 
     const ip =
       (req.headers['x-forwarded-for'] as string)?.split(',')[0]?.trim() ||

@@ -1,5 +1,6 @@
 import { Module, OnModuleInit } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
+import { TrialModule } from '../trial/trial.module';
 import { RedisScriptsModule } from '../common/redis-scripts/redis-scripts.module';
 import {
   InjectDataSource,
@@ -99,6 +100,7 @@ export const WORKER_DEFAULT_ENTITIES = [
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
+    TrialModule,
     ScheduleModule.forRoot(),
     RedisScriptsModule,
     TypeOrmModule.forRootAsync({

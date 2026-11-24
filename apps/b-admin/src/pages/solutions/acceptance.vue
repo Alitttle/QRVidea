@@ -214,7 +214,7 @@ function exportEvidence() {
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement('a');
   anchor.href = url;
-  anchor.download = `qrveo-acceptance-${new Date()
+  anchor.download = `qrvidea-acceptance-${new Date()
     .toISOString()
     .slice(0, 10)}.json`;
   document.body.appendChild(anchor);

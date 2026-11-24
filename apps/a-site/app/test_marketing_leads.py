@@ -90,7 +90,7 @@ class MarketingTest(unittest.TestCase):
 
     def body(self, **changes):
         value = dict(submissionId=str(uuid.uuid4()), name='QA visitor', email='visitor@qa.invalid', whatsapp='',
-                     question='QA: pregunta sobre QRveo', locale='es-MX', source='/', consent=True, website='')
+                     question='QA: pregunta sobre QRVidea', locale='es-MX', source='/', consent=True, website='')
         value.update(changes)
         return value
 
@@ -109,7 +109,7 @@ class MarketingTest(unittest.TestCase):
             self.assertEqual(db.fetchone(), {'state': 'sent', 'attempts': 1})
         with urlopen('http://127.0.0.1:8026/api/v1/messages') as response:
             messages = json.load(response)
-        matches = [item for item in messages['messages'] if item['Subject'] == 'QRveo marketing lead '+identity]
+        matches = [item for item in messages['messages'] if item['Subject'] == 'QRVidea marketing lead '+identity]
         self.assertEqual(len(matches), 1, 'Mailpit must receive one actual SMTP notification')
 
     def test_02_validation_and_no_tenant_fields(self):

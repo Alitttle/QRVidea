@@ -130,10 +130,10 @@ $('#security-confirm-form').addEventListener('submit', async event => {
 $('#security-confirm').addEventListener('close', () => { $('#security-confirm-form').reset(); securityConfirmation = null; });
 $('#recovery-result').addEventListener('close', () => { recoveryCodes = []; $('#recovery-code-list').textContent = ''; });
 $('#download-recovery').addEventListener('click', () => {
-  const content = `QRveo · ${me.email}\n${t('recoveryOnce')}\n\n${recoveryCodes.join('\n')}\n`;
+  const content = `QRVidea · ${me.email}\n${t('recoveryOnce')}\n\n${recoveryCodes.join('\n')}\n`;
   const url = URL.createObjectURL(new Blob([content], { type: 'text/plain;charset=utf-8' }));
   const link = document.createElement('a');
-  link.href = url; link.download = 'QRveo-recovery-codes.txt'; link.click();
+  link.href = url; link.download = 'QRVidea-recovery-codes.txt'; link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 $('#refresh-security').addEventListener('click', async event => {

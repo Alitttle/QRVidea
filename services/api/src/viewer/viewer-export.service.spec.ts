@@ -11,7 +11,6 @@ import { ViewerService } from './viewer.service';
 import { ViewerVideoLikeService } from './viewer-video-like.service';
 import { VTagService } from './vtag.service';
 import { WhitelistService } from '../video-column/whitelist.service';
-import { CensorService } from '../censor/censor.service';
 import {
   REAL_NAME_ONLY_MAIN_ACCOUNT_MSG,
   REAL_NAME_ONLY_MAIN_EXPORT_MSG,
@@ -76,7 +75,7 @@ describe('Viewer export / ACL behavioral (D15/D16/D12)', () => {
       exportViewerListCsv: jest.fn().mockResolvedValue(undefined),
       getViewerListExportFilename: jest
         .fn()
-        .mockReturnValue('用户列表_20260101.csv'),
+        .mockReturnValue('QRVidea_usuarios_20260101.csv'),
     };
 
     const module: TestingModule = await Test.createTestingModule({
@@ -146,14 +145,16 @@ describe('Viewer export / ACL behavioral (D15/D16/D12)', () => {
     await controller.exportViewers({ page: 1, pageSize: 20 }, req, res);
 
     expect(viewerService.getViewerListExportFilename).toHaveBeenCalled();
-    expect(viewerService.exportViewerListCsv).toHaveBeenCalled();
+    expect(viewerService.exportViewerListCsv).toHaveBeenCalledWith(
+      { page: 1, pageSize: 20 }, 'u1', res, expect.any(Function),
+    );
     expect(setHeader).toHaveBeenCalledWith(
       'Content-Type',
       'text/csv; charset=utf-8',
     );
     expect(setHeader).toHaveBeenCalledWith(
       'Content-Disposition',
-      expect.stringContaining("filename*=UTF-8''"),
+      "attachment; filename*=UTF-8''QRVidea_usuarios_20260101.csv",
     );
   });
 
@@ -239,10 +240,6 @@ describe('exportViewerListCsv CSV content (D15)', () => {
         },
         { provide: VTagService, useValue: { getViewerTags: jest.fn() } },
         { provide: WhitelistService, useValue: {} },
-        {
-          provide: CensorService,
-          useValue: { checkDefaultBadword: jest.fn() },
-        },
       ],
     }).compile();
 
@@ -271,12 +268,9 @@ describe('exportViewerListCsv CSV content (D15)', () => {
       service.exportViewerListCsv({ page: 1, pageSize: 20 } as any, 'u1', out),
     );
 
-    expect(service.getViewerListExportFilename()).toMatch(/^用户列表_\d{8}\.csv$/);
+    expect(service.getViewerListExportFilename()).toMatch(/^QRVidea_usuarios_\d{8}\.csv$/);
     expect(text.charCodeAt(0)).toBe(0xfeff);
-    expect(text).toContain('手机号');
-    expect(text).toContain('昵称');
-    expect(text).toContain('用户姓名');
-    expect(text).toContain('标签');
+    expect(text.split(/\r?\n/)[0]).toBe('\uFEFFTeléfono,Alias,Nombre,Etiquetas');
     expect(text).toContain('13800138000');
     expect(text).toContain('姓名甲');
     expect(text).toContain('标签1,标签2');
@@ -284,6 +278,43 @@ describe('exportViewerListCsv CSV content (D15)', () => {
     expect(text).toContain('姓名乙');
     // csv-stringify 会对含逗号字段加引号
     expect(text).toMatch(/"昵称,甲"|昵称,甲/);
+  });
+
+  it.each(['=', '+', '-', '@', '\t', '\r', '＝', '＋', '－', '＠'])(
+    'escapes spreadsheet formula prefix %j in all four exported fields',
+    async (prefix) => {
+      const value = `${prefix}1+1`;
+      mockQueryBuilder.stream.mockResolvedValue(Readable.from([
+        { phone: value, nickname: value, realName: value, tagNames: value },
+      ]));
+      const text = await collectPassThrough((out) =>
+        service.exportViewerListCsv({ page: 1, pageSize: 20 } as any, 'u1', out),
+      );
+      expect(text.split(`'${value}`)).toHaveLength(5);
+    },
+  );
+
+  it('preserves Spanish names, phone numbers, quotes and commas without changing stored content', async () => {
+    const row = { phone: '5512345678', nickname: 'María, "M"', realName: 'José Núñez', tagNames: 'México' };
+    mockQueryBuilder.stream.mockResolvedValue(Readable.from([row]));
+    const text = await collectPassThrough((out) =>
+      service.exportViewerListCsv({ page: 1, pageSize: 20 } as any, 'u1', out),
+    );
+    expect(text).toContain('5512345678,"María, ""M""",José Núñez,México');
+    expect(row.nickname).toBe('María, "M"');
+  });
+
+  it('keeps account and tag scope, parameterized search and unpaginated export', async () => {
+    mockQueryBuilder.getQuery = jest.fn().mockReturnValue('SELECT viewerToTag.viewerId FROM viewer_to_tag');
+    mockQueryBuilder.getParameters = jest.fn().mockReturnValue({ tagIds: ['tag-1', 'tag-2'], userId: 'owner-1' });
+    mockQueryBuilder.stream.mockResolvedValue(Readable.from([]));
+    await collectPassThrough((out) => service.exportViewerListCsv({
+      page: 3, pageSize: 1, nickname: "' OR 1=1 --", tagIds: 'tag-1, tag-2',
+    }, 'owner-1', out));
+    expect(mockQueryBuilder.where).toHaveBeenCalledWith('viewerToUser.userId = :userId', { userId: 'owner-1' });
+    expect(mockQueryBuilder.andWhere).toHaveBeenCalledWith('viewerToTag.operatorId = :userId', { userId: 'owner-1' });
+    expect(mockQueryBuilder.andWhere).toHaveBeenCalledWith(expect.stringContaining(':nickname'), { nickname: "%' OR 1=1 --%" });
+    expect(mockQueryBuilder.setParameters).toHaveBeenCalledWith({ tagIds: ['tag-1', 'tag-2'], userId: 'owner-1' });
   });
 
   it('DB stream 报错 → Promise reject', async () => {

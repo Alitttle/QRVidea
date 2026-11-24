@@ -15,3 +15,12 @@ describe('register-verification-email', () => {
     expect(html).not.toContain('验证码');
   });
 });
+
+describe('QRVidea email identity', () => {
+  it.each(['es_ES', 'en_US', 'zh_CN', 'zh_TW', 'ja_JP', 'ko_KR'])('keeps the current brand throughout %s', locale => {
+    const {subject, html} = buildRegisterVerificationEmail({ code: '123456', locale });
+    expect(subject).toContain('QRVidea');
+    expect(html).toContain('QRVidea');
+    expect(html).not.toMatch(/QRVeo|QR Videa/);
+  });
+});

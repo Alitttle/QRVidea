@@ -18,6 +18,9 @@ import {
   type TencentCosStsResult,
 } from '../common/tencent-cos-credential';
 import { StorageProviderFactory } from '../storage/storage-provider.factory';
+import type { UploadCredentialResult } from '../storage/storage-provider.interface';
+import { RustfsProvider } from '../storage/rustfs.provider';
+import { parseRustfsObjectRef } from '../storage/rustfs-object-url';
 import { TencentCosProvider } from '../storage/tencent-cos.provider';
 import { createHmac, randomUUID } from 'crypto';
 import { PortResultType } from '../common/common';
@@ -84,7 +87,7 @@ export interface MaterialReplaceUploadCredential {
   /** 临时对象 key，覆盖成功后服务端删除 */
   tempKey: string;
   maxFileSize: number;
-  upload: {
+  upload: UploadCredentialResult | {
     AccessKeyId: string;
     AccessKeySecret: string;
     SecurityToken: string;
@@ -106,17 +109,18 @@ export class CosService {
     private readonly storageFactory: StorageProviderFactory,
   ) {}
 
-  async getUploadCredential() {
+  async getUploadCredential(maxBytes?: number) {
     if (config.deployMode === 'private') {
       const cred = await this.storageFactory
         .getProvider()
-        .getVideoUploadCredential();
+        .getVideoUploadCredential(maxBytes);
       if (!cred) {
         return portResult.fail('获取凭证失败');
       }
       return portResult.success('', cred);
     }
 
+    if (maxBytes) return portResult.fail('La prueba requiere una política de carga con límite de tamaño.');
     const credentials = await this.resolveStsCredential();
     if (!credentials) {
       return portResult.fail('获取凭证失败');
@@ -173,7 +177,7 @@ export class CosService {
    *   超限 OSS 直接返回 400）与 `["starts-with", "$key", dir]`；
    * - 返回的 securityToken 小程序必须放进 `wx.uploadFile` 的 formData `x-oss-security-token`。
    */
-  async getPostPolicy(): Promise<PortResultType<PostPolicyDto>> {
+  async getPostPolicy(maxBytes?: number): Promise<PortResultType<PostPolicyDto>> {
     const credentials = await this.resolveStsCredential();
     const accessKeyId = credentials?.accessKeyId;
     const accessKeySecret = credentials?.accessKeySecret;
@@ -183,7 +187,7 @@ export class CosService {
     }
 
     const dir = this.getDir();
-    const maxFileSize = this.getAppletMaxFileSize();
+    const maxFileSize = Math.min(this.getAppletMaxFileSize(), maxBytes ?? Infinity);
     const expiration = this.resolvePolicyExpiration(credentials.expiration);
 
     const policyJson = {
@@ -316,22 +320,27 @@ export class CosService {
     userId: string,
     hasDate = true,
     type?: MaterialReplaceType,
+    maxBytes?: number,
   ) {
     if (config.deployMode === 'private') {
+      const maxFileSize = type
+        ? Math.min(resolveMaterialMaxFileSize(type), maxBytes ?? Infinity)
+        : maxBytes;
       const cred = await this.storageFactory
         .getProvider()
-        .getMaterialUploadCredential(userId, hasDate);
+        .getMaterialUploadCredential(userId, hasDate, maxFileSize);
       if (!cred) {
         return portResult.fail('获取凭证失败');
       }
       return portResult.success(
         '',
         type
-          ? { ...cred, maxFileSize: resolveMaterialMaxFileSize(type) }
+          ? { ...cred, maxFileSize }
           : cred,
       );
     }
 
+    if (maxBytes) return portResult.fail('La prueba requiere una política de carga con límite de tamaño.');
     const credentials = await this.resolveMaterialStsCredential();
     if (!credentials) {
       return portResult.fail('获取凭证失败');
@@ -365,11 +374,21 @@ export class CosService {
     materialId: string;
     targetKey: string;
     type: MaterialReplaceType;
+    maxBytes?: number;
   }): Promise<PortResultType<MaterialReplaceUploadCredential>> {
     const { userId, materialId, targetKey, type } = options;
     const ext = this.resolveObjectKeyExtension(targetKey);
     if (!ext) {
       return portResult.fail('素材文件地址异常，暂不支持替换');
+    }
+
+    if (config.deployMode === 'private') {
+      if (!targetKey.startsWith(`${userId}/uploadmaterial/`)) return portResult.fail('La ruta del archivo no pertenece a esta cuenta.');
+      const provider = this.storageFactory.getProvider();
+      if (!(provider instanceof RustfsProvider)) return portResult.fail('Almacenamiento no disponible.');
+      const maxFileSize = Math.min(resolveMaterialMaxFileSize(type), options.maxBytes ?? Infinity);
+      const grant = await provider.getMaterialReplaceUploadCredential(userId, materialId, ext, maxFileSize);
+      return portResult.success('', { targetKey, maxFileSize, ...grant });
     }
 
     const credentials = await this.resolveMaterialStsCredential();
@@ -419,6 +438,9 @@ export class CosService {
     if (!key) {
       return '';
     }
+    if (config.deployMode === 'private') {
+      return this.storageFactory.getProvider().getPublicUrl({ bucket: 'material', key });
+    }
     return `${MATERIAL_HOST}/${key}`;
   }
 
@@ -440,6 +462,7 @@ export class CosService {
     userId: string,
     type: MaterialPostPolicyType,
     hasDate = true,
+    maxBytes?: number,
   ): Promise<PortResultType<PostPolicyDto>> {
     const credentials = await this.resolveMaterialStsCredential();
     const accessKeyId = credentials?.accessKeyId;
@@ -452,7 +475,7 @@ export class CosService {
     // html 才按 hasDate 切 dir；素材三类保持原 dir（带日期）
     const dirHasDate = type === 'html' ? hasDate : true;
     const dir = this.getMaterialDir(userId, dirHasDate);
-    const maxFileSize = resolveMaterialMaxFileSize(type);
+    const maxFileSize = Math.min(resolveMaterialMaxFileSize(type), maxBytes ?? Infinity);
     const expiration = this.resolvePolicyExpiration(credentials.expiration);
 
     const policyJson = {
@@ -495,8 +518,13 @@ export class CosService {
   }
 
   /**
-   * 从预览页完整 URL 解析出 COS object key（素材桶）。
+   * 私有素材桶通过服务端 HEAD 读取实际大小，不信任客户端申报。
    */
+  async headMaterialObjectSize(objectKey: string): Promise<number | null> {
+    const provider = this.storageFactory.getProvider();
+    return provider instanceof RustfsProvider ? provider.headObjectSize('material', objectKey) : null;
+  }
+
   parseMaterialObjectKey(previewUrl: string): string | null {
     try {
       const url = previewUrl.startsWith('//')
@@ -506,11 +534,8 @@ export class CosService {
       const pathname = parsed.pathname || '';
       // RustFS path-style: /bucket/key → strip bucket
       if (config.deployMode === 'private' && config.rustfsConfig) {
-        const bucket = config.rustfsConfig.buckets.material;
-        const prefix = `/${bucket}/`;
-        if (pathname.startsWith(prefix)) {
-          return pathname.slice(prefix.length) || null;
-        }
+        const ref = parseRustfsObjectRef(url, config.rustfsConfig.buckets);
+        return ref?.bucket === 'material' ? ref.key : null;
       }
       const key = pathname.startsWith('/') ? pathname.slice(1) : pathname;
       return key || null;
@@ -557,6 +582,12 @@ export class CosService {
     sourceKey: string,
     targetKey: string,
   ): Promise<void> {
+    if (config.deployMode === 'private') {
+      const provider = this.storageFactory.getProvider();
+      if (!(provider instanceof RustfsProvider)) throw new Error('Private storage is not configured');
+      await provider.copyMaterialObject(sourceKey, targetKey);
+      return;
+    }
     const cos = this.createMaterialCosClient();
     const { material } = this.cosConfig;
     const encodedSource = sourceKey
@@ -590,6 +621,10 @@ export class CosService {
 
   /** 删除素材桶对象（替换临时文件）。对象不存在时 COS 也视为成功。 */
   async deleteMaterialObject(objectKey: string): Promise<void> {
+    if (config.deployMode === 'private') {
+      if (!await this.storageFactory.getProvider().deleteObject({ bucket: 'material', key: objectKey })) throw new Error('Private object cleanup failed');
+      return;
+    }
     const cos = this.createMaterialCosClient();
     const { material } = this.cosConfig;
     await new Promise<void>((resolve, reject) => {

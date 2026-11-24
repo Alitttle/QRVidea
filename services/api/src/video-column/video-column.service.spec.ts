@@ -1209,6 +1209,26 @@ describe('VideoColumnService', () => {
         status: HttpStatus.FORBIDDEN,
         message: '您已被拉黑，无法访问',
       });
+      expect(viewerService.checkIfBlocked).toHaveBeenCalledWith({
+        rid: 'test1234', viewerId: mockViewer.id, phone: '13800138000',
+      });
+      expect(videoColumnToViewerRepository.save).not.toHaveBeenCalled();
+      expect(viewerService.associateViewerToUser).not.toHaveBeenCalled();
+      expect(whitelistService.subscribeWithPhone).not.toHaveBeenCalled();
+    });
+
+    it('rejects an already subscribed viewer who was subsequently blocked', async () => {
+      videoColumnRepository.findOne.mockResolvedValue(mockVideoColumn);
+      videoColumnToViewerRepository.exists.mockResolvedValue(true);
+      const viewerService = module.get(ViewerService);
+      (viewerService.checkIfBlocked as jest.Mock).mockResolvedValueOnce(true);
+      await expect(service.subscribe({
+        rid: 'test1234', viewer: { ...mockViewer, phone: '13800138000' }, bodyDto: {},
+      })).rejects.toMatchObject({ status: HttpStatus.FORBIDDEN });
+      expect(viewerService.checkIfBlocked).toHaveBeenCalledWith({
+        rid: 'test1234', viewerId: mockViewer.id, phone: '13800138000',
+      });
+      expect(videoColumnToViewerRepository.exists).not.toHaveBeenCalled();
       expect(videoColumnToViewerRepository.save).not.toHaveBeenCalled();
     });
   });

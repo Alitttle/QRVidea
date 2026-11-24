@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#f6f5ef">
+  <title>QRVidea · Demo de códigos QR multimedia</title>
+  <link rel="icon" href="./assets/brand-mark.png" type="image/png">
+  <link rel="preload" as="image" href="./assets/glass-wave.webp" fetchpriority="high">
+  <link rel="preload" as="font" type="font/woff2" href="./assets/manrope-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="./hero.css">
+  <link rel="stylesheet" href="./assets/preview.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+  <script type="module" src="./hero.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z"/></symbol>
+    <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m4 17 5-5 4 3 3-4 5 6"/><circle cx="8" cy="9" r="1"/></symbol>
+    <symbol id="i-audio" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="12" width="4.5" height="8" rx="2"/><rect x="16" y="12" width="4.5" height="8" rx="2"/></symbol>
+    <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8Zm0 0v5h5M8 13h8m-8 4h5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM14 14h3v3h4m-7 0v4m4-1h3"/></symbol>
+    <symbol id="i-cursor" viewBox="0 0 24 24"><path d="m5 3 14 10-7 1-3 7Z"/></symbol>
+  </svg>
+  <header class="mast" id="inicio">
+    <div class="frame mast-inner">
+      <a class="wordmark" href="#inicio" aria-label="QRVidea, inicio"><img src="./assets/qrvidea.webp" width="145" height="45" alt="QRVidea"></a>
+      <nav class="main-nav" id="navigation" aria-label="Principal">
+        <a class="current" aria-current="page" href="#inicio">Inicio</a>
+        <a href="https://videa.qrveo.com/trial">Prueba</a>
+        <a href="https://videa.qrveo.com/plans">Planes y cuotas</a>
+        <a href="https://videa.qrveo.com/cases">Casos por sector</a>
+        <a class="mobile-login" href="https://videa.qrveo.com/login">Iniciar sesión</a>
+      </nav>
+      <div class="account">
+        <a class="desktop-login" href="https://videa.qrveo.com/login">Iniciar sesión</a>
+        <button class="mini-create" data-create>Crear QR <svg><use href="#i-arrow"/></svg></button>
+        <button id="menu-btn" aria-label="Abrir menú" aria-controls="navigation" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <div class="frame hero-grid">
+        <div class="copy">
+          <p class="eyebrow"><svg aria-hidden="true"><use href="#i-qr"/></svg>CÓDIGOS QR PARA TU CONTENIDO</p>
+          <h1 id="headline">Crea <em>códigos QR</em> para compartir videos, fotos <span>y archivos.</span></h1>
+          <p class="lead">Sube un video, una foto, un audio o un PDF y compártelo con un código QR que cualquiera puede abrir desde su celular.</p>
+          <div class="actions">
+            <button class="primary" id="create-btn" data-create>Crear mi primer QR <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <button class="secondary" id="example-btn"><span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg></span>Ver ejemplo</button>
+          </div>
+          <p class="trial"><svg aria-hidden="true"><use href="#i-check"/></svg>Sin registro para empezar</p>
+        </div>
+        <figure class="installation">
+          <div id="stage" class="stage" aria-label="Escena interactiva de un código QR con cuatro contenidos" data-renderer="2d">
+            <div class="fallback" aria-hidden="true">
+              <div class="flat qr"><img src="./assets/demo-qr.png" alt=""></div>
+              <div class="flat video"><img data-poster alt=""><b>▷</b></div>
+              <div class="flat photo"><img data-photo alt=""></div>
+              <div class="flat audio"><i class="headband"></i><i class="earcup left-cup"></i><i class="earcup right-cup"></i></div>
+              <div class="flat pdf"><span>PDF</span><i></i><i></i><i></i></div>
+            </div>
+            <button class="object-label qr-label" data-label="qr" aria-label="Enfocar y abrir el código QR de ejemplo"><span>QR</span></button>
+            <button class="object-label" data-label="video">Video</button>
+            <button class="object-label" data-label="photo">Fotos</button>
+            <button class="object-label" data-label="audio" aria-label="Audio, escuchar Brisa">Audio</button>
+            <button class="object-label" data-label="pdf">PDF</button>
+          </div>
+          <figcaption class="scene-note"><span class="note-dot"></span> QR de demo local · No apto para escaneo real <button id="view-mode" hidden>Vista 2D</button></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="explore frame" aria-labelledby="explore-title">
+      <div class="controls-copy">
+        <h2 id="explore-title">Explora el contenido</h2>
+        <p class="desktop-hint">Selecciona un objeto para abrir su ejemplo.</p>
+        <p class="touch-hint">Desliza para elegir. Toca dos veces el objeto para abrirlo.</p>
+      </div>
+      <div class="media-controls" aria-label="Ejemplos de contenido">
+        <button data-media="video"><svg><use href="#i-play"/></svg>Video</button>
+        <button data-media="photo"><svg><use href="#i-photo"/></svg>Fotos</button>
+        <button data-media="audio"><svg><use href="#i-audio"/></svg>Audio</button>
+        <button data-media="pdf"><svg><use href="#i-pdf"/></svg>PDF</button>
+      </div>
+    </section>
+    <footer class="closing"><div class="frame closing-inner">
+      <p>Ideal para: <strong>Productos · Eventos · Educación</strong></p>
+      <p>¿Necesitas reunir varios contenidos? <a href="https://videa.qrveo.com/custom-page">Crea una página personalizada.<svg aria-hidden="true"><use href="#i-out"/></svg></a></p>
+    </div></footer>
+  </main>
+  <dialog id="creator" aria-labelledby="creator-heading">
+    <button class="close-create" aria-label="Cerrar">×</button>
+    <h2 id="creator-heading">Crear mi primer QR</h2>
+    <p>Prueba con un enlace. Tu código se genera en este dispositivo.</p>
+    <form><label for="qr-url">Enlace del contenido</label>
+      <input id="qr-url" required type="url" maxlength="1200" placeholder="https://ejemplo.com/contenido">
+      <button class="primary" type="submit">Generar QR <svg><use href="#i-arrow"/></svg></button>
+    </form>
+    <p id="creator-error" role="alert" hidden></p>
+    <div class="generated" hidden><canvas aria-label="Código QR generado"></canvas><a class="download" download="mi-codigo-qr.png">Descargar PNG</a></div>
+  </dialog>
+  <p class="sr-only" role="status" id="status"></p>
+</body>
+</html>

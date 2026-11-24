@@ -67,8 +67,12 @@ import { Request, Response } from 'express';
 import { v4 as uuid } from 'uuid';
 import { JwtService } from '@nestjs/jwt';
 import { RequestWithUser, UserForToken } from '../types/request';
-import { GoogleOauthSessionUser } from './google-oauth.types';
+import type { GoogleOauthRequest, GoogleOauthSessionUser } from './google-oauth.types';
+import { googleLoginResultUrl } from './google-oauth-state';
 import { UserPackageService } from '../user/user-package.service';
+import { generateResetPassword, isValidNewPassword, NEW_PASSWORD_MESSAGE } from './password-policy';
+import { captchaError } from './captcha-error';
+import { TrialService } from '../trial/trial.service';
 
 const TRIAL_ACCOUNT_NOTE = 'QRVEO_FREE_TRIAL';
 const TRIAL_CREATE_LIMIT = 10;
@@ -85,6 +89,7 @@ export class AuthService {
     private readonly userService: UserService,
     private readonly userPackageService: UserPackageService,
     private jwtService: JwtService,
+    private readonly trialService: TrialService,
   ) {}
 
   async createCaptcha() {
@@ -97,7 +102,7 @@ export class AuthService {
 
     const captchaId = await this.getCaptchaId(captcha.text);
 
-    return portResult.success('获取验证码成功', {
+    return portResult.success('Código de verificación generado.', {
       captchaId,
       imgBase64: captcha.data,
     });
@@ -126,7 +131,7 @@ export class AuthService {
 
   async sendPhoneCode(options: { sendCodeDto: SendCodeDto; referer: string }) {
     if (config.deployMode === 'private') {
-      return portResult.info('私有化部署未启用短信验证码', 404);
+      return portResult.info('La verificación por SMS no está habilitada.', 404);
     }
     const {
       sendCodeDto: { t, mobile },
@@ -158,7 +163,7 @@ export class AuthService {
       'NX',
     );
     if (lock !== 'OK') {
-      return portResult.info('发送太频繁，请稍后再试', 502);
+      return captchaError('CAPTCHA_TOO_MANY_REQUESTS', 502);
     }
 
     // 使用 Lua 脚本原子性地递增计数并设置过期时间
@@ -167,7 +172,7 @@ export class AuthService {
       3600, // 1小时过期
     );
     if (times > 20) {
-      return portResult.info('发送次数过多', 503);
+      return captchaError('CAPTCHA_TOO_MANY_REQUESTS', 503);
     }
 
     // 发送验证码
@@ -183,7 +188,7 @@ export class AuthService {
     locale?: string;
   }) {
     if (config.deployMode === 'private' && !config.emailVerificationRequired) {
-      return portResult.info('当前部署未启用邮箱验证，可直接注册', 501);
+      return portResult.info('La verificación por correo no está habilitada. Puedes registrarte directamente.', 501);
     }
     const {
       sendEmailCodeDto: { email },
@@ -205,7 +210,7 @@ export class AuthService {
 
     const existing = await this.userService.findUserByEmail(normalizedEmail);
     if (existing) {
-      return portResult.info('该邮箱已注册，请直接登录', 409);
+      return portResult.info('Este correo ya está registrado. Inicia sesión.', 409);
     }
 
     const code = generateCode(4);
@@ -217,7 +222,7 @@ export class AuthService {
       'NX',
     );
     if (lock !== 'OK') {
-      return portResult.info('发送太频繁，请稍后再试', 502);
+      return captchaError('CAPTCHA_TOO_MANY_REQUESTS', 502);
     }
 
     const times = await this.redis.incrementWithExpiry(
@@ -225,7 +230,7 @@ export class AuthService {
       3600,
     );
     if (times > 20) {
-      return portResult.info('发送次数过多', 503);
+      return captchaError('CAPTCHA_TOO_MANY_REQUESTS', 503);
     }
 
     const { subject, html } = buildRegisterVerificationEmail({ code, locale });
@@ -236,7 +241,7 @@ export class AuthService {
         html,
         type: 'html',
       });
-      return portResult.success('验证码已发送，请查收邮件');
+      return portResult.success('Código enviado. Revisa tu correo.');
     } catch (error: unknown) {
       authLogger.error({
         type: 'sendEmailCode',
@@ -244,7 +249,7 @@ export class AuthService {
         email: normalizedEmail,
       });
       await this.redis.del(`${EMAIL_SEND_TIME}_${normalizedEmail}`);
-      return portResult.info('验证码发送失败，请稍后重试', 504);
+      return captchaError('CAPTCHA_SEND_FAILED', 504);
     }
   }
 
@@ -277,10 +282,10 @@ export class AuthService {
     const { registerDto } = options;
     const code = await this.getMobileCode(registerDto.mobile);
     if (!code) {
-      return portResult.info('验证码已过期', 500);
+      return captchaError('CAPTCHA_EXPIRED', 500);
     }
     if (code !== registerDto.code) {
-      return portResult.info('验证码错误', 501);
+      return captchaError('CAPTCHA_INVALID', 501);
     }
     const isBanned = await this.isBanned(registerDto.mobile);
     if (isBanned) {
@@ -302,18 +307,19 @@ export class AuthService {
     const skipEmailCode =
       config.deployMode === 'private' && !config.emailVerificationRequired;
     if (!skipEmailCode) {
+      if (!dto.code?.trim()) return captchaError('CAPTCHA_REQUIRED');
       const code = await this.getEmailCode(email);
       if (!code) {
-        return portResult.info('验证码已过期', 500);
+        return captchaError('CAPTCHA_EXPIRED', 500);
       }
       if (code !== dto.code) {
-        return portResult.info('验证码错误', 501);
+        return captchaError('CAPTCHA_INVALID', 501);
       }
     }
 
     const existing = await this.userService.findUserByEmail(email);
     if (existing) {
-      return portResult.info('该邮箱已注册，请直接登录', 409);
+      return portResult.info('Este correo ya está registrado. Inicia sesión.', 409);
     }
 
     const user = await this.createLocalUser({
@@ -354,7 +360,7 @@ export class AuthService {
         true,
         reusable.remainingSeconds,
       );
-      return portResult.success('已恢复免注册试用', {
+      return portResult.success('Se ha restaurado tu prueba.', {
         userId: reusable.user.userId,
         token,
       });
@@ -377,12 +383,12 @@ export class AuthService {
           true,
           concurrentReuse.remainingSeconds,
         );
-        return portResult.success('已恢复免注册试用', {
+        return portResult.success('Se ha restaurado tu prueba.', {
           userId: concurrentReuse.user.userId,
           token,
         });
       }
-      return portResult.info('试用空间正在创建，请稍后重试', 429);
+      return portResult.info('Se está creando tu espacio de prueba. Inténtalo de nuevo.', 429);
     }
 
     try {
@@ -393,7 +399,7 @@ export class AuthService {
           true,
           creationReuse.remainingSeconds,
         );
-        return portResult.success('已恢复免注册试用', {
+        return portResult.success('Se ha restaurado tu prueba.', {
           userId: creationReuse.user.userId,
           token,
         });
@@ -405,14 +411,15 @@ export class AuthService {
         TRIAL_CREATE_WINDOW_SECONDS,
       );
       if (created > TRIAL_CREATE_LIMIT) {
-        return portResult.info('试用创建过于频繁，请稍后再试', 429);
+        return portResult.info('Demasiados intentos de crear una prueba. Inténtalo más tarde.', 429);
       }
 
       const user = await this.createLocalUser({
-        name: '免注册试用用户',
+        name: 'Cuenta de prueba',
         referer: options.referer,
         trial: true,
       });
+      await this.trialService.bindClient(user.userId, clientKey);
       await this.redis.set(
         trialUserKey,
         user.userId,
@@ -420,7 +427,7 @@ export class AuthService {
         TRIAL_SESSION_SECONDS,
       );
       const token = await this.setLoginToken(user, true);
-      return portResult.success('已创建免注册试用', {
+      return portResult.success('Tu espacio de prueba está listo.', {
         userId: user.userId,
         token,
       });
@@ -440,7 +447,7 @@ export class AuthService {
     token?: string,
   ): Promise<{ user: User; remainingSeconds: number } | null> {
     const trialUserKey = `${TRIAL_USER_KEY_PREFIX}${clientKey}`;
-    const mappedUserId = await this.redis.get(trialUserKey);
+    const mappedUserId = await this.redis.get(trialUserKey) || await this.trialService.findByClientKey(clientKey);
     if (mappedUserId) {
       const user = await this.userService.selectUserByUserId(mappedUserId);
       if (this.isReusableTrialUser(user)) {
@@ -580,6 +587,7 @@ export class AuthService {
       note: options.trial ? TRIAL_ACCOUNT_NOTE : '',
     });
     await this.userPackageService.provisionDefaultPackage(user.userId);
+    await this.trialService.initialize(user.userId);
     return user;
   }
 
@@ -880,8 +888,8 @@ export class AuthService {
     if (body.password !== body.confirmPassword) {
       return portResult.fail('两次输入的密码不一致');
     }
-    if (!/^(?=.*[A-Za-z])(?=.*\d).{8,16}$/.test(body.password)) {
-      return portResult.fail('密码需为8到16位，并同时包含字母和数字');
+    if (!isValidNewPassword(body.password)) {
+      return portResult.fail(NEW_PASSWORD_MESSAGE);
     }
 
     await this.userService.updateUser(userid, {
@@ -910,12 +918,8 @@ export class AuthService {
     isTrial = false,
     expireTime?: number,
   ) {
-    const trialDuration = 14 * 24 * 60 * 60;
-    const trialExpiresAt = isTrial
-      ? new Date(
-          Date.now() + (expireTime ?? trialDuration) * 1000,
-        ).toISOString()
-      : undefined;
+    const state = isTrial ? await this.trialService.status(user.userId) : null;
+    const trialExpiresAt = state?.expiresAt ? new Date(state.expiresAt).toISOString() : undefined;
     const token = await this.getToken({
       user: {
         userid: user.userId,
@@ -930,7 +934,8 @@ export class AuthService {
         trialExpiresAt,
       },
       rememberMe: false,
-      expireTime: isTrial ? (expireTime ?? trialDuration) : undefined,
+      // Session lifetime is independent of the business deadline; expired users can upgrade.
+      expireTime: isTrial ? TRIAL_SESSION_SECONDS : undefined,
     });
 
     await this.userService.updateUserLoginTime(user.userId);
@@ -956,28 +961,6 @@ export class AuthService {
       },
       rememberMe: false,
     });
-  }
-
-  private appendGoogleOAuthTokenToRedirect(
-    redirectUrl: string,
-    token: string,
-    isNew: boolean,
-  ): string {
-    try {
-      const u = new URL(redirectUrl);
-      u.searchParams.set('token', token);
-      if (isNew) {
-        u.searchParams.set('isNew', 'true');
-      }
-      return u.toString();
-    } catch {
-      const joiner = redirectUrl.includes('?') ? '&' : '?';
-      let out = `${redirectUrl}${joiner}token=${encodeURIComponent(token)}`;
-      if (isNew) {
-        out += '&isNew=true';
-      }
-      return out;
-    }
   }
 
   /**
@@ -1028,13 +1011,13 @@ export class AuthService {
   }
 
   async oauth2ForGoogle(
-    req: Request & { user?: GoogleOauthSessionUser },
-    query: { state: string },
-    res: import('express').Response,
+    req: GoogleOauthRequest,
+    res: Response,
   ): Promise<void> {
-    const stateObj = parseJson(query.state) as { redirectUrl?: string } | null;
-    if (!stateObj?.redirectUrl) {
-      res.status(400).send('missing redirectUrl');
+    res.set('Cache-Control', 'no-store');
+    res.set('Referrer-Policy', 'no-referrer');
+    if (!req.googleOAuthReturnUrl) {
+      res.status(400).send('invalid Google sign-in state');
       return;
     }
 
@@ -1045,8 +1028,8 @@ export class AuthService {
     }
 
     const token = await this.setLoginToken(sessionUser.user);
-    const target = this.appendGoogleOAuthTokenToRedirect(
-      stateObj.redirectUrl,
+    const target = googleLoginResultUrl(
+      req.googleOAuthReturnUrl,
       token,
       sessionUser.isNew,
     );
@@ -1126,7 +1109,7 @@ export class AuthService {
       );
     }
 
-    const newPassword = getRandStr(10);
+    const newPassword = generateResetPassword();
     const hashedPassword = getLittleSHA1(newPassword);
     const updateResult = await this.userService.resetPassword(
       user.userId,

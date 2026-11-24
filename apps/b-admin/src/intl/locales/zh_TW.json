@@ -338,7 +338,7 @@
     "resource_account": "帳號資訊",
     "resource_upgrade": "管理套餐",
     "help_kicker": "GUIDE",
-    "help_title": "快速上手 QRVeo",
+    "help_title": "快速上手 QRVidea",
     "help_description": "從第一支影片到第一筆使用者線索，依序完成最關鍵的四步。",
     "help_q1": "如何建立第一個影片二維碼？",
     "help_a1": "進入影片管理，上傳影片後在列表操作中選擇產生二維碼，可用於海報、公眾號、網站或線下物料。",
@@ -1230,7 +1230,8 @@
     "err_replace_extension_mismatch": "請選擇副檔名為 .{ext} 的檔案",
     "err_replace_no_file": "請先選擇要替換的檔案",
     "err_replace_too_large": "檔案超過大小限制（最大 {max}）",
-    "selector_pdf_replace_hint": "替換 PDF 後，頁面連結與二維條碼不變。"
+    "selector_pdf_replace_hint": "替換 PDF 後，頁面連結與二維條碼不變。",
+    "upload_err_auth": "登入已失效或服務暫時無法使用，請重新登入或稍後重試。"
   },
   "common_nav": {
     "switch_old": "切換舊版後臺",
@@ -1275,7 +1276,9 @@
     "lang_ko_KR": "한국어",
     "lang_ja_JP": "日本語",
     "lang_zh_TW": "繁體中文",
-    "lang_es_ES": "Español"
+    "lang_es_ES": "Español",
+    "workspace": "工作台",
+    "brand_slogan": "掃碼即看·數據即見"
   },
   "account_info": {
     "page_title": "賬號資訊",
@@ -1410,7 +1413,7 @@
     "placeholder_new": "請輸入新密碼",
     "placeholder_confirm": "確認新密碼",
     "btn_save": "儲存",
-    "err_pattern": "密碼需為8~16位且包含數字與字母",
+    "err_pattern": "密碼須為 8～20 位，並包含數字、大寫和小寫字母。",
     "err_mismatch": "兩次輸入密碼不一致",
     "toast_change_ok": "修改密碼成功",
     "toast_set_ok": "設定密碼成功",
@@ -1455,20 +1458,20 @@
     "combo_slash": " / ",
     "popovers": {
       "pro_storage": "<div class='cb-popover-min'><b>影片儲存空間</b>：使用者上傳影片內容所佔用的儲存空間大小，專業版使用者提供的儲存空間為30G。<br/>支援超大檔案（單檔案大於5G）影片上傳，支援批次上傳、支援斷點續傳。<blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：使用者如果每個影片檔案大小為200M，那麼專業版的30G空間，可以存放約153個影片檔案。</p></blockquote></div>",
-      "pro_traffic_m": "<div class='cb-popover-min'><b>影片觀看流量</b>：使用者觀看影片時消耗的CDN加速流量，專業版使用者提供的流量為60G/月。平臺做了全CDN節點分發，觀看者會從就近節點中獲取影片進行播放，所以觀看影片會非常快速和流暢，也因此會涉及觀看影片時消耗的CDN加速流量。<br/><blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：使用者原始影片檔案大小為200M（5分鐘時長），平臺超清壓縮編碼後，使用者完整觀看一次該影片，大約只會消耗該影片大小1/3的流量，約66M左右。</p></blockquote><blockquote class='cb-popover-blockquote'><p class='text-gray'>QRVeo平臺自帶的標清、高畫質、超清影片編碼機制，經測算，能節省影片檔案本大小約40%-60%的流量消耗，能極大的節省使用者流量成本，從而降低影片儲存、影片服務的整體成本，深受使用者歡迎。</p></blockquote></div>",
-      "pro_traffic_y": "<div class='cb-popover-min'><b>流量合計：12個月x60G=720G(年)</b>。平臺做了全CDN節點分發，觀看者會從就近節點中獲取影片進行播放，所以觀看影片會非常快速和流暢，支援100萬人同時線上併發能力。<br/><blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：使用者原始影片檔案大小為200M（5分鐘時長），平臺超清壓縮編碼後，使用者完整觀看一次該影片，大約只會消耗該影片大小1/3的流量，約66M左右。</p></blockquote><blockquote class='cb-popover-blockquote'><p class='text-gray'>QRVeo平臺自帶的標清、高畫質、超清影片編碼機制，經測算，能節省影片檔案本大小約40%-60%的流量消耗，能極大的節省使用者流量成本，從而降低影片儲存、影片服務的整體成本，深受使用者歡迎。</p></blockquote></div>",
+      "pro_traffic_m": "<div class='cb-popover-min'><b>影片觀看流量</b>：使用者觀看影片時消耗的CDN加速流量，專業版使用者提供的流量為60G/月。平臺做了全CDN節點分發，觀看者會從就近節點中獲取影片進行播放，所以觀看影片會非常快速和流暢，也因此會涉及觀看影片時消耗的CDN加速流量。<br/><blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：使用者原始影片檔案大小為200M（5分鐘時長），平臺超清壓縮編碼後，使用者完整觀看一次該影片，大約只會消耗該影片大小1/3的流量，約66M左右。</p></blockquote><blockquote class='cb-popover-blockquote'><p class='text-gray'>QRVidea平臺自帶的標清、高畫質、超清影片編碼機制，經測算，能節省影片檔案本大小約40%-60%的流量消耗，能極大的節省使用者流量成本，從而降低影片儲存、影片服務的整體成本，深受使用者歡迎。</p></blockquote></div>",
+      "pro_traffic_y": "<div class='cb-popover-min'><b>流量合計：12個月x60G=720G(年)</b>。平臺做了全CDN節點分發，觀看者會從就近節點中獲取影片進行播放，所以觀看影片會非常快速和流暢，支援100萬人同時線上併發能力。<br/><blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：使用者原始影片檔案大小為200M（5分鐘時長），平臺超清壓縮編碼後，使用者完整觀看一次該影片，大約只會消耗該影片大小1/3的流量，約66M左右。</p></blockquote><blockquote class='cb-popover-blockquote'><p class='text-gray'>QRVidea平臺自帶的標清、高畫質、超清影片編碼機制，經測算，能節省影片檔案本大小約40%-60%的流量消耗，能極大的節省使用者流量成本，從而降低影片儲存、影片服務的整體成本，深受使用者歡迎。</p></blockquote></div>",
       "cls_storage": "<div class='cb-popover-min'><b>影片儲存空間</b>：使用者上傳影片內容所佔用的儲存空間大小，經典版使用者提供的儲存空間為40G。<br/>支援超大檔案（單檔案大於5G）影片上傳，支援批次上傳、支援斷點續傳。<blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：使用者如果每個影片檔案大小為200M，那麼經典版的40G空間，可以存放約204個影片檔案。</p></blockquote></div>",
-      "cls_traffic_m": "<div class='cb-popover-min'><b>影片觀看流量</b>：使用者觀看影片時消耗的CDN加速流量，經典版使用者提供的流量為100G/月。平臺做了全CDN節點分發，觀看者會從就近節點中獲取影片進行播放，所以觀看影片會非常快速和流暢，也因此會涉及觀看影片時消耗的CDN加速流量。<br/><blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：使用者原始影片檔案大小為200M（5分鐘時長），平臺超清壓縮編碼後，使用者完整觀看一次該影片，大約只會消耗該影片大小1/3的流量，約66M左右。</p></blockquote><blockquote class='cb-popover-blockquote'><p class='text-gray'>QRVeo平臺自帶的標清、高畫質、超清影片編碼機制，經測算，能節省影片檔案本大小約40%-60%的流量消耗，能極大的節省使用者流量成本，從而降低影片儲存、影片服務的整體成本，深受使用者歡迎。</p></blockquote></div>",
-      "cls_traffic_y": "<div class='cb-popover-min'><b>流量合計：12個月x100G=1200G(年)</b>。平臺做了全CDN節點分發，觀看者會從就近節點中獲取影片進行播放，所以觀看影片會非常快速和流暢，支援100萬人同時線上併發能力。<br/><blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：使用者原始影片檔案大小為200M（5分鐘時長），平臺超清壓縮編碼後，使用者完整觀看一次該影片，大約只會消耗該影片大小1/3的流量，約66M左右。</p></blockquote><blockquote class='cb-popover-blockquote'><p class='text-gray'>QRVeo平臺自帶的標清、高畫質、超清影片編碼機制，經測算，能節省影片檔案本大小約40%-60%的流量消耗，能極大的節省使用者流量成本，從而降低影片儲存、影片服務的整體成本，深受使用者歡迎。</p></blockquote></div>",
+      "cls_traffic_m": "<div class='cb-popover-min'><b>影片觀看流量</b>：使用者觀看影片時消耗的CDN加速流量，經典版使用者提供的流量為100G/月。平臺做了全CDN節點分發，觀看者會從就近節點中獲取影片進行播放，所以觀看影片會非常快速和流暢，也因此會涉及觀看影片時消耗的CDN加速流量。<br/><blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：使用者原始影片檔案大小為200M（5分鐘時長），平臺超清壓縮編碼後，使用者完整觀看一次該影片，大約只會消耗該影片大小1/3的流量，約66M左右。</p></blockquote><blockquote class='cb-popover-blockquote'><p class='text-gray'>QRVidea平臺自帶的標清、高畫質、超清影片編碼機制，經測算，能節省影片檔案本大小約40%-60%的流量消耗，能極大的節省使用者流量成本，從而降低影片儲存、影片服務的整體成本，深受使用者歡迎。</p></blockquote></div>",
+      "cls_traffic_y": "<div class='cb-popover-min'><b>流量合計：12個月x100G=1200G(年)</b>。平臺做了全CDN節點分發，觀看者會從就近節點中獲取影片進行播放，所以觀看影片會非常快速和流暢，支援100萬人同時線上併發能力。<br/><blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：使用者原始影片檔案大小為200M（5分鐘時長），平臺超清壓縮編碼後，使用者完整觀看一次該影片，大約只會消耗該影片大小1/3的流量，約66M左右。</p></blockquote><blockquote class='cb-popover-blockquote'><p class='text-gray'>QRVidea平臺自帶的標清、高畫質、超清影片編碼機制，經測算，能節省影片檔案本大小約40%-60%的流量消耗，能極大的節省使用者流量成本，從而降低影片儲存、影片服務的整體成本，深受使用者歡迎。</p></blockquote></div>",
       "pio_storage": "<div class='cb-popover-min'><b>影片儲存空間</b>：使用者上傳影片內容所佔用的儲存空間大小，先鋒版使用者提供的儲存空間為60G。<br/>支援超大檔案（單檔案大於5G）影片上傳，支援批次上傳、支援斷點續傳。<blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：使用者如果每個影片檔案大小為200M，那麼經典版的60G空間，可以存放約307個影片檔案。</p></blockquote></div>",
-      "pio_traffic_m": "<div class='cb-popover-min'><b>影片觀看流量</b>：使用者觀看影片時消耗的CDN加速流量，先鋒版使用者提供的流量為145G/月。平臺做了全CDN節點分發，觀看者會從就近節點中獲取影片進行播放，所以觀看影片會非常快速和流暢，也因此會涉及觀看影片時消耗的CDN加速流量。<br/><blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：使用者原始影片檔案大小為200M（5分鐘時長），平臺超清壓縮編碼後，使用者完整觀看一次該影片，大約只會消耗該影片大小1/3的流量，約66M左右。</p></blockquote><blockquote class='cb-popover-blockquote'><p class='text-gray'>QRVeo平臺自帶的標清、高畫質、超清影片編碼機制，經測算，能節省影片檔案本大小約40%-60%的流量消耗，能極大的節省使用者流量成本，從而降低影片儲存、影片服務的整體成本，深受使用者歡迎。</p></blockquote></div>",
-      "pio_traffic_y": "<div class='cb-popover-min'><b>流量合計：12個月x145G=1740G(年)</b>。平臺做了全CDN節點分發，觀看者會從就近節點中獲取影片進行播放，所以觀看影片會非常快速和流暢，支援100萬人同時線上併發能力。<br/><blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：使用者原始影片檔案大小為200M（5分鐘時長），平臺超清壓縮編碼後，使用者完整觀看一次該影片，大約只會消耗該影片大小1/3的流量，約66M左右。</p></blockquote><blockquote class='cb-popover-blockquote'><p class='text-gray'>QRVeo平臺自帶的標清、高畫質、超清影片編碼機制，經測算，能節省影片檔案本大小約40%-60%的流量消耗，能極大的節省使用者流量成本，從而降低影片儲存、影片服務的整體成本，深受使用者歡迎。</p></blockquote></div>",
-      "exc_storage": "<div class='cb-popover-min'><b>影片儲存空間</b>：使用者上傳影片內容所佔用的儲存空間大小，卓越版使用者提供的儲存空間高達為150G。<br/>支援超大檔案（單檔案大於5G）影片上傳，支援批次上傳、支援斷點續傳。<br/>QRVeo卓越版，能滿足大部分企業使用者的影片儲存和播放需求，超高價效比。</div>",
-      "exc_traffic_m": "<div class='cb-popover-min'><b>影片觀看流量</b>：使用者觀看影片時消耗的CDN加速流量，卓越版使用者提供的流量為300G/月。平臺做了全CDN節點分發，觀看者會從就近節點中獲取影片進行播放，所以觀看影片會非常快速和流暢，也因此會涉及觀看影片時消耗的CDN加速流量。<br/><blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：使用者原始影片檔案大小為200M（5分鐘時長），平臺超清壓縮編碼後，使用者完整觀看一次該影片，大約只會消耗該影片大小1/3的流量，約66M左右。</p></blockquote><blockquote class='cb-popover-blockquote'><p class='text-gray'>QRVeo平臺自帶的標清、高畫質、超清影片編碼機制，經測算，能節省影片檔案本大小約40%-60%的流量消耗，能極大的節省使用者流量成本，從而降低影片儲存、影片服務的整體成本，深受使用者歡迎。</p></blockquote></div>",
-      "exc_traffic_y": "<div class='cb-popover-min'><b>流量合計：12個月x300G=3600G(年)</b>。平臺做了全CDN節點分發，觀看者會從就近節點中獲取影片進行播放，所以觀看影片會非常快速和流暢，支援100萬人同時線上併發能力。<br/><blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：使用者原始影片檔案大小為200M（5分鐘時長），平臺超清壓縮編碼後，使用者完整觀看一次該影片，大約只會消耗該影片大小1/3的流量，約66M左右。</p></blockquote><blockquote class='cb-popover-blockquote'><p class='text-gray'>QRVeo平臺自帶的標清、高畫質、超清影片編碼機制，經測算，能節省影片檔案本大小約40%-60%的流量消耗，能極大的節省使用者流量成本，從而降低影片儲存、影片服務的整體成本，深受使用者歡迎。</p></blockquote></div>",
-      "ent_storage": "<div class='cb-popover-min'><b>影片儲存空間</b>：使用者上傳影片內容所佔用的儲存空間大小，企業版使用者提供的儲存空間高達為500G。<br/>支援超大檔案（單檔案大於5G）影片上傳，支援批次上傳、支援斷點續傳。<br/>QRVeo企業版，為影片儲存和播放用量高需求的公司企業或其他機構組織，提供企業級優質影片服務。</div>",
-      "ent_traffic_m": "<div class='cb-popover-min'><b>影片觀看流量</b>：使用者觀看影片時消耗的CDN加速流量，企業版使用者提供的流量為1T/月。平臺做了全CDN節點分發，觀看者會從就近節點中獲取影片進行播放，所以觀看影片會非常快速和流暢，也因此會涉及觀看影片時消耗的CDN加速流量。<br/><blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：使用者原始影片檔案大小為200M（5分鐘時長），平臺超清壓縮編碼後，使用者完整觀看一次該影片，大約只會消耗該影片大小1/3的流量，約66M左右。</p></blockquote><blockquote class='cb-popover-blockquote'><p class='text-gray'>QRVeo平臺自帶的標清、高畫質、超清影片編碼機制，經測算，能節省影片檔案本大小約40%-60%的流量消耗，能極大的節省使用者流量成本，從而降低影片儲存、影片服務的整體成本，深受使用者歡迎。</p></blockquote></div>",
-      "ent_traffic_y": "<div class='cb-popover-min'><b>流量合計：12個月x1T=12T(年)</b>。平臺做了全CDN節點分發，觀看者會從就近節點中獲取影片進行播放，所以觀看影片會非常快速和流暢，支援100萬人同時線上併發能力。<br/><blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：使用者原始影片檔案大小為200M（5分鐘時長），平臺超清壓縮編碼後，使用者完整觀看一次該影片，大約只會消耗該影片大小1/3的流量，約66M左右。</p></blockquote><blockquote class='cb-popover-blockquote'><p class='text-gray'>QRVeo平臺自帶的標清、高畫質、超清影片編碼機制，經測算，能節省影片檔案本大小約40%-60%的流量消耗，能極大的節省使用者流量成本，從而降低影片儲存、影片服務的整體成本，深受使用者歡迎。</p></blockquote></div>"
+      "pio_traffic_m": "<div class='cb-popover-min'><b>影片觀看流量</b>：使用者觀看影片時消耗的CDN加速流量，先鋒版使用者提供的流量為145G/月。平臺做了全CDN節點分發，觀看者會從就近節點中獲取影片進行播放，所以觀看影片會非常快速和流暢，也因此會涉及觀看影片時消耗的CDN加速流量。<br/><blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：使用者原始影片檔案大小為200M（5分鐘時長），平臺超清壓縮編碼後，使用者完整觀看一次該影片，大約只會消耗該影片大小1/3的流量，約66M左右。</p></blockquote><blockquote class='cb-popover-blockquote'><p class='text-gray'>QRVidea平臺自帶的標清、高畫質、超清影片編碼機制，經測算，能節省影片檔案本大小約40%-60%的流量消耗，能極大的節省使用者流量成本，從而降低影片儲存、影片服務的整體成本，深受使用者歡迎。</p></blockquote></div>",
+      "pio_traffic_y": "<div class='cb-popover-min'><b>流量合計：12個月x145G=1740G(年)</b>。平臺做了全CDN節點分發，觀看者會從就近節點中獲取影片進行播放，所以觀看影片會非常快速和流暢，支援100萬人同時線上併發能力。<br/><blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：使用者原始影片檔案大小為200M（5分鐘時長），平臺超清壓縮編碼後，使用者完整觀看一次該影片，大約只會消耗該影片大小1/3的流量，約66M左右。</p></blockquote><blockquote class='cb-popover-blockquote'><p class='text-gray'>QRVidea平臺自帶的標清、高畫質、超清影片編碼機制，經測算，能節省影片檔案本大小約40%-60%的流量消耗，能極大的節省使用者流量成本，從而降低影片儲存、影片服務的整體成本，深受使用者歡迎。</p></blockquote></div>",
+      "exc_storage": "<div class='cb-popover-min'><b>影片儲存空間</b>：使用者上傳影片內容所佔用的儲存空間大小，卓越版使用者提供的儲存空間高達為150G。<br/>支援超大檔案（單檔案大於5G）影片上傳，支援批次上傳、支援斷點續傳。<br/>QRVidea卓越版，能滿足大部分企業使用者的影片儲存和播放需求，超高價效比。</div>",
+      "exc_traffic_m": "<div class='cb-popover-min'><b>影片觀看流量</b>：使用者觀看影片時消耗的CDN加速流量，卓越版使用者提供的流量為300G/月。平臺做了全CDN節點分發，觀看者會從就近節點中獲取影片進行播放，所以觀看影片會非常快速和流暢，也因此會涉及觀看影片時消耗的CDN加速流量。<br/><blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：使用者原始影片檔案大小為200M（5分鐘時長），平臺超清壓縮編碼後，使用者完整觀看一次該影片，大約只會消耗該影片大小1/3的流量，約66M左右。</p></blockquote><blockquote class='cb-popover-blockquote'><p class='text-gray'>QRVidea平臺自帶的標清、高畫質、超清影片編碼機制，經測算，能節省影片檔案本大小約40%-60%的流量消耗，能極大的節省使用者流量成本，從而降低影片儲存、影片服務的整體成本，深受使用者歡迎。</p></blockquote></div>",
+      "exc_traffic_y": "<div class='cb-popover-min'><b>流量合計：12個月x300G=3600G(年)</b>。平臺做了全CDN節點分發，觀看者會從就近節點中獲取影片進行播放，所以觀看影片會非常快速和流暢，支援100萬人同時線上併發能力。<br/><blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：使用者原始影片檔案大小為200M（5分鐘時長），平臺超清壓縮編碼後，使用者完整觀看一次該影片，大約只會消耗該影片大小1/3的流量，約66M左右。</p></blockquote><blockquote class='cb-popover-blockquote'><p class='text-gray'>QRVidea平臺自帶的標清、高畫質、超清影片編碼機制，經測算，能節省影片檔案本大小約40%-60%的流量消耗，能極大的節省使用者流量成本，從而降低影片儲存、影片服務的整體成本，深受使用者歡迎。</p></blockquote></div>",
+      "ent_storage": "<div class='cb-popover-min'><b>影片儲存空間</b>：使用者上傳影片內容所佔用的儲存空間大小，企業版使用者提供的儲存空間高達為500G。<br/>支援超大檔案（單檔案大於5G）影片上傳，支援批次上傳、支援斷點續傳。<br/>QRVidea企業版，為影片儲存和播放用量高需求的公司企業或其他機構組織，提供企業級優質影片服務。</div>",
+      "ent_traffic_m": "<div class='cb-popover-min'><b>影片觀看流量</b>：使用者觀看影片時消耗的CDN加速流量，企業版使用者提供的流量為1T/月。平臺做了全CDN節點分發，觀看者會從就近節點中獲取影片進行播放，所以觀看影片會非常快速和流暢，也因此會涉及觀看影片時消耗的CDN加速流量。<br/><blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：使用者原始影片檔案大小為200M（5分鐘時長），平臺超清壓縮編碼後，使用者完整觀看一次該影片，大約只會消耗該影片大小1/3的流量，約66M左右。</p></blockquote><blockquote class='cb-popover-blockquote'><p class='text-gray'>QRVidea平臺自帶的標清、高畫質、超清影片編碼機制，經測算，能節省影片檔案本大小約40%-60%的流量消耗，能極大的節省使用者流量成本，從而降低影片儲存、影片服務的整體成本，深受使用者歡迎。</p></blockquote></div>",
+      "ent_traffic_y": "<div class='cb-popover-min'><b>流量合計：12個月x1T=12T(年)</b>。平臺做了全CDN節點分發，觀看者會從就近節點中獲取影片進行播放，所以觀看影片會非常快速和流暢，支援100萬人同時線上併發能力。<br/><blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：使用者原始影片檔案大小為200M（5分鐘時長），平臺超清壓縮編碼後，使用者完整觀看一次該影片，大約只會消耗該影片大小1/3的流量，約66M左右。</p></blockquote><blockquote class='cb-popover-blockquote'><p class='text-gray'>QRVidea平臺自帶的標清、高畫質、超清影片編碼機制，經測算，能節省影片檔案本大小約40%-60%的流量消耗，能極大的節省使用者流量成本，從而降低影片儲存、影片服務的整體成本，深受使用者歡迎。</p></blockquote></div>"
     },
     "plan_standard": "標準版",
     "plan_mexico_test": "Mexico-Test",
@@ -1496,7 +1499,7 @@
     "contract_desc": "如果您方有合同要求，您可以隨時聯繫官方企業客服獲取合同文件。請點擊如下連結，掃碼添加客服微信。",
     "btn_contact": "聯繫客服",
     "contact_dialog_title": "聯繫我們",
-    "contact_dialog_qr_alt": "QRVeo二維碼-售前諮詢",
+    "contact_dialog_qr_alt": "QRVidea二維碼-售前諮詢",
     "contact_dialog_tips_html": "提示說明：<br/>1、所有業務均開出增值稅電子普通發票，如果您有其他疑問，可以隨時掃碼添加官方企業客服，進行諮詢 。<br/>2、如果您需要申請合同，也可聯繫客服。<br/>3、聯繫電話：135-4872-5945",
     "contact_dialog_about_lead": "您如果需要了解我們公司，可以查看",
     "contact_dialog_about_link": "關於我們"
@@ -1545,7 +1548,7 @@
     },
     "plans": {
       "pro": {
-        "platform_cuplayer": "QRVeo專業版",
+        "platform_cuplayer": "QRVidea專業版",
         "platform_other": "其他平臺",
         "quality_cuplayer": "自動產生標清/高畫質/超清",
         "quality_other": "單一清晰度",
@@ -1557,7 +1560,7 @@
         "upload_other": "不支援超大檔案"
       },
       "classic": {
-        "platform_cuplayer": "QRVeo經典版",
+        "platform_cuplayer": "QRVidea經典版",
         "platform_other": "其他平臺",
         "quality_cuplayer": "自動產生標清/高畫質/超清",
         "quality_other": "單一清晰度",
@@ -1569,7 +1572,7 @@
         "upload_other": "不支援超大檔案"
       },
       "pioneer": {
-        "platform_cuplayer": "QRVeo先鋒版",
+        "platform_cuplayer": "QRVidea先鋒版",
         "platform_other": "其他平臺",
         "quality_cuplayer": "自動產生標清/高畫質/超清",
         "quality_other": "單一清晰度",
@@ -1581,7 +1584,7 @@
         "upload_other": "不支援超大檔案"
       },
       "excellent": {
-        "platform_cuplayer": "QRVeo卓越版",
+        "platform_cuplayer": "QRVidea卓越版",
         "platform_other": "其他平臺",
         "quality_cuplayer": "自動產生標清/高畫質/超清",
         "quality_other": "單一清晰度",
@@ -1593,8 +1596,8 @@
         "upload_other": "不支援超大檔案"
       },
       "enterprise": {
-        "platform_cuplayer": "QRVeo企業版",
-        "platform_other": "QRVeo專業版",
+        "platform_cuplayer": "QRVidea企業版",
+        "platform_other": "QRVidea專業版",
         "quality_cuplayer": "自動產生高畫質、超清畫質",
         "quality_other": "自動產生高畫質、超清畫質",
         "traffic_cuplayer_html": "<span class=\"cOrange fb\">1T</span>/月 (<span class=\"cOrange fb\">12T</span>/年)",
@@ -1605,7 +1608,7 @@
         "space_other_html": "儲存空間 <span class=\"cOrange fb\">30G</span>"
       },
       "standard": {
-        "platform_cuplayer": "QRVeo標準版",
+        "platform_cuplayer": "QRVidea標準版",
         "platform_other": "其他平臺",
         "quality_cuplayer": "自動產生標清/高畫質/超清",
         "quality_other": "單一清晰度",
@@ -1617,8 +1620,8 @@
         "upload_other": "不支援超大檔案"
       },
       "premium": {
-        "platform_cuplayer": "QRVeo豪華版",
-        "platform_other": "QRVeo標準版",
+        "platform_cuplayer": "QRVidea豪華版",
+        "platform_other": "QRVidea標準版",
         "quality_cuplayer": "自動產生高畫質、超清畫質",
         "quality_other": "自動產生高畫質、超清畫質",
         "traffic_cuplayer_html": "<span class=\"cOrange fb\">1T</span>/月 (<span class=\"cOrange fb\">12T</span>/年)",
@@ -1629,8 +1632,8 @@
         "space_other_html": "儲存空間 <span class=\"cOrange fb\">60G</span>"
       },
       "free": {
-        "dialog_title": "QRVeo免費版與其他平臺對比",
-        "platform_cuplayer": "QRVeo免費版",
+        "dialog_title": "QRVidea免費版與其他平臺對比",
+        "platform_cuplayer": "QRVidea免費版",
         "platform_other": "其他平臺免費版",
         "traffic_cuplayer_html": "<span class=\"cOrange fb\">12G</span>/月 (<span class=\"cOrange fb\">有效期：7天</span>)<br><span class=\"badge badge-success\">升級可延長有效期 </span> <span class=\"badge badge-warning\">二維碼保持不變</span>",
         "traffic_other": "流量較少",
@@ -1638,7 +1641,7 @@
         "views_other": "只支援試看幾次",
         "ads_cuplayer": "無廣告、無浮水印",
         "ads_other": "有廣告",
-        "footer_note_html": "即日起，新註冊的QRVeo免費版用戶<span class=\"cOrange fb\">有效期為7天</span>，可升級可延長有效期，二維碼不變。影片儲存空間5G，每個月12G觀看流量。 "
+        "footer_note_html": "即日起，新註冊的QRVidea免費版用戶<span class=\"cOrange fb\">有效期為7天</span>，可升級可延長有效期，二維碼不變。影片儲存空間5G，每個月12G觀看流量。 "
       }
     },
     "links": {
@@ -2047,8 +2050,13 @@
     "watermark_pos_br": "右下角",
     "watermark_desc": "壓圖片水印(位於影片的{position})",
     "progress_completed": "已完成",
+    "progress_error": "上傳失敗",
+    "progress_paused": "已暫停",
+    "progress_cancelled": "已取消",
+    "trial_limit": "試用：單檔不超過 {fileMB} MB，影片不超過 {minutes} 分鐘，總空間 {totalMB} MB。",
+    "limit_loading": "上傳限制取決於方案，上傳時會檢查。",
     "tip1_before_link": "1. 影片檔案的大小不能超過2GB，如果上傳大影片檔案或大批次影片，請使用",
-    "tip1_link": "QRVeo上傳客戶端",
+    "tip1_link": "QRVidea上傳客戶端",
     "tip1_after": "。",
     "label_anti_record": "防錄屏設定：",
     "anti_record_configured": "已設定",
@@ -2207,7 +2215,7 @@
     "label_size": "影片原始大小:",
     "label_traffic": "播放流量消耗:",
     "label_hint_title": "高畫質壓縮說明:",
-    "hint_body": "QRVeo平台會自動對影片做高畫質、超高畫質壓縮，可大幅節省使用者流量與營運成本。",
+    "hint_body": "QRVidea平台會自動對影片做高畫質、超高畫質壓縮，可大幅節省使用者流量與營運成本。",
     "label_watch_link": "影片觀看連結:",
     "btn_copy_link": "複製連結",
     "preview_title": "影片預覽",
@@ -2268,6 +2276,10 @@
     "anti_record_save_ok": "防錄屏設定儲存成功"
   },
   "video_preview_dialog": {
+    "share_after_publish": "影片發布後才可掃碼觀看或分享。",
+    "loading_preview": "正在載入影片預覽…",
+    "preview_unavailable": "暫無可播放的預覽。",
+    "retry_preview": "重試預覽",
     "title": "影片預覽",
     "btn_download_qr": "下載 QR Code",
     "btn_edit": "編輯內容",
@@ -2619,6 +2631,8 @@
     }
   },
   "login_page": {
+    "legal_privacy": "隱私聲明",
+    "legal_terms": "服務條款",
     "logo_title": "{brand} 影片平台",
     "back_official": "返回官網",
     "title_login": "歡迎登入 {brand}",
@@ -2628,7 +2642,7 @@
     "login_or": "或",
     "placeholder_email": "請輸入信箱",
     "placeholder_password": "請輸入登入密碼",
-    "placeholder_set_password": "請設定登入密碼（5-16 位）",
+    "placeholder_set_password": "密碼：8～20 位，包含大寫、小寫字母和數字",
     "placeholder_confirm_password": "請再次輸入密碼",
     "placeholder_nickname": "暱稱（選填）",
     "placeholder_email_code": "請輸入信箱驗證碼",
@@ -2652,7 +2666,7 @@
     "toast_login_fail": "登入失敗",
     "toast_session_expired": "登入已過期，請重新登入",
     "toast_login_session_missing": "登入工作階段建立失敗，請重試",
-    "toast_password_length": "密碼長度需為 5-16 位",
+    "toast_password_length": "密碼須為 8～20 位，並包含數字、大寫和小寫字母。",
     "toast_password_mismatch": "兩次輸入的密碼不一致",
     "toast_register_success": "註冊成功",
     "toast_register_fail": "註冊失敗",
@@ -2660,7 +2674,13 @@
     "toast_email_code_sent": "驗證碼已發送，請查收郵件",
     "toast_email_code_send_fail": "驗證碼發送失敗",
     "toast_email_required_for_code": "請先輸入信箱",
-    "toast_google_unavailable": "Google 登入尚未設定，請聯絡管理員啟用"
+    "toast_google_unavailable": "Google 登入尚未設定，請聯絡管理員啟用",
+    "flow_content": "影片 · 頁面 · 檔案",
+    "flow_share": "QR碼 · 連結 · 聯絡人",
+    "flow_data": "播放 · 瀏覽 · 表單",
+    "pillar_content": "內容",
+    "pillar_audience": "受眾",
+    "pillar_data": "數據"
   },
   "video_audit_progress": {
     "title": "影片審核記錄",
@@ -2674,7 +2694,7 @@
     "load_failed": "審核記錄載入失敗"
   },
   "auth_modal": {
-    "eyebrow": "QRVEO · 工作區",
+    "eyebrow": "QRVidea · 工作區",
     "login_title": "登入後台",
     "login_description": "使用現有帳號繼續管理內容。",
     "register_title": "建立帳號",
@@ -2692,7 +2712,7 @@
     "switch_to_register": "還沒有帳號？立即註冊",
     "switch_to_login": "已有帳號？直接登入",
     "trial_title": "也可以先體驗",
-    "trial_note": "無需填寫帳號資訊，可直接建立 14 天試用空間並進入後台。",
+    "trial_note": "無需填寫帳號資訊即可建立空間；從建立首個 QR 碼起算 14 天。",
     "close": "關閉登入註冊視窗",
     "close_start_trial": "開始免註冊試用"
   },
@@ -2865,7 +2885,7 @@
     "field_username": "User name",
     "field_username_placeholder": "Enter the user name",
     "field_password": "User password",
-    "field_password_placeholder": "Enter the sub-account login password",
+    "field_password_placeholder": "8–20位，必須包含數字及大小寫字母",
     "field_password_optional": "User password (optional)",
     "field_phone": "Phone",
     "field_role": "Role",
@@ -3119,7 +3139,7 @@
     "cta_buy": "立即升級",
     "cta_sales": "聯繫銷售",
     "price_note": "價格以墨西哥披索計價並含 IVA（16%），最終金額以付款頁確認為準。",
-    "trial_note": "可免費試用 {d} 天，包含專業版全部功能。",
+    "trial_note": "從首個 QR 碼起試用 {d} 天，使用本頁列出的體驗額度。",
     "keep_qr_note": "升級後 QR Code 與網址保持不變，無需重新印刷。",
     "compare_title": "套餐功能對比",
     "compare_subtitle": "以下配額按年付週期計。",
@@ -3218,7 +3238,7 @@
     "val_sub_accounts": "{n}",
     "row_analytics": "觀看分析",
     "trial_days_label": "{d} 天",
-    "trial_pro_only_note": "14 天免費試用僅開放專業版權益。",
+    "trial_pro_only_note": "試用依本頁列出的體驗額度執行，不包含付費方案額度。",
     "trial_blocked_kicker": "暫不可開啟試用",
     "trial_blocked_title": "當前套餐不支持開啟 14 天試用",
     "trial_blocked_desc": "免費試用僅面向專業版開放。你當前的經典版、卓越版或企業版已包含更高檔位能力，可在套餐頁查看換檔方案，或聯絡客戶經理調整。",
@@ -3247,11 +3267,12 @@
     "private_purchase_support": "聯絡客戶經理",
     "private_purchase_email_invalid": "請填寫有效的聯絡信箱。",
     "private_purchase_storage_error": "瀏覽器暫時無法保存申請，請複製訂單資訊後聯絡客戶經理。",
-    "private_purchase_order_line": "QRVeo 購買申請 {orderId} | 方案：{plan} | 計費：{cycle} | 金額：{amount} | 聯絡信箱：{email}",
+    "private_purchase_order_line": "QRVidea 購買申請 {orderId} | 方案：{plan} | 計費：{cycle} | 金額：{amount} | 聯絡信箱：{email}",
     "trial_kicker": "{plan} · {d} 天試用",
     "trial_page_lead": "無需綁定銀行卡，即可在 {d} 天內體驗{plan}的全部權益；到期後可繼續使用該套餐，QR Code 與網址保持不變。",
     "trial_days_unit": "天",
     "trial_included_title": "{plan}包含",
-    "trial_plan_label": "試用套餐"
+    "trial_plan_label": "試用套餐",
+    "trial_next_step": "進入工作區建立首個 QR 碼，並查看試用狀態。註冊帳戶不會重新獲得 14 天試用。"
   }
 }

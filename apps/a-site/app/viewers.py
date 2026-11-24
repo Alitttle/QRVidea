@@ -313,6 +313,6 @@ def panel(page, locked=False):
 
 def gate(page, language_control):
     title = html.escape(json.loads(page['published_json'])['title'])
-    return f'''<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} · QRveo</title>
+    return f'''<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} · QRVidea</title>
         <link rel="stylesheet" href="/app.css"><link rel="stylesheet" href="/viewer.css"><script src="/i18n.js" defer></script><script src="/forms-public.js" defer></script><script src="/viewer-access.js" defer></script></head>
-        <body class="viewer"><main class="view-wrap">{language_control}<img class="view-logo" src="/logo.png" alt="QRveo"><h1>{title}</h1>{panel(page, True)}</main></body></html>'''
+        <body class="viewer"><main class="view-wrap">{language_control}<img class="view-logo" src="/logo.png" alt="QRVidea"><h1>{title}</h1>{panel(page, True)}</main></body></html>'''

@@ -1,3 +1,7 @@
+import config from '../config';
+import { captchaError } from './captcha-error';
+import { isValidNewPassword } from './password-policy';
+import { TrialService } from '../trial/trial.service';
 jest.mock('../common/initRedis', () => ({
   __esModule: true,
   initVodRedis: jest.fn().mockResolvedValue({
@@ -51,7 +55,7 @@ import { getName } from '../common/enums/get-user-from.enum';
 import { UnauthorizedException } from '@nestjs/common';
 import { getLittleSHA1, sha1, getMD5String } from '../common/utils';
 import { RegisterTypeEnum } from '../common/enums/register-type.enum';
-import { Request } from 'express';
+import { Request, type Response } from 'express';
 import { HttpException, HttpStatus } from '@nestjs/common';
 import { ResetPasswordDto } from './dto/auth.dto';
 import { ChangePasswordDto } from './dto/auth.dto';
@@ -98,6 +102,7 @@ describe('AuthService', () => {
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [
+        { provide: TrialService, useValue: { initialize: jest.fn(), status: jest.fn().mockResolvedValue(null), assertPublic: jest.fn(), findByClientKey: jest.fn(), bindClient: jest.fn() } },
         AuthService,
         {
           provide: JwtService,
@@ -148,7 +153,7 @@ describe('AuthService', () => {
     const existingTrial = {
       userId: 'trial-user',
       email: 'polyv-default-trial-user@polyv.net',
-      name: '免注册试用用户',
+      name: 'Cuenta de prueba',
       status: UserStatus.TRIAL,
       note: 'QRVEO_FREE_TRIAL',
     } as User;
@@ -211,7 +216,7 @@ describe('AuthService', () => {
       });
 
       expect(result).toEqual(
-        portResult.info('试用创建过于频繁，请稍后再试', 429),
+        portResult.info('Demasiados intentos de crear una prueba. Inténtalo más tarde.', 429),
       );
       expect(userServiceMock.createUser).not.toHaveBeenCalled();
     });
@@ -222,6 +227,7 @@ describe('AuthService', () => {
   });
 
   describe('sendPhoneCode', () => {
+    beforeEach(() => { jest.replaceProperty(config, 'allowReferer', ['https://qrveo.com']); jest.replaceProperty(config, 'deployMode', 'cloud'); });
     const mockSendCodeDto: SendCodeDto = {
       mobile: '13800138000',
       t: Date.now(),
@@ -252,7 +258,7 @@ describe('AuthService', () => {
       };
       const result = await service.sendPhoneCode({
         sendCodeDto: expiredDto,
-        referer: 'https://cuplayer.com',
+        referer: 'https://qrveo.com',
       });
       expect(result).toEqual(portResult.info('时间已过期', 501));
     });
@@ -261,9 +267,9 @@ describe('AuthService', () => {
       redisMock.set.mockResolvedValue(null);
       const result = await service.sendPhoneCode({
         sendCodeDto: mockSendCodeDto,
-        referer: 'https://cuplayer.com',
+        referer: 'https://qrveo.com',
       });
-      expect(result).toEqual(portResult.info('发送太频繁，请稍后再试', 502));
+      expect(result).toEqual(captchaError('CAPTCHA_TOO_MANY_REQUESTS', 502));
       expect(redisMock.set).toHaveBeenCalledWith(
         `${SMS_SEND_TIME}_${mockSendCodeDto.mobile}`,
         expect.any(String),
@@ -278,9 +284,9 @@ describe('AuthService', () => {
       redisMock.incrementWithExpiry.mockResolvedValue(21);
       const result = await service.sendPhoneCode({
         sendCodeDto: mockSendCodeDto,
-        referer: 'https://cuplayer.com',
+        referer: 'https://qrveo.com',
       });
-      expect(result).toEqual(portResult.info('发送次数过多', 503));
+      expect(result).toEqual(captchaError('CAPTCHA_TOO_MANY_REQUESTS', 503));
     });
 
     it('should successfully send verification code', async () => {
@@ -292,7 +298,7 @@ describe('AuthService', () => {
 
       const result = await service.sendPhoneCode({
         sendCodeDto: mockSendCodeDto,
-        referer: 'https://cuplayer.com',
+        referer: 'https://qrveo.com',
       });
 
       expect(result).toEqual(portResult.success());
@@ -315,6 +321,7 @@ describe('AuthService', () => {
   });
 
   describe('sendEmailCode', () => {
+    beforeEach(() => { jest.replaceProperty(config, 'allowReferer', ['https://qrveo.com']); jest.replaceProperty(config, 'deployMode', 'cloud'); });
     const mockSendEmailCodeDto: SendEmailCodeDto = {
       email: 'new@example.com',
     };
@@ -332,11 +339,11 @@ describe('AuthService', () => {
 
       const result = await service.sendEmailCode({
         sendEmailCodeDto: mockSendEmailCodeDto,
-        referer: 'https://cuplayer.com',
+        referer: 'https://qrveo.com',
       });
 
       expect(result).toEqual(
-        portResult.info('该邮箱已注册，请直接登录', 409),
+        portResult.info('Este correo ya está registrado. Inicia sesión.', 409),
       );
     });
 
@@ -348,11 +355,11 @@ describe('AuthService', () => {
 
       const result = await service.sendEmailCode({
         sendEmailCodeDto: mockSendEmailCodeDto,
-        referer: 'https://cuplayer.com',
+        referer: 'https://qrveo.com',
         locale: 'es_ES',
       });
 
-      expect(result).toEqual(portResult.success('验证码已发送，请查收邮件'));
+      expect(result).toEqual(portResult.success('Código enviado. Revisa tu correo.'));
       expect(redisMock.set).toHaveBeenCalledWith(
         `${EMAIL_SEND_TIME}_${mockSendEmailCodeDto.email}`,
         expect.any(String),
@@ -371,7 +378,7 @@ describe('AuthService', () => {
 
       await service.sendEmailCode({
         sendEmailCodeDto: mockSendEmailCodeDto,
-        referer: 'https://cuplayer.com',
+        referer: 'https://qrveo.com',
         locale: 'en_US',
       });
 
@@ -543,7 +550,7 @@ describe('AuthService', () => {
     const mockOptions = {
       registerDto: mockRegisterDto,
       ip: '127.0.0.1',
-      referer: 'https://cuplayer.com',
+      referer: 'https://qrveo.com',
       openId: 'test-open-id',
       registerUa: 'test-ua',
       registerType: RegisterTypeEnum.WEBSITE,
@@ -578,7 +585,7 @@ describe('AuthService', () => {
 
       const result = await service.register(mockOptions);
 
-      expect(result).toEqual(portResult.info('验证码已过期', 500));
+      expect(result).toEqual(captchaError('CAPTCHA_EXPIRED', 500));
       expect(redisMock.get).toHaveBeenCalledWith(
         `test-sms_send_time_${mockRegisterDto.mobile}`,
       );
@@ -589,7 +596,7 @@ describe('AuthService', () => {
 
       const result = await service.register(mockOptions);
 
-      expect(result).toEqual(portResult.info('验证码错误', 501));
+      expect(result).toEqual(captchaError('CAPTCHA_INVALID', 501));
     });
 
     it('should return error when mobile is banned', async () => {
@@ -640,12 +647,6 @@ describe('AuthService', () => {
       redisMock.zscore.mockResolvedValue(null);
       userServiceMock.getTelephoneCount.mockResolvedValue(0);
       userServiceMock.userExist.mockResolvedValue(false);
-      userServiceMock.createUnionUser.mockResolvedValue(mockUnionUser);
-      polyvApiServiceMock.addUser.mockResolvedValue({
-        code: 200,
-        status: 'success',
-        data: {},
-      });
       userServiceMock.createUser.mockResolvedValue(mockUser);
 
       const weixinOptions = {
@@ -661,15 +662,8 @@ describe('AuthService', () => {
 
       await service.saveRegister(weixinOptions as any);
 
-      expect(userServiceMock.createUnionUser).toHaveBeenCalledWith(
-        expect.objectContaining({
-          passwd: '',
-          vod_passwd: '',
-          live_passwd: '',
-        }),
-      );
       expect(userServiceMock.createUser).toHaveBeenCalledWith(
-        expect.objectContaining({ password: '' }),
+        expect.objectContaining({ password: undefined }),
       );
     });
 
@@ -747,7 +741,7 @@ describe('AuthService', () => {
         name: 'New User',
       },
       ip: '127.0.0.1',
-      referer: 'https://cuplayer.com',
+      referer: 'https://qrveo.com',
       registerUa: 'test-ua',
       registerType: RegisterTypeEnum.EMAIL,
       req: {} as Request,
@@ -758,7 +752,7 @@ describe('AuthService', () => {
 
       const result = await service.registerByEmail(emailOptions);
 
-      expect(result).toEqual(portResult.info('验证码已过期', 500));
+      expect(result).toEqual(captchaError('CAPTCHA_EXPIRED', 500));
       expect(userServiceMock.createUser).not.toHaveBeenCalled();
     });
 
@@ -767,7 +761,7 @@ describe('AuthService', () => {
 
       const result = await service.registerByEmail(emailOptions);
 
-      expect(result).toEqual(portResult.info('验证码错误', 501));
+      expect(result).toEqual(captchaError('CAPTCHA_INVALID', 501));
       expect(userServiceMock.createUser).not.toHaveBeenCalled();
     });
 
@@ -778,7 +772,7 @@ describe('AuthService', () => {
       const result = await service.registerByEmail(emailOptions);
 
       expect(result).toEqual(
-        portResult.info('该邮箱已注册，请直接登录', 409),
+        portResult.info('Este correo ya está registrado. Inicia sesión.', 409),
       );
       expect(userServiceMock.createUser).not.toHaveBeenCalled();
     });
@@ -1104,6 +1098,22 @@ describe('AuthService', () => {
         service.googleSignin({ ...baseOptions, email: undefined }),
       ).rejects.toThrow(UnauthorizedException);
     });
+
+    it('issues the existing session only after Passport verifies the return state', async () => {
+      const response = { set: jest.fn(), status: jest.fn().mockReturnThis(), send: jest.fn(), redirect: jest.fn() };
+      await service.oauth2ForGoogle({} as Request, response as unknown as Response);
+      expect(response.status).toHaveBeenCalledWith(400);
+      expect(response.redirect).not.toHaveBeenCalled();
+
+      const user = { userId: 'google-user', status: UserStatus.NORMAL } as User;
+      await service.oauth2ForGoogle({
+        user: { user, isNew: true },
+        googleOAuthReturnUrl: 'https://videa.example.test/app/#/login?from=home',
+      } as unknown as Request & { googleOAuthReturnUrl: string }, response as unknown as Response);
+      expect(response.set).toHaveBeenCalledWith('Cache-Control', 'no-store');
+      expect(response.redirect).toHaveBeenCalledWith(307,
+        'https://videa.example.test/app/#/login?from=home&token=mock-token&isNew=true');
+    });
   });
 
 
@@ -1130,6 +1140,7 @@ describe('AuthService', () => {
 
       const module: TestingModule = await Test.createTestingModule({
         providers: [
+        { provide: TrialService, useValue: { initialize: jest.fn(), status: jest.fn().mockResolvedValue(null), findByClientKey: jest.fn(), bindClient: jest.fn() } },
           AuthService,
           {
             provide: JwtService,

@@ -53,12 +53,8 @@ spec:
               done
               {{- range .Values.buckets }}
               mc mb -p "local/{{ .name }}" || true
-              {{- if eq (default "none" .policy) "download" }}
-              # 需浏览器直读的桶（素材库封面/图片）；上传仍走凭证
-              mc anonymous set download "local/{{ .name }}" || true
-              {{- else }}
-              mc anonymous set none "local/{{ .name }}" || true
-              {{- end }}
+              # All browser reads go through resource-scoped API grants.
+              mc anonymous set none "local/{{ .name }}" || exit 1
               {{- end }}
               echo "Buckets ready"
 {{- end }}

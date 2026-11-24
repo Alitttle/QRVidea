@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://videa.qrveo.com/sitemap.xml

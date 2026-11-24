@@ -1,0 +1,104 @@
+#media-preview {
+  --ink: #204536;
+  --muted: #50655a;
+  box-sizing: border-box;
+  width: min(580px, calc(100% - 24px));
+  max-width: none;
+  max-height: calc(100vh - 28px);
+  max-height: calc(100dvh - 28px);
+  padding: 0;
+  border: 1px solid #d0d9cb;
+  border-radius: 20px;
+  color: var(--ink);
+  background: #faf9f2;
+  box-shadow: 0 20px 75px #18362a45;
+  font-family: inherit;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+#media-preview::backdrop { background: rgb(29 51 41 / 49%); }
+#media-preview .media-inner { padding: clamp(18px, 4vw, 32px); }
+#media-preview .media-toolbar { display: flex; justify-content: space-between; align-items: center; min-height: 38px; }
+#media-preview button, #media-preview a { font: inherit; color: inherit; }
+#media-preview .media-toolbar button { cursor: pointer; border: 0; background: none; padding: 8px 0; font-size: .85rem; }
+#media-preview [hidden] { display: none; }
+#media-preview .media-toolbar .media-close {
+  display: grid;
+  place-content: center;
+  margin-left: auto;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  background: #e9eee3;
+  font: 27px/1 system-ui, sans-serif;
+}
+#media-preview .media-header { margin: 0 0 22px; }
+#media-preview .media-kind { margin: 0 0 7px; font-size: .83rem; font-weight: 600; color: var(--muted); }
+#media-preview h2 { margin: 0; font: 500 clamp(1.65rem, 6vw, 2.6rem)/1.08 Georgia, serif; letter-spacing: -.035em; }
+#media-preview h2:focus { outline: none; }
+#media-preview button:focus-visible, #media-preview a:focus-visible { outline: 3px solid #266c49; outline-offset: 3px; }
+#media-preview video, #media-preview .media-photo, #media-preview .media-page {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 9px;
+}
+#media-preview video { aspect-ratio: 16 / 9; background: #12251d; }
+#media-preview .media-photo { width: auto; max-width: 100%; max-height: 58vh; margin: 0 auto; }
+#media-preview .media-caption, #media-preview .media-collection p {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: .91rem;
+  line-height: 1.55;
+}
+#media-preview .media-collection { display: flex; align-items: center; gap: 16px; }
+#media-preview .media-collection strong { color: var(--ink); }
+#media-preview .media-collection p { margin: 0; }
+#media-preview .media-collection p + p { margin-top: 4px; }
+#media-preview .media-qr {
+  width: clamp(106px, 27vw, 152px);
+  height: auto;
+  flex: none;
+  border-radius: 6px;
+  image-rendering: pixelated;
+}
+#media-preview .media-entries { margin: 16px 0 0; padding: 0; list-style: none; }
+#media-preview .media-entries button {
+  display: grid;
+  grid-template-columns: minmax(38px, 1fr) 4fr auto;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 3px;
+  border: 0;
+  border-bottom: 1px solid #dce3d7;
+  color: var(--ink);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+#media-preview .media-entries button span:first-child { font-size: .8rem; color: var(--muted); }
+#media-preview .media-entries button strong { font-size: .96rem; }
+#media-preview .media-entries button:hover, #media-preview .media-entries button:focus-visible { background: #edf1e7; }
+#media-preview audio { display: block; margin: 16px 0; width: 100%; }
+#media-preview .media-audio-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: min(.65vw, 5px);
+  height: 140px;
+  background: #e9eddf;
+  border-radius: 9px;
+}
+#media-preview .media-audio-art i { width: 5px; height: var(--bar); background: #4c7658; border-radius: 3px; }
+#media-preview .media-open-pdf { display: inline-flex; align-items: center; min-height: 44px; gap: 8px; font-weight: 650; }
+#media-preview .media-page { margin: 6px auto 0; width: min(100%, 360px); border-radius: 1px; border: 1px solid #dce3d7; }
+#media-preview .media-alternate { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+#media-preview .media-alternate p { width: 100%; margin: 0 0 4px; font-size: .92rem; line-height: 1.5; }
+#media-preview .media-alternate button, #media-preview .media-alternate a { padding: 11px 0; font-size: .9rem; }
+#media-preview .media-alternate button { padding-inline: 14px; border: 0; border-radius: 8px; color: white; background: var(--ink); cursor: pointer; }
+#media-preview .media-alternate canvas { width: 100%; height: auto; border-radius: 9px; }

@@ -16,7 +16,6 @@ import { Viewer } from '../viewer/entity/viewer.entity';
 import { ViewerToUser } from '../viewer/entity/viewer-to-user.entity';
 import { VTag } from '../viewer/entity/vtag.entity';
 import { HttpException, HttpStatus } from '@nestjs/common';
-import { HttpException } from '@nestjs/common';
 import { deleteRedisCache } from '../common/decorators/redisCache';
 import { ANTI_RECORD_IDENTITY_CACHE } from '../common/redisStaticVal';
 
@@ -49,6 +48,9 @@ describe('WhitelistService', () => {
   beforeEach(async () => {
     // 重置所有 mock
     jest.clearAllMocks();
+    for (const mock of Object.values(mockManager)) mock.mockReset();
+    mockManager.createQueryBuilder.mockReturnValue(mockQueryBuilder);
+    mockQueryBuilder.getCount.mockReset().mockResolvedValue(0);
     mockManager.query.mockReset();
     mockManager.query.mockResolvedValue([]);
 
@@ -546,6 +548,7 @@ describe('WhitelistService', () => {
 
       mockManager.findOne.mockReset();
       mockManager.findOne.mockResolvedValue(currentViewer);
+      mockManager.find.mockResolvedValue([]); // same-phone block check precedes duplicate binding
 
       try {
         await service.subscribeWithPhone({
@@ -666,6 +669,7 @@ describe('WhitelistService', () => {
 
       mockManager.findOne
         .mockResolvedValueOnce(currentViewer) // updateViewerPhone: currentViewer
+        .mockResolvedValueOnce(null) // current account block check
         .mockResolvedValueOnce(existingViewer) // updateViewerPhone: existingViewer by phone
         .mockResolvedValueOnce(null) // updateViewerPhone: currentLink（该 userId 当前观众无关联）
         .mockResolvedValueOnce({ columnId: 1, rid: 'test1234' }) // subscribeWithPhone: column
@@ -679,6 +683,7 @@ describe('WhitelistService', () => {
       mockManager.exists.mockResolvedValueOnce(false); // no OAuth
 
       mockManager.find
+        .mockResolvedValueOnce([]) // same-phone block check
         .mockResolvedValueOnce([]) // updateViewerPhone: existingTags (ViewerToTag)
         .mockResolvedValueOnce([oldLink]) // updateViewerPhone: existingViewerLinks (ViewerToUser)
         .mockResolvedValueOnce([]) // checkSubscriptionEligibility: viewerTags
@@ -756,7 +761,7 @@ describe('WhitelistService', () => {
       expect(result.success).toBe(true);
       expect(mockManager.query).toHaveBeenCalledWith(
         'UPDATE `video_column_to_viewer` SET `viewerId` = ? WHERE `relationId` = ?',
-        ['viewer-1', 12],
+        ['viewer-1', '12'],
       );
       const deleteViewerOrder = mockManager.delete.mock.invocationCallOrder[0];
       const moveOrder = mockManager.query.mock.invocationCallOrder.find(
@@ -786,8 +791,9 @@ describe('WhitelistService', () => {
 
       // subscribeWithPhone 中的调用顺序：
       // 1. findOne(Viewer) - currentViewer
-      // 2. findOne(Viewer by phone) - existingViewer
-      // 3. findOne(VideoColumn) - column
+      // 2. findOne(ViewerToUser) - block check; find(Viewer) - same-phone block check
+      // 3. findOne(Viewer by phone) - existingViewer
+      // 4. findOne(VideoColumn) - column
       // checkSubscriptionEligibility：
       // 4. findOne(Viewer)
       // 5-6. phone / viewer_id permission
@@ -800,6 +806,7 @@ describe('WhitelistService', () => {
 
       mockManager.findOne
         .mockResolvedValueOnce(currentViewer)
+        .mockResolvedValueOnce(null) // current account block check
         .mockResolvedValueOnce(null)
         .mockResolvedValueOnce({
           columnId: 1,
@@ -811,6 +818,7 @@ describe('WhitelistService', () => {
 
       mockManager.exists.mockResolvedValueOnce(true);
       mockManager.find
+        .mockResolvedValueOnce([]) // same-phone block check
         .mockResolvedValueOnce([]) // viewerTags
         .mockResolvedValueOnce([{ type: AccessPermissionType.PHONE }]);
 

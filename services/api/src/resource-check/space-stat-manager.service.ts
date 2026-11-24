@@ -86,41 +86,22 @@ export class SpaceStatManager {
       if (!space.userid || !space.indate) {
         return false;
       }
-      space.indate = this.normalizeIndate(space.indate);
       const deltaDiskspace = this.toNumber(space.diskspace);
-      const existingSpace = await this.getSpaceStatByUserIdAndIndate(
-        space.userid,
-        space.indate,
+      const videoDelta = Math.sign(deltaDiskspace) * this.toNumber(changeVideoNum);
+      const { database, tableName } = this.spaceStatRepository.metadata;
+      const table = [database, tableName].filter((part): part is string => Boolean(part))
+        .map(part => '`' + part.replace(/`/g, '``') + '`').join('.');
+      // The existing (userid, indate) primary key serializes concurrent increments in MySQL.
+      await this.spaceStatRepository.manager.query(
+        `INSERT INTO ${table} (` +
+        '`userid`, `indate`, `lmodify`, `diskspace`, `videonum`, `status`, `logintnum`) VALUES (?, ?, ?, ?, ?, 1, 0) ' +
+        'ON DUPLICATE KEY UPDATE ' +
+        '`diskspace` = IFNULL(`diskspace`, 0) + VALUES(`diskspace`), ' +
+        '`videonum` = IFNULL(`videonum`, 0) + VALUES(`videonum`), ' +
+        '`lmodify` = VALUES(`lmodify`)',
+        [space.userid, this.formatIndate(space.indate), new Date(), deltaDiskspace, videoDelta],
       );
-
-      if (!existingSpace) {
-        const newSpace = this.spaceStatRepository.create({
-          ...space,
-          diskspace: deltaDiskspace,
-          lmodify: new Date(),
-          videonum: 1,
-          status: 1,
-          logintnum: 1,
-        });
-        await this.spaceStatRepository.save(newSpace);
-        return true;
-      } else {
-        const diskspace =
-          deltaDiskspace + this.toNumber(existingSpace.diskspace);
-        existingSpace.diskspace = diskspace;
-
-        // 是否增加文件个数，或减少文件个数
-        const existingVideoNum = this.toNumber(existingSpace.videonum);
-        const videonum =
-          deltaDiskspace > 0
-            ? existingVideoNum + changeVideoNum
-            : existingVideoNum - changeVideoNum;
-        existingSpace.videonum = videonum;
-        existingSpace.lmodify = new Date();
-
-        await this.spaceStatRepository.save(existingSpace);
-        return true;
-      }
+      return true;
     } catch (error) {
       console.error('updateSpaceStat error:', error);
       return false;

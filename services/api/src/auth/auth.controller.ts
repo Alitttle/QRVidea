@@ -203,6 +203,8 @@ export class AuthController {
   }
 
   @Get('login/login-status')
+  @UseGuards(ManageAuthGuard)
+  @ApiSecurity('manage-token')
   @ApiOperation({ summary: '获取登录状态' })
   @ApiPortResult(LoginStatusDto)
   getLoginStatus() {

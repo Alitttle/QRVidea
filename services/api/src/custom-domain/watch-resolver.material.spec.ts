@@ -1,12 +1,5 @@
-/**
- * #23525 验收契约测试 —— 自定义域 `assert-access` 支持 `pageType: 'material'`
- *
- * 契约来源：docs/execution-plan.md §4.4 + CONTEXT.md D2（唯一真源）
- *   - `AssertAccessDto.pageType` 增加 `'material'`；
- *   - `WatchResolverService.resolveOwnerUserId('material', materialId)`：
- *     查 `material`（排除 deleted）→ `unionUserManager.getUnionIdByVodUserId(material.userid)`；
- *   - custom_domain.user_id 是 unionid，material.userid 是 ccUserId，必须映射后再比归属，
- *     否则配了自定义域名的客户扫码会 403/404。
+/** Mexico ownership contract: stored material.userid and custom_domain.userId share the same user ID.
+ * Public platform hosts still check the owner's trial; custom hosts additionally enforce ownership.
  */
 import Redis from 'ioredis';
 import { readFileSync } from 'node:fs';
@@ -37,15 +30,15 @@ import { ForbiddenException, NotFoundException } from '@nestjs/common';
 import { WatchResolverService } from './watch-resolver.service';
 import { CustomDomainService } from './custom-domain.service';
 import { VideoColumnService } from '../video-column/video-column.service';
-import { UnionUserManager } from '../resource-check/union-user-manager.service';
-import { CommonUserUtilsService } from '../common-user-utils/common-user-utils';
+import { TrialService } from '../trial/trial.service';
+import { VideoPoolEntityFactory } from '../video/entity/video_pool.entity';
 import { CustomPage } from '../custom-page/entity/custom-page.entity';
 import { Album } from '../album/entity/album.entity';
 import { Material } from '../material/entity/material.entity';
 import { CustomDomainStatus } from './enum/custom-domain-status.enum';
 
 const HOST = 'video.customer.com';
-const UNION_ID = 'union-owner-1';
+const OWNER_ID = 'p7db5b91c3';
 const CC_USER_ID = 'p7db5b91c3';
 const MATERIAL_ID = '11111111-1111-4111-8111-111111111111';
 
@@ -53,20 +46,19 @@ describe('WatchResolverService.assertAccess(pageType=material)（#23525）', () 
   let service: WatchResolverService;
   const customDomainService = { getByHost: jest.fn(), getEnabledWatchOriginByUserId: jest.fn() };
   const videoColumnService = { getUserIdByColumnRid: jest.fn() };
-  const unionUserManager = { getUnionIdByVodUserId: jest.fn() };
-  const commonUserUtilsService = { getCcUserId: jest.fn() };
+  const trialService = { assertPublic: jest.fn().mockResolvedValue(undefined) };
   const customPageRepository = { findOne: jest.fn() };
   const albumRepository = { findOne: jest.fn() };
   const materialRepository = { findOne: jest.fn() };
 
   beforeEach(async () => {
     jest.clearAllMocks();
+    trialService.assertPublic.mockReset().mockResolvedValue(undefined);
     customDomainService.getByHost.mockResolvedValue({
-      userId: UNION_ID,
+      userId: OWNER_ID,
       status: CustomDomainStatus.ENABLED,
       aliasName: HOST,
     });
-    unionUserManager.getUnionIdByVodUserId.mockResolvedValue(UNION_ID);
     materialRepository.findOne.mockResolvedValue({
       materialId: MATERIAL_ID,
       userid: CC_USER_ID,
@@ -78,8 +70,7 @@ describe('WatchResolverService.assertAccess(pageType=material)（#23525）', () 
         WatchResolverService,
         { provide: CustomDomainService, useValue: customDomainService },
         { provide: VideoColumnService, useValue: videoColumnService },
-        { provide: UnionUserManager, useValue: unionUserManager },
-        { provide: CommonUserUtilsService, useValue: commonUserUtilsService },
+        { provide: TrialService, useValue: trialService },
         { provide: getRepositoryToken(CustomPage, 'polyv'), useValue: customPageRepository },
         { provide: getRepositoryToken(Album, 'polyv'), useValue: albumRepository },
         { provide: getRepositoryToken(Material, 'polyv'), useValue: materialRepository },
@@ -89,9 +80,9 @@ describe('WatchResolverService.assertAccess(pageType=material)（#23525）', () 
     service = module.get(WatchResolverService);
   });
 
-  it('素材归属者与自定义域归属一致 → allow（material.userid 先映射成 unionid）', async () => {
+  it('素材与自定义域使用相同的墨西哥 userId → allow', async () => {
     await expect(
-      service.assertAccess({
+      service.assertAccessWithCcUserIdFallback({
         host: HOST,
         pageType: 'material' as any,
         resourceId: MATERIAL_ID,
@@ -103,16 +94,14 @@ describe('WatchResolverService.assertAccess(pageType=material)（#23525）', () 
         where: expect.objectContaining({ materialId: MATERIAL_ID }),
       }),
     );
-    expect(unionUserManager.getUnionIdByVodUserId).toHaveBeenCalledWith(
-      CC_USER_ID,
-    );
+    expect(trialService.assertPublic).toHaveBeenCalledWith(CC_USER_ID);
   });
 
   it('素材不存在 → 404（不泄漏资源是否存在以外的信息）', async () => {
     materialRepository.findOne.mockResolvedValue(null);
 
     await expect(
-      service.assertAccess({
+      service.assertAccessWithCcUserIdFallback({
         host: HOST,
         pageType: 'material' as any,
         resourceId: MATERIAL_ID,
@@ -121,10 +110,10 @@ describe('WatchResolverService.assertAccess(pageType=material)（#23525）', () 
   });
 
   it('素材属于别的账号 → 403', async () => {
-    unionUserManager.getUnionIdByVodUserId.mockResolvedValue('another-union');
+    materialRepository.findOne.mockResolvedValue({ materialId: MATERIAL_ID, userid: 'other-user', status: 'success' });
 
     await expect(
-      service.assertAccess({
+      service.assertAccessWithCcUserIdFallback({
         host: HOST,
         pageType: 'material' as any,
         resourceId: MATERIAL_ID,
@@ -133,7 +122,7 @@ describe('WatchResolverService.assertAccess(pageType=material)（#23525）', () 
   });
 
   it('按 materialId 查素材（页面型解析是「由资源反查归属」，不带 userid 过滤）', async () => {
-    await service.assertAccess({
+    await service.assertAccessWithCcUserIdFallback({
       host: HOST,
       pageType: 'material' as any,
       resourceId: MATERIAL_ID,
@@ -144,16 +133,17 @@ describe('WatchResolverService.assertAccess(pageType=material)（#23525）', () 
     expect(findArgs.where?.userid).toBeUndefined();
   });
 
-  it('平台默认域名直接放行，不查素材', async () => {
+  it('平台默认域名检查归属者期限后放行', async () => {
     await expect(
-      service.assertAccess({
+      service.assertAccessWithCcUserIdFallback({
         host: 'watch.52player.net',
         pageType: 'material' as any,
         resourceId: MATERIAL_ID,
       }),
     ).resolves.toEqual({ result: 'allow' });
 
-    expect(materialRepository.findOne).not.toHaveBeenCalled();
+    expect(materialRepository.findOne).toHaveBeenCalled();
+    expect(trialService.assertPublic).toHaveBeenCalledWith(CC_USER_ID);
   });
 
   it('AssertAccessDto.pageType 联合类型包含 material（对齐 plan §4.4）', () => {

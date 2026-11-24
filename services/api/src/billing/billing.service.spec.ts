@@ -10,6 +10,7 @@ import { StripePayClient } from './payment/stripe/stripe-pay.client';
 import { UserPackageService } from '../user/user-package.service';
 import { PackagetypeService } from '../user/packagetype.service';
 import { STRIPE_METADATA_SOURCE } from './types/billing.types';
+import config from '../config';
 
 describe('BillingService', () => {
   let service: BillingService;
@@ -32,9 +33,13 @@ describe('BillingService', () => {
     findOrCreateCustomer: jest.fn(),
     createHostedCheckout: jest.fn(),
   };
+  const fulfillment = { applyPackagePurchase: jest.fn() };
+  const transactionManager = { findOne: jest.fn(), update: jest.fn() };
+  const originalPrices = { ...config.payConfig.stripePrices };
 
   beforeEach(async () => {
     jest.clearAllMocks();
+    config.payConfig.stripePrices.standard = 'price_unit_standard';
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         BillingService,
@@ -52,7 +57,7 @@ describe('BillingService', () => {
         },
         {
           provide: PackageFulfillmentService,
-          useValue: {},
+          useValue: fulfillment,
         },
         {
           provide: StripePayClient,
@@ -70,6 +75,10 @@ describe('BillingService', () => {
     }).compile();
 
     service = module.get(BillingService);
+  });
+
+  afterEach(() => {
+    Object.assign(config.payConfig.stripePrices, originalPrices);
   });
 
   describe('assertUserExists', () => {
@@ -145,6 +154,7 @@ describe('BillingService', () => {
 
       expect(stripeClient.createHostedCheckout).toHaveBeenCalledWith(
         expect.objectContaining({
+          priceId: 'price_unit_standard',
           metadata: {
             userId: 'user-1',
             productId: '1',
@@ -154,6 +164,83 @@ describe('BillingService', () => {
           },
         }),
       );
+    });
+  });
+
+  describe('confirmed payment fulfillment', () => {
+    const order = {
+      id: 99, userId: 'owner', productId: 1, packagetypeId: 124,
+      provider: 'stripe', providerSessionId: 'cs_paid', amountCny: 1399, status: 'pending',
+    };
+    beforeEach(() => {
+      orderRepository.findOne.mockResolvedValue({ ...order });
+      Object.assign(orderRepository, { manager: { transaction: jest.fn(async action => action(transactionManager)) } });
+      transactionManager.findOne.mockImplementation(async entity =>
+        entity === PaymentOrder ? { ...order } : { userId: 'owner' });
+      stripeClient.retrieveCheckoutSession.mockResolvedValue({
+        id: 'cs_paid', status: 'complete', payment_status: 'paid',
+        metadata: { source: STRIPE_METADATA_SOURCE, userId: 'owner', productId: '1', packagetypeId: '124', orderId: '99' },
+      });
+      fulfillment.applyPackagePurchase.mockResolvedValue(undefined);
+    });
+
+    it.each(['unpaid', undefined])('does not grant an unpaid or unknown payment (%s)', async payment_status => {
+      stripeClient.retrieveCheckoutSession.mockResolvedValue({ id: 'cs_paid', status: 'complete', payment_status });
+      await service.handleCheckoutCompleted('cs_paid');
+      expect(fulfillment.applyPackagePurchase).not.toHaveBeenCalled();
+      expect(transactionManager.update).not.toHaveBeenCalled();
+    });
+
+    it('locks the order and user, grants through the same transaction, then marks paid', async () => {
+      await service.handleCheckoutCompleted('cs_paid');
+      expect(transactionManager.findOne).toHaveBeenCalledWith(PaymentOrder, expect.objectContaining({
+        where: { providerSessionId: 'cs_paid', provider: 'stripe' }, lock: { mode: 'pessimistic_write' },
+      }));
+      expect(transactionManager.findOne).toHaveBeenCalledWith(User, expect.objectContaining({
+        where: { userId: 'owner' }, lock: { mode: 'pessimistic_write' },
+      }));
+      expect(fulfillment.applyPackagePurchase).toHaveBeenCalledWith({ userId: 'owner', packagetypeId: 124, amountCny: 1399 }, transactionManager);
+      expect(transactionManager.update).toHaveBeenCalledWith(PaymentOrder, { id: 99 }, { status: 'paid', paidAt: expect.any(Date) });
+      expect(fulfillment.applyPackagePurchase.mock.invocationCallOrder[0]).toBeLessThan(transactionManager.update.mock.invocationCallOrder[0]);
+      expect(orderRepository.update).not.toHaveBeenCalled();
+    });
+
+    it('leaves a failed fulfillment retryable rather than marking it paid first', async () => {
+      fulfillment.applyPackagePurchase.mockRejectedValueOnce(new Error('quota unavailable'));
+      await expect(service.handleCheckoutCompleted('cs_paid')).rejects.toThrow('quota unavailable');
+      expect(transactionManager.update).not.toHaveBeenCalled();
+      await service.handleCheckoutCompleted('cs_paid');
+      expect(fulfillment.applyPackagePurchase).toHaveBeenCalledTimes(2);
+      expect(transactionManager.update).toHaveBeenCalledTimes(1);
+    });
+
+    it.each(['paid', 'cancelled', 'refunded'])('does not regrant a locked %s order', async status => {
+      transactionManager.findOne.mockResolvedValueOnce({ ...order, status });
+      await service.handleCheckoutCompleted('cs_paid');
+      expect(fulfillment.applyPackagePurchase).not.toHaveBeenCalled();
+    });
+
+    it('rejects mismatched checkout metadata before any grant', async () => {
+      stripeClient.retrieveCheckoutSession.mockResolvedValue({
+        id: 'cs_paid', status: 'complete', payment_status: 'paid', metadata: { userId: 'other-owner' },
+      });
+      await expect(service.handleCheckoutCompleted('cs_paid')).rejects.toThrow();
+      expect(fulfillment.applyPackagePurchase).not.toHaveBeenCalled();
+    });
+
+    it('does not query Stripe for a nonexistent local order', async () => {
+      orderRepository.findOne.mockResolvedValue(null);
+      await expect(service.handleCheckoutCompleted('cs_missing')).rejects.toBeInstanceOf(NotFoundException);
+      expect(stripeClient.retrieveCheckoutSession).not.toHaveBeenCalled();
+    });
+
+    it('checks checkout ownership using both session and authenticated user', async () => {
+      await service.assertCheckoutOwner('cs_paid', 'owner');
+      expect(orderRepository.findOne).toHaveBeenCalledWith({
+        where: { providerSessionId: 'cs_paid', userId: 'owner', provider: 'stripe' }, select: ['id'],
+      });
+      orderRepository.findOne.mockResolvedValue(null);
+      await expect(service.assertCheckoutOwner('cs_paid', 'stranger')).rejects.toBeInstanceOf(NotFoundException);
     });
   });
 });

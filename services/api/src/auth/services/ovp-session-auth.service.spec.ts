@@ -6,7 +6,6 @@ jest.mock('../../common/initRedis', () => ({
 import { Test, TestingModule } from '@nestjs/testing';
 import { OvpSessionAuthService } from './ovp-session-auth.service';
 import { UserService } from '../../user/user.service';
-import { CommonUserUtilsService } from '../../common-user-utils/common-user-utils';
 import { initVodRedis } from '../../common/initRedis';
 
 const vodRedisMock = {
@@ -26,13 +25,7 @@ describe('OvpSessionAuthService', () => {
         {
           provide: UserService,
           useValue: {
-            getCcUserById: jest.fn().mockResolvedValue({ userid: 'obc91664ae' }),
-          },
-        },
-        {
-          provide: CommonUserUtilsService,
-          useValue: {
-            getCcUserId: jest.fn(),
+            getUserById: jest.fn().mockResolvedValue({ userId: 'obc91664ae' }),
           },
         },
       ],

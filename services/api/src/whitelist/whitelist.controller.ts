@@ -28,6 +28,8 @@ import { InjectRedis } from '@nestjs-modules/ioredis/dist/redis.decorators';
 import { ONE_DAY, parseJson } from '../common/utils';
 import { WHITELIST_FAILED_ITEMS } from '../common/redisStaticVal';
 
+const PHONE_HEADER_NAMES = ['Teléfono', 'Telefono', '手机号码', '手机号', '电话', '用户手机号'];
+
 /**
  * 白名单
  */
@@ -142,26 +144,21 @@ export class WhitelistController {
       const headerRowIndex = this.findHeaderRow(jsonData);
       if (headerRowIndex === -1) {
         throw new BadRequestException(
-          'Excel文件必须包含"手机号码"列（支持列名：手机号码、手机号、电话、用户手机号）',
+          'El archivo debe incluir una columna Teléfono.',
         );
       }
 
       // 解析表头
       const headers = jsonData[headerRowIndex] as string[];
-      const phoneIndex = this.findHeaderIndex(headers, [
-        '手机号码',
-        '手机号',
-        '电话',
-        '用户手机号',
-      ]);
-      const nicknameIndex = this.findHeaderIndex(headers, ['昵称', '名称']);
+      const phoneIndex = this.findHeaderIndex(headers, PHONE_HEADER_NAMES);
+      const nicknameIndex = this.findHeaderIndex(headers, ['Alias', '昵称', '名称']);
       // 「用户姓名」须精确匹配，避免与旧「姓名」别名混淆（D11）
-      const realNameIndex = this.findHeaderIndex(headers, ['用户姓名']);
-      const tagsIndex = this.findHeaderIndex(headers, ['标签', 'tags']);
+      const realNameIndex = this.findHeaderIndex(headers, ['Nombre', '用户姓名']);
+      const tagsIndex = this.findHeaderIndex(headers, ['Etiquetas', '标签', 'tags']);
 
       if (phoneIndex === -1) {
         throw new BadRequestException(
-          'Excel文件必须包含"手机号码"列（支持列名：手机号码、手机号、电话、用户手机号）',
+          'El archivo debe incluir una columna Teléfono.',
         );
       }
 
@@ -170,7 +167,11 @@ export class WhitelistController {
       let failedItems: WhitelistItemDto[] = [];
       for (let i = headerRowIndex + 1; i < jsonData.length; i++) {
         const row = jsonData[i];
-        const phone = this.safeToString(row[phoneIndex]).trim();
+        const rawPhone = this.safeToString(row[phoneIndex]).trim();
+        // CSV export protects +phone as text; remove only that protection for valid phone numbers.
+        const phone = rawPhone.startsWith("'") && isInternationalPhone(rawPhone.slice(1))
+          ? rawPhone.slice(1)
+          : rawPhone;
 
         // 跳过空行或没有手机号码的行
         if (!phone) {
@@ -265,7 +266,6 @@ export class WhitelistController {
    * 从第一行开始查找，找到包含手机号码相关关键词的行
    */
   private findHeaderRow(jsonData: unknown[][]): number {
-    const phoneHeaderKeywords = ['手机号码', '手机号', '电话', '用户手机号'];
 
     // 最多查找前50行，避免性能问题
     const maxSearchRows = Math.min(50, jsonData.length);
@@ -278,7 +278,7 @@ export class WhitelistController {
       // 检查这一行是否包含手机号码相关的表头
       for (let j = 0; j < row.length; j++) {
         const cellValue = this.safeToString(row[j]).trim().toLowerCase();
-        for (const keyword of phoneHeaderKeywords) {
+        for (const keyword of PHONE_HEADER_NAMES) {
           if (cellValue === keyword.toLowerCase()) {
             return i; // 找到表头行
           }

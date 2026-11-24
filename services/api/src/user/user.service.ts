@@ -13,6 +13,7 @@ import {
 } from './dto/user.dto';
 import apollo from '../config/runtime-settings';
 import { portResult } from '../common/common';
+import { isValidNewPassword, NEW_PASSWORD_MESSAGE } from '../auth/password-policy';
 import { getLittleSHA1, getMD5String } from '../common/utils';
 import { InjectRedis } from '@nestjs-modules/ioredis';
 import type Redis from 'ioredis';
@@ -323,9 +324,8 @@ export class UserService {
         return portResult.fail('两次输入的密码不一致');
       }
 
-      const pwdRegex = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,16}$/;
-      if (!pwdRegex.test(password)) {
-        return portResult.fail('密码需为8~16位且包含数字与字母');
+      if (!isValidNewPassword(password)) {
+        return portResult.fail(NEW_PASSWORD_MESSAGE);
       }
 
       const user = await this.userRepository.findOne({
@@ -414,9 +414,8 @@ export class UserService {
       return portResult.fail('两次输入密码不一致');
     }
 
-    const pwdRegex = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,16}$/;
-    if (!pwdRegex.test(password)) {
-      return portResult.fail('密码需为8~16位且包含数字与字母');
+    if (!isValidNewPassword(password)) {
+      return portResult.fail(NEW_PASSWORD_MESSAGE);
     }
 
     const user = await this.userRepository.findOne({

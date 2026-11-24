@@ -6,27 +6,53 @@
     :title="t('video_preview_dialog.title')"
     @close="handleClose"
   >
-    <div class="preview-container">
+    <div class="preview-container" :class="{ 'owner-preview': ownerPreview }">
       <!-- 左侧手机预览 -->
       <div class="phone-preview">
+        <template v-if="privatePreview">
+          <video
+            v-if="visible && ownerSrc"
+            class="owner-preview__player"
+            :src="ownerSrc"
+            :aria-label="t('video_preview_dialog.title')"
+            controls
+            playsinline
+            preload="metadata"
+            @error="ownerSrc = ''"
+          />
+          <p v-else-if="ownerLoading" role="status">
+            {{ t('video_preview_dialog.loading_preview') }}
+          </p>
+          <div v-else class="owner-preview__notice">
+            <p role="status">{{ t('video_preview_dialog.preview_unavailable') }}</p>
+            <cuplayer-button v-if="canLoadOwnerPreview" @click="ownerRetry++">
+              {{ t('video_preview_dialog.retry_preview') }}
+            </cuplayer-button>
+          </div>
+        </template>
         <video-preview-placeholder
-          v-if="visible"
-          ref="previewPlaceholderRef"
+          v-else-if="visible"
           :video-id="videoId"
         />
       </div>
 
       <!-- 右侧二维码和操作 -->
       <div class="qr-section">
-        <div class="qr-code-container">
+        <div v-if="!ownerPreview" class="qr-code-container">
           <div class="qr-code">
             <div ref="qrCodeRef"></div>
           </div>
         </div>
+        <p v-else-if="privatePreview" class="owner-preview__notice" role="status">
+          {{ t('video_preview_dialog.share_after_publish') }}
+        </p>
 
         <div class="action-buttons">
-          <cuplayer-button @click="handleDownloadQR">
+          <cuplayer-button v-if="!ownerPreview" @click="handleDownloadQR">
             {{ t('video_preview_dialog.btn_download_qr') }}
+          </cuplayer-button>
+          <cuplayer-button v-else-if="!privatePreview" @click="handleShare">
+            {{ t('video_list.gen_qr') }}
           </cuplayer-button>
           <cuplayer-button @click="handleEditContent">
             {{ t('video_preview_dialog.btn_edit') }}
@@ -51,16 +77,23 @@ import { defaultQRStyles } from '../qr-code/constant';
 import CuplayerButton from '@/components/base-components/cuplayer-button.vue';
 import VideoPreviewPlaceholder from '../components/video-preview-placeholder.vue';
 import { useI18n } from '@/intl/i18n';
+import { getVideoListApi } from '@/apis/secure-video';
+import {
+  canPreviewBeforePublish,
+  canShareVideo,
+  getOwnerPreviewMp4
+} from '../utils/video-preview-access';
 
 const { t } = useI18n();
 
 interface Props {
   value: boolean;
   video?: GetVideoListItem;
+  ownerPreview?: boolean;
 }
 
 const props = defineProps<Props>();
-const emit = defineEmits(['input', 'edit']);
+const emit = defineEmits(['input', 'edit', 'share']);
 
 const visible = computed({
   get: () => props.value,
@@ -79,9 +112,50 @@ const videoId = computed(() => {
   return props.video?.video_pool_id || '';
 });
 
+const privatePreview = computed(
+  () => props.ownerPreview && !canShareVideo(props.video?.status)
+);
+const canLoadOwnerPreview = computed(
+  () => privatePreview.value && canPreviewBeforePublish(props.video?.status)
+);
+const ownerSrc = ref('');
+const ownerLoading = ref(false);
+const ownerRetry = ref(0);
+
+watch(
+  [() => visible.value && canLoadOwnerPreview.value, videoId, ownerRetry],
+  async ([allowed, vid], _previous, onCleanup) => {
+    ownerSrc.value = '';
+    ownerLoading.value = false;
+    if (!allowed || !vid) return;
+
+    let active = true;
+    onCleanup(() => {
+      active = false;
+    });
+    ownerLoading.value = true;
+    try {
+      const { list } = await getVideoListApi({ page: 1, size: 25, keyword: vid });
+      if (active) ownerSrc.value = getOwnerPreviewMp4(list, vid);
+    } catch {
+      // The empty state offers a retry with a fresh media grant.
+    } finally {
+      if (active) ownerLoading.value = false;
+    }
+  },
+  { immediate: true }
+);
+
+function handleShare() {
+  if (props.video && canShareVideo(props.video.status)) {
+    handleClose();
+    emit('share', props.video);
+  }
+}
+
 // 预览链接（二维码带 entry=qrcode 便于扫码统计）
 const videoUrl = computed(() => {
-  if (!props.video) return '';
+  if (!props.video || props.ownerPreview) return '';
   return appendQrcodeEntryParam(getViewLink(props.video.video_pool_id));
 });
 
@@ -112,7 +186,7 @@ const renderQRCode = async () => {
 
 // 下载二维码
 const handleDownloadQR = async () => {
-  if (!qrCode) {
+  if (!qrCode || props.ownerPreview) {
     return;
   }
   const dataUrl = (await qrCode.getRawData('png')) as Blob;
@@ -159,6 +233,30 @@ watch(videoUrl, async () => {
   display: flex;
   background: #FFFFFF;
   justify-content: center;
+}
+
+.owner-preview {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 16px;
+
+  .phone-preview {
+    max-width: 100%;
+  }
+}
+
+.owner-preview__player {
+  display: block;
+  width: min(100%, 560px);
+  max-height: 65vh;
+  border-radius: 12px;
+  background: #0f172a;
+}
+
+.owner-preview__notice {
+  padding: 12px;
+  text-align: center;
 }
 
 .iframe-preview {

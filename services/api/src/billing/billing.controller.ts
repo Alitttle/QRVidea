@@ -99,6 +99,7 @@ export class BillingController {
   @UseGuards(ManageAuthGuard)
   async getCheckoutStatus(
     @Param('sessionId') sessionId: string,
+    @Req() req: RequestWithUser,
   ): Promise<PortResultType<{ status: string; paymentStatus?: string }>> {
     const disabled = this.assertBillingEnabled();
     if (disabled) {
@@ -107,6 +108,8 @@ export class BillingController {
         paymentStatus?: string;
       }>;
     }
+    const userId = await this.billingService.resolveCuplayerUserId(req.user);
+    await this.billingService.assertCheckoutOwner(sessionId, userId);
     const provider = this.paymentProviderFactory.getProvider('stripe');
     const status = await provider.getCheckoutSessionStatus(sessionId);
     if (status.status === 'complete') {

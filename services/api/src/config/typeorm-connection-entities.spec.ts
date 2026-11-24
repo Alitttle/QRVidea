@@ -1,6 +1,7 @@
 import { VideoLog } from '../video/entity/video_log.entity';
 import { UploadVideoQueue } from '../video/entity/video_pool.entity';
 import { User } from '../user/entity/user.entity';
+import { AvailableTraffic } from '../user/entity/available-traffic.entity';
 import { CustomPage } from '../custom-page/entity/custom-page.entity';
 import {
   analyticsConnectionEntities,
@@ -22,5 +23,10 @@ describe('typeorm-connection-entities', () => {
 
   it('registers CustomPage on cuplayer (default) for TasksService injection', () => {
     expect(cuplayerConnectionEntities).toContain(CustomPage);
+  });
+
+  it('registers quota metadata on default for atomic cross-database billing', () => {
+    expect(cuplayerConnectionEntities).toContain(AvailableTraffic);
+    expect(polyvConnectionEntities).toContain(AvailableTraffic);
   });
 });

@@ -19,16 +19,9 @@ export class ManageAuthGuard extends AuthGuard('manage') {
     }
     const user = await this.getUser(token);
     if (user) {
-      if (user.isTrial) {
-        const remaining = Date.parse(user.trialExpiresAt || '') - Date.now();
-        if (!Number.isFinite(remaining) || remaining <= 0) {
-          await this.redis.del(token);
-          return false;
-        }
-        await this.redis.expire(token, Math.max(1, Math.ceil(remaining / 1000)));
-      } else {
-        this.redis.expire(token, config.jwtConfig.expireTime);
-      }
+      // Business expiry is checked against persistent state by TrialWriteInterceptor.
+      // Keep read/upgrade access available when the trial itself expires.
+      await this.redis.expire(token, config.jwtConfig.expireTime);
       req.token = token;
       req.user = user;
       return true;

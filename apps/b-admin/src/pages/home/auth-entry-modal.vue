@@ -78,7 +78,7 @@
         </div>
 
         <div class="auth-entry-modal__body">
-          <template v-if="mode === 'login'">
+          <template v-if="mode === 'login' && googleLoginEnabled">
             <button
               type="button"
               class="auth-entry-modal__google"
@@ -241,6 +241,12 @@
             </button>
           </form>
 
+          <p>
+            <a :href="`${BRAND_SITE_URL.replace(/\/$/, '')}/privacy`" target="_blank" rel="noopener noreferrer">{{ t('login_page.legal_privacy') }}</a>
+            ·
+            <a :href="`${BRAND_SITE_URL.replace(/\/$/, '')}/terms`" target="_blank" rel="noopener noreferrer">{{ t('login_page.legal_terms') }}</a>
+          </p>
+
           <button
             type="button"
             class="auth-entry-modal__mode-switch"
@@ -301,6 +307,8 @@ import {
 } from '@/apis/auth';
 import { useRouter } from '@/hooks/use-router';
 import { useI18n } from '@/intl/i18n';
+import { isValidNewPassword } from '@/utils/password-policy';
+import { BRAND_SITE_URL } from '@/constants/brand';
 import { useDeployInfoStore } from '@/store/deploy-info';
 import { useUserInfoStore } from '@/store/user-info';
 import {
@@ -322,7 +330,7 @@ const router = useRouter();
 const { t } = useI18n();
 const deployInfoStore = useDeployInfoStore();
 const userInfoStore = useUserInfoStore();
-const { authProviders } = storeToRefs(deployInfoStore);
+const { googleLoginEnabled } = storeToRefs(deployInfoStore);
 const emailVerificationRequired = computed(
   () => deployInfoStore.emailVerificationRequired === true
 );
@@ -386,7 +394,7 @@ function handleGoogleLogin() {
   if (googleRedirecting.value) {
     return;
   }
-  if (!authProviders.value.includes('google')) {
+  if (!googleLoginEnabled.value) {
     errorText.value = t('login_page.toast_google_unavailable');
     return;
   }
@@ -536,7 +544,7 @@ async function submitRegister() {
     errorText.value = t('login_page.toast_email_code_required');
     return;
   }
-  if (form.password.length < 5 || form.password.length > 16) {
+  if (!isValidNewPassword(form.password)) {
     errorText.value = t('login_page.toast_password_length');
     return;
   }

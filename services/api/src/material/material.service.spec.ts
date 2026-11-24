@@ -63,8 +63,8 @@ jest.mock('../video-column/watch-learning-material-cache', () => {
   };
 });
 
-const mockSpaceStatService = {
-  updateDiskspace: jest.fn().mockResolvedValue(undefined),
+const mockSpaceStatManager = {
+  updateSpaceStat: jest.fn().mockResolvedValue(undefined),
 };
 const mockMaterialCdnService = {
   enqueue: jest.fn().mockResolvedValue(undefined),
@@ -82,6 +82,7 @@ import { join } from 'node:path';
 import { MaterialService } from './material.service';
 import { MaterialType } from './entity/material.entity';
 import { MaterialResponseDto } from './dto/material.dto';
+import config from '../config';
 import { VideoPoolEntityFactory } from '../video/entity/video_pool.entity';
 import { ClassifyVideo } from '../video/entity/video_setting.entity';
 import { portResult } from '../common/common';
@@ -100,6 +101,12 @@ const SELF_DECLARED_DEPS_METADATA = 'self:paramtypes';
 const OPTIONAL_DEPS_METADATA = 'optional:paramtypes';
 
 const mockGetRepository = VideoPoolEntityFactory.getRepository as jest.Mock;
+const originalMaterialConfig = { deployMode: config.deployMode, materialCdnDomain: config.materialCdnDomain };
+beforeEach(() => {
+  config.deployMode = 'cloud';
+  config.materialCdnDomain = 'static.kingswayvideo.com';
+});
+afterEach(() => Object.assign(config, originalMaterialConfig));
 
 const defaultMockSpaceState = {
   getDisplayTotalAvailable: jest.fn().mockReturnValue(1024 * 1024 * 1024),
@@ -112,6 +119,9 @@ function createTestMaterialService(options?: {
   redis?: any;
   userService?: any;
   userResourceAvailableService?: any;
+  aliOssService?: any;
+  learningMaterialRepository?: any;
+  cosService?: any;
 }): MaterialService {
   return new MaterialService(
     (options?.materialRepository ?? {}) as any,
@@ -130,7 +140,11 @@ function createTestMaterialService(options?: {
     }) as any,
     mockSpaceStatManager as any,
     mockMaterialCdnService as any,
-    {} as any,
+    (options?.aliOssService ?? { headObjectSize: jest.fn().mockResolvedValue(null) }) as any,
+    mockCacheManagerService as any,
+    options?.learningMaterialRepository,
+    undefined,
+    options?.cosService,
   );
 }
 
@@ -149,18 +163,7 @@ describe('MaterialService - getGroupList', () => {
       createQueryBuilder: jest.fn(),
     };
 
-    service = new MaterialService(
-      materialRepository as any,
-      materialGroupRepository as any,
-      {} as any,
-      {} as any,
-      {} as any,
-      mockSpaceStatService as any,
-      mockMaterialCdnService as any,
-      mockCensorService as any,
-      {} as any,
-      mockCacheManagerService as any,
-    );
+    service = createTestMaterialService({ materialRepository, materialGroupRepository });
   });
 
   it('should filter material counts by type when type is provided', async () => {
@@ -385,18 +388,7 @@ describe('MaterialService - getMaterialList CDN fileUrl', () => {
       createQueryBuilder: jest.fn(),
     };
     materialGroupRepository = { find: jest.fn() };
-    service = new MaterialService(
-      materialRepository as any,
-      materialGroupRepository as any,
-      {} as any,
-      {} as any,
-      {} as any,
-      mockSpaceStatService as any,
-      mockMaterialCdnService as any,
-      mockCensorService as any,
-      {} as any,
-      mockCacheManagerService as any,
-    );
+    service = createTestMaterialService({ materialRepository, materialGroupRepository });
   });
 
   it('should return CDN auth URL for non-video material (image)', async () => {
@@ -442,12 +434,14 @@ describe('MaterialService - getMaterialList CDN fileUrl', () => {
     );
   });
 
-  it('private deploy returns raw RustFS fileUrl for image material', async () => {
+  it('private deploy returns a scoped preview URL for image material', async () => {
     const config = require('../config').default as { deployMode: string };
     const prevMode = config.deployMode;
     config.deployMode = 'private';
     const rawUrl =
       'http://127.0.0.1:30900/vod-material/user-1/uploadmaterial/20260714/a.png';
+    const protectUrl = jest.fn().mockReturnValue('https://watch.test/backend-api/media/stream/scoped/image.png');
+    Object.assign(service, { media: { protectUrl } });
     const list = [
       {
         materialId: 'm-private',
@@ -484,7 +478,8 @@ describe('MaterialService - getMaterialList CDN fileUrl', () => {
         pageSize: 20,
         type: MaterialType.IMAGE,
       });
-      expect(result.list[0].fileUrl).toBe(rawUrl);
+      expect(result.list[0].fileUrl).toBe('https://watch.test/backend-api/media/stream/scoped/image.png');
+      expect(protectUrl).toHaveBeenCalledWith(rawUrl, { kind: 'preview', owner: 'user-1', id: 'm-private' });
     } finally {
       config.deployMode = prevMode;
     }
@@ -559,18 +554,7 @@ describe('MaterialService - getMaterialList status filter', () => {
       createQueryBuilder: jest.fn().mockReturnValue(qb),
     };
 
-    service = new MaterialService(
-      materialRepository as any,
-      {} as any,
-      {} as any,
-      {} as any,
-      {} as any,
-      mockSpaceStatService as any,
-      mockMaterialCdnService as any,
-      mockCensorService as any,
-      {} as any,
-      mockCacheManagerService as any,
-    );
+    service = createTestMaterialService({ materialRepository });
   });
 
   it('should apply status condition when status is provided', async () => {
@@ -618,18 +602,7 @@ describe('MaterialService - getMaterialById CDN fileUrl', () => {
       findOne: jest.fn(),
       createQueryBuilder: jest.fn(),
     };
-    service = new MaterialService(
-      materialRepository as any,
-      {} as any,
-      {} as any,
-      {} as any,
-      {} as any,
-      mockSpaceStatService as any,
-      mockMaterialCdnService as any,
-      mockCensorService as any,
-      {} as any,
-      mockCacheManagerService as any,
-    );
+    service = createTestMaterialService({ materialRepository });
   });
 
   it('should return CDN auth URL for non-video material in getMaterialById', async () => {
@@ -707,18 +680,7 @@ describe('MaterialService - getMaterialWithCreate', () => {
       save: jest.fn(),
     };
 
-    service = new MaterialService(
-      materialRepository as any,
-      materialGroupRepository as any,
-      {} as any,
-      {} as any,
-      {} as any,
-      mockSpaceStatService as any,
-      mockMaterialCdnService as any,
-      mockCensorService as any,
-      {} as any,
-      mockCacheManagerService as any,
-    );
+    service = createTestMaterialService({ materialRepository, materialGroupRepository });
   });
 
   it('should return existing material when not deleted', async () => {
@@ -795,18 +757,7 @@ describe('MaterialService - moveMaterialToGroup', () => {
     materialRepository = { save: jest.fn().mockResolvedValue(undefined) };
     materialGroupRepository = { findOne: jest.fn() };
 
-    service = new MaterialService(
-      materialRepository as any,
-      materialGroupRepository as any,
-      {} as any,
-      {} as any,
-      {} as any,
-      mockSpaceStatService as any,
-      mockMaterialCdnService as any,
-      mockCensorService as any,
-      {} as any,
-      mockCacheManagerService as any,
-    );
+    service = createTestMaterialService({ materialRepository, materialGroupRepository });
   });
 
   it('should return fail when target group not found', async () => {
@@ -892,18 +843,7 @@ describe('MaterialService - deleteGroup', () => {
       findOne: jest.fn(),
       remove: jest.fn().mockResolvedValue(undefined),
     };
-    service = new MaterialService(
-      materialRepository as any,
-      materialGroupRepository as any,
-      {} as any,
-      {} as any,
-      {} as any,
-      mockSpaceStatService as any,
-      mockMaterialCdnService as any,
-      mockCensorService as any,
-      {} as any,
-      mockCacheManagerService as any,
-    );
+    service = createTestMaterialService({ materialRepository, materialGroupRepository });
   });
 
   it('should return fail when group not found', async () => {
@@ -980,18 +920,7 @@ describe('MaterialService - unique material title generation', () => {
       zrem: jest.fn().mockResolvedValue(1),
     };
 
-    service = new MaterialService(
-      materialRepository as any,
-      materialGroupRepository as any,
-      ccUserRepository as any,
-      redis as any,
-      userResourceAvailableService as any,
-      mockSpaceStatService as any,
-      mockMaterialCdnService as any,
-      mockCensorService as any,
-      {} as any,
-      mockCacheManagerService as any,
-    );
+    service = createTestMaterialService({ materialRepository, materialGroupRepository, redis });
   });
 
   it('should append number suffix when title already exists for same user and type (including batch)', async () => {
@@ -1066,6 +995,7 @@ describe('MaterialService - unique material title generation', () => {
 describe('MaterialService - uploadMaterialSuccess', () => {
   let service: MaterialService;
   let materialRepository: any;
+  let redis: any;
 
   beforeEach(() => {
     jest.clearAllMocks();
@@ -1076,18 +1006,7 @@ describe('MaterialService - uploadMaterialSuccess', () => {
     redis = {
       zrem: jest.fn().mockResolvedValue(1),
     };
-    service = new MaterialService(
-      materialRepository as any,
-      {} as any,
-      {} as any,
-      redis as any,
-      {} as any,
-      mockSpaceStatService as any,
-      mockMaterialCdnService as any,
-      censor as any,
-      {} as any,
-      mockCacheManagerService as any,
-    );
+    service = createTestMaterialService({ materialRepository, redis });
   });
 
   const baseMaterial = {
@@ -1113,7 +1032,7 @@ describe('MaterialService - uploadMaterialSuccess', () => {
       expect.objectContaining({
         status: 'success',
         fileUrl:
-          'https://static.kingswayvideo.com/user-1/uploadmaterial/20260706/a.mp3',
+          'https://test-material.cuplayer.net/user-1/uploadmaterial/20260706/a.mp3',
       }),
     );
     expect(mockSpaceStatManager.updateSpaceStat).toHaveBeenCalledWith(
@@ -1171,6 +1090,11 @@ describe('MaterialService - uploadMaterialSuccess', () => {
     });
     const rustfsUrl =
       'http://127.0.0.1:30900/vod-material/user-1/uploadmaterial/20260714/a.png';
+    Object.assign(service, { cosService: {
+      parseMaterialObjectKey: jest.fn().mockReturnValue('user-1/uploadmaterial/20260714/a.png'),
+      getMaterialObjectUrl: jest.fn().mockReturnValue(rustfsUrl),
+      headMaterialObjectSize: jest.fn().mockResolvedValue(100),
+    } });
 
     try {
       const result = await service.uploadMaterialSuccess('user-1', {
@@ -1575,19 +1499,7 @@ describe('MaterialService - deleteMaterial 专栏学习资料关联预检 (PQYO-
     };
     wireWatchCacheDataSource(learningMaterialRepository);
 
-    service = new MaterialService(
-      materialRepository as any,
-      {} as any,
-      {} as any,
-      {} as any,
-      {} as any,
-      mockSpaceStatService as any,
-      mockMaterialCdnService as any,
-      mockCensorService as any,
-      {} as any,
-      mockCacheManagerService as any,
-      learningMaterialRepository as any,
-    );
+    service = createTestMaterialService({ materialRepository, learningMaterialRepository });
   });
 
   it('被引用且 force≠true → 删除被拦截，返回 data.referenced（含专栏名），素材 status 未变', async () => {
@@ -1794,19 +1706,7 @@ describe('MaterialService - D18 替换 / 改名 失效观看端学习资料缓�
       manager: { connection: fakeDataSource },
     };
 
-    service = new MaterialService(
-      materialRepository as any,
-      {} as any, // materialGroupRepository
-      {} as any, // ccUserRepository
-      {} as any, // redis
-      {} as any, // userResourceAvailableService
-      mockSpaceStatService as any,
-      mockMaterialCdnService as any,
-      mockCensorService as any,
-      aliOssService as any,
-      mockCacheManagerService as any,
-      learningMaterialRepository as any,
-    );
+    service = createTestMaterialService({ materialRepository, aliOssService, learningMaterialRepository, cosService: { replaceMaterialObject: jest.fn().mockResolvedValue(undefined), deleteMaterialObject: jest.fn().mockResolvedValue(undefined) } });
   });
 
   describe('replaceMaterialSuccess（D18-1）', () => {

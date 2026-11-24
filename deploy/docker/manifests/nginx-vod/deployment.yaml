@@ -24,6 +24,11 @@ spec:
             - containerPort: 8080
               name: http
           env:
+            - name: MEDIA_INTERNAL_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: app-credentials
+                  key: MEDIA_INTERNAL_TOKEN
             - name: RUSTFS_ACCESS_KEY
               valueFrom:
                 secretKeyRef:

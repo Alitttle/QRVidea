@@ -15,6 +15,7 @@ export const PLATFORM_DEFAULT_HOSTS = [
   'qrveo-front.pages.dev',
   'pre-v.qrveo.com',
   'v.qrveo.com',
+  'videa.qrveo.com',
   'localhost',
   '127.0.0.1',
 ] as const

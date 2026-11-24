@@ -1,0 +1,200 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "browser": "157.0.8103.79",
+  "checks": {
+    "noMediaFileOnLoad": {
+      "pass": true,
+      "detail": []
+    },
+    "layout": {
+      "pass": true,
+      "detail": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "ctaBottom": 455,
+        "ctaHit": true,
+        "totalHeight": 1150
+      }
+    },
+    "renderer": {
+      "pass": true,
+      "detail": "webgl"
+    },
+    "decodeFullPageScreenshot": {
+      "pass": true,
+      "detail": [
+        "http://localhost:4390/hero-demo/#example"
+      ]
+    },
+    "preview-video": {
+      "pass": true,
+      "detail": {
+        "nativePlayback": true,
+        "time": 0.2517,
+        "duration": 5.005,
+        "src": "http://127.0.0.1:4390/hero-demo/assets/flor.mp4",
+        "width": 640
+      }
+    },
+    "preview-photo": {
+      "pass": true,
+      "detail": [
+        600,
+        800
+      ]
+    },
+    "preview-audio": {
+      "pass": true,
+      "detail": {
+        "nativePlayback": true,
+        "time": 0.206023,
+        "duration": 10,
+        "src": "http://127.0.0.1:4390/hero-demo/assets/brisa.mp3",
+        "width": null
+      }
+    },
+    "preview-pdf": {
+      "pass": true,
+      "detail": [
+        200,
+        "%PDF-",
+        43517
+      ]
+    },
+    "nativeSwipeAndScroll": {
+      "pass": true,
+      "detail": {
+        "swipeFocus": [
+          "",
+          "video"
+        ],
+        "verticalScroll": [
+          0,
+          306
+        ]
+      }
+    },
+    "touchMesh-video": {
+      "pass": true,
+      "detail": {
+        "canvasTouch": "video",
+        "point": [
+          114,
+          326
+        ]
+      }
+    },
+    "touchMesh-photo": {
+      "pass": true,
+      "detail": {
+        "canvasTouch": "photo",
+        "point": [
+          273,
+          327
+        ]
+      }
+    },
+    "touchMesh-audio": {
+      "pass": true,
+      "detail": {
+        "canvasTouch": "audio",
+        "point": [
+          100,
+          533
+        ]
+      }
+    },
+    "touchMesh-pdf": {
+      "pass": true,
+      "detail": {
+        "canvasTouch": "pdf",
+        "point": [
+          266,
+          528
+        ]
+      }
+    },
+    "qrAndDirectExample": {
+      "pass": true,
+      "detail": "qr"
+    },
+    "textEntry": {
+      "pass": true,
+      "detail": "audio"
+    },
+    "generateQRLocally": {
+      "pass": true,
+      "detail": {
+        "decoded": [
+          "https://example.org/hero-v4"
+        ],
+        "mutationRequests": []
+      }
+    },
+    "consoleAndHttp": {
+      "pass": true,
+      "detail": {
+        "errors": [],
+        "httpErrors": []
+      }
+    }
+  },
+  "browserUA": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.7390.37 Mobile Safari/537.36",
+  "performance": {
+    "domContentLoadedMs": 23,
+    "loadMs": 83,
+    "fcpMs": 500,
+    "lcpMs": 500,
+    "timeToWebglReadyMs": 661,
+    "transferBytes": 436104,
+    "resourceCount": 15,
+    "startupRequests": [
+      "/hero-demo/assets/glass-wave.webp",
+      "/hero-demo/assets/manrope-latin.woff2",
+      "/hero-demo/assets/preview.css",
+      "/hero-demo/hero.css",
+      "/hero-demo/assets/demo-qr.png",
+      "/hero-demo/assets/qrvidea.webp",
+      "/hero-demo/hero.js",
+      "/hero-demo/media.js",
+      "/hero-demo/scene.js",
+      "/hero-demo/assets/flor-poster.webp",
+      "/hero-demo/assets/sendero.webp",
+      "/hero-demo/vendor/three.module.min.js",
+      "/hero-demo/geometry.js",
+      "/hero-demo/assets/brand-mark.png",
+      "/hero-demo/vendor/three.core.min.js"
+    ]
+  },
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "renderSample": {
+    "elapsedSeconds": 3.01,
+    "renderedFrames": 91,
+    "fps": 30.3,
+    "scene": {
+      "frames": 108,
+      "dpr": 1.35,
+      "drawCalls": 52,
+      "triangles": 11583,
+      "progress": 0.4299978995458149,
+      "visible": true,
+      "reducedMotion": false,
+      "mobile": true,
+      "parallaxX": 0,
+      "parallaxY": 0,
+      "focus": null,
+      "hover": null,
+      "targetFps": 30
+    }
+  },
+  "nativeScrollRAF": {
+    "intervals": 79,
+    "p95Ms": 6.2,
+    "maxMs": 6.2,
+    "over50Ms": 0
+  }
+}

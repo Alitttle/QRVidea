@@ -12,7 +12,7 @@ describe('reset-password-email', () => {
     expect(normalizeResetPasswordEmailLocale(undefined)).toBe('es_ES');
   });
 
-  it('builds Spanish email with QRVeo branding', () => {
+  it('builds Spanish email with QRVidea branding', () => {
     const { subject, html } = buildResetPasswordEmail({
       name: 'Ana',
       url: 'https://admin.example.com/#/reset-password?user=a%40b.com',
@@ -20,7 +20,7 @@ describe('reset-password-email', () => {
     });
 
     expect(subject).toContain(RESET_PASSWORD_BRAND_NAME);
-    expect(html).toContain('QRVeo');
+    expect(html).toContain('QRVidea');
     expect(html).not.toContain('酷播');
     expect(html).toContain('Ana');
     expect(html).toContain('https://admin.example.com/#/reset-password?user=a%40b.com');

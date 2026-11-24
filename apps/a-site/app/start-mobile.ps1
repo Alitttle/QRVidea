@@ -33,7 +33,7 @@ $env:QRVEO_BIND_HOST = '0.0.0.0'
 $env:QRVEO_PUBLIC_BASE_URL = "http://${lanIp}:${port}"
 
 Write-Host ""
-Write-Host "  QRveo 已启动（手机可访问）" -ForegroundColor Green
+Write-Host "  QRVidea 已启动（手机可访问）" -ForegroundColor Green
 Write-Host "  电脑访问 : http://127.0.0.1:${port}/"
 Write-Host "  手机访问 : http://${lanIp}:${port}/" -ForegroundColor Cyan
 Write-Host "  说明     : 手机需连同一个 WiFi；关闭本窗口即停止服务"

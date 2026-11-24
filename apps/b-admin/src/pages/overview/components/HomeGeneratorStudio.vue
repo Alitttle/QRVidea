@@ -506,7 +506,7 @@ function buildLinkPage(url: string): string {
   return pageShell(
     copy.value.shareTitle,
     '<h1>' + safe + '</h1>' +
-      '<p class="meta">QRVeo · ' + escapeHtml(kindLabel.value) + '</p>' +
+      '<p class="meta">QRVidea · ' + escapeHtml(kindLabel.value) + '</p>' +
       '<div class="card"><p>' + safe + '</p><a class="btn" href="' + safe + '" target="_blank" rel="noopener">' +
       escapeHtml(copy.value.openPage) + '</a></div>'
   );
@@ -529,7 +529,7 @@ function buildMediaPage(type: GenType, name: string, mime: string, source: strin
   return pageShell(
     name,
     '<h1>' + safeName + '</h1>' +
-      '<p class="meta">QRVeo · ' + escapeHtml(kindLabel.value) + ' · ' + escapeHtml(mime || '') + '</p>' +
+      '<p class="meta">QRVidea · ' + escapeHtml(kindLabel.value) + ' · ' + escapeHtml(mime || '') + '</p>' +
       '<div class="card">' + media + '</div>'
   );
 }
@@ -699,7 +699,7 @@ async function downloadQr(kind: 'png' | 'svg'): Promise<void> {
   const blob = kind === 'png' ? qrPngBlob : qrSvgBlob;
   if (!blob || !result.value) return;
   try {
-    triggerDownload(blob, 'qrveo-' + activeType.value + '.' + kind);
+    triggerDownload(blob, 'qrvidea-' + activeType.value + '.' + kind);
   } catch (error) {
     Toast.error(String((error && (error as Error).message) || error));
   }
@@ -708,7 +708,7 @@ async function downloadQr(kind: 'png' | 'svg'): Promise<void> {
 function downloadPage(): void {
   if (!result.value || !result.value.pageHtml) return;
   const blob = new Blob([result.value.pageHtml], { type: 'text/html;charset=utf-8' });
-  triggerDownload(blob, 'qrveo-share-' + activeType.value + '.html');
+  triggerDownload(blob, 'qrvidea-share-' + activeType.value + '.html');
 }
 
 function openPage(): void {

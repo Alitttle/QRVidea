@@ -192,7 +192,7 @@ test('settings dialog uses CSS overlay; list preview iframes watch-domain player
   assert.doesNotMatch(listPreview, /getPreviewLink/);
   assert.doesNotMatch(listPreview, /video-message-box/);
   assert.doesNotMatch(listPreview, /<video-preview-player/);
-  assert.match(dialog, /v-if="visible"/);
+  assert.match(dialog, /<video-preview-placeholder\s+v-else-if="visible"/);
   assert.doesNotMatch(overlay, /120vw/);
   assert.doesNotMatch(settings, /120vw/);
   assert.doesNotMatch(listPreview, /120vw/);

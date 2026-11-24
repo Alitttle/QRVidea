@@ -19,32 +19,25 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import config from '../config';
-import development from '../config/development';
-import local from '../config/local';
-import preRelease from '../config/preRelease';
-import production from '../config/production';
+import privateOverlay from '../config/private';
 import { ViewUrlService } from './view-url.service';
 import { CustomDomain } from '../custom-domain/entity/custom-domain.entity';
 import { CustomDomainStatus } from '../custom-domain/enum/custom-domain-status.enum';
-import { UnionUserManager } from '../resource-check/union-user-manager.service';
 
 const CC_USER_ID = 'cc-user-1';
-const UNION_ID = 'union-1';
 const ALIAS = 'play.customer.com';
 /** 素材预览页默认域 = config.watchDomain（保留协议，去尾斜杠） */
-const WATCH_DOMAIN = String(config.watchDomain).replace(/\/+$/, '');
+const WATCH_DOMAIN = 'https://watch.qrvidea.test/watch';
 const DEFAULT_ORIGIN = WATCH_DOMAIN;
 
 describe('ViewUrlService.attachMaterialShareUrls（#23525 素材预览页链接下发）', () => {
   let service: ViewUrlService;
   let customDomainRepository: { findOne: jest.Mock };
-  let unionUserManager: { getUnionIdByVodUserId: jest.Mock };
+  const originalWatchDomain = config.watchDomain;
 
   beforeEach(async () => {
+    config.watchDomain = WATCH_DOMAIN;
     customDomainRepository = { findOne: jest.fn().mockResolvedValue(null) };
-    unionUserManager = {
-      getUnionIdByVodUserId: jest.fn().mockResolvedValue(UNION_ID),
-    };
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [
@@ -53,12 +46,13 @@ describe('ViewUrlService.attachMaterialShareUrls（#23525 素材预览页链接�
           provide: getRepositoryToken(CustomDomain, 'polyv'),
           useValue: customDomainRepository,
         },
-        { provide: UnionUserManager, useValue: unionUserManager },
       ],
     }).compile();
 
     service = module.get(ViewUrlService);
   });
+
+  afterEach(() => { config.watchDomain = originalWatchDomain; });
 
   const attach = (ccUserId: string, list: unknown[]) =>
     (service as any).attachMaterialShareUrls(ccUserId, list) as Promise<
@@ -66,16 +60,9 @@ describe('ViewUrlService.attachMaterialShareUrls（#23525 素材预览页链接�
     >;
 
   describe('平台默认域：必须是观看应用域 watchDomain（不是视频观看页域 playerWatchDomain）', () => {
-    it('各环境都配了 watchDomain（漏配会拼出 /material/... 这种相对坏链接）', () => {
-      for (const envConfig of [
-        development,
-        local,
-        preRelease,
-        production,
-      ]) {
-        expect(String((envConfig as { watchDomain: string }).watchDomain).trim())
-          .toBeTruthy();
-      }
+    it('私有部署覆盖层提供完整观看地址，基座环境不内置外部厂商域名', () => {
+      expect(privateOverlay.watchDomain).toMatch(/^https?:\/\//);
+      expect(privateOverlay.watchDomain.trim()).toBeTruthy();
     });
 
     it('未配自定义域名 → shareUrl 落在 watchDomain 上，且**不等于** playerWatchDomain 拼出的链接', async () => {
@@ -95,6 +82,11 @@ describe('ViewUrlService.attachMaterialShareUrls（#23525 素材预览页链接�
   });
 
   describe('buildMaterialShareUrl：{origin}/material/{materialId}', () => {
+    it('没有观看地址时返回空串，避免二维码指向后台的相对地址', async () => {
+      config.watchDomain = '';
+      expect(service.buildMaterialShareUrl('', 'mid-1')).toBe('');
+      expect((await attach(CC_USER_ID, [{ materialId: 'mid-1', type: 'pdf' }]))[0].shareUrl).toBe('');
+    });
     it('拼出预览页链接，且不带 entry=（复制链接/二维码同页，entry 由二维码侧加）', () => {
       const url = (service as any).buildMaterialShareUrl(
         'https://watch.example.com',
@@ -153,21 +145,16 @@ describe('ViewUrlService.attachMaterialShareUrls（#23525 素材预览页链接�
       expect(result[0].shareUrl).toBe(`https://${ALIAS}/material/mid-1`);
       expect(customDomainRepository.findOne).toHaveBeenCalledWith(
         expect.objectContaining({
-          where: { userId: UNION_ID, status: CustomDomainStatus.ENABLED },
+          where: { userId: CC_USER_ID, status: CustomDomainStatus.ENABLED },
         }),
       );
     });
 
-    it('解析不到 unionId → 直接用平台默认观看域，不查自定义域名', async () => {
-      unionUserManager.getUnionIdByVodUserId.mockResolvedValue(null);
-
-      const result = await attach(CC_USER_ID, [
+    it('缺少账户ID时直接用平台默认观看域，不查自定义域名', async () => {
+      const result = await attach('', [
         { materialId: 'mid-1', type: 'audio' },
       ]);
 
-      expect(unionUserManager.getUnionIdByVodUserId).toHaveBeenCalledWith(
-        CC_USER_ID,
-      );
       expect(customDomainRepository.findOne).not.toHaveBeenCalled();
       expect(result[0].shareUrl).toBe(`${DEFAULT_ORIGIN}/material/mid-1`);
     });
@@ -180,14 +167,12 @@ describe('ViewUrlService.attachMaterialShareUrls（#23525 素材预览页链接�
 
       await attach(CC_USER_ID, list);
 
-      expect(unionUserManager.getUnionIdByVodUserId).toHaveBeenCalledTimes(1);
       expect(customDomainRepository.findOne).toHaveBeenCalledTimes(1);
     });
 
     it('空列表原样返回且不查库（不影响列表接口）', async () => {
       await expect(attach(CC_USER_ID, [])).resolves.toEqual([]);
       expect(customDomainRepository.findOne).not.toHaveBeenCalled();
-      expect(unionUserManager.getUnionIdByVodUserId).not.toHaveBeenCalled();
     });
 
     it('origin 解析抛错 → 降级为空 shareUrl，不把异常抛给列表接口', async () => {

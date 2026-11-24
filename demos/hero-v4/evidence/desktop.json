@@ -1,0 +1,261 @@
+{
+  "viewport": [
+    1440,
+    900
+  ],
+  "browser": "157.0.8103.79",
+  "checks": {
+    "noMediaFileOnLoad": {
+      "pass": true,
+      "detail": []
+    },
+    "layout": {
+      "pass": true,
+      "detail": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "height": 900,
+        "ctaBottom": 673,
+        "ctaHit": true,
+        "totalHeight": 1032
+      }
+    },
+    "renderer": {
+      "pass": true,
+      "detail": "webgl"
+    },
+    "decodeFullPageScreenshot": {
+      "pass": true,
+      "detail": [
+        "http://localhost:4390/hero-demo/#example"
+      ]
+    },
+    "preview-video": {
+      "pass": true,
+      "detail": {
+        "nativePlayback": true,
+        "time": 0.251,
+        "duration": 5.005,
+        "src": "http://127.0.0.1:4390/hero-demo/assets/flor.mp4",
+        "width": 640
+      }
+    },
+    "preview-photo": {
+      "pass": true,
+      "detail": [
+        600,
+        800
+      ]
+    },
+    "preview-audio": {
+      "pass": true,
+      "detail": {
+        "nativePlayback": true,
+        "time": 0.20646,
+        "duration": 10,
+        "src": "http://127.0.0.1:4390/hero-demo/assets/brisa.mp3",
+        "width": null
+      }
+    },
+    "preview-pdf": {
+      "pass": true,
+      "detail": [
+        200,
+        "%PDF-",
+        43517
+      ]
+    },
+    "canvasRaycast-video": {
+      "pass": true,
+      "detail": {
+        "canvasHit": "video",
+        "viewportPoint": [
+          809,
+          326
+        ]
+      }
+    },
+    "canvasRaycast-photo": {
+      "pass": true,
+      "detail": {
+        "canvasHit": "photo",
+        "viewportPoint": [
+          1226,
+          339
+        ]
+      }
+    },
+    "canvasRaycast-audio": {
+      "pass": true,
+      "detail": {
+        "canvasHit": "audio",
+        "viewportPoint": [
+          772,
+          609
+        ]
+      }
+    },
+    "canvasRaycast-pdf": {
+      "pass": true,
+      "detail": {
+        "canvasHit": "pdf",
+        "viewportPoint": [
+          1230,
+          599
+        ]
+      }
+    },
+    "headphoneEarcup": {
+      "pass": true,
+      "detail": {
+        "canvasHit": "audio",
+        "viewportPoint": [
+          722,
+          598
+        ]
+      }
+    },
+    "headphoneOpening": {
+      "pass": true,
+      "detail": {
+        "canvasHit": "audio",
+        "viewportPoint": [
+          772,
+          563
+        ]
+      }
+    },
+    "headphoneDetailScreenshot": {
+      "pass": true,
+      "detail": {
+        "pageDPR": 2,
+        "canvasDPR": 1.6,
+        "cssClip": {
+          "x": 647,
+          "y": 436,
+          "width": 252,
+          "height": 255
+        }
+      }
+    },
+    "parallaxAndHover": {
+      "pass": true,
+      "detail": [
+        -0.6809954476471365,
+        0.6669452928791862,
+        "pdf"
+      ]
+    },
+    "wheelConvergence": {
+      "pass": true,
+      "detail": [
+        0.42999999999999977,
+        0.9999783361632342,
+        132
+      ]
+    },
+    "offscreenPause": {
+      "pass": true,
+      "detail": [
+        722,
+        722,
+        "stage temporarily moved outside viewport"
+      ]
+    },
+    "qrAndDirectExample": {
+      "pass": true,
+      "detail": "qr"
+    },
+    "textEntry": {
+      "pass": true,
+      "detail": "audio"
+    },
+    "generateQRLocally": {
+      "pass": true,
+      "detail": {
+        "decoded": [
+          "https://example.org/hero-v4"
+        ],
+        "mutationRequests": []
+      }
+    },
+    "resizeLive": {
+      "pass": true,
+      "detail": [
+        [
+          390,
+          true
+        ],
+        [
+          1440,
+          false
+        ]
+      ]
+    },
+    "toggleAndContextLoss": {
+      "pass": true,
+      "detail": "audio"
+    },
+    "consoleAndHttp": {
+      "pass": true,
+      "detail": {
+        "errors": [],
+        "httpErrors": []
+      }
+    }
+  },
+  "browserUA": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+  "performance": {
+    "domContentLoadedMs": 19,
+    "loadMs": 81,
+    "fcpMs": 492,
+    "lcpMs": 492,
+    "timeToWebglReadyMs": 641,
+    "transferBytes": 436104,
+    "resourceCount": 15,
+    "startupRequests": [
+      "/hero-demo/assets/glass-wave.webp",
+      "/hero-demo/assets/manrope-latin.woff2",
+      "/hero-demo/assets/preview.css",
+      "/hero-demo/hero.css",
+      "/hero-demo/assets/demo-qr.png",
+      "/hero-demo/assets/qrvidea.webp",
+      "/hero-demo/hero.js",
+      "/hero-demo/media.js",
+      "/hero-demo/scene.js",
+      "/hero-demo/assets/flor-poster.webp",
+      "/hero-demo/assets/sendero.webp",
+      "/hero-demo/vendor/three.module.min.js",
+      "/hero-demo/geometry.js",
+      "/hero-demo/vendor/three.core.min.js",
+      "/hero-demo/assets/brand-mark.png"
+    ]
+  },
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "renderSample": {
+    "elapsedSeconds": 3.02,
+    "renderedFrames": 181,
+    "fps": 60.0,
+    "scene": {
+      "frames": 209,
+      "dpr": 1,
+      "drawCalls": 52,
+      "triangles": 21035,
+      "progress": 0.4299974967804035,
+      "visible": true,
+      "reducedMotion": false,
+      "mobile": false,
+      "parallaxX": 0,
+      "parallaxY": 0,
+      "focus": null,
+      "hover": null,
+      "targetFps": 60
+    }
+  },
+  "nativeScrollRAF": {
+    "intervals": 82,
+    "p95Ms": 6.2,
+    "maxMs": 6.3,
+    "over50Ms": 0
+  }
+}

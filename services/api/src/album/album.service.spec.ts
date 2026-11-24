@@ -1,4 +1,15 @@
 import { Test, TestingModule } from '@nestjs/testing';
+jest.mock('../common/initRedis', () => ({
+  __esModule: true,
+  default: jest.fn().mockResolvedValue({
+    get: jest.fn().mockResolvedValue(null),
+    setex: jest.fn().mockResolvedValue('OK'),
+    set: jest.fn().mockResolvedValue('OK'),
+    eval: jest.fn().mockResolvedValue(1),
+    del: jest.fn().mockResolvedValue(1),
+    status: 'ready',
+  }),
+}));
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { AlbumService } from './album.service';
 import { Album } from './entity/album.entity';

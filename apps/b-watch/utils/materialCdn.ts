@@ -1,6 +1,6 @@
 export const MATERIAL_CDN_PROD = 'https://material.cuplayer.net'
 export const MATERIAL_CDN_TEST = 'https://test-material.cuplayer.net'
-/** QRVeo / Mexico 素材 CDN（与 wrangler NUXT_PUBLIC_MATERIAL_CDN_BASE 一致） */
+/** QRVidea / Mexico 素材 CDN（与 wrangler NUXT_PUBLIC_MATERIAL_CDN_BASE 一致） */
 export const MATERIAL_CDN_QRVEO = 'https://static.kingswayvideo.com'
 
 /** 酷播正式/预发观看站：构建阶段若未注入 NUXT_BUILD_ENV，仍应走酷播正式素材域 */
@@ -50,7 +50,7 @@ export function resolveMaterialCdnBase(options: {
   return MATERIAL_CDN_TEST
 }
 
-/** 图文 custom-page 反代源站：优先运行时素材域，避免 QRVeo 打到酷播 material 流量池 */
+/** 图文 custom-page 反代源站：优先运行时素材域，避免 QRVidea 打到酷播 material 流量池 */
 export function resolveCustomPageProxyOrigin(options: {
   runtimeMaterialCdnBase?: string
   nuxtBuildEnv?: string

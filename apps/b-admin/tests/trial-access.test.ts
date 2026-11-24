@@ -107,22 +107,17 @@ test('plan detail exposes a trial entry only for Professional', () => {
   assert.ok(src.includes(gate), 'detail trial button must be gated by tier');
 });
 
-test('trial page derives its copy from the plan model', () => {
+test('trial page uses confirmed experience quotas and real account entry', () => {
   const src = read('src/pages/solutions/trial.vue');
-  assert.match(src, /formatPlanQuotaRows\(trialTier, t\)/);
-  assert.match(src, /trialTierName/);
-  assert.doesNotMatch(src, /copy\.trial\.includedItems/);
-  assert.doesNotMatch(src, /copy\.trial\.lead/);
-});
-
-test('legacy trial copy no longer contradicts the Professional quota', () => {
-  const pro = getTrialTier();
-  assert.equal(pro.quota.storage, '30G');
-  assert.equal(pro.quota.trafficMonth, '60G');
-  const src = read('src/pages/solutions/solutions-copy.ts');
-  assert.doesNotMatch(src, /20GB|20,000|50 个动态二维码|50 個動態二維碼/);
-  assert.match(src, /30GB/);
-  assert.match(src, /60GB/);
+  assert.match(src, /copy\.trial\.includedItems/);
+  assert.match(src, /copy\.trial\.lead/);
+  assert.doesNotMatch(src, /formatPlanQuotaRows|trialTierName|localStorage|setTimeout/);
+  assert.match(src, /guest-access-panel/);
+  assert.match(src, /\/secure\/dashboard/);
+  const copy = read('src/pages/solutions/solutions-copy.ts');
+  assert.match(copy, /500 MB/);
+  assert.match(copy, /100 MB/);
+  assert.match(copy, /1,000/);
 });
 
 test('plans page still pays inside the app', () => {

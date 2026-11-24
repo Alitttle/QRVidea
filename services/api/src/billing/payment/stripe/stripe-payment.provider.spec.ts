@@ -1,4 +1,4 @@
-import { NotFoundException } from '@nestjs/common';
+import { Logger, NotFoundException } from '@nestjs/common';
 import { Request } from 'express';
 import Stripe from 'stripe';
 import { StripePaymentProvider } from './stripe-payment.provider';
@@ -115,5 +115,18 @@ describe('StripePaymentProvider.handleWebhook', () => {
 
     await expect(provider.handleWebhook(webhookRequest())).resolves.toBeUndefined();
     expect(billingService.markOrderCancelled).not.toHaveBeenCalled();
+  });
+
+  it('does not log webhook customer data even when signature validation fails', async () => {
+    const errorLog = jest.spyOn(Logger.prototype, 'error').mockImplementation(() => undefined);
+    const req = { ...webhookRequest(), rawBody: Buffer.from('{"customer_email":"private@example.test"}') } as unknown as Request;
+    constructWebhookEvent.mockRejectedValue(new Error('invalid signature'));
+    try {
+      await expect(provider.handleWebhook(req)).rejects.toThrow('invalid signature');
+      expect(errorLog).not.toHaveBeenCalled();
+      expect(billingService.handleCheckoutCompleted).not.toHaveBeenCalled();
+    } finally {
+      errorLog.mockRestore();
+    }
   });
 });

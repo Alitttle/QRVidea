@@ -90,7 +90,7 @@ export function FAQPage() {
     return () => {window.removeEventListener('popstate', restore); window.removeEventListener('hashchange', restore);};
   }, []);
   useEffect(() => {
-    document.title = `${copy.name[locale]} · QRveo`;
+    document.title = `${copy.name[locale]} · QRVidea`;
     document.querySelector('meta[name="description"]')?.setAttribute('content', copy.description[locale]);
   }, [locale]);
   const items = filterFAQs(locale, category, query);

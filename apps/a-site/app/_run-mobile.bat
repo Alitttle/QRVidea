@@ -1,5 +1,5 @@
 @echo off
-rem Internal launcher for QRveo: binds all interfaces so both the PC (127.0.0.1)
+rem Internal launcher for QRVidea: binds all interfaces so both the PC (127.0.0.1)
 rem and phones on the same Wi-Fi (LAN IP) can reach the app.
 rem Arg 1 = LAN IP. Content is ASCII-only to avoid encoding issues.
 cd /d "%~dp0"

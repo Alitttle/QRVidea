@@ -70,7 +70,7 @@ export function buildVideoDetailUrl(
 }
 
 export async function requestRemoteVideoDetail(videoId: string, options: VodPlayerOptions) {
-	const reqUrl = buildVideoDetailUrl(videoId, options, hasPasswordVerifiedLocally(videoId))
+	const reqUrl = buildVideoDetailUrl(videoId, options)
 	const res = (await request.get(reqUrl, {})) as {
 		statusCode: number
 		data: unknown
@@ -85,18 +85,8 @@ export async function requestRemoteVideoDetail(videoId: string, options: VodPlay
 		;(error as Error & { statusCode: number; data: unknown }).data = res.data
 		throw error
 	}
-	const videoDetail = res.data as VideoDetail
-	if (!hasPasswordVerifiedLocally(videoId)) {
-		return videoDetail
-	}
-	return {
-		...videoDetail,
-		passwordRequired: false,
-		player: {
-			...(videoDetail.player || {}),
-			passwordRequired: false
-		}
-	} as VideoDetail
+	// A local flag is not server authorization; protected details must prompt again.
+	return res.data as VideoDetail
 }
 
 export async function verifyRemoteVideoPassword(params: {

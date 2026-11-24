@@ -12,6 +12,8 @@ import { SuperAdminTokenPayload } from '../auth/dto/auth.dto';
 import { ViewUrlService } from '../../video/view-url.service';
 import config from '../../config';
 import { vidFromVideoPoolId } from '../../common/tools';
+import { MediaAccessService } from '../../media/media-access.service';
+import { VideoModerationService } from '../../moderation/video-moderation.service';
 import {
   SuperVideoReviewActionDto,
   SuperVideoAuditLogQueryDto,
@@ -66,6 +68,8 @@ export class SuperVideoReviewService {
     private readonly cuplayerDataSource: DataSource,
     private readonly videoService: VideoService,
     private readonly viewUrlService: ViewUrlService,
+    private readonly mediaAccess: MediaAccessService,
+    private readonly moderation: VideoModerationService,
   ) {}
 
   async list(query: SuperVideoReviewQueryDto) {
@@ -132,6 +136,7 @@ export class SuperVideoReviewService {
       ...this.mapVideo(video, accountMap),
       history,
       watchUrl,
+      moderation: await this.moderation.latest(video.userid, video.video_pool_id),
     };
   }
 
@@ -340,6 +345,9 @@ export class SuperVideoReviewService {
       ) as Record<string, unknown> | null) || {};
     const review = this.parseReview(row.field2);
     const account = accountMap.get(row.userid);
+    const preview = (url: unknown) => this.mediaAccess.protectUrl(String(url || ''), {
+      kind: 'asset-preview', owner: row.userid, id: row.video_pool_id,
+    });
     return {
       videoPoolId: row.video_pool_id,
       userid: row.userid,
@@ -357,10 +365,10 @@ export class SuperVideoReviewService {
       reviewReason: review.reason || null,
       duration: String(ext.duration || '--:--'),
       size: Number(row.size || ext.source_filesize || 0),
-      coverUrl: String(
+      coverUrl: preview(
         ext.first_image_b || ext.first_image || ext.coverimage || '',
       ),
-      playbackUrl: String(
+      playbackUrl: preview(
         ext.default_videolink ||
           ext.mp4_link3 ||
           ext.mp4_link2 ||

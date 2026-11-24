@@ -143,12 +143,15 @@ import LinkLogo from './images/logo/link.png';
 import LockLogo from './images/logo/lock.png';
 import AnswerLogo from './images/logo/answer.png';
 import RocketLogo from './images/logo/rocket.png';
-import QrveoLogo from './images/logo/qrveo.png';
+import { BRAND_LOGO_URL } from '@/constants/brand';
 import GbosLogo from './images/logo/gbos.png';
 import CuplayerButton from '@/components/base-components/cuplayer-button.vue';
 import ImageSelector from '@/components/image-selector/image-selector.vue';
 import { useI18n } from '@/intl/i18n';
 import { copyTextToClipboard } from '@/tools/common';
+import { request } from '@/request';
+import { qrResource } from '@/utils/qr-resource';
+import { formatRequestErrorMessage } from '@/request/plugin/format-request-error-message';
 
 const props = withDefaults(
   defineProps<{
@@ -172,6 +175,19 @@ const qrCodeContainerRef = ref<HTMLDivElement | null>(null);
 const imageUrl = ref('');
 let qrCode: QRCodeStyling | null = null;
 const { t } = useI18n();
+const reservations = new Map<string, Promise<unknown>>();
+async function reserveQRCode() {
+  const resource = qrResource(props.url);
+  if (!resource) return;
+  const key = `${resource.pageType}:${resource.resourceId}`;
+  if (!reservations.has(key)) {
+    reservations.set(key, request.post('/watch-resolver/register-qr', resource).catch(error => {
+      reservations.delete(key);
+      throw error;
+    }));
+  }
+  await reservations.get(key);
+}
 
 const iconOptions = [
   { name: 'no-logo', icon: NoLogoImage, image: '' },
@@ -180,7 +196,7 @@ const iconOptions = [
   { name: 'lock', icon: LockLogo, image: LockLogo },
   { name: 'answer', icon: AnswerLogo, image: AnswerLogo },
   { name: 'rocket', icon: RocketLogo, image: RocketLogo },
-  { name: 'qrveo', icon: QrveoLogo, image: QrveoLogo },
+  { name: 'qrveo', icon: BRAND_LOGO_URL + '#mark', image: BRAND_LOGO_URL + '#mark' },
   { name: 'gbos', icon: GbosLogo, image: GbosLogo }
 ];
 
@@ -254,6 +270,12 @@ const getQRCode = (size = 200) => {
 
 const updateQRCode = async (size = 200) => {
   if (!qrCodeRef.value) {
+    return;
+  }
+  try { await reserveQRCode(); } catch (error) {
+    qrCodeRef.value.replaceChildren();
+    qrCode = null;
+    Toast.error(formatRequestErrorMessage(error));
     return;
   }
   const userQRCode = getQRCode(size);
@@ -437,6 +459,10 @@ const createTempQRCodeImage = async (
  * @param isBig - 是否保存大图（true: 650px, false: 200px）
  */
 const saveQRCode = async (isBig: boolean) => {
+  try { await reserveQRCode(); } catch (error) {
+    Toast.error(formatRequestErrorMessage(error));
+    return;
+  }
   // 检查二维码实例是否存在
   if (!qrCode) {
     return;

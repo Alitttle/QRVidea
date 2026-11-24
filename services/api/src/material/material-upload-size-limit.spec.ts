@@ -14,7 +14,11 @@
 import { MaterialService } from './material.service';
 import { MaterialType } from './entity/material.entity';
 import { BUCKETS } from '../ali-oss/ali-oss-bucket';
-import { MATERIAL_MAX_FILE_SIZE, resolveMaterialMaxFileSize } from '../cos/cos.service';
+import {
+  MATERIAL_MAX_FILE_SIZE,
+  resolveMaterialMaxFileSize,
+} from '../cos/cos.service';
+import config from '../config';
 
 const USER = 'cc-user-1';
 const MID = '11111111-1111-4111-8111-111111111111';
@@ -24,13 +28,14 @@ const FILE_URL = `https://cuplayer-material.oss-cn-shenzhen.aliyuncs.com/${OBJEC
 const PDF_LIMIT = MATERIAL_MAX_FILE_SIZE.pdf;
 
 describe('MaterialService 上传侧素材大小上限（R-F2）', () => {
+  const originalMode = config.deployMode;
   let service: MaterialService;
   let materialRepository: {
     findOne: jest.Mock;
     update: jest.Mock;
   };
   let redis: { zrem: jest.Mock };
-  let spaceStatService: { updateDiskspace: jest.Mock };
+  let spaceStatManager: { updateSpaceStat: jest.Mock };
   let aliOssService: { headObjectSize: jest.Mock; delete: jest.Mock };
   let censorService: { pornIdentify: jest.Mock };
 
@@ -52,12 +57,14 @@ describe('MaterialService 上传侧素材大小上限（R-F2）', () => {
     } as never);
 
   beforeEach(() => {
+    // This suite retains the cloud HEAD fallback contract. Private mode fails closed elsewhere.
+    config.deployMode = 'cloud';
     materialRepository = {
       findOne: jest.fn().mockResolvedValue(buildMaterial()),
       update: jest.fn().mockResolvedValue({ affected: 1 }),
     };
     redis = { zrem: jest.fn().mockResolvedValue(1) };
-    spaceStatService = { updateDiskspace: jest.fn().mockResolvedValue(null) };
+    spaceStatManager = { updateSpaceStat: jest.fn().mockResolvedValue(null) };
     aliOssService = {
       headObjectSize: jest.fn().mockResolvedValue(777),
       delete: jest.fn().mockResolvedValue(true),
@@ -67,15 +74,17 @@ describe('MaterialService 上传侧素材大小上限（R-F2）', () => {
     service = new MaterialService(
       materialRepository as never,
       {} as never,
-      {} as never,
       redis as never,
       {} as never,
-      spaceStatService as never,
       {} as never,
-      censorService as never,
+      spaceStatManager as never,
+      {} as never,
       aliOssService as never,
       { clearResourceItemStateCache: jest.fn() } as never,
     );
+  });
+  afterEach(() => {
+    config.deployMode = originalMode;
   });
 
   // ------------------------------------------------------------------
@@ -97,15 +106,15 @@ describe('MaterialService 上传侧素材大小上限（R-F2）', () => {
 
     // 既有失败收尾：素材置 error、移出上传心跳
     expect(materialRepository.update).toHaveBeenCalledWith(
-      { materialId: MID },
+      { materialId: MID, userid: USER, status: 'preuploading' },
       expect.objectContaining({ status: 'error' }),
     );
     expect(redis.zrem).toHaveBeenCalled();
 
     // 未成功 → 不上报空间、不置 success
-    expect(spaceStatService.updateDiskspace).not.toHaveBeenCalled();
+    expect(spaceStatManager.updateSpaceStat).not.toHaveBeenCalled();
     expect(materialRepository.update).not.toHaveBeenCalledWith(
-      { materialId: MID },
+      { materialId: MID, userid: USER, status: 'preuploading' },
       expect.objectContaining({ status: 'success' }),
     );
   });
@@ -127,10 +136,10 @@ describe('MaterialService 上传侧素材大小上限（R-F2）', () => {
     expect(result.success).toBe(false);
     expect(String(result.message)).toContain('大小限制');
     expect(materialRepository.update).toHaveBeenCalledWith(
-      { materialId: MID },
+      { materialId: MID, userid: USER, status: 'preuploading' },
       expect.objectContaining({ status: 'error' }),
     );
-    expect(spaceStatService.updateDiskspace).not.toHaveBeenCalled();
+    expect(spaceStatManager.updateSpaceStat).not.toHaveBeenCalled();
   });
 
   it('真实大小正好等于上限 → 允许（边界：只拒绝 > 上限）', async () => {
@@ -140,7 +149,7 @@ describe('MaterialService 上传侧素材大小上限（R-F2）', () => {
 
     expect(result.success).toBe(true);
     expect(materialRepository.update).toHaveBeenCalledWith(
-      { materialId: MID },
+      { materialId: MID, userid: USER, status: 'preuploading' },
       expect.objectContaining({ status: 'success' }),
     );
   });
@@ -155,15 +164,16 @@ describe('MaterialService 上传侧素材大小上限（R-F2）', () => {
 
     expect(result.success).toBe(true);
     expect(materialRepository.update).toHaveBeenCalledWith(
-      { materialId: MID },
+      { materialId: MID, userid: USER, status: 'preuploading' },
       expect.objectContaining({
         status: 'success',
         fileUrl: FILE_URL,
         fileSize: 777,
       }),
     );
-    expect(spaceStatService.updateDiskspace).toHaveBeenCalledWith(
-      expect.objectContaining({ userid: USER, changeSpace: 777 }),
+    expect(spaceStatManager.updateSpaceStat).toHaveBeenCalledWith(
+      expect.objectContaining({ userid: USER, diskspace: 777 }),
+      0,
     );
   });
 
@@ -177,11 +187,12 @@ describe('MaterialService 上传侧素材大小上限（R-F2）', () => {
 
     expect(result.success).toBe(true);
     expect(materialRepository.update).toHaveBeenCalledWith(
-      { materialId: MID },
+      { materialId: MID, userid: USER, status: 'preuploading' },
       expect.objectContaining({ status: 'success' }),
     );
-    expect(spaceStatService.updateDiskspace).toHaveBeenCalledWith(
-      expect.objectContaining({ userid: USER, changeSpace: 100 }),
+    expect(spaceStatManager.updateSpaceStat).toHaveBeenCalledWith(
+      expect.objectContaining({ userid: USER, diskspace: 100 }),
+      0,
     );
     expect(materialRepository.update).not.toHaveBeenCalledWith(
       { materialId: MID },
@@ -196,9 +207,9 @@ describe('MaterialService 上传侧素材大小上限（R-F2）', () => {
 
     expect(result.success).toBe(true);
     expect(materialRepository.update).toHaveBeenCalledWith(
-      { materialId: MID },
+      { materialId: MID, userid: USER, status: 'preuploading' },
       expect.objectContaining({ status: 'success' }),
     );
-    expect(spaceStatService.updateDiskspace).toHaveBeenCalled();
+    expect(spaceStatManager.updateSpaceStat).toHaveBeenCalled();
   });
 });

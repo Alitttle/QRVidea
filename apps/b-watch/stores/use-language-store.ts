@@ -30,7 +30,7 @@ export const useLanguageStore = defineStore('language', () => {
   ];
 
   /** 当前语言，全拼 */
-  const currentLanguage = ref<string>('English');
+  const currentLanguage = ref<string>('Spanish');
 
   /** 当前语言配置 */
   const currentLanguageConfig = computed(() => {

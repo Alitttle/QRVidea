@@ -178,6 +178,7 @@ export default {
     'VOD_HLS_INTERNAL_DOMAIN',
     'http://nginx-vod:8080',
   ),
+  mediaInternalToken: envOr('MEDIA_INTERNAL_TOKEN', ''),
   // 观看页/分享 URL（admin 运行时注入同源值）
   watchDomain: envOr(
     'WATCH_DOMAIN',
@@ -205,7 +206,7 @@ export default {
     pass: process.env.SMTP_PASS || process.env.EMAIL_PASS || '',
     SMTP: process.env.SMTP_HOST || process.env.EMAIL_SMTP || '',
     IMAP: process.env.EMAIL_IMAP || '',
-    name: process.env.EMAIL_FROM_NAME || 'VOD Private',
+    name: process.env.EMAIL_FROM_NAME || 'QRVidea',
     port: parsePositiveInt(process.env.SMTP_PORT, 25),
     secure: parseBool(process.env.SMTP_SECURE, false),
   },

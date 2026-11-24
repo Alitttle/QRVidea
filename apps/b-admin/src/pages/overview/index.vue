@@ -17,7 +17,7 @@
       <div class="home-hero__content">
         <div class="home-eyebrow home-hero__eyebrow">
           <span class="home-eyebrow__pulse" aria-hidden="true"></span>
-          QRVEO · VIDEO OPERATIONS
+          QRVidea · {{ t('common_nav.workspace') }}
         </div>
         <h1 id="home-slogan" class="home-hero__title home-hero__title--studio">
           <span>{{ t('home_page.hero_title') }}</span>
@@ -54,7 +54,7 @@
         <div
           v-if="!dashboardOnly"
           class="home-hero__signals"
-          aria-label="QRVeo capabilities"
+          :aria-label="t('home_page.modules_title')"
         >
           <span>
             <i class="is-green" aria-hidden="true"></i>
@@ -690,7 +690,7 @@
             {{ t('nav_sidebar.account_info') }}
           </router-link>
         </nav>
-        <span>© {{ currentYear }} QRVeo</span>
+        <span>© {{ currentYear }} QRVidea</span>
       </footer>
       </template>
     </div>

@@ -12,7 +12,11 @@ test('private album share route renders local album data and video links', () =>
     'utf8',
   )
   assert.match(source, /\/album\/share\//)
-  assert.match(source, /\/front\/video\/view\?vid=/)
+  assert.match(source, /new URL\('\.\.\/front\/video\/view', window.location.href\)/)
+  assert.equal(new URL('../front/video/view', 'https://watch.test/watch/album/index.html').pathname, '/watch/front/video/view')
+  assert.match(source, /\?vid=/)
+  assert.match(source, /<html lang="es-MX">/)
+  assert.match(source, /Tecnología de QRVidea/)
   assert.match(source, /Cache-Control/)
   assert.match(source, /videoPoolId/)
 })

@@ -15,12 +15,14 @@ test('brand slogan and translated home hero stay aligned', () => {
   const html = read('index.html');
   const zhCN = JSON.parse(read('src/intl/locales/zh_CN.json'));
 
-  assert.match(brand, new RegExp(slogan));
+  assert.match(brand, /Escanea y visualiza · Consulta tus datos/);
   assert.match(header, /BRAND_SLOGAN/);
   assert.match(header, /brand-entry__copy/);
   assert.match(home, /home_page\.hero_title/);
   assert.equal(zhCN.home_page.hero_title, slogan);
-  assert.match(html, new RegExp(`${slogan} \\| QRVeo`));
+  assert.match(html, /<html lang="es-MX">/);
+  assert.match(html, /Escanea y reproduce \| QRVidea/);
+  assert.match(html, /Preparando tu espacio de trabajo/);
 });
 
 test('home page includes actionable dashboard and mobile navigation', () => {
@@ -56,44 +58,13 @@ test('home page includes actionable dashboard and mobile navigation', () => {
   }
 });
 
-test('merchant readiness covers audience, case, plans, QR and device checks', () => {
-  const readiness = read(
-    'src/pages/overview/components/MerchantReadinessSection.vue'
-  );
-  const tutorial = read(
-    'src/pages/overview/components/MerchantTutorialDialog.vue'
-  );
-
-  for (const pattern of [
-    /readiness_audience_title/,
-    /readiness_case_title/,
-    /readiness_plan_title/,
-    /ACCOUNT_UPGRADE_PLANS/,
-    /QRCodeStyling/,
-    /canPlayType/,
-    /#\/\?tutorial=1/,
-    /id="merchant-plan-options"/,
-    /id="merchant-plan-compare"/,
-    /PLAN_COMPARE_SECTIONS/,
-    /togglePlanCompare/,
-    /scrollToPlans/,
-    /plan\.rows\.map/,
-    /merchant-plan-card__cta/,
-    /\/register/,
-    /\/secure\/upload/
-  ]) {
-    assert.match(readiness, pattern);
-  }
-
-  for (const pattern of [
-    /flow_step_content/,
-    /flow_step_reach/,
-    /flow_step_capture/,
-    /flow_step_growth/,
-    /tutorial_review_title/
-  ]) {
-    assert.match(tutorial, pattern);
-  }
+test('merchant readiness links each audience to the matching workspace tool', () => {
+  const readiness = read('src/pages/overview/components/MerchantReadinessSection.vue');
+  for (const key of ['readiness_audience_title', 'readiness_aud1_title', 'readiness_aud2_title', 'readiness_aud3_title']) assert.ok(readiness.includes(key));
+  for (const route of ['/secure/video', '/secure/custom-page', '/secure/user-messages']) assert.ok(readiness.includes("route: '" + route + "'"));
+  assert.match(readiness, /:to="audience.route"/);
+  const tutorial = read('src/pages/overview/components/MerchantTutorialDialog.vue');
+  for (const key of ['flow_step_content', 'flow_step_reach', 'flow_step_capture', 'flow_step_growth', 'tutorial_review_title']) assert.ok(tutorial.includes(key));
 });
 
 test('guest navigation and search remain actionable after logout', () => {
@@ -106,7 +77,7 @@ test('guest navigation and search remain actionable after logout', () => {
   assert.match(search, /\/solutions\/plans/);
   assert.match(
     search,
-    /v-if="!hasUser"[\s\S]*?to="\/login"[\s\S]*?to="\/register"/
+    /v-if="!hasUser"[\s\S]*?openAuthEntry\('login'\)[\s\S]*?openAuthEntry\('register'\)/
   );
 });
 
@@ -158,7 +129,7 @@ test('public root uses the same workspace version for guest and member', () => {
   );
   assert.match(
     router,
-    /path:\s*'\/login',\s*component:\s*\(\)\s*=>\s*import\('@\/pages\/login\.vue'\)/
+    /path:\s*'\/login',\s*redirect:\s*\(to\)\s*=>\s*resolveAuthEntryRedirect\('login', to\.query\)/
   );
   assert.match(gateway, /<workspace-shell>/);
   assert.match(gateway, /<overview-page \/>/);

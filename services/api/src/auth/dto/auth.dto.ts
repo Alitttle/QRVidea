@@ -8,7 +8,9 @@ import {
   MaxLength,
   IsEmail,
   Length,
+  Matches,
 } from 'class-validator';
+import { NEW_PASSWORD_PATTERN, NEW_PASSWORD_MESSAGE } from '../password-policy';
 
 export class SignDto {
   @ApiProperty({
@@ -93,7 +95,7 @@ export class EmailRegisterDto {
   })
   @IsString()
   @IsNotEmpty({ message: '密码不能为空' })
-  @Length(5, 16, { message: '请输入长度为5到16位的密码' })
+  @Matches(NEW_PASSWORD_PATTERN, { message: NEW_PASSWORD_MESSAGE })
   password: string;
 
   @ApiProperty({
@@ -130,6 +132,7 @@ export class RegisterDto extends UserBaseInfo {
   })
   @IsString()
   @IsNotEmpty()
+  @Matches(NEW_PASSWORD_PATTERN, { message: NEW_PASSWORD_MESSAGE })
   password?: string;
 
   @ApiProperty({
@@ -317,7 +320,7 @@ export class ChangePasswordDto {
   })
   @IsNotEmpty({ message: '新密码不能为空' })
   @IsString()
-  @Length(5, 16, { message: '请输入长度为5到16位的密码' })
+  @Matches(NEW_PASSWORD_PATTERN, { message: NEW_PASSWORD_MESSAGE })
   password: string;
 
   @ApiProperty({
@@ -420,7 +423,7 @@ export class TrialUpgradeDto {
   })
   @IsString()
   @IsNotEmpty({ message: '密码不能为空' })
-  @Length(8, 16, { message: '密码长度应为8到16位' })
+  @Matches(NEW_PASSWORD_PATTERN, { message: NEW_PASSWORD_MESSAGE })
   password: string;
 
   @ApiProperty({

@@ -8,9 +8,9 @@ import {
   IsString,
   Matches,
   MaxLength,
-  MinLength,
 } from 'class-validator';
 import { Type } from 'class-transformer';
+import { NEW_PASSWORD_PATTERN, NEW_PASSWORD_MESSAGE } from '../../auth/password-policy';
 
 export class ListUserChildrenQueryDto {
   @ApiPropertyOptional({ description: '页码', default: 1 })
@@ -47,8 +47,7 @@ export class CreateUserChildrenDto {
   @ApiProperty({ description: '密码（明文，服务端 LittleSHA1）' })
   @IsNotEmpty()
   @IsString()
-  @MinLength(6)
-  @MaxLength(64)
+  @Matches(NEW_PASSWORD_PATTERN, { message: NEW_PASSWORD_MESSAGE })
   password: string;
 
   @ApiProperty({ description: '子账号用户名' })
@@ -110,8 +109,7 @@ export class UpdateUserChildrenDto {
   @ApiPropertyOptional({ description: '新密码（可选）' })
   @IsOptional()
   @IsString()
-  @MinLength(6)
-  @MaxLength(64)
+  @Matches(NEW_PASSWORD_PATTERN, { message: NEW_PASSWORD_MESSAGE })
   password?: string;
 
   @ApiProperty({ description: '子账号用户名' })

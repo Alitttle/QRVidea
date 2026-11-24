@@ -4,7 +4,7 @@
       class="sidebar-logo-hit"
       role="button"
       tabindex="0"
-      aria-label="收起或展开侧栏"
+      :aria-label="t(collapse ? 'common_nav.expand_sidebar' : 'common_nav.collapse_sidebar')"
       @click.stop="handleCollapseClick"
       @keydown.enter.prevent="handleCollapseClick"
       @keydown.space.prevent="handleCollapseClick"
@@ -21,7 +21,8 @@
         class="sidebar-brand-link"
         to="/secure/video"
       >
-        <span class="sidebar-brand-wordmark">{{ title || 'QRVeo' }}</span>
+        <img v-if="logo" :src="logo + '#mark'" class="sidebar-brand-mark" alt="" />
+        <span class="sidebar-brand-wordmark">{{ title || 'QRVidea' }}</span>
       </router-link>
     </transition>
   </div>
@@ -30,6 +31,9 @@
 <script lang="ts" setup>
 import { Icon as PlvIcon } from '@polyv/polyv-ui/lib-admin';
 import { useSystemSettingStore } from '@/store/system-setting';
+import { useI18n } from '@/intl/i18n';
+
+const { t } = useI18n();
 
 const systemSettingStore = useSystemSettingStore();
 defineProps({
@@ -120,9 +124,10 @@ const handleCollapseClick = () => {
     display: block;
     flex-shrink: 0;
     width: 32px;
-    height: 28px;
-    object-fit: cover;
-    object-position: left center;
+    height: 32px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 4px;
   }
 
   .sidebar-brand-wordmark {

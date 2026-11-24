@@ -1,0 +1,73 @@
+{
+  "viewport": [
+    360,
+    800
+  ],
+  "browser": "157.0.8103.79",
+  "checks": {
+    "noMediaFileOnLoad": {
+      "pass": true,
+      "detail": []
+    },
+    "layout": {
+      "pass": true,
+      "detail": {
+        "width": 360,
+        "scrollWidth": 360,
+        "height": 800,
+        "ctaBottom": 455,
+        "ctaHit": true,
+        "totalHeight": 1123
+      }
+    },
+    "renderer": {
+      "pass": true,
+      "detail": "2d"
+    },
+    "preview-photo": {
+      "pass": true,
+      "detail": [
+        600,
+        800
+      ]
+    },
+    "qrAndDirectExample": {
+      "pass": true,
+      "detail": "qr"
+    },
+    "textEntry": {
+      "pass": true,
+      "detail": "audio"
+    },
+    "consoleAndHttp": {
+      "pass": true,
+      "detail": {
+        "errors": [],
+        "httpErrors": []
+      }
+    }
+  },
+  "browserUA": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.7390.37 Mobile Safari/537.36",
+  "performance": {
+    "domContentLoadedMs": 21,
+    "loadMs": 80,
+    "fcpMs": 488,
+    "lcpMs": 488,
+    "timeToWebglReadyMs": null,
+    "transferBytes": 243168,
+    "resourceCount": 11,
+    "startupRequests": [
+      "/hero-demo/assets/glass-wave.webp",
+      "/hero-demo/hero.css",
+      "/hero-demo/assets/manrope-latin.woff2",
+      "/hero-demo/assets/preview.css",
+      "/hero-demo/hero.js",
+      "/hero-demo/assets/demo-qr.png",
+      "/hero-demo/assets/qrvidea.webp",
+      "/hero-demo/media.js",
+      "/hero-demo/assets/flor-poster.webp",
+      "/hero-demo/assets/sendero.webp",
+      "/hero-demo/assets/brand-mark.png"
+    ]
+  }
+}

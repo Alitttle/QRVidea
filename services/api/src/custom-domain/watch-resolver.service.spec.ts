@@ -24,8 +24,8 @@ import { ForbiddenException, NotFoundException } from '@nestjs/common';
 import { WatchResolverService } from './watch-resolver.service';
 import { CustomDomainService } from './custom-domain.service';
 import { VideoColumnService } from '../video-column/video-column.service';
-import { UnionUserManager } from '../resource-check/union-user-manager.service';
-import { CommonUserUtilsService } from '../common-user-utils/common-user-utils';
+import { TrialService } from '../trial/trial.service';
+import { VideoPoolEntityFactory } from '../video/entity/video_pool.entity';
 import { CustomPage } from '../custom-page/entity/custom-page.entity';
 import { Album } from '../album/entity/album.entity';
 import { Material } from '../material/entity/material.entity';
@@ -40,12 +40,7 @@ describe('WatchResolverService', () => {
   const videoColumnService = {
     getUserIdByColumnRid: jest.fn(),
   };
-  const unionUserManager = {
-    getUnionIdByVodUserId: jest.fn(),
-  };
-  const commonUserUtilsService = {
-    getCcUserId: jest.fn(),
-  };
+  const trialService = { assertPublic: jest.fn().mockResolvedValue(undefined) };
   const customPageRepository = {
     findOne: jest.fn(),
   };
@@ -59,13 +54,13 @@ describe('WatchResolverService', () => {
 
   beforeEach(async () => {
     jest.clearAllMocks();
+    trialService.assertPublic.mockReset().mockResolvedValue(undefined);
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         WatchResolverService,
         { provide: CustomDomainService, useValue: customDomainService },
         { provide: VideoColumnService, useValue: videoColumnService },
-        { provide: UnionUserManager, useValue: unionUserManager },
-        { provide: CommonUserUtilsService, useValue: commonUserUtilsService },
+        { provide: TrialService, useValue: trialService },
         {
           provide: getRepositoryToken(CustomPage, 'polyv'),
           useValue: customPageRepository,
@@ -141,15 +136,38 @@ describe('WatchResolverService', () => {
       status: CustomDomainStatus.ENABLED,
       aliasName: 'video.example.com',
     });
-    albumRepository.findOne.mockResolvedValue({ userId: 'cc-user-1' });
-    unionUserManager.getUnionIdByVodUserId.mockResolvedValue('owner1');
+    albumRepository.findOne.mockResolvedValue({ userId: 'owner1' });
+
 
     await expect(
-      service.assertAccess({
+      service.assertAccessWithCcUserIdFallback({
         host: 'video.example.com',
         pageType: 'album',
         resourceId: 'album-123',
       }),
     ).resolves.toEqual({ result: 'allow' });
   });
+  afterEach(() => jest.restoreAllMocks());
+
+  it('checks the stored video owner and trial deadline on the public Mexico host', async () => {
+    const owner = 'p7db5b91c3'; const id = owner + 'video1';
+    const repository = { findOne: jest.fn().mockResolvedValue({ userid: owner }) };
+    jest.spyOn(VideoPoolEntityFactory, 'getRepository').mockReturnValue(repository as any);
+    await expect(service.assertAccessWithCcUserIdFallback({ host: 'videa.qrveo.com', pageType: 'video', resourceId: id + '_p' })).resolves.toEqual({ result: 'allow' });
+    expect(repository.findOne).toHaveBeenCalledWith({ where: { video_pool_id: id, userid: owner } });
+    expect(trialService.assertPublic).toHaveBeenCalledWith(owner);
+    expect(customDomainService.getByHost).not.toHaveBeenCalled();
+  });
+
+  it('cannot infer ownership from a forged video ID prefix when the record does not exist', async () => {
+    jest.spyOn(VideoPoolEntityFactory, 'getRepository').mockReturnValue({ findOne: jest.fn().mockResolvedValue(null) } as any);
+    await expect(service.resolveOwnerUserId('video', 'p7db5b91c3missing_p')).resolves.toBeNull();
+  });
+
+  it('rejects an expired owner on the platform host before any public playback is allowed', async () => {
+    albumRepository.findOne.mockResolvedValue({ userId: 'expired-owner' });
+    trialService.assertPublic.mockRejectedValue(new ForbiddenException('TRIAL_EXPIRED'));
+    await expect(service.assertAccessWithCcUserIdFallback({ host: 'videa.qrveo.com', pageType: 'album', resourceId: 'album-1' })).rejects.toThrow(ForbiddenException);
+  });
+
 });

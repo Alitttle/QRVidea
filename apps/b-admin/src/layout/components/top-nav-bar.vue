@@ -222,7 +222,7 @@ const { t } = useI18n();
 
 const showUser = computed(() => userInfo.value?.email || '');
 const userDisplayName = computed(
-  () => userInfo.value?.name || showUser.value || 'QRVeo'
+  () => userInfo.value?.name || showUser.value || 'QRVidea'
 );
 const hasUser = computed(() => Boolean(showUser.value || userInfo.value?.name));
 const avatarText = computed(() => {

@@ -1,4 +1,4 @@
-"""QRveo local product slice. Run with the bundled Python 3.12 runtime."""
+"""QRVidea local product slice. Run with the bundled Python 3.12 runtime."""
 
 import html
 import hashlib
@@ -333,14 +333,14 @@ class Handler(BaseHTTPRequestHandler):
         else:
             super().log_request(code, size)
 
-    def send_bytes(self, status, body, mime="application/json", extra=None, policy=None):
+    def send_bytes(self, status, body, mime="application/json", extra=None, policy=None, cache_control="no-store"):
         self.send_response(status)
         self.send_header("Content-Type", mime)
         self.send_header("Content-Length", str(len(body)))
         self.send_header("X-Content-Type-Options", "nosniff")
-        self.send_header("Cache-Control", "no-store")
+        self.send_header("Cache-Control", cache_control)
         self.send_header("Referrer-Policy", "no-referrer")
-        self.send_header("Content-Security-Policy", policy or "default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self'; " + page_presets.STYLE_POLICY + f"; connect-src 'self' {BACKEND_API_URL}; frame-src {BACKEND_ADMIN_URL}; script-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'")
+        self.send_header("Content-Security-Policy", policy or "default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self'; " + page_presets.STYLE_POLICY + f"; connect-src 'self' {BACKEND_API_URL}; frame-src {BACKEND_ADMIN_URL}/; script-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'")
         if extra:
             for key, value in extra.items():
                 self.send_header(key, value)
@@ -597,6 +597,8 @@ class Handler(BaseHTTPRequestHandler):
             if not local.is_file(): return self.error(404,'Not found')
             return self.send_bytes(200,local.read_bytes(),mime,policy=custom_pages.POLICY)
         static = {
+            '/robots.txt': (ROOT / 'robots.txt', 'text/plain; charset=utf-8'),
+            '/sitemap.xml': (ROOT / 'sitemap.xml', 'application/xml; charset=utf-8'),
             '/platform-ops': (ROOT / 'platform-ops/index.html', 'text/html; charset=utf-8'),
             '/platform-ops/main.js': (ROOT / 'platform-ops/main.js', 'text/javascript; charset=utf-8'),
             '/platform-ops/main.css': (ROOT / 'platform-ops/main.css', 'text/css; charset=utf-8'),
@@ -630,6 +632,9 @@ class Handler(BaseHTTPRequestHandler):
             '/builder.css': (ROOT / 'builder.css', 'text/css; charset=utf-8'),
             '/builder-content.css': (ROOT / 'builder-content.css', 'text/css; charset=utf-8'),
             "/": (ROOT / "welcome.html", "text/html; charset=utf-8"),
+            "/privacy": (ROOT / "privacy.html", "text/html; charset=utf-8"),
+            "/terms": (ROOT / "terms.html", "text/html; charset=utf-8"),
+            "/legal.css": (ROOT / "legal.css", "text/css; charset=utf-8"),
             "/console-v3.css": (ROOT / "console-v3.css", "text/css; charset=utf-8"),
             "/console-v3.js": (ROOT / "console-v3.js", "text/javascript; charset=utf-8"),
             "/qr-center.js": (ROOT / "qr-center.js", "text/javascript; charset=utf-8"),
@@ -700,12 +705,21 @@ class Handler(BaseHTTPRequestHandler):
             "/auth.js": (ROOT / "auth.js", "text/javascript; charset=utf-8"),
             "/welcome.js": (ROOT / "welcome.js", "text/javascript; charset=utf-8"),
             "/i18n.js": (ROOT / "i18n.js", "text/javascript; charset=utf-8"),
-            "/logo.png": (ROOT.parent / "assets" / "QRveo-选定Logo原图.png", "image/png"),
-            "/favicon.ico": (ROOT.parent / "assets" / "QRveo-选定Logo原图.png", "image/png"),
+            "/qrvidea.svg": (ROOT / "qrvidea.svg", "image/svg+xml"),
+            "/logo.png": (ROOT.parent / "assets" / "QRVidea-选定Logo原图.png", "image/png"),
+            "/favicon.ico": (ROOT.parent / "assets" / "QRVidea-选定Logo原图.png", "image/png"),
             "/hero-bg.png": (ROOT.parent / "assets" / "QRVeo-Liquid-Glass-首屏背景-v2.png", "image/png"),
         }
         for route in ("/dashboard", "/pages", "/albums", "/columns", "/assets", "/analytics", "/account", "/team", "/usage", "/audience", "/column-manager", "/templates", "/qr", "/categories"):
             static[route] = (ROOT / "index.html", "text/html; charset=utf-8")
+        versioned_marketing_images = (
+            "hero-v1-desktop.webp", "hero-v1-mobile.webp",
+            "workflow-upload-v1.webp", "workflow-editor-v1.webp", "workflow-scan-v1.webp",
+        )
+        for name in versioned_marketing_images:
+            if path == "/marketing-media/" + name:
+                body = (ROOT / "marketing-media" / name).read_bytes()
+                return self.send_bytes(200, body, "image/webp", cache_control="public, max-age=31536000, immutable")
         if path in static:
             filename, mime = static[path]
             body = filename.read_bytes()
@@ -801,7 +815,7 @@ class Handler(BaseHTTPRequestHandler):
                     if user['kind']!='registered': raise media_library.LibraryError(403,'errorColumnRegister')
                     if len(parts)==2:
                         result=audience_management.listing(db,user['workspace_id'],query,export=path.endswith('.csv'))
-                        if isinstance(result,bytes): return self.send_bytes(200,result,'text/csv; charset=utf-8',{'Content-Disposition':'attachment; filename="qrveo-audience.csv"'})
+                        if isinstance(result,bytes): return self.send_bytes(200,result,'text/csv; charset=utf-8',{'Content-Disposition':'attachment; filename="qrvidea-audience.csv"'})
                         return self.send_json(200,result)
                     if parts==['api','audience','tags']: return self.send_json(200,audience_management.tag_list(db,user['workspace_id']))
                     if len(parts)==3: return self.send_json(200,audience_management.data(audience_management.owned(db,user['workspace_id'],parts[2])))
@@ -869,7 +883,7 @@ class Handler(BaseHTTPRequestHandler):
                 try:
                     result = analytics.report(db, user['workspace_id'], query, export=path.endswith('.csv'))
                     if isinstance(result, bytes):
-                        return self.send_bytes(200, result, 'text/csv; charset=utf-8', {'Content-Disposition': 'attachment; filename="qrveo-analytics.csv"'})
+                        return self.send_bytes(200, result, 'text/csv; charset=utf-8', {'Content-Disposition': 'attachment; filename="qrvidea-analytics.csv"'})
                     return self.send_json(200, result)
                 except media_library.LibraryError as error:
                     return self.library_error(error)
@@ -944,7 +958,7 @@ class Handler(BaseHTTPRequestHandler):
                     if not db.in_transaction: db.execute('BEGIN')
                     result = columns.responses(db, None, query, export=path.endswith('.csv'), workspace_id=user['workspace_id'])
                     if isinstance(result, bytes):
-                        return self.send_bytes(200, result, 'text/csv; charset=utf-8', {'Content-Disposition': 'attachment; filename="qrveo-workspace-responses.csv"'})
+                        return self.send_bytes(200, result, 'text/csv; charset=utf-8', {'Content-Disposition': 'attachment; filename="qrvidea-workspace-responses.csv"'})
                     return self.send_json(200, result)
                 except media_library.LibraryError as error:
                     return self.library_error(error)
@@ -958,7 +972,7 @@ class Handler(BaseHTTPRequestHandler):
                     if not db.in_transaction: db.execute('BEGIN')
                     result = columns.responses(db, page, query, export=parts[3].endswith('.csv'))
                     if isinstance(result, bytes):
-                        return self.send_bytes(200, result, 'text/csv; charset=utf-8', {'Content-Disposition': 'attachment; filename="qrveo-contacts.csv"'})
+                        return self.send_bytes(200, result, 'text/csv; charset=utf-8', {'Content-Disposition': 'attachment; filename="qrvidea-contacts.csv"'})
                     return self.send_json(200, result)
                 except media_library.LibraryError as error:
                     return self.library_error(error)
@@ -991,7 +1005,7 @@ class Handler(BaseHTTPRequestHandler):
                     page = dict(page)
                     page["state"] = "paused"
                 if page["state"] != "published":
-                    unavailable = f'<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QRveo</title><link rel="stylesheet" href="/app.css"><script src="/i18n.js" defer></script></head><body class="viewer"><main class="view-wrap">{LANGUAGE_CONTROL}<img class="view-logo" src="/logo.png" alt="QRveo"><h1 data-i18n="unavailable">Este contenido no está disponible.</h1></main></body></html>'
+                    unavailable = f'<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QRVidea</title><link rel="stylesheet" href="/app.css"><script src="/i18n.js" defer></script></head><body class="viewer"><main class="view-wrap">{LANGUAGE_CONTROL}<img class="view-logo" src="/qrvidea.svg" alt="QRVidea"><h1 data-i18n="unavailable">Este contenido no está disponible.</h1></main></body></html>'
                     return self.send_bytes(410, unavailable.replace('</head>',embed_head+'</head>').encode(), "text/html; charset=utf-8",policy=custom_pages.POLICY if embedded else None)
                 snapshot = json.loads(page["published_json"])
                 if not viewers.allowed(db, page, viewers.current(db, self.headers.get('Cookie')), self.current_user(db)):
@@ -1078,7 +1092,7 @@ class Handler(BaseHTTPRequestHandler):
                 extra_head += embed_head
                 rendered_blocks=video_options.decorate(rendered_blocks,snapshot['assets'],page['slug'],page_editor.current_id(db,page['id']))
                 extra_head += '<link rel="stylesheet" href="/video-options.css"><script src="/video-playback.js" defer></script>'
-                content = f'''<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(snapshot['title'])} · QRveo</title><link rel="stylesheet" href="/app.css"><script src="/i18n.js" defer></script>{extra_head}</head><body class="{body_class}" data-album-style="{viewer_style}"><main class="view-wrap">{LANGUAGE_CONTROL}<img class="view-logo" src="/logo.png" alt="QRveo"><p class="kicker" data-i18n="sharedContent">CONTENIDO COMPARTIDO</p><h1 data-localized-text="{title_data}" data-page-title>{html.escape(snapshot['title'])}</h1><p data-localized-text="{description_data}">{html.escape(snapshot['description'])}</p>{rendered_blocks}<small data-i18n="viewerFooter">Estás viendo contenido publicado en QRveo.</small></main></body></html>'''
+                content = f'''<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(snapshot['title'])} · QRVidea</title><link rel="stylesheet" href="/app.css"><script src="/i18n.js" defer></script>{extra_head}</head><body class="{body_class}" data-album-style="{viewer_style}"><main class="view-wrap">{LANGUAGE_CONTROL}<img class="view-logo" src="/qrvidea.svg" alt="QRVidea"><p class="kicker" data-i18n="sharedContent">CONTENIDO COMPARTIDO</p><h1 data-localized-text="{title_data}" data-page-title>{html.escape(snapshot['title'])}</h1><p data-localized-text="{description_data}">{html.escape(snapshot['description'])}</p>{rendered_blocks}<small data-i18n="viewerFooter">Estás viendo contenido publicado en QRVidea.</small></main></body></html>'''
                 return self.send_bytes(200, content.encode(), "text/html; charset=utf-8",policy=custom_pages.POLICY if embedded else None)
             if len(parts) == 4 and parts[:2] == ["api", "pages"] and parts[3].startswith("qr"):
                 user = self.require_user(db)
@@ -1097,15 +1111,15 @@ class Handler(BaseHTTPRequestHandler):
                             return self.error(404, 'Ruta no encontrada.')
                         raw = qr_exports.pdf([(page['slug'], matrix)], settings) if kind == 'pdf' else getattr(qr_exports, kind)(matrix, settings)
                         mime = {'svg': 'image/svg+xml', 'png': 'image/png', 'pdf': 'application/pdf'}[kind]
-                        return self.send_bytes(200, raw, mime, None if preview else {'Content-Disposition': f'attachment; filename="qrveo-{page["slug"]}.{kind}"'})
+                        return self.send_bytes(200, raw, mime, None if preview else {'Content-Disposition': f'attachment; filename="qrvidea-{page["slug"]}.{kind}"'})
                     except media_library.LibraryError as error:
                         return self.library_error(error)
                 if kind == "svg":
                     return self.send_bytes(200, qr_svg(matrix), "image/svg+xml",
-                                           None if preview else {"Content-Disposition": f'attachment; filename="qrveo-{page["slug"]}.svg"'})
+                                           None if preview else {"Content-Disposition": f'attachment; filename="qrvidea-{page["slug"]}.svg"'})
                 if kind == "png":
                     return self.send_bytes(200, qr_png(matrix), "image/png",
-                                           {"Content-Disposition": f'attachment; filename="qrveo-{page["slug"]}.png"'})
+                                           {"Content-Disposition": f'attachment; filename="qrvidea-{page["slug"]}.png"'})
         return self.error(404, "Ruta no encontrada.")
 
     def do_POST(self):
@@ -1162,9 +1176,9 @@ class Handler(BaseHTTPRequestHandler):
                                 for page, url in selected:
                                     matrix = qr_matrix(url)
                                     for format_name in ('png', 'svg'):
-                                        archive.writestr('qrveo-' + page['slug'] + '.' + format_name, getattr(qr_exports, format_name)(matrix, settings))
+                                        archive.writestr('qrvidea-' + page['slug'] + '.' + format_name, getattr(qr_exports, format_name)(matrix, settings))
                             payload, mime, extension = output.getvalue(), 'application/zip', 'zip'
-                        return self.send_bytes(200, payload, mime, {'Content-Disposition': f'attachment; filename="qrveo-codes.{extension}"'})
+                        return self.send_bytes(200, payload, mime, {'Content-Disposition': f'attachment; filename="qrvidea-codes.{extension}"'})
                     except media_library.LibraryError as error:
                         return self.library_error(error)
                 if parts[:2] == ['api', 'viewer']:
@@ -1600,7 +1614,7 @@ if __name__ == "__main__":
     initialize()
     host = os.getenv("QRVEO_BIND_HOST", "127.0.0.1")
     port = int(os.getenv("QRVEO_PORT", "8765"))
-    print(f"QRveo local: http://{host}:{port}")
+    print(f"QRVidea local: http://{host}:{port}")
     httpd = ThreadingHTTPServer((host, port), Handler)
     worker = media_processing.Worker(DATA, DB)
     worker.start()

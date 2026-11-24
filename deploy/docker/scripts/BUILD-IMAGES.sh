@@ -60,7 +60,7 @@ build_if_present() {
 }
 
 build_if_present "cuplayer-admin" "${REPO_ROOT}/apps/b-admin"
-build_if_present "a-site" "${REPO_ROOT}/apps/a-site" "Dockerfile"
+build_if_present "mexico-official" "${REPO_ROOT}/apps/a-site" "Dockerfile"
 build_if_present "kingsway-front" "${REPO_ROOT}/apps/b-watch" "Dockerfile.private"
 build_if_present "kingsway-player" "${REPO_ROOT}/services/player"
 build_if_present "global-vod-encoder" "${REPO_ROOT}/services/encoder-worker" "Dockerfile.private"
@@ -70,7 +70,7 @@ build_if_present "s3mc" "${ROOT_DIR}/images/s3mc"
 log "完成。请用 SAVE_IMAGES=1 ./scripts/build-release.sh 或 scripts/SAVE-IMAGES.sh 导出 tar"
 echo "vod-private/polyv-cuplayer-node:${VERSION}"
 echo "vod-private/cuplayer-admin:${VERSION}"
-echo "vod-private/a-site:${VERSION}"
+echo "vod-private/mexico-official:${VERSION}"
 echo "vod-private/kingsway-front:${VERSION}"
 echo "vod-private/kingsway-player:${VERSION}"
 echo "vod-private/global-vod-encoder:${VERSION}"

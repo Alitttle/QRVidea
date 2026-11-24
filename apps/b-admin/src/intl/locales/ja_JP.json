@@ -166,7 +166,7 @@
     "resource_account": "アカウント情報",
     "resource_upgrade": "プラン管理",
     "help_kicker": "ガイド",
-    "help_title": "QRVeoを始める",
+    "help_title": "QRVideaを始める",
     "help_description": "最初の動画から最初のユーザー情報まで、重要な4ステップを順に進めます。",
     "help_q1": "最初の動画QRコードはどう作りますか？",
     "help_a1": "動画管理でアップロードし、行の操作からQRを生成します。印刷物、SNS、Web、店頭で利用できます。",
@@ -1058,7 +1058,8 @@
     "err_replace_extension_mismatch": "拡張子が .{ext} のファイルを選択してください",
     "err_replace_no_file": "差し替えるファイルを選択してください",
     "err_replace_too_large": "ファイルがサイズ上限（{max}）を超えています",
-    "selector_pdf_replace_hint": "PDF を差し替えてもページのリンクと QR コードは変わりません。"
+    "selector_pdf_replace_hint": "PDF を差し替えてもページのリンクと QR コードは変わりません。",
+    "upload_err_auth": "セッションが切れたか、サービスを利用できません。再度ログインするか、後でもう一度お試しください。"
   },
   "common_nav": {
     "switch_old": "旧管理画面へ切り替え",
@@ -1103,7 +1104,9 @@
     "lang_ko_KR": "한국어",
     "lang_ja_JP": "日本語",
     "lang_zh_TW": "繁體中文",
-    "lang_es_ES": "Español"
+    "lang_es_ES": "Español",
+    "workspace": "ワークスペース",
+    "brand_slogan": "スキャンで視聴・データを確認"
   },
   "account_info": {
     "page_title": "アカウント情報",
@@ -1238,7 +1241,7 @@
     "placeholder_new": "新しいパスワードを入力",
     "placeholder_confirm": "確認のため再入力",
     "btn_save": "保存",
-    "err_pattern": "パスワードは8〜16文字で、数字と英字を含む必要があります",
+    "err_pattern": "パスワードは8～20文字で、大文字・小文字・数字をそれぞれ含めてください。",
     "err_mismatch": "入力したパスワードが一致しません",
     "toast_change_ok": "パスワードを変更しました",
     "toast_set_ok": "パスワードを設定しました",
@@ -1324,7 +1327,7 @@
     "contract_desc": "契約書が必要な場合は、公式サポートへご連絡ください。下のリンクからWeChat QRコードをスキャンして追加してください。",
     "btn_contact": "サポートに連絡",
     "contact_dialog_title": "お問い合わせ",
-    "contact_dialog_qr_alt": "QRVeo WeChatサポートQRコード",
+    "contact_dialog_qr_alt": "QRVidea WeChatサポートQRコード",
     "contact_dialog_tips_html": "ご案内：<br/>1. すべてのサービスで付加価値税電子普通請求書を発行します。QRコードをスキャンして公式WeChatサポートを追加してください。<br/>2. 契約書が必要な場合もサポートへご連絡ください。<br/>3. 電話：135-4872-5945",
     "contact_dialog_about_lead": "当社について詳しくは",
     "contact_dialog_about_link": "会社概要"
@@ -1373,7 +1376,7 @@
     },
     "plans": {
       "pro": {
-        "platform_cuplayer": "QRVeo プロフェッショナル",
+        "platform_cuplayer": "QRVidea プロフェッショナル",
         "platform_other": "他社プラットフォーム",
         "quality_cuplayer": "自動でSD/HD/UHDを生成",
         "quality_other": "単一画質のみ",
@@ -1385,7 +1388,7 @@
         "upload_other": "超大容量ファイル非対応"
       },
       "classic": {
-        "platform_cuplayer": "QRVeo クラシック",
+        "platform_cuplayer": "QRVidea クラシック",
         "platform_other": "他社プラットフォーム",
         "quality_cuplayer": "自動でSD/HD/UHDを生成",
         "quality_other": "単一画質のみ",
@@ -1397,7 +1400,7 @@
         "upload_other": "超大容量ファイル非対応"
       },
       "pioneer": {
-        "platform_cuplayer": "QRVeo パイオニア",
+        "platform_cuplayer": "QRVidea パイオニア",
         "platform_other": "他社プラットフォーム",
         "quality_cuplayer": "自動でSD/HD/UHDを生成",
         "quality_other": "単一画質のみ",
@@ -1409,7 +1412,7 @@
         "upload_other": "超大容量ファイル非対応"
       },
       "excellent": {
-        "platform_cuplayer": "QRVeo エクセレント",
+        "platform_cuplayer": "QRVidea エクセレント",
         "platform_other": "他社プラットフォーム",
         "quality_cuplayer": "自動でSD/HD/UHDを生成",
         "quality_other": "単一画質のみ",
@@ -1421,8 +1424,8 @@
         "upload_other": "超大容量ファイル非対応"
       },
       "enterprise": {
-        "platform_cuplayer": "QRVeo エンタープライズ",
-        "platform_other": "QRVeo プロフェッショナル",
+        "platform_cuplayer": "QRVidea エンタープライズ",
+        "platform_other": "QRVidea プロフェッショナル",
         "quality_cuplayer": "自動でHD/UHDを生成",
         "quality_other": "自動でHD/UHDを生成",
         "traffic_cuplayer_html": "<span class=\"cOrange fb\">1TB</span>/月 (<span class=\"cOrange fb\">12TB</span>/年)",
@@ -1433,7 +1436,7 @@
         "space_other_html": "ストレージ <span class=\"cOrange fb\">30GB</span>"
       },
       "standard": {
-        "platform_cuplayer": "QRVeoスタンダード",
+        "platform_cuplayer": "QRVideaスタンダード",
         "platform_other": "他社プラットフォーム",
         "quality_cuplayer": "自動でSD/HD/UHDを生成",
         "quality_other": "単一画質のみ",
@@ -1445,8 +1448,8 @@
         "upload_other": "超大容量ファイル非対応"
       },
       "premium": {
-        "platform_cuplayer": "QRVeoプレミアム",
-        "platform_other": "QRVeoスタンダード",
+        "platform_cuplayer": "QRVideaプレミアム",
+        "platform_other": "QRVideaスタンダード",
         "quality_cuplayer": "自動でHD/UHDを生成",
         "quality_other": "自動でHD/UHDを生成",
         "traffic_cuplayer_html": "<span class=\"cOrange fb\">1TB</span>/月 (<span class=\"cOrange fb\">12TB</span>/年)",
@@ -1457,8 +1460,8 @@
         "space_other_html": "ストレージ <span class=\"cOrange fb\">60G</span>"
       },
       "free": {
-        "dialog_title": "QRVeo Cloud 無料版と他社無料版の比較",
-        "platform_cuplayer": "QRVeo Cloud 無料版",
+        "dialog_title": "QRVidea Cloud 無料版と他社無料版の比較",
+        "platform_cuplayer": "QRVidea Cloud 無料版",
         "platform_other": "他社無料版",
         "traffic_cuplayer_html": "<span class=\"cOrange fb\">12GB</span>/月 (<span class=\"cOrange fb\">有効期間：7日</span>)<br><span class=\"badge badge-success\">アップグレードで有効期間延長 </span> <span class=\"badge badge-warning\">QRコードはそのまま</span>",
         "traffic_other": "トラフィックが少なめ",
@@ -1466,7 +1469,7 @@
         "views_other": "お試し視聴のみ",
         "ads_cuplayer": "広告・ウォーターマークなし",
         "ads_other": "広告あり",
-        "footer_note_html": "即日より、新規QRVeo Cloud無料版アカウントの<span class=\"cOrange fb\">有効期間は7日</span>です。アップグレードで延長でき、QRコードは変わりません。ストレージ5GB、毎月12GBの視聴トラフィック。 "
+        "footer_note_html": "即日より、新規QRVidea Cloud無料版アカウントの<span class=\"cOrange fb\">有効期間は7日</span>です。アップグレードで延長でき、QRコードは変わりません。ストレージ5GB、毎月12GBの視聴トラフィック。 "
       }
     },
     "links": {
@@ -1875,6 +1878,11 @@
     "watermark_pos_br": "右下",
     "watermark_desc": "画像ウォーターマーク（動画の{position}）",
     "progress_completed": "完了",
+    "progress_error": "アップロード失敗",
+    "progress_paused": "一時停止中",
+    "progress_cancelled": "キャンセル済み",
+    "trial_limit": "試用：1ファイル {fileMB} MB、動画 {minutes} 分、合計 {totalMB} MB まで。",
+    "limit_loading": "アップロード時にプランの制限を確認します。",
     "tip1_before_link": "1. 1ファイルあたり最大2GBです。大容量・大量アップロードは",
     "tip1_link": "クーボクラウドデスクトップアップローダー",
     "tip1_after": "をご利用ください。",
@@ -2096,6 +2104,10 @@
     "anti_record_save_ok": "録画防止設定を保存しました"
   },
   "video_preview_dialog": {
+    "share_after_publish": "動画を公開すると、QRコードでの視聴や共有ができます。",
+    "loading_preview": "動画のプレビューを読み込んでいます…",
+    "preview_unavailable": "再生できるプレビューはありません。",
+    "retry_preview": "プレビューを再試行",
     "title": "動画プレビュー",
     "btn_download_qr": "QRをダウンロード",
     "btn_edit": "コンテンツ編集",
@@ -2619,6 +2631,8 @@
     }
   },
   "login_page": {
+    "legal_privacy": "プライバシー通知",
+    "legal_terms": "利用規約",
     "logo_title": "{brand} 動画プラットフォーム",
     "back_official": "公式サイトへ",
     "title_login": "{brand} にログイン",
@@ -2628,7 +2642,7 @@
     "login_or": "または",
     "placeholder_email": "メールアドレスを入力",
     "placeholder_password": "ログインパスワードを入力",
-    "placeholder_set_password": "ログインパスワードを設定（5〜16文字）",
+    "placeholder_set_password": "パスワード：8～20文字、大文字・小文字・数字",
     "placeholder_confirm_password": "パスワードを再入力",
     "placeholder_nickname": "ニックネーム（任意）",
     "placeholder_email_code": "メール認証コードを入力",
@@ -2652,7 +2666,7 @@
     "toast_login_fail": "ログインに失敗しました",
     "toast_session_expired": "セッションの有効期限が切れました。再度ログインしてください。",
     "toast_login_session_missing": "ログインセッションを作成できませんでした。もう一度お試しください。",
-    "toast_password_length": "パスワードは5〜16文字で入力してください",
+    "toast_password_length": "パスワードは8～20文字で、大文字・小文字・数字をそれぞれ含めてください。",
     "toast_password_mismatch": "パスワードが一致しません",
     "toast_register_success": "登録が完了しました",
     "toast_register_fail": "登録に失敗しました",
@@ -2660,7 +2674,13 @@
     "toast_email_code_sent": "認証コードを送信しました。メールをご確認ください",
     "toast_email_code_send_fail": "認証コードの送信に失敗しました",
     "toast_email_required_for_code": "先にメールアドレスを入力してください",
-    "toast_google_unavailable": "Google ログインは設定されていません。管理者に連絡してください。"
+    "toast_google_unavailable": "Google ログインは設定されていません。管理者に連絡してください。",
+    "flow_content": "動画 · ページ · ファイル",
+    "flow_share": "QRコード · リンク · 連絡先",
+    "flow_data": "再生 · 訪問 · フォーム",
+    "pillar_content": "コンテンツ",
+    "pillar_audience": "オーディエンス",
+    "pillar_data": "データ"
   },
   "video_audit_progress": {
     "title": "動画審査履歴",
@@ -2674,7 +2694,7 @@
     "load_failed": "審査履歴を読み込めませんでした"
   },
   "auth_modal": {
-    "eyebrow": "QRVEO · ワークスペース",
+    "eyebrow": "QRVidea · ワークスペース",
     "login_title": "管理画面にログイン",
     "login_description": "既存のアカウントでコンテンツ管理を続けます。",
     "register_title": "アカウントを作成",
@@ -2692,7 +2712,7 @@
     "switch_to_register": "アカウントをお持ちでない方は新規登録",
     "switch_to_login": "アカウントをお持ちの方はログイン",
     "trial_title": "まず試すこともできます",
-    "trial_note": "アカウント情報なしで 14 日間の体験ワークスペースを作成し、管理画面へ進めます。",
+    "trial_note": "アカウント情報なしでワークスペースを作成できます。14日間は最初の QR コードから始まります。",
     "close": "ログイン画面を閉じる",
     "close_start_trial": "無登録体験を開始"
   },
@@ -2865,7 +2885,7 @@
     "field_username": "User name",
     "field_username_placeholder": "Enter the user name",
     "field_password": "User password",
-    "field_password_placeholder": "Enter the sub-account login password",
+    "field_password_placeholder": "8–20文字、英大文字・英小文字・数字を含む",
     "field_password_optional": "User password (optional)",
     "field_phone": "Phone",
     "field_role": "Role",
@@ -3119,7 +3139,7 @@
     "cta_buy": "今すぐアップグレード",
     "cta_sales": "営業に相談",
     "price_note": "価格はメキシコ・ペソ（IVA 16% 込み）。最終金額は決済画面で確定します。",
-    "trial_note": "{d} 日間無料で Professional 相当の全機能。",
+    "trial_note": "最初の QR コードから {d} 日間、記載の体験上限で利用できます。",
     "keep_qr_note": "アップグレードしても QRコードと視聴 URL はそのまま。",
     "compare_title": "プラン比較",
     "compare_subtitle": "表示はすべて年間契約時の上限です。",
@@ -3218,7 +3238,7 @@
     "val_sub_accounts": "{n}",
     "row_analytics": "視聴分析",
     "trial_days_label": "{d} 日間",
-    "trial_pro_only_note": "14 日間無料トライアルは Professional プランの機能のみ有効です。",
+    "trial_pro_only_note": "体験にはこのページ記載の上限が適用されます。有料プランの容量は含まれません。",
     "trial_blocked_kicker": "トライアル利用不可",
     "trial_blocked_title": "現在のプランでは 14 日間トライアルを利用できません",
     "trial_blocked_desc": "無料トライアルは Professional プラン限定です。Classic 以上をご利用中は上位機能が付いているため、プランページで変更か、担当窓口までご連絡ください。",
@@ -3247,11 +3267,12 @@
     "private_purchase_support": "担当者に連絡",
     "private_purchase_email_invalid": "有効な連絡先メールを入力してください。",
     "private_purchase_storage_error": "申請を保存できませんでした。注文情報をコピーして担当者にご連絡ください。",
-    "private_purchase_order_line": "QRVeo 購入申請 {orderId} | プラン: {plan} | 請求: {cycle} | 金額: {amount} | 連絡先: {email}",
+    "private_purchase_order_line": "QRVidea 購入申請 {orderId} | プラン: {plan} | 請求: {cycle} | 金額: {amount} | 連絡先: {email}",
     "trial_kicker": "{plan} {d}日間トライアル",
     "trial_page_lead": "カード登録不要で {d} 日間、{plan} の全機能を試せます。期間終了後も同じプランを継続でき、QRコードと視聴 URL は変わりません。",
     "trial_days_unit": "日間",
     "trial_included_title": "{plan}に含まれる内容",
-    "trial_plan_label": "トライアルプラン"
+    "trial_plan_label": "トライアルプラン",
+    "trial_next_step": "ワークスペースで最初の QR コードを作成し、体験状況を確認できます。アカウント登録で14日間はリセットされません。"
   }
 }

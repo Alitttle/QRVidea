@@ -1,7 +1,10 @@
 import { Injectable, Logger } from '@nestjs/common';
 import {
+  CopyObjectCommand,
   DeleteObjectCommand,
   GetObjectCommand,
+  HeadObjectCommand,
+  PutObjectCommand,
   S3Client,
 } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
@@ -25,6 +28,7 @@ export class RustfsProvider implements StorageProvider {
   private readonly rustfs: RustfsConfig;
   private readonly internalClient: S3Client;
   private readonly publicClient: S3Client;
+  private scfTransferClient?: S3Client;
 
   constructor() {
     const rustfsConfig = config.rustfsConfig;
@@ -51,22 +55,69 @@ export class RustfsProvider implements StorageProvider {
   private bucketName(bucket: 'video' | 'mp4' | 'material') {
     return this.rustfs.buckets[bucket];
   }
+  async presignScfTransfer(bucket: 'video' | 'mp4', key: string, size?: number): Promise<string> {
+    const url = new URL(this.rustfs.publicEndpoint);
+    if (url.protocol !== 'https:' || url.pathname !== '/' || url.username || url.password || url.search || url.hash)
+      throw Error('SCF requires a public HTTPS storage endpoint');
+    if (!key || key.split('/').some(part => !part || part === '.' || part === '..' || /[\\\x00-\x1f]/.test(part)))
+      throw Error('Invalid SCF object key');
+    const client = this.scfTransferClient || (this.scfTransferClient = new S3Client({
+      endpoint: this.rustfs.publicEndpoint, region: this.rustfs.region || 'us-east-1', forcePathStyle: true,
+      credentials: { accessKeyId: this.rustfs.accessKey, secretAccessKey: this.rustfs.secretKey },
+      // No body is available when presigning; don't sign an empty-body CRC32.
+      requestChecksumCalculation: 'WHEN_REQUIRED',
+    }));
+    if (bucket === 'video')
+      return getSignedUrl(client, new GetObjectCommand({ Bucket: this.bucketName(bucket), Key: key }), { expiresIn: 600 });
+    if (!Number.isSafeInteger(size) || size! < 1 || size! > 10 * 1024 ** 3)
+      throw Error('Invalid SCF output size');
+    return getSignedUrl(client, new PutObjectCommand({
+      Bucket: this.bucketName(bucket), Key: key, ContentLength: size,
+    }), { expiresIn: 600, signableHeaders: new Set(['content-length']) });
+  }
 
-  async getVideoUploadCredential(): Promise<UploadCredentialResult | null> {
+  async headObjectSize(bucket: 'video' | 'mp4' | 'material', key: string): Promise<number | null> {
+    if (!key || key.split('/').some(part => !part || part === '.' || part === '..' || /[\\\x00-\x1f]/.test(part))) return null;
+    try {
+      const result = await this.internalClient.send(new HeadObjectCommand({ Bucket: this.bucketName(bucket), Key: key }));
+      const size = result.ContentLength;
+      return typeof size === 'number' && Number.isSafeInteger(size) && size >= 0 ? size : null;
+    } catch {
+      return null;
+    }
+  }
+
+  async getVideoUploadCredential(maxBytes?: number): Promise<UploadCredentialResult | null> {
     const dir = `${this.getVideoDir()}${randomUUID()}/`;
     const key = `${dir}\${filename}`;
-    return this.buildPresignCredential('video', dir, key);
+    return this.buildPresignCredential('video', dir, key, undefined, maxBytes);
   }
 
   async getMaterialUploadCredential(
     userId: string,
     hasDate = true,
+    maxBytes?: number,
   ): Promise<UploadCredentialResult | null> {
     const dir = `${this.getMaterialDir(userId, hasDate)}${randomUUID()}/`;
     const key = `${dir}\${filename}`;
     return this.buildPresignCredential('material', dir, key, {
       cdnDomain: config.materialCdnDomain || undefined,
-    });
+    }, maxBytes);
+  }
+
+  async getMaterialReplaceUploadCredential(userId: string, materialId: string, extension: string, maxBytes: number) {
+    const dir = `${this.getMaterialDir(userId, true)}replace-tmp/${materialId}-${randomUUID()}/`;
+    const tempKey = `${dir}replacement.${extension}`;
+    return { tempKey, upload: await this.buildPresignCredential('material', dir, tempKey, undefined, maxBytes) };
+  }
+
+  async copyMaterialObject(sourceKey: string, targetKey: string): Promise<void> {
+    const bucket = this.bucketName('material');
+    await this.internalClient.send(new CopyObjectCommand({
+      Bucket: bucket, Key: targetKey,
+      CopySource: `${encodeURIComponent(bucket)}/${sourceKey.split('/').map(encodeURIComponent).join('/')}`,
+      MetadataDirective: 'COPY',
+    }));
   }
 
   private async buildPresignCredential(
@@ -74,6 +125,7 @@ export class RustfsProvider implements StorageProvider {
     dir: string,
     keyTemplate: string,
     extra?: { cdnDomain?: string },
+    maxBytes?: number,
   ): Promise<UploadCredentialResult> {
     const bucketName = this.bucketName(bucket);
     const postPolicy = createRustfsPostPolicy({
@@ -84,7 +136,7 @@ export class RustfsProvider implements StorageProvider {
       secretKey: this.rustfs.secretKey,
       dir,
       expiresIn: PRESIGN_EXPIRES,
-      maxBytes: (bucket === 'video' ? 500 : 200) * 1024 * 1024,
+      maxBytes: maxBytes ?? (bucket === 'video' ? 500 : 200) * 1024 * 1024,
     });
     const host = this.rustfs.publicEndpoint.replace(/^https?:\/\//, '');
     return {
@@ -158,7 +210,7 @@ export class RustfsProvider implements StorageProvider {
     key: string;
   }): string {
     const base = this.rustfs.publicEndpoint.replace(/\/$/, '');
-    return `${base}/${this.bucketName(options.bucket)}/${options.key}`;
+    return `${base}/${encodeURIComponent(this.bucketName(options.bucket))}/${options.key.split('/').map(encodeURIComponent).join('/')}`;
   }
 
   /**
@@ -168,12 +220,16 @@ export class RustfsProvider implements StorageProvider {
     bucket: 'video' | 'mp4' | 'material';
     key: string;
     expiresIn?: number;
+    publicEndpoint?: boolean;
   }): Promise<string> {
+    if (options.publicEndpoint && new URL(this.rustfs.publicEndpoint).protocol !== 'https:') {
+      throw Error('Public media detection requires HTTPS');
+    }
     const command = new GetObjectCommand({
       Bucket: this.bucketName(options.bucket),
       Key: options.key,
     });
-    return getSignedUrl(this.internalClient, command, {
+    return getSignedUrl(options.publicEndpoint ? this.publicClient : this.internalClient, command, {
       expiresIn: options.expiresIn ?? PRESIGN_EXPIRES,
     });
   }

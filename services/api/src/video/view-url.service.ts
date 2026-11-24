@@ -37,6 +37,10 @@ export class ViewUrlService {
       .trim()
       .replace(/^https?:\/\//i, '')
       .replace(/\/+$/, '');
+    const watchBase = this.getDefaultWatchAppOrigin();
+    if (config.deployMode === 'private' && watchBase.replace(/^https?:\/\//i, '') === domain) {
+      return watchBase;
+    }
     return `https://${domain}`;
   }
 
@@ -120,7 +124,8 @@ export class ViewUrlService {
     if (!Array.isArray(list) || list.length === 0) {
       return (list || []) as (T & { viewUrl: string })[];
     }
-    const origin = await this.resolveWatchOriginByCcUserId(ccUserId);
+    const origin = await this.resolveWatchOriginByCcUserId(ccUserId)
+      .catch(() => this.getDefaultWatchOrigin());
     return list.map((item) => ({
       ...item,
       viewUrl: this.buildViewUrl(origin, item.video_pool_id),
@@ -150,7 +155,7 @@ export class ViewUrlService {
    */
   buildMaterialShareUrl(origin: string, materialId: string): string {
     const id = String(materialId || '').trim();
-    if (!id) {
+    if (!id || !origin.trim()) {
       return '';
     }
     return `${origin}/material/${encodeURIComponent(id)}`;

@@ -39,6 +39,11 @@ license.sig
 *.sqlite
 *.sqlite3
 *.sql
+!services/api/db/notification-log.sql
+!services/api/db/video-column-appearance-style.sql
+!services/api/db/video-column-anti-record.sql
+!services/api/db/billing-fulfillment-atomic.sql
+!services/api/db/space-stat-atomic-update.sql
 *.vhdx
 *.vhd
 *.iso
@@ -61,7 +66,12 @@ license.sig
 .DS_Store
 Thumbs.db
 
+# Local scratch space and generated deliverables
+tmp/
+output/
+
 # Editors and test profiles
+.playwright-mcp/
 .idea/
 .vscode/
 .chrome*/

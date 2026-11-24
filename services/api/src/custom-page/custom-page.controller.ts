@@ -191,7 +191,9 @@ export class CustomPageController {
     @Req() req: RequestWithUser,
     @Param('id') id: string,
   ) {
-    return this.customPageService.unpublish(req.user.userid, id);
+    const denied = this.denyIfNoWrite(req);
+    if (denied) return denied;
+    return this.customPageService.unpublish(req.user.ccUserId, id);
   }
 
   @Post('chat')

@@ -1,4 +1,7 @@
 import { Injectable, Optional } from '@nestjs/common';
+import { TrialService } from '../trial/trial.service';
+import { TRIAL_LIMITS } from '../trial/trial-policy';
+import { MediaAccessService } from '../media/media-access.service';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -168,6 +171,8 @@ export class MaterialService {
      */
     @Optional()
     private readonly watchCdnPurgeService?: WatchCdnPurgeService,
+    @Optional() private readonly trialService?: TrialService,
+    @Optional() private readonly media?: MediaAccessService,
   ) {}
 
   /**
@@ -324,13 +329,13 @@ export class MaterialService {
 
   /**
    * 非视频类型素材返回网宿 CDN 鉴权地址，视频类型返回原始 fileUrl。
-   * 私有化 RustFS 无素材 CDN，直接返回入库 URL。
+   * 私有化 RustFS 返回按资源/预览权限签发的短期媒体入口。
    */
-  private getMaterialFileUrl(material: Material): string {
+  private getMaterialFileUrl(material: Material, publiclyShared = false): string {
     const raw = material.fileUrl ?? '';
     if (!raw) return '';
+    if (config.deployMode === 'private' && material.type !== MaterialType.VIDEO) return this.media?.protectUrl(raw, { kind: publiclyShared ? 'material' : 'preview', owner: material.userid, id: material.materialId }) || '';
     if (material.type === MaterialType.VIDEO) return raw;
-    if (config.deployMode === 'private') return raw;
     return getAliCdnAuthUrl(raw);
   }
 
@@ -465,6 +470,7 @@ export class MaterialService {
   }
 
   private extractObjectKeyFromUrl(fileUrl: string): string {
+    if (config.deployMode === 'private') return this.cosService?.parseMaterialObjectKey(fileUrl) || '';
     const normalized = fileUrl.startsWith('//') ? `https:${fileUrl}` : fileUrl;
     const parsed = new URL(normalized);
     return parsed.pathname.replace(/^\/+/, '');
@@ -487,10 +493,9 @@ export class MaterialService {
       return null;
     }
     try {
-      const size = await this.aliOssService.headObjectSize(
-        BUCKETS.CUPLAYER_MATERIAL,
-        objectKey,
-      );
+      const size = config.deployMode === 'private'
+        ? await this.cosService?.headMaterialObjectSize(objectKey)
+        : await this.aliOssService.headObjectSize(BUCKETS.CUPLAYER_MATERIAL, objectKey);
       if (typeof size === 'number' && Number.isFinite(size) && size >= 0) {
         return size;
       }
@@ -671,21 +676,23 @@ export class MaterialService {
   }
 
   /**
-   * 与 uploadMaterialFail 一致：标记失败、移出上传心跳、打日志（不校验当前状态）。
+   * 仅结束仍在上传的记录；晚到的失败/超时不能覆盖成功或取消状态。
    */
   private async finalizeMaterialUploadFailure(
     userId: string,
     materialId: string,
     failReason: string,
   ) {
-    await this.materialRepository.update(
-      { materialId },
+    const result = await this.materialRepository.update(
+      { materialId, userid: userId, status: 'preuploading' },
       {
         status: 'error',
         lmodify: new Date(),
       },
     );
+    if (!result.affected) return false;
 
+    await this.trialService?.releaseUpload(userId, materialId);
     await this.redis.zrem(
       UPLOADING_MATERIAL_LIST,
       JSON.stringify({ userId, materialId }),
@@ -696,6 +703,7 @@ export class MaterialService {
       materialId,
       failReason,
     });
+    return true;
   }
 
   /**
@@ -718,25 +726,28 @@ export class MaterialService {
       return portResult.fail('素材状态错误');
     }
 
-    // 云端：统一写入 Kingsway 素材 CDN 域名；私有化：保留 RustFS path-style 公网 URL
-    const normalizedFileUrl =
-      config.deployMode === 'private'
-        ? fileUrl
-        : this.buildMaterialCdnUrlFromObjectKey(
-            this.extractObjectKeyFromUrl(fileUrl),
-          );
-
     // R-F2：服务端以 OSS 对象真实大小强制上限（与替换、小程序 PostObject 同一真源
     // `resolveMaterialMaxFileSize`）。video 不走素材上传，不做大小校验。
-    // head 拿不到（对象不存在 / STS 读权限波动 / 单测未 mock）→ 降级用创建时上报值，不阻塞。
+    // 云端保留历史大小回退；私有化必须证明对象存在且可读。
     const isSizeLimitedType = material.type !== MaterialType.VIDEO;
     const maxFileSize = isSizeLimitedType
       ? resolveMaterialMaxFileSize(material.type as MaterialReplaceType)
       : 0;
-    const fileObjectKey = this.tryExtractObjectKeyFromUrl(fileUrl);
+    const fileObjectKey = config.deployMode === 'private'
+      ? this.cosService?.parseMaterialObjectKey(fileUrl) || ''
+      : this.tryExtractObjectKeyFromUrl(fileUrl);
+    if (config.deployMode === 'private' && !fileObjectKey.startsWith(`${userId}/uploadmaterial/`)) {
+      return portResult.fail('La ruta del archivo no pertenece a esta cuenta. Vuelve a cargarlo.');
+    }
+    const normalizedFileUrl = config.deployMode === 'private'
+      ? this.cosService!.getMaterialObjectUrl(fileObjectKey)
+      : fileUrl;
     const realFileSize = isSizeLimitedType
       ? await this.resolveObjectRealSize(fileObjectKey)
       : null;
+    if (config.deployMode === 'private' && isSizeLimitedType && realFileSize === null) {
+      return portResult.fail('No se pudo verificar el archivo en el almacenamiento. Vuelve a intentarlo.');
+    }
     if (realFileSize !== null && realFileSize > maxFileSize) {
       await this.finalizeMaterialUploadFailure(
         userId,
@@ -749,19 +760,28 @@ export class MaterialService {
     }
     // 真实值优先；降级时沿用创建时上报的大小（既有行为）
     const resolvedFileSize = realFileSize ?? (Number(material.fileSize) || 0);
+    if (this.trialService && await this.trialService.isTrial(userId)) {
+      if (realFileSize === null) return portResult.fail('No se pudo verificar el tamaño del archivo. Inténtalo de nuevo.');
+      await this.trialService.reserveUpload(userId, materialId, realFileSize);
+    }
 
     // 更新素材状态和文件URL
     const updateResult = await this.materialRepository.update(
-      { materialId },
+      { materialId, userid: userId, status: 'preuploading' },
       {
         status: 'success',
-        fileUrl,
+        fileUrl: normalizedFileUrl,
         fileSize: resolvedFileSize,
         lmodify: new Date(),
       },
     );
 
     if (!updateResult.affected) {
+      // Cancellation can win while HEAD is pending; do not retain a late reservation.
+      const current = await this.materialRepository.findOne({ where: { materialId, userid: userId } });
+      if (!current || ['deleted', 'error'].includes(current.status)) {
+        await this.trialService?.releaseUpload(userId, materialId);
+      }
       return portResult.fail('素材状态错误');
     }
 
@@ -808,11 +828,12 @@ export class MaterialService {
       return portResult.fail('素材不存在或状态错误');
     }
 
-    await this.finalizeMaterialUploadFailure(
+    const changed = await this.finalizeMaterialUploadFailure(
       userId,
       materialId,
       failReason ?? '',
     );
+    if (!changed) return portResult.fail('素材不存在或状态错误');
 
     return portResult.success('');
   }
@@ -834,28 +855,23 @@ export class MaterialService {
       return portResult.fail('没有找到要取消的素材');
     }
 
-    // 更新状态为已删除（含心跳已标 error 的记录，避免取消后仍出现在列表）
-    await this.materialRepository.update(
-      {
-        materialId: In(materialIdList),
-        userid: userId,
-        status: In(['preuploading', 'error']),
-      },
-      {
-        status: 'deleted',
-        lmodify: new Date(),
-      },
-    );
-
-    // 从心跳列表移除
-    const materialIds = materials.map((m) => m.materialId);
-    for (const materialId of materialIds) {
+    // 逐条确认取消成功，避免批量读写间上传完成后仍释放其空间。
+    let canceled = 0;
+    for (const { materialId } of materials) {
+      const result = await this.materialRepository.update(
+        { materialId, userid: userId, status: In(['preuploading', 'error']) },
+        { status: 'deleted', lmodify: new Date() },
+      );
+      if (!result.affected) continue;
+      canceled++;
+      await this.trialService?.releaseUpload(userId, materialId);
       await this.redis.zrem(
         UPLOADING_MATERIAL_LIST,
         JSON.stringify({ userId, materialId }),
       );
     }
 
+    if (!canceled) return portResult.fail('没有找到要取消的素材');
     return portResult.success('取消成功');
   }
 
@@ -875,15 +891,13 @@ export class MaterialService {
             userId: string;
             materialId: string;
           } | null;
-          if (data) {
+          if (
+            typeof data?.userId === 'string' && data.userId &&
+            typeof data.materialId === 'string' && data.materialId
+          ) {
             const { userId, materialId } = data;
-            const material = await this.materialRepository.findOne({
-              where: { materialId, userid: userId },
-            });
-            if (material) {
-              material.status = 'error';
-              material.lmodify = new Date();
-              await this.materialRepository.save(material);
+            if (await this.finalizeMaterialUploadFailure(userId, materialId, '上传心跳超时')) {
+              return;
             }
           }
           await this.redis.zrem(UPLOADING_MATERIAL_LIST, item);
@@ -1229,6 +1243,12 @@ export class MaterialService {
     const activeMaterials = materials.filter((m) => m.status !== 'deleted');
 
     if (activeMaterials.length === 0) {
+      // 允许重试已删记录的账本清理，不释放可从视频回收站恢复的源文件。
+      for (const material of materials) {
+        if (material.type !== MaterialType.VIDEO) {
+          await this.trialService?.releaseUpload(userId, material.materialId);
+        }
+      }
       return portResult.fail('没有找到要删除的素材');
     }
 
@@ -1292,6 +1312,12 @@ export class MaterialService {
     });
 
     await this.materialRepository.save(activeMaterials);
+
+    for (const material of activeMaterials) {
+      if (material.type !== MaterialType.VIDEO) {
+        await this.trialService?.releaseUpload(userId, material.materialId);
+      }
+    }
 
     // D17/D18：素材软删成功后，同步失效被引用专栏的观看端学习资料缓存（专栏页 + 每个视频页），
     // 否则观看页最多 5 分钟（TTL=300s）仍展示已删资料。覆盖「专栏级资料」与「视频级 PDF」两路；
@@ -1878,7 +1904,7 @@ export class MaterialService {
       originalFilename: material.originalFilename ?? '',
       fileSize: Number(material.fileSize) || 0,
       mimeType: material.mimeType ?? null,
-      fileUrl: this.getMaterialFileUrl(material),
+      fileUrl: this.getMaterialFileUrl(material, true),
       userid: material.userid,
     };
     return portResult.success('', data);
@@ -2020,6 +2046,7 @@ export class MaterialService {
       materialId: material.materialId,
       targetKey,
       type: material.type as MaterialReplaceType,
+      ...(await this.trialService?.isTrial(userId) ? { maxBytes: TRIAL_LIMITS.fileBytes } : {}),
     });
   }
 
@@ -2054,7 +2081,7 @@ export class MaterialService {
     }
 
     const targetKey = this.resolveTargetObjectKey(material);
-    if (!targetKey) {
+    if (!targetKey || (config.deployMode === 'private' && !targetKey.startsWith(`${userId}/uploadmaterial/`))) {
       return portResult.fail('素材文件地址异常，暂不支持替换');
     }
     const tempKey = this.validateReplaceTempKey(
@@ -2071,9 +2098,17 @@ export class MaterialService {
     const replaceType = material.type as MaterialReplaceType;
     const maxFileSize = resolveMaterialMaxFileSize(replaceType);
     const realTempSize = await this.resolveObjectRealSize(tempKey);
+    if (config.deployMode === 'private' && realTempSize === null) return portResult.fail('No se pudo verificar el archivo en el almacenamiento. Vuelve a intentarlo.');
     if (realTempSize !== null && realTempSize > maxFileSize) {
       await this.deleteReplaceTempObject(tempKey);
       return portResult.fail(materialSizeLimitMessage(replaceType));
+    }
+    const oldFileSize = Math.max(0, Number(material.fileSize) || 0);
+    const trialAccount = await this.trialService?.isTrial(userId);
+    if (trialAccount) {
+      if (realTempSize === null) return portResult.fail('No se pudo verificar el tamaño del archivo. Inténtalo de nuevo.');
+      // Keep the old bytes reserved until the copy succeeds; a failed shrink frees no space.
+      await this.trialService!.reserveUpload(userId, material.materialId, Math.max(oldFileSize, realTempSize));
     }
 
     // 覆盖同一 COS 对象（链接、二维码天然不变）
@@ -2089,14 +2124,16 @@ export class MaterialService {
         targetKey,
         errMsg,
       });
+      if (trialAccount) await this.trialService!.releaseUpload(userId, material.materialId, oldFileSize);
       await this.deleteReplaceTempObject(tempKey);
       return portResult.fail('替换失败，请稍后重试');
     }
 
+    if (trialAccount) await this.trialService!.releaseUpload(userId, material.materialId, realTempSize!);
+
     // 临时对象使命结束，无论后续步骤如何都清理
     await this.deleteReplaceTempObject(tempKey);
 
-    const oldFileSize = Number(material.fileSize) || 0;
     // 真实大小优先（R-F2）；head 降级时回退客户端上报值
     const newFileSize = realTempSize ?? (Number(body.fileSize) || 0);
     const newFilename = sanitizeFilename(body.fileName || '');

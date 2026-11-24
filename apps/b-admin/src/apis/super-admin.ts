@@ -30,6 +30,7 @@ export type SuperVideoReviewItem = {
   coverUrl: string;
   playbackUrl: string;
   watchUrl?: string;
+  moderation?: { state: string; reason?: string; taskId?: string; updatedAt?: number };
 };
 
 export type SuperVideoReviewHistoryItem = {

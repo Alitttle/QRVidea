@@ -366,7 +366,7 @@ import {
   SUB_ACCOUNT_PASSWORD_MAX_LENGTH,
   type SubAccountFormField
 } from '@/utils/sub-account-form';
-import { formRules } from '@/utils/form-rules';
+import { isValidNewPassword } from '@/utils/password-policy';
 import {
   catalogLabels,
   formatCatalogIds,
@@ -522,12 +522,19 @@ function isFieldRequired(field: SubAccountFormField) {
   return isSubAccountFieldRequired(field, formMode());
 }
 
-/** 新建必填 + `checkPasswd`；编辑未填密码则跳过。 */
+/** 新建和改密使用统一账号密码规则；编辑未填密码则跳过。 */
 const passwordFormRules = computed<ValidatorRules>(() => {
   if (editingId.value && !form.password) {
     return { password: [] };
   }
-  return { password: formRules.password() };
+  return {
+    password: [{
+      validator: (_rule, value, callback) => {
+        if (isValidNewPassword(value)) callback();
+        else callback(new Error(t('account_password.err_pattern')));
+      }
+    }]
+  };
 });
 
 function onExpireInput(val: unknown) {

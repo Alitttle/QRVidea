@@ -42,7 +42,7 @@ test(
 );
 
 test(
-  'column empty-state upgrade link stays in QRVeo console',
+  'column empty-state upgrade link stays in QRVidea console',
   { timeout: 5000 },
   () => {
     const vue = readFileSync(

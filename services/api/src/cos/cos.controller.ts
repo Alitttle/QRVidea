@@ -13,6 +13,8 @@ import { GetMeterialCredentialQueryDto } from './dto/get-meterial-credential-que
 import { PostPolicyDto } from './dto/post-policy.dto';
 import { GetMaterialPostPolicyQueryDto } from './dto/get-material-post-policy-query.dto';
 import { portResult } from '../common/common';
+import { TrialService } from '../trial/trial.service';
+import { TRIAL_LIMITS } from '../trial/trial-policy';
 
 @Controller('cos')
 export class CosController {
@@ -20,6 +22,7 @@ export class CosController {
     private readonly cosService: CosService,
     private readonly videoColumnService: VideoColumnService,
     private readonly columnFormTemplateService: ColumnFormTemplateService,
+    private readonly trialService: TrialService,
   ) {}
 
   @Get('/get-upload-credential')
@@ -30,8 +33,10 @@ export class CosController {
   @ApiPortResult()
   @UseGuards(ManageAuthGuard)
   @ApiSecurity('manage-token')
-  async getUploadCredential() {
-    return await this.cosService.getUploadCredential();
+  async getUploadCredential(@Req() req?: RequestWithUser) {
+    return req?.user && await this.trialService.isTrial(req.user.ccUserId || req.user.userid)
+      ? this.cosService.getUploadCredential(TRIAL_LIMITS.fileBytes)
+      : this.cosService.getUploadCredential();
   }
 
   @Get('/get-post-policy')
@@ -45,8 +50,10 @@ export class CosController {
   @ApiPortResult(PostPolicyDto)
   @UseGuards(ManageAuthGuard)
   @ApiSecurity('manage-token')
-  async getPostPolicy() {
-    return await this.cosService.getPostPolicy();
+  async getPostPolicy(@Req() req?: RequestWithUser) {
+    return req?.user && await this.trialService.isTrial(req.user.ccUserId || req.user.userid)
+      ? this.cosService.getPostPolicy(TRIAL_LIMITS.fileBytes)
+      : this.cosService.getPostPolicy();
   }
 
   @Get('/get-material-post-policy')
@@ -66,6 +73,7 @@ export class CosController {
     @Query() query: GetMaterialPostPolicyQueryDto,
   ) {
     const hasDate = query.hasDate === undefined ? true : query.hasDate === 'Y';
+    if (await this.trialService.isTrial(req.user.ccUserId || req.user.userid)) return this.cosService.getMaterialPostPolicy(req.user.ccUserId, query.type, hasDate, TRIAL_LIMITS.fileBytes);
     return await this.cosService.getMaterialPostPolicy(
       req.user.ccUserId,
       query.type,
@@ -88,6 +96,7 @@ export class CosController {
     @Query() query: GetMeterialCredentialQueryDto,
   ) {
     const hasDate = query.hasDate === undefined ? true : query.hasDate === 'Y';
+    if (await this.trialService.isTrial(req.user.ccUserId || req.user.userid)) return this.cosService.getMeterialCredential(req.user.ccUserId, hasDate, query.type, TRIAL_LIMITS.fileBytes);
     // 不传 type 时保持历史调用形态（响应/调用方都不变）
     if (!query.type) {
       return await this.cosService.getMeterialCredential(
@@ -96,7 +105,7 @@ export class CosController {
       );
     }
     return await this.cosService.getMeterialCredential(
-      req.user.userid,
+      req.user.ccUserId,
       hasDate,
       query.type,
     );
@@ -117,6 +126,10 @@ export class CosController {
     );
     if (!userId) {
       return portResult.fail('专栏不存在');
+    }
+    if (await this.trialService.isTrial(userId)) {
+      await this.trialService.assertWritable(userId);
+      return this.cosService.getMeterialCredential(userId, true, undefined, TRIAL_LIMITS.fileBytes);
     }
     return await this.cosService.getMeterialCredential(userId);
   }
@@ -139,6 +152,10 @@ export class CosController {
       );
     if (!userId) {
       return portResult.fail('表单模板不存在');
+    }
+    if (await this.trialService.isTrial(userId)) {
+      await this.trialService.assertWritable(userId);
+      return this.cosService.getMeterialCredential(userId, true, undefined, TRIAL_LIMITS.fileBytes);
     }
     return await this.cosService.getMeterialCredential(userId);
   }

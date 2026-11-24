@@ -62,7 +62,7 @@
     builderNormal: ['Normal', 'Normal', '标准'],
     builderLarge: ['Amplio', 'Spacious', '宽松'],
     builderUrlLabel: ['Destino del enlace', 'Link destination', '链接目标'],
-    builderUrlHint: ['Usa https:// o un enlace publicado /q/… de QRveo.', 'Use https:// or a published QRveo /q/… link.', '请输入 https:// 链接或 QRveo 已发布页面的 /q/… 链接。'],
+    builderUrlHint: ['Usa https:// o un enlace publicado /q/… de QRVidea.', 'Use https:// or a published QRVidea /q/… link.', '请输入 https:// 链接或 QRVidea 已发布页面的 /q/… 链接。'],
     builderPageSettings: ['Ajustes de la página', 'Page settings', '页面设置'],
     builderSurface: ['Fondo', 'Background', '背景色'],
     builderWhite: ['Blanco', 'White', '白色'],

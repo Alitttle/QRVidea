@@ -1,5 +1,7 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Optional } from '@nestjs/common';
+import { MediaAccessService } from '../media/media-access.service';
 import { portResult } from '../common/common';
+import { VideoPoolStatus } from '../common/type';
 import { parseJson } from '../common/utils';
 import { UserService } from '../user/user.service';
 import type { User } from '../user/entity/user.entity';
@@ -30,11 +32,12 @@ export class VodCompatService {
   constructor(
     private readonly videoService: VideoService,
     private readonly userService: UserService,
+    @Optional() private readonly media?: MediaAccessService,
   ) {}
 
   async getVideoDetailJson(options: VodVideoRequest) {
     const pool = await this.videoService.getVideoPoolByPoolId(options.videoId);
-    if (!pool) {
+    if (!pool || ![VideoPoolStatus.PUBLISHED, VideoPoolStatus.AUTO_PUBLISHED].includes(Number(pool.status))) {
       return portResult.notFound('video not found');
     }
     const closed = await this.rejectIfQrPreviewClosed(pool.userid);
@@ -45,12 +48,13 @@ export class VodCompatService {
       pool.video_pool_id,
       options.userId,
     );
+    if (!payload) return portResult.notFound('video not found');
     return portResult.success('', payload);
   }
 
   async getVideoDetailJsonNoCache(options: VodVideoRequest) {
     const pool = await this.videoService.getVideoPoolByPoolId(options.videoId);
-    if (!pool) {
+    if (!pool || ![VideoPoolStatus.PUBLISHED, VideoPoolStatus.AUTO_PUBLISHED].includes(Number(pool.status))) {
       return portResult.notFound('video not found');
     }
     const payload = await this.buildVideoDetailPayload(
@@ -61,13 +65,13 @@ export class VodCompatService {
       return portResult.notFound('video not found');
     }
     // 专栏首屏也走 no-cache（避开二维码预览开关）。观看密码仍要保留，
-    // 播放器在本地验密成功后会自己清掉 passwordRequired。
+    // 播放地址仅在服务端验证观看密码后返回。
     return portResult.success('', payload);
   }
 
   async verifyVideoPassword(options: VerifyPasswordRequest) {
     const pool = await this.videoService.getVideoPoolByPoolId(options.videoId);
-    if (!pool) {
+    if (!pool || ![VideoPoolStatus.PUBLISHED, VideoPoolStatus.AUTO_PUBLISHED].includes(Number(pool.status))) {
       return portResult.notFound('video not found');
     }
     const closed = await this.rejectIfQrPreviewClosed(pool.userid);
@@ -88,6 +92,7 @@ export class VodCompatService {
     const payload = await this.buildVideoDetailPayload(
       pool.video_pool_id,
       options.userId,
+      true,
     );
     if (!payload) {
       return portResult.notFound('video not found');
@@ -132,16 +137,23 @@ export class VodCompatService {
   private async buildVideoDetailPayload(
     videoPoolId: string,
     cuplayerUserId?: string,
+    passwordVerified = false,
   ) {
     const pool = await this.videoService.getVideoPoolByPoolId(videoPoolId);
-    if (!pool) {
+    if (!pool || ![VideoPoolStatus.PUBLISHED, VideoPoolStatus.AUTO_PUBLISHED].includes(Number(pool.status))) {
       return null;
     }
     const ext = this.parseExt(pool.ext);
+    const passwordRequired = Boolean(ext?.password?.trim()) && !passwordVerified;
+    const protect = (url: string) => {
+      if (passwordRequired) return '';
+      if (config.deployMode !== 'private') return url;
+      return pool.userid ? this.media?.protectUrl(url, { kind: 'video', owner: pool.userid, id: pool.video_pool_id, password: ext?.password || '' }) || '' : '';
+    };
     const user = pool.userid
       ? await this.userService.findUserByVodUserId(pool.userid, cuplayerUserId)
       : null;
-    const sourceVideoUrl = this.resolveSourceVideoUrl(pool, ext);
+    const sourceVideoUrl = rewriteLocalhostUrl(this.resolveSourceVideoUrl(pool, ext));
     const m3u8Url = rewriteLocalhostUrl(
       ext?.default_hls_videolink ||
         ext?.m3u8_link1 ||
@@ -182,13 +194,13 @@ export class VodCompatService {
         intro: ext?.intro,
         describ: pool.describ,
       }),
-      pdfMaterialId: pdf.pdfMaterialId,
-      pdfUrl: pdf.pdfUrl,
-      pdfTitle: pdf.pdfTitle,
+      pdfMaterialId: passwordRequired ? '' : pdf.pdfMaterialId,
+      pdfUrl: protect(pdf.pdfUrl),
+      pdfTitle: passwordRequired ? '' : pdf.pdfTitle,
       duration: Number(ext?.playtime || 0),
-      sourceVideoUrl,
-      m3u8Url,
-      resolutions,
+      sourceVideoUrl: protect(sourceVideoUrl),
+      m3u8Url: protect(m3u8Url),
+      resolutions: passwordRequired ? [] : resolutions.map(item => ({ ...item, m3u8Url: protect(item.m3u8Url) })),
       ...engagement,
       player: {
         type: 'sourceVideo',
@@ -197,11 +209,11 @@ export class VodCompatService {
         isAutoPlay: Number(ext?.autoplay || 0),
         isMute: 0,
         forms: [],
-        thumbnailUrl: ext?.first_image || ext?.coverimage || '',
-        ...(watermark ? { watermark } : {}),
+        thumbnailUrl: protect(rewriteLocalhostUrl(ext?.first_image || ext?.coverimage || '')),
+        ...(watermark && !passwordRequired ? { watermark: { ...watermark, url: protect(watermark.url) } } : {}),
       },
-      brand: this.buildBrandInfo(user, ext),
-      passwordRequired: Boolean(ext?.password),
+      brand: { ...this.buildBrandInfo(user, ext), logo: protect(ext?.logoimage || '') },
+      passwordRequired,
       accessToken: '',
       vipInfo: {
         isHaveUser: false,

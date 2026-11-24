@@ -1,0 +1,123 @@
+{
+  "viewport": [
+    375,
+    812
+  ],
+  "browser": "157.0.8103.79",
+  "checks": {
+    "noMediaFileOnLoad": {
+      "pass": true,
+      "detail": []
+    },
+    "layout": {
+      "pass": true,
+      "detail": {
+        "width": 375,
+        "scrollWidth": 375,
+        "height": 812,
+        "ctaBottom": 455,
+        "ctaHit": true,
+        "totalHeight": 1137
+      }
+    },
+    "renderer": {
+      "pass": true,
+      "detail": "webgl"
+    },
+    "decodeFullPageScreenshot": {
+      "pass": true,
+      "detail": [
+        "http://localhost:4390/hero-demo/#example"
+      ]
+    },
+    "preview-photo": {
+      "pass": true,
+      "detail": [
+        600,
+        800
+      ]
+    },
+    "nativeSwipeAndScroll": {
+      "pass": true,
+      "detail": {
+        "swipeFocus": [
+          "",
+          "video"
+        ],
+        "verticalScroll": [
+          0,
+          325
+        ]
+      }
+    },
+    "qrAndDirectExample": {
+      "pass": true,
+      "detail": "qr"
+    },
+    "textEntry": {
+      "pass": true,
+      "detail": "audio"
+    },
+    "consoleAndHttp": {
+      "pass": true,
+      "detail": {
+        "errors": [],
+        "httpErrors": []
+      }
+    }
+  },
+  "browserUA": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.7390.37 Mobile Safari/537.36",
+  "performance": {
+    "domContentLoadedMs": 25,
+    "loadMs": 102,
+    "fcpMs": 612,
+    "lcpMs": 612,
+    "timeToWebglReadyMs": 823,
+    "transferBytes": 436104,
+    "resourceCount": 15,
+    "startupRequests": [
+      "/hero-demo/assets/glass-wave.webp",
+      "/hero-demo/assets/manrope-latin.woff2",
+      "/hero-demo/hero.css",
+      "/hero-demo/assets/preview.css",
+      "/hero-demo/assets/qrvidea.webp",
+      "/hero-demo/hero.js",
+      "/hero-demo/assets/demo-qr.png",
+      "/hero-demo/media.js",
+      "/hero-demo/scene.js",
+      "/hero-demo/assets/flor-poster.webp",
+      "/hero-demo/assets/sendero.webp",
+      "/hero-demo/vendor/three.module.min.js",
+      "/hero-demo/geometry.js",
+      "/hero-demo/assets/brand-mark.png",
+      "/hero-demo/vendor/three.core.min.js"
+    ]
+  },
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "renderSample": {
+    "elapsedSeconds": 3.02,
+    "renderedFrames": 90,
+    "fps": 29.8,
+    "scene": {
+      "frames": 103,
+      "dpr": 1.35,
+      "drawCalls": 52,
+      "triangles": 11583,
+      "progress": 0.4299933930625622,
+      "visible": true,
+      "reducedMotion": false,
+      "mobile": true,
+      "parallaxX": 0,
+      "parallaxY": 0,
+      "focus": null,
+      "hover": null,
+      "targetFps": 30
+    }
+  },
+  "nativeScrollRAF": {
+    "intervals": 79,
+    "p95Ms": 6.2,
+    "maxMs": 6.3,
+    "over50Ms": 0
+  }
+}

@@ -45,6 +45,48 @@ test('cancel aborts and never retries', async () => {
     const uploader=createRustfsUploader(new File(['x'],'x.mp4'),'u/grant/x.mp4',credential);
     const uploading=uploader.start(()=>{});
     await ready;uploader.cancel();
-    await assert.rejects(uploading,/取消/);assert.equal(sends,1);
+    await assert.rejects(uploading,/cancelada/);assert.equal(sends,1);
   } finally {globalThis.XMLHttpRequest=RealXhr;}
+});
+
+
+test('403 fails once with a Spanish message without reflecting a storage response body', async () => {
+  const RealXhr = globalThis.XMLHttpRequest; let sends = 0;
+  globalThis.XMLHttpRequest = class {
+    upload = {}; open() {}
+    send() { sends++; this.status = 403; this.responseText = '<html>private details</html>'; this.upload.onprogress({ lengthComputable: true, loaded: 1, total: 1 }); queueMicrotask(() => this.onload()); }
+  };
+  try {
+    await assert.rejects(createRustfsUploader(new File(['x'], 'x.mp4'), 'u/grant/x.mp4', credential).start(() => {}), error => {
+      assert.match(error.message, /No se pudo cargar.*HTTP 403/); assert.doesNotMatch(error.message, /private details/); return true;
+    }); assert.equal(sends, 1);
+  } finally { globalThis.XMLHttpRequest = RealXhr; }
+});
+
+test('pause keeps the upload pending and resume restarts the request without consuming a failure', async () => {
+  const RealXhr = globalThis.XMLHttpRequest; const requests = []; let finished = false;
+  globalThis.XMLHttpRequest = class {
+    upload = {}; open() {}
+    send() { requests.push(this); }
+    abort() { this.onabort(); }
+  };
+  try {
+    const uploader = createRustfsUploader(new File(['x'], 'x.mp4'), 'u/grant/x.mp4', credential);
+    const uploading = uploader.start(() => {}).then(() => { finished = true; });
+    await new Promise(resolve => setImmediate(resolve)); uploader.pause();
+    await new Promise(resolve => setImmediate(resolve)); assert.equal(requests.length, 1); assert.equal(finished, false);
+    await uploader.resume(); await new Promise(resolve => setImmediate(resolve));
+    assert.equal(requests.length, 2); requests[1].status = 204; requests[1].onload(); await uploading; assert.equal(finished, true);
+  } finally { globalThis.XMLHttpRequest = RealXhr; }
+});
+
+test('cancelling a paused upload settles its pending promise without sending again', async () => {
+  const RealXhr = globalThis.XMLHttpRequest; let sends = 0;
+  globalThis.XMLHttpRequest = class { upload = {}; open() {} send() { sends++; } abort() { this.onabort(); } };
+  try {
+    const uploader = createRustfsUploader(new File(['x'], 'x.mp4'), 'u/grant/x.mp4', credential);
+    const uploading = uploader.start(() => {}); await new Promise(resolve => setImmediate(resolve));
+    uploader.pause(); await new Promise(resolve => setImmediate(resolve)); uploader.cancel();
+    await assert.rejects(uploading, /cancelada/); assert.equal(sends, 1);
+  } finally { globalThis.XMLHttpRequest = RealXhr; }
 });

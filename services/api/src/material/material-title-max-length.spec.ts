@@ -42,13 +42,14 @@ import { MaterialService } from './material.service';
 import { Material, MaterialType } from './entity/material.entity';
 import { MaterialGroup } from './entity/material-group.entity';
 import { MaterialReplaceLog } from './entity/material-replace-log.entity';
-import { CcUser } from '../user/entity/cc-user.entity';
+import { UserService } from '../user/user.service';
 import { UserResourceAvailableService } from '../resource-check/user-resource-available-service';
-import { SpaceStatService } from '../java-service/space-stat/space-stat.service';
+import { SpaceStatManager } from '../resource-check/space-stat-manager.service';
 import { MaterialCdnService } from '../cdn/material-cdn.service';
-import { CensorService } from '../censor/censor.service';
 import { AliOssService } from '../ali-oss/ali-oss.service';
 import { CacheManagerService } from '../cache-manager/cache-manager.service';
+import { CosService } from '../cos/cos.service';
+import config from '../config';
 import { WatchCdnPurgeService } from '../cdn/watch-cdn-purge.service';
 
 const USER = 'cc-user-1';
@@ -141,6 +142,7 @@ const createTitleStore = (rows: MaterialTitleRow[]) => {
 };
 
 describe('R2-M1：唯一化查询前缀与夹取后的基名同源（material 三路径）', () => {
+  const originalMode = config.deployMode;
   let service: MaterialService;
   let materialRepository: Record<string, jest.Mock>;
   let ccUserRepository: Record<string, jest.Mock>;
@@ -156,6 +158,7 @@ describe('R2-M1：唯一化查询前缀与夹取后的基名同源（material �
   };
 
   beforeEach(async () => {
+    config.deployMode = 'cloud';
     materialRepository = {
       findOne: jest.fn().mockResolvedValue(buildMaterial()),
       find: jest.fn().mockResolvedValue([]),
@@ -168,13 +171,17 @@ describe('R2-M1：唯一化查询前缀与夹取后的基名同源（material �
       createQueryBuilder: jest.fn(),
     };
     ccUserRepository = {
-      findOne: jest.fn().mockResolvedValue({ userid: USER }),
+      getUserById: jest.fn().mockResolvedValue({ userid: USER }),
       find: jest.fn(),
     };
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         MaterialService,
+        { provide: CosService, useValue: {
+          replaceMaterialObject: jest.fn().mockResolvedValue(undefined),
+          deleteMaterialObject: jest.fn().mockResolvedValue(undefined),
+        } },
         {
           provide: getRepositoryToken(Material, 'polyv'),
           useValue: materialRepository,
@@ -188,7 +195,7 @@ describe('R2-M1：唯一化查询前缀与夹取后的基名同源（material �
           useValue: { save: jest.fn(), insert: jest.fn() },
         },
         {
-          provide: getRepositoryToken(CcUser, 'polyv'),
+          provide: UserService,
           useValue: ccUserRepository,
         },
         {
@@ -203,23 +210,19 @@ describe('R2-M1：唯一化查询前缀与夹取后的基名同源（material �
         {
           provide: UserResourceAvailableService,
           useValue: {
-            getSpaceItemState: jest.fn().mockResolvedValue({
+            getSpaceItemStateByUserId: jest.fn().mockResolvedValue({
               getDisplayTotalAvailable: () => 1024 * 1024 * 1024,
               isNoAmountAndOutOfAvailable: () => false,
             }),
           },
         },
         {
-          provide: SpaceStatService,
-          useValue: { updateDiskspace: jest.fn().mockResolvedValue(null) },
+          provide: SpaceStatManager,
+          useValue: { updateSpaceStat: jest.fn().mockResolvedValue(null) },
         },
         {
           provide: MaterialCdnService,
           useValue: { enqueue: jest.fn().mockResolvedValue(undefined) },
-        },
-        {
-          provide: CensorService,
-          useValue: { pornIdentify: jest.fn().mockResolvedValue(true) },
         },
         {
           provide: AliOssService,
@@ -242,6 +245,7 @@ describe('R2-M1：唯一化查询前缀与夹取后的基名同源（material �
 
     service = module.get(MaterialService);
   });
+  afterEach(() => { config.deployMode = originalMode; });
 
   // ------------------------------------------------------------------
   // 路径 1：上传 create（`uploadMaterial`，三个路径里唯一可能拿到 201–255 字基名的入口）
@@ -249,7 +253,7 @@ describe('R2-M1：唯一化查询前缀与夹取后的基名同源（material �
   describe('上传 create：`Like(base%)` 前缀必须是夹取后的基名', () => {
     const upload = (title: string) =>
       service.uploadMaterial({
-        user: { ccUserId: USER } as never,
+        user: { userid: USER, ccUserId: USER } as never,
         body: {
           materials: [
             {

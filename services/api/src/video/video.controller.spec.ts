@@ -23,15 +23,11 @@ describe('VideoController', () => {
       uploadVideoSuccess: jest.fn(),
       uploadVideoFail: jest.fn(),
       uploadHeartBeat: jest.fn(),
-    };
-    const mockSharePageFooterService = {
-      resolveForWatch: jest.fn(),
-      startVideoOutlineBySwitch: jest.fn(),
-      handleVideoOutlineCallback: jest.fn(),
-      getVideoOutline: jest.fn(),
-      updateVideoOutline: jest.fn(),
       getVideoList: jest.fn(),
       getDeletedVideoList: jest.fn(),
+      cancelUpload: jest.fn(),
+      getReviewHistory: jest.fn(),
+      getSharePageFoolterSetting: jest.fn(),
     };
 
     const module: TestingModule = await Test.createTestingModule({
@@ -43,7 +39,6 @@ describe('VideoController', () => {
         },
         {
           provide: SharePageFooterService,
-          useValue: mockSharePageFooterService,
           useValue: {
             resolveForWatch: jest.fn(),
           },
@@ -212,65 +207,37 @@ describe('VideoController', () => {
     });
   });
 
-  describe('video outline', () => {
-    it('should start outline task', async () => {
-      const expected = portResult.success('', {
-        videoPoolId: 'v1',
-        status: 'processing',
-      });
-      videoService.startVideoOutlineBySwitch.mockResolvedValue(expected);
-      const result = await controller.startVideoOutline(
-        { user: { ccUserId: 'u1' } } as any,
-        { vid: 'v1', outlineEnabled: 'Y' } as any,
-      );
-      expect(videoService.startVideoOutlineBySwitch).toHaveBeenCalledWith({
-        userId: 'u1',
-        vid: 'v1',
-        outlineEnabled: 'Y',
-      });
-      expect(result).toEqual(expected);
+  describe('current video operations (legacy outline endpoints are retired)', () => {
+    it('cancels uploads for the authenticated user', async () => {
+      const req = { user: { userid: 'owner' } } as RequestWithUser;
+      const body = { videoPoolIds: ['v1'] };
+      const expected = portResult.success('');
+      videoService.cancelUpload.mockResolvedValue(expected);
+      expect(await controller.cancelUpload(req, body as any)).toBe(expected);
+      expect(videoService.cancelUpload).toHaveBeenCalledWith('owner', body);
     });
 
-    it('should handle callback', async () => {
-      const payload = { id: 't1', status: 'finish', code: 200, data: '{}' };
-      const expected = portResult.success('ok');
-      videoService.handleVideoOutlineCallback.mockResolvedValue(expected);
-      const result = await controller.videoOutlineCallback(payload as any);
-      expect(videoService.handleVideoOutlineCallback).toHaveBeenCalledWith(
-        payload,
-      );
-      expect(result).toEqual(expected);
+    it('forwards review-history queries with owner and child account scope', async () => {
+      const expected = portResult.success('', []);
+      videoService.getReviewHistory.mockResolvedValue(expected);
+      expect(await controller.getReviewHistory({ user: { ccUserId: 'owner', childuserid: 'child' } } as RequestWithUser, 'v1')).toBe(expected);
+      expect(videoService.getReviewHistory).toHaveBeenCalledWith('owner', 'v1', 'child');
     });
 
-    it('should return outline for viewer', async () => {
-      const expected = portResult.success('', {
-        videoPoolId: 'v1',
-        status: 'success',
-        introduction: '',
-        outline: [],
-      });
-      videoService.getVideoOutline.mockResolvedValue(expected);
-      const result = await controller.getViewerVideoOutline({
-        videoPoolId: 'v1',
-      });
-      expect(videoService.getVideoOutline).toHaveBeenCalledWith('v1');
-      expect(result).toEqual(expected);
+    it('resolves the public watch footer without a management login', async () => {
+      const footer = { brandName: 'QRVidea' };
+      const service = controller['sharePageFooterService'];
+      (service.resolveForWatch as jest.Mock).mockResolvedValue(footer);
+      expect(await controller.getSharePageFooterForWatch('owner')).toEqual(portResult.success('', footer));
+      expect(service.resolveForWatch).toHaveBeenCalledWith('owner');
+      expect(Reflect.getMetadata('__guards__', VideoController.prototype.getSharePageFooterForWatch)).toBeUndefined();
     });
 
-    it('should update outline', async () => {
-      const payload = {
-        videoPoolId: 'v1',
-        introduction: 'intro',
-        outline: [{ title: 'c1' }],
-      };
-      const expected = portResult.success('修改成功', { videoPoolId: 'v1' });
-      videoService.updateVideoOutline.mockResolvedValue(expected);
-      const result = await controller.updateVideoOutline(
-        {} as RequestWithUser,
-        payload as any,
-      );
-      expect(videoService.updateVideoOutline).toHaveBeenCalledWith(payload);
-      expect(result).toEqual(expected);
+    it('reads the management footer settings for the authenticated user', async () => {
+      const expected = portResult.success('', {});
+      videoService.getSharePageFoolterSetting.mockResolvedValue(expected);
+      expect(await controller.getSharePageFoolterSetting({ user: { userid: 'owner' } } as RequestWithUser)).toBe(expected);
+      expect(videoService.getSharePageFoolterSetting).toHaveBeenCalledWith('owner');
     });
   });
 

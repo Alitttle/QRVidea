@@ -2,7 +2,7 @@
 (() => {
   const translations = {
     scope:['Operación de plataforma','Platform operations','平台运营后台'],title:['Consultas del sitio web','Website inquiries','官网咨询线索'],
-    subtitle:['Contactos enviados a QRveo. Estos datos pertenecen a la plataforma, no a los espacios de clientes.','Contacts submitted to QRveo. This data belongs to the platform, not customer workspaces.','访客提交给 QRveo 的咨询，属于平台运营数据，不属于客户工作区。'],
+    subtitle:['Contactos enviados a QRVidea. Estos datos pertenecen a la plataforma, no a los espacios de clientes.','Contacts submitted to QRVidea. This data belongs to the platform, not customer workspaces.','访客提交给 QRVidea 的咨询，属于平台运营数据，不属于客户工作区。'],
     email:['Correo electrónico','Email','电子邮箱'],password:['Contraseña de plataforma','Platform password','平台运营密码'],signin:['Entrar a operación','Sign in to operations','登录平台运营'],logout:['Cerrar sesión','Sign out','退出登录'],
     bootstrap:['Solo personal autorizado. El primer propietario se crea localmente con python -m marketing_leads owner; la cuenta SaaS no concede acceso.','Authorized staff only. Bootstrap the first owner locally with python -m marketing_leads owner; a SaaS account does not grant access.','仅授权运营人员可用。首个平台所有者通过本地 python -m marketing_leads owner 创建；SaaS 账号不授予访问权限。'],
     filter:['Estado','Status','跟进状态'],all:['Todas','All','全部'],new:['Nueva','New','待跟进'],contacted:['Contactada','Contacted','已联系'],resolved:['Resuelta','Resolved','已解决'],refresh:['Actualizar','Refresh','刷新'],previous:['Anterior','Previous','上一页'],next:['Siguiente','Next','下一页'],
@@ -27,7 +27,7 @@
   function show(){
     $('login-panel').hidden=!!actor;$('inbox').hidden=!actor;$('logout').hidden=!actor;$('operators-panel').hidden=actor?.role!=='owner';
     $('scope').textContent=t('scope');$('title').textContent=t('title');$('subtitle').textContent=t('subtitle');$('logout').textContent=t('logout');
-    document.documentElement.lang=locale;document.title='QRveo · '+t('scope');
+    document.documentElement.lang=locale;document.title='QRVidea · '+t('scope');
     $('message').textContent=messageKey?t(messageKey):'';
     document.querySelectorAll('[data-word]').forEach(node=>node.textContent=t(node.dataset.word));
   }
@@ -78,7 +78,7 @@
       const response=await fetch('/platform-ops/api/leads/export',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-Platform-CSRF':actor?.csrf||''},body:JSON.stringify(filters)});
       if(!response.ok){if(response.status===401)clearSession();const value=await response.json();const error=new Error(value.code);error.status=response.status;throw error;}
       const blob=await response.blob();if(!actor||actor.id!==identity)return;
-      const url=URL.createObjectURL(blob),link=element('a');link.href=url;link.download='qrveo-marketing-leads.csv';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);status('exported');
+      const url=URL.createObjectURL(blob),link=element('a');link.href=url;link.download='qrvidea-marketing-leads.csv';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);status('exported');
     }catch(error){failure(error);}finally{button.disabled=false;}
   };
   $('refresh').onclick=load;$('previous').onclick=()=>{offset=Math.max(0,offset-50);load();};$('next').onclick=()=>{offset+=50;load();};

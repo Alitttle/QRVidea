@@ -15,9 +15,11 @@ import { VideoModule } from '../video/video.module';
 import { SuperVideoReviewController } from './video-review/super-video-review.controller';
 import { SuperVideoReviewService } from './video-review/super-video-review.service';
 import config from '../config';
+import { VideoModerationModule } from '../moderation/video-moderation.module';
 
 @Module({
   imports: [
+    VideoModerationModule,
     TypeOrmModule.forFeature([SuperAdmin], 'default'),
     JwtModule.register({
       secret: config.jwtConfig.secret,

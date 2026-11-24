@@ -26,7 +26,7 @@ function createDefaultDeployInfo(): DeployInfo {
     deployMode: 'cloud',
     cdnEnabled: true,
     billingEnabled: true,
-    authProviders: ['password', 'google', 'wechat', 'sms'],
+    authProviders: ['password', 'wechat', 'sms'],
     emailVerificationRequired: true,
     llmEnabled: true
   };
@@ -69,6 +69,9 @@ export const useDeployInfoStore = defineStore('deploy-info', () => {
     () => info.value.emailVerificationRequired
   );
   const authProviders = computed(() => info.value.authProviders);
+  const googleLoginEnabled = computed(
+    () => loaded.value && !loadError.value && authProviders.value.includes('google')
+  );
   const llmEnabled = computed(() => info.value.llmEnabled !== false);
   const isPrivate = computed(() => info.value.deployMode === 'private');
 
@@ -102,6 +105,7 @@ export const useDeployInfoStore = defineStore('deploy-info', () => {
     billingEnabled,
     emailVerificationRequired,
     authProviders,
+    googleLoginEnabled,
     llmEnabled,
     isPrivate,
     fetchDeployInfo

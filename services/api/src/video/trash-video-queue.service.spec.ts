@@ -56,3 +56,42 @@ describe('TrashVideoQueueService.truncateVideoBatch', () => {
     );
   });
 });
+
+describe('TrashVideoQueueService trial cleanup', () => {
+  let service: TrashVideoQueueService;
+  let queue: { find: jest.Mock; delete: jest.Mock };
+  let releaseUpload: jest.Mock;
+
+  beforeEach(() => {
+    queue = {
+      find: jest.fn().mockResolvedValue([{ videoPoolId: 'video', userid: 'owner' }]),
+      delete: jest.fn().mockResolvedValue({ affected: 1 }),
+    };
+    releaseUpload = jest.fn().mockResolvedValue(undefined);
+    service = Object.create(TrashVideoQueueService.prototype);
+    Object.assign(service, {
+      polyvDataSource: { getRepository: () => ({ delete: jest.fn().mockResolvedValue({ affected: 1 }) }) },
+      deleteVideoQueueRepository: queue,
+      videoSettingRepository: { delete: jest.fn().mockResolvedValue({ affected: 1 }) },
+      materialService: { deleteMaterialByVideoPoolId: jest.fn().mockResolvedValue(undefined) },
+      cacheManagerService: { cleanVideoCache: jest.fn().mockResolvedValue(undefined) },
+      trialService: { releaseUpload },
+    });
+  });
+
+  it('releases the source reservation before acknowledging permanent deletion', async () => {
+    releaseUpload.mockImplementation(async () => { expect(queue.delete).not.toHaveBeenCalled(); });
+    await service.handleVideoQueue('owner', ['video']);
+    expect(releaseUpload).toHaveBeenCalledWith('owner', 'video');
+    expect(queue.delete).toHaveBeenCalledWith({ videoPoolId: 'video' });
+  });
+
+  it('keeps the durable cleanup item if ledger cleanup fails, and can retry it', async () => {
+    releaseUpload.mockRejectedValueOnce(new Error('ledger unavailable'));
+    await service.handleVideoQueue('owner', ['video']);
+    expect(queue.delete).not.toHaveBeenCalled();
+    await service.handleVideoQueue('owner', ['video']);
+    expect(releaseUpload).toHaveBeenCalledTimes(2);
+    expect(queue.delete).toHaveBeenCalledTimes(1);
+  });
+});

@@ -93,8 +93,9 @@ test('support entry is gated by the own-channel config', () => {
 test('share-page footer falls back to own brand only', () => {
   const brand = read(path.join(SRC, 'constants/brand.ts'));
   assert.ok(brand.indexOf('SUPPORT_FOOTER_TEXT') >= 0);
-  assert.ok(brand.indexOf('QRVeo') >= 0);
-  assert.ok(brand.indexOf('www.qrveo.com') >= 0);
+  assert.ok(brand.indexOf('QRVidea') >= 0);
+  assert.ok(brand.includes('resolveOfficialSiteUrl'));
+  assert.ok(brand.includes('window.location.origin'));
   const footer = read(path.join(SRC, 'utils/share-page-footer.ts'));
   assert.ok(footer.indexOf('constants/brand') >= 0, 'footer must reuse brand constants');
   assert.ok(footer.indexOf('sanitizeSharePageFooterText') >= 0, 'footer must sanitize vendor copy');

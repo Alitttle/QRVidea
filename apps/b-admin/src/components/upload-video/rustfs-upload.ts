@@ -32,11 +32,11 @@ function xhrPut(
       if (xhr.status >= 200 && xhr.status < 300) resolve();
       else
         reject(
-          new Error(`RustFS 上传失败 HTTP ${xhr.status}: ${xhr.responseText}`)
+          Object.assign(new Error(`No se pudo cargar el archivo (HTTP ${xhr.status}). Vuelve a intentarlo.`), { status: xhr.status })
         );
     };
-    xhr.onerror = () => reject(new Error('RustFS 上传网络错误'));
-    xhr.onabort = () => reject(new Error('RustFS 上传已取消'));
+    xhr.onerror = () => reject(new Error('No se pudo conectar con el almacenamiento. Vuelve a intentarlo.'));
+    xhr.onabort = () => reject(Object.assign(new Error('Carga interrumpida.'), { name: 'AbortError' }));
     getAbort?.(() => xhr.abort());
     xhr.send(body);
   });
@@ -51,12 +51,15 @@ export function createRustfsUploader(
   let paused = false;
   let cancelled = false;
   let abortFn: (() => void) | null = null;
+  let resumeWaiting: (() => void) | null = null;
+
+  async function waitForResume() {
+    if (paused && !cancelled) await new Promise<void>(resolve => { resumeWaiting = resolve; });
+    if (cancelled) throw new Error('Carga cancelada.');
+  }
 
   async function start(onProgress: (p: number) => void) {
-    if (cancelled) throw new Error('上传已取消');
-    if (paused) {
-      throw new Error('上传已暂停');
-    }
+    await waitForResume();
     const grant = credential.postPolicy;
     if (!grant?.url || !grant.fields?.policy || !grant.fields['x-amz-signature']) {
       throw new Error('Falta la autorización de carga. Vuelve a intentarlo.');
@@ -72,8 +75,7 @@ export function createRustfsUploader(
         if (i > 0) {
           await new Promise((r) => setTimeout(r, Math.min(1000 * 2 ** (i - 1), 4000)));
         }
-        if (cancelled) throw new Error('上传已取消');
-        if (paused) throw new Error('上传已暂停');
+        await waitForResume();
         await xhrPut(
           grant.url,
           file,
@@ -88,17 +90,24 @@ export function createRustfsUploader(
         return { Location: buildRustfsPutUrlForTest(credential, key) };
       } catch (error) {
         lastError = error;
-        if (paused || cancelled) throw error;
+        if (cancelled) throw new Error('Carga cancelada.');
+        if ((error as Error)?.name === 'AbortError') {
+          await waitForResume();
+          i--; // A pause does not consume a retry or report an upload failure.
+          continue;
+        }
+        const status = (error as Error & { status?: number })?.status;
+        if (status && status >= 400 && status < 500 && ![408, 429].includes(status)) throw error;
         if (i >= MAX_RETRY) {
           throw new Error(
-            `上传失败，已重试 ${MAX_RETRY} 次: ${
-              (error as Error)?.message || '未知错误'
+            `No se pudo cargar el archivo tras ${MAX_RETRY} reintentos: ${
+              (error as Error)?.message || 'Error de almacenamiento'
             }`
           );
         }
       }
     }
-    throw lastError || new Error('上传失败');
+    throw lastError || new Error('No se pudo cargar el archivo.');
   }
 
   return {
@@ -109,12 +118,16 @@ export function createRustfsUploader(
     },
     resume: async () => {
       paused = false;
+      resumeWaiting?.();
+      resumeWaiting = null;
     },
     cancel: () => {
       cancelled = true;
       paused = false;
       abortFn?.();
       abortFn = null;
+      resumeWaiting?.();
+      resumeWaiting = null;
     },
     getCheckpoint: () => undefined,
     isPaused: () => paused

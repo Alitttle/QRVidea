@@ -1,7 +1,7 @@
 /**
  * 解析 RustFS path-style 对象地址或 ossFilePath。
  * 例：http://127.0.0.1:30900/vod-upload/uploadvideo/x.mp4
- *     vod-upload/uploadvideo/x.mp4
+ *     vod-upload/uploadvideo/x.mp4（未编码的原始对象 key）
  */
 export function parseRustfsObjectRef(
   raw: string,
@@ -11,30 +11,31 @@ export function parseRustfsObjectRef(
     return null;
   }
   let path = raw.trim();
+  const isUrl = /^https?:\/\//i.test(path);
   try {
-    if (/^https?:\/\//i.test(path)) {
-      path = new URL(path).pathname;
+    if (isUrl) {
+      const url = new URL(path);
+      if (url.username || url.password) return null;
+      // Read the original path: URL.pathname has already normalized dot segments.
+      path = path.match(/^https?:\/\/[^/?#]+(\/[^?#]*)?/i)?.[1] || '';
     }
+    const parts = path
+      .replace(/^\/+/, '')
+      .split('/')
+      .map((part) => (isUrl ? decodeURIComponent(part) : part));
+    if (
+      parts.length < 2 ||
+      parts.some(
+        (part) =>
+          !part || part === '.' || part === '..' || /[\\/\x00-\x1f]/.test(part),
+      )
+    )
+      return null;
+    const kind = (Object.keys(buckets) as Array<keyof typeof buckets>).find(
+      (kind) => buckets[kind] === parts[0],
+    );
+    return kind ? { bucket: kind, key: parts.slice(1).join('/') } : null;
   } catch {
     return null;
   }
-  path = path.replace(/^\/+/, '');
-  const bucketNames: Array<{
-    kind: 'video' | 'mp4' | 'material';
-    name: string;
-  }> = [
-    { kind: 'video', name: buckets.video },
-    { kind: 'mp4', name: buckets.mp4 },
-    { kind: 'material', name: buckets.material },
-  ];
-  for (const { kind, name } of bucketNames) {
-    if (path === name) {
-      return null;
-    }
-    if (path.startsWith(`${name}/`)) {
-      const key = path.slice(name.length + 1);
-      return key ? { bucket: kind, key } : null;
-    }
-  }
-  return null;
 }

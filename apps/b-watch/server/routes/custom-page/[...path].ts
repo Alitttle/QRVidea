@@ -9,7 +9,7 @@ import { buildCustomPageBridgeScript, injectBridgeScriptToHtml, injectResponsive
 import { CUSTOM_PAGE_HTML_CACHE_CONTROL, isCustomPageHtmlDocument, shouldForwardCustomPageRequestHeader, shouldForwardCustomPageResponseHeader } from '../../utils/customPageHtmlCache'
 import { getPlatformWatchRewriteConfig } from '../../utils/platformWatchConfig'
 import { buildWatchDomainRewriteScript, injectScriptAfterBodyOpen } from '../../utils/watchDomainRewriteScript'
-import { resolveCustomPageUserId } from '../../utils/customPageResourceId'
+import { resolveCustomPageUserId, resolveCustomPageResourceId } from '../../utils/customPageResourceId'
 import { fetchSharePageFooterForUser } from '../../utils/fetchSharePageFooter'
 import { replaceSharePageFooterInHtml } from '../../../utils/sharePageFooter'
 import { resolveCustomPageProxyOrigin } from '../../../utils/materialCdn'
@@ -57,13 +57,23 @@ export default defineEventHandler(async (event) => {
     runtimeMaterialCdnBase,
     nuxtBuildEnv: process.env.NUXT_BUILD_ENV,
   })
-  const targetUrl = buildTargetUrl(proxyOrigin.replace(/\/$/, ''), normalizedPath, query)
+  let targetUrl = buildTargetUrl(proxyOrigin.replace(/\/$/, ''), normalizedPath, query)
+  const privateMedia = process.env.DEPLOY_MODE === 'private'
+  if (privateMedia) {
+    const id = resolveCustomPageResourceId(`/custom-page/${normalizedPath}`, query.toString())
+    const api = String(config.serviceApiDomain || publicConfig.apiBaseUrl || '').replace(/\/$/, '')
+    if (!id || !api) throw createError({ statusCode: 404, statusMessage: 'Página no disponible' })
+    const grant = await $fetch<{ url: string }>(`${api}/media/custom-page/${encodeURIComponent(id)}`, { query: { path: decodeURIComponent(normalizedPath) } })
+    const path = new URL(grant.url).pathname
+    if (!path.startsWith('/backend-api/media/stream/')) throw createError({ statusCode: 502, statusMessage: 'Autorización no válida' })
+    targetUrl = `${api}${path.slice('/backend-api'.length)}`
+  }
 
   const htmlDocument = isCustomPageHtmlDocument(normalizedPath)
   const requestHeaders = getRequestHeaders(event)
   const forwardHeaders: Record<string, string> = {}
   for (const [name, value] of Object.entries(requestHeaders)) {
-    if (shouldForwardCustomPageRequestHeader(name, htmlDocument) && typeof value === 'string') {
+    if (shouldForwardCustomPageRequestHeader(name, htmlDocument) && typeof value === 'string' && (!privateMedia || !['cookie', 'authorization', 'x-auth-token'].includes(name.toLowerCase()))) {
       forwardHeaders[name] = value
     }
   }

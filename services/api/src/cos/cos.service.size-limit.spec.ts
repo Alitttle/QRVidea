@@ -17,7 +17,8 @@ import {
   resolveMaterialMaxFileSize,
   materialSizeLimitMessage,
 } from './cos.service';
-import { AliOssService } from '../ali-oss/ali-oss.service';
+import { StorageProviderFactory } from '../storage/storage-provider.factory';
+import config from '../config';
 
 const USER = 'cc-user-1';
 const STS = {
@@ -29,12 +30,18 @@ const STS = {
 const TARGET_KEY = `${USER}/uploadmaterial/20260101/material-1.pdf`;
 
 describe('素材大小上限单一真源（R-F2）', () => {
+  const originalMode = config.deployMode;
   let service: CosService;
   let mockRedis: { get: jest.Mock; set: jest.Mock };
 
   beforeEach(async () => {
+    config.deployMode = 'cloud';
     mockRedis = {
-      get: jest.fn().mockResolvedValue(JSON.stringify({ credentials: STS })),
+      get: jest.fn().mockResolvedValue(JSON.stringify({ credentials: {
+        tmpSecretId: STS.accessKeyId,
+        tmpSecretKey: STS.accessKeySecret,
+        sessionToken: STS.securityToken,
+      }, expiredTime: Math.floor(Date.parse(STS.expiration) / 1000) })),
       set: jest.fn().mockResolvedValue('OK'),
     };
 
@@ -45,12 +52,14 @@ describe('素材大小上限单一真源（R-F2）', () => {
           provide: 'default_IORedisModuleConnectionToken',
           useValue: mockRedis,
         },
-        { provide: AliOssService, useValue: { delete: jest.fn() } },
+        { provide: StorageProviderFactory, useValue: { getProvider: jest.fn() } },
       ],
     }).compile();
 
     service = module.get(CosService);
   });
+
+  afterEach(() => { config.deployMode = originalMode; jest.useRealTimers(); });
 
   // ------------------------------------------------------------------
   // ① 单一真源
@@ -139,6 +148,7 @@ describe('素材大小上限单一真源（R-F2）', () => {
     );
 
     it('不传 type → 响应不带 maxFileSize，既有字段形状不变（向后兼容）', async () => {
+      jest.useFakeTimers({ now: new Date(2026, 0, 2, 12, 0, 0) });
       const result = await service.getMeterialCredential(USER, true);
 
       expect(result.success).toBe(true);
@@ -159,12 +169,7 @@ describe('素材大小上限单一真源（R-F2）', () => {
       ]) {
         expect(data[key]).toBeDefined();
       }
-      expect(String(data.dir)).toBe(
-        `${USER}/uploadmaterial/${new Date()
-          .toISOString()
-          .slice(0, 10)
-          .replace(/-/g, '')}/`,
-      );
+      expect(String(data.dir)).toBe(`${USER}/uploadmaterial/20260102/`);
     });
 
     it('hasDate=N 的既有路径也保持兼容（不含日期目录、不带 maxFileSize）', async () => {

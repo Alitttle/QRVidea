@@ -1,3 +1,4 @@
+import { TrialService } from '../trial/trial.service';
 import { Test, TestingModule } from '@nestjs/testing';
 import { CosController } from './cos.controller';
 import { CosService } from './cos.service';
@@ -17,6 +18,7 @@ describe('CosController', () => {
     const module: TestingModule = await Test.createTestingModule({
       controllers: [CosController],
       providers: [
+        { provide: TrialService, useValue: { isTrial: jest.fn().mockResolvedValue(false) } },
         {
           provide: CosService,
           useValue: {
@@ -58,7 +60,13 @@ describe('CosController', () => {
   });
 
   describe('getMeterialCredential', () => {
-    const req = { user: { userid: 'cc-user-1' } } as RequestWithUser;
+    const req = { user: { userid: 'cc-user-1', ccUserId: 'cc-user-1' } } as RequestWithUser;
+
+    it('uses the same resource owner with and without an explicit material type', async () => {
+      const differentIds = { user: { userid: 'session-account', ccUserId: 'resource-owner' } } as RequestWithUser;
+      await controller.getMeterialCredential(differentIds, { type: 'image' });
+      expect(cosService.getMeterialCredential).toHaveBeenCalledWith('resource-owner', true, 'image');
+    });
 
     it('should call service with hasDate true when hasDate omitted', async () => {
       (cosService.getMeterialCredential as jest.Mock).mockResolvedValue(

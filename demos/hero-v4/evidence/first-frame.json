@@ -1,0 +1,89 @@
+{
+  "method": "Each engine first opens a fresh browser context without injected timing. Another fresh context holds only the Three.js render RAF until the visible 2D photo has been opened and closed. Decoding uses ZXing on an in-memory full page screenshot after release.",
+  "runs": {
+    "chrome-desktop": {
+      "engine": "chromium",
+      "version": "157.0.8103.79",
+      "physicalPhone": false,
+      "unmodifiedTiming": {
+        "fcpMs": 488,
+        "firstWebglFrameMs": 789,
+        "fallbackDisplay": "none",
+        "canvasVisibility": "visible",
+        "painted": "yes",
+        "renderer": "webgl",
+        "renderedFrames": 2
+      },
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+      "heldFirstRender": {
+        "before": {
+          "fcpMs": 116,
+          "firstWebglFrameMs": null,
+          "fallbackDisplay": "block",
+          "canvasVisibility": "hidden",
+          "painted": null,
+          "renderer": "webgl",
+          "renderedFrames": 0
+        },
+        "photoOpenedAtZeroFrames": [
+          600,
+          800
+        ],
+        "after": {
+          "fcpMs": 116,
+          "firstWebglFrameMs": 366,
+          "fallbackDisplay": "none",
+          "canvasVisibility": "visible",
+          "painted": "yes",
+          "renderer": "webgl",
+          "renderedFrames": 3
+        },
+        "postReleaseScreenshotDecoded": [
+          "http://localhost:4390/hero-demo/#example"
+        ]
+      }
+    },
+    "windows-webkit-iphone-13": {
+      "engine": "webkit",
+      "version": "26.0",
+      "physicalPhone": false,
+      "unmodifiedTiming": {
+        "fcpMs": 60,
+        "firstWebglFrameMs": 514,
+        "fallbackDisplay": "none",
+        "canvasVisibility": "visible",
+        "painted": "yes",
+        "renderer": "webgl",
+        "renderedFrames": 2
+      },
+      "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1",
+      "heldFirstRender": {
+        "before": {
+          "fcpMs": 70,
+          "firstWebglFrameMs": null,
+          "fallbackDisplay": "block",
+          "canvasVisibility": "hidden",
+          "painted": null,
+          "renderer": "webgl",
+          "renderedFrames": 0
+        },
+        "photoOpenedAtZeroFrames": [
+          600,
+          800
+        ],
+        "after": {
+          "fcpMs": 70,
+          "firstWebglFrameMs": 752,
+          "fallbackDisplay": "none",
+          "canvasVisibility": "visible",
+          "painted": "yes",
+          "renderer": "webgl",
+          "renderedFrames": 1
+        },
+        "postReleaseScreenshotDecoded": [
+          "http://localhost:4390/hero-demo/#example"
+        ]
+      }
+    }
+  }
+}

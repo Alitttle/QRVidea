@@ -60,8 +60,8 @@ services:
     volumes:
       - rustfs-data:/data
     ports:
-      - "30900:9000"
-      - "30901:9001"
+      - "127.0.0.1:30900:9000"
+      - "127.0.0.1:30901:9001"
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:9000/health"]
       interval: 10s
@@ -84,9 +84,9 @@ services:
         mc mb -p local/vod-upload || true;
         mc mb -p local/vod-mp4 || true;
         mc mb -p local/vod-material || true;
-        mc anonymous set none local/vod-upload || true;
-        mc anonymous set none local/vod-mp4 || true;
-        mc anonymous set download local/vod-material || true;
+        mc anonymous set none local/vod-upload || exit 1;
+        mc anonymous set none local/vod-mp4 || exit 1;
+        mc anonymous set none local/vod-material || exit 1;
         exit 0;
     environment:
       RUSTFS_ACCESS_KEY: ${RUSTFS_ACCESS_KEY:-rustfsadmin}
@@ -105,8 +105,9 @@ services:
       RUSTFS_ENDPOINT_HOST: rustfs:9000
       RUSTFS_REGION: ${RUSTFS_REGION:-us-east-1}
       NGINX_CONF_MOUNTED: /etc/nginx/nginx.conf
+      MEDIA_INTERNAL_TOKEN: ${MEDIA_INTERNAL_TOKEN:?MEDIA_INTERNAL_TOKEN must be a random 32-128 character token}
     ports:
-      - "30090:8080"
+      - "127.0.0.1:30090:8080"
     volumes:
       - ./nginx-vod.conf:/etc/nginx/nginx.conf:ro
 
@@ -146,6 +147,7 @@ services:
       CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-}
       CDN_ENABLED: ${CDN_ENABLED:-false}
       JWT_SECRET: ${JWT_SECRET:?JWT_SECRET must be set for production}
+      MEDIA_INTERNAL_TOKEN: ${MEDIA_INTERNAL_TOKEN:?MEDIA_INTERNAL_TOKEN must be set}
       EMAIL_VERIFICATION_REQUIRED: ${EMAIL_VERIFICATION_REQUIRED:-false}
       SMTP_HOST: ${SMTP_HOST:-}
       SMTP_PORT: ${SMTP_PORT:-587}
@@ -153,7 +155,7 @@ services:
       SMTP_USER: ${SMTP_USER:-}
       SMTP_PASS: ${SMTP_PASS:-}
       EMAIL_IMAP: ${EMAIL_IMAP:-}
-      EMAIL_FROM_NAME: ${EMAIL_FROM_NAME:-QRVeo}
+      EMAIL_FROM_NAME: ${EMAIL_FROM_NAME:-QRVidea}
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
       GOOGLE_REDIRECT_URI: ${GOOGLE_REDIRECT_URI:-}
@@ -187,6 +189,8 @@ services:
       DEPLOY_MODE: private
       VOD_DEPLOY_TARGET: compose
       NODE_SERVER_TYPE: worker
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET must be set for production}
+      MEDIA_INTERNAL_TOKEN: ${MEDIA_INTERNAL_TOKEN:?MEDIA_INTERNAL_TOKEN must be set}
       MYSQL_HOST: mysql
       MYSQL_USER: ${MYSQL_USER:-vod}
       MYSQL_PASSWORD: ${MYSQL_PASSWORD:-changeme_app}
@@ -234,11 +238,18 @@ services:
     restart: unless-stopped
     environment:
       DEPLOY_MODE: private
-      VOD_API_HOST: ${API_HOST:-http://127.0.0.1:30015}
-      VOD_ADMIN_DOMAIN: ${ADMIN_URL:-http://127.0.0.1:30081}
-      VOD_WATCH_DOMAIN: ${FRONT_END_URL:-http://127.0.0.1:30112}
+      QRVEO_BIND_HOST: "0.0.0.0"
+      QRVEO_PORT: "8765"
+      QRVEO_DATA_DIR: /data
+      QRVEO_PUBLIC_BASE_URL: ${QRVEO_PUBLIC_BASE_URL:-${OFFICIAL_SITE_URL:-http://127.0.0.1:30082}}
+      QRVEO_BACKEND_API_URL: ${QRVEO_BACKEND_API_URL:-${API_HOST:-http://127.0.0.1:30015}}
+      QRVEO_BACKEND_ADMIN_URL: ${QRVEO_BACKEND_ADMIN_URL:-${ADMIN_URL:-http://127.0.0.1:30081}}
+      QRVEO_AUTH_COOKIE_DOMAIN: ${QRVEO_AUTH_COOKIE_DOMAIN:-${AUTH_COOKIE_DOMAIN:-}}
+      QRVEO_AUTH_COOKIE_SAMESITE: ${QRVEO_AUTH_COOKIE_SAMESITE:-${AUTH_COOKIE_SAME_SITE:-Lax}}
     ports:
-      - "30082:80"
+      - "30082:8765"
+    volumes:
+      - official-data:/data
 
   front:
     image: vod-private/kingsway-front:${IMAGE_TAG:-0.1.0}
@@ -312,6 +323,7 @@ services:
     # 亦可横向扩展：docker compose up -d --scale encoder-worker=N（每副本仍受自身并发上限约束）
 
 volumes:
+  official-data:
   mysql-data:
   redis-data:
   rustfs-data:

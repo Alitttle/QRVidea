@@ -4,7 +4,7 @@ import test from 'node:test';
 // 与 src/constants/brand.ts 中的自有品牌默认值保持一致
 const DEFAULT_SHARE_PAGE_FOOTER = {
   visible: true,
-  content: 'QRVeo二维码提供技术支持',
+  content: 'QRVidea二维码提供技术支持',
   url: 'https://www.qrveo.com'
 };
 

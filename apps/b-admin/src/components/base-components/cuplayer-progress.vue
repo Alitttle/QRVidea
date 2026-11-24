@@ -3,6 +3,10 @@ import type { PropType } from 'vue';
 import { useI18n } from '@/intl/i18n';
 
 defineProps({
+  status: {
+    type: String,
+    default: ''
+  },
   showText: {
     type: Boolean as PropType<boolean>,
     default: false
@@ -43,10 +47,13 @@ const { t } = useI18n();
         }"
       ></div>
     </div>
-    <div v-if="showText && percentage < 100" class="plv-progress-bar__text">
+    <div v-if="showText && ['error', 'paused', 'cancelled'].includes(status)" class="plv-progress-bar__text" role="status">
+      {{ t('video_upload.progress_' + status) }}
+    </div>
+    <div v-else-if="showText && (percentage < 100 || (status && status !== 'done'))" class="plv-progress-bar__text">
       {{ percentage.toFixed(2) }}%
     </div>
-    <div v-if="showText && percentage >= 100" class="plv-progress-bar__text">
+    <div v-else-if="showText && percentage >= 100" class="plv-progress-bar__text">
       {{ t('video_upload.progress_completed') }}
     </div>
   </div>
@@ -80,6 +87,7 @@ const { t } = useI18n();
 }
 
 .plv-progress-bar__text {
-  width: 50px;
+  min-width: 50px;
+  flex-shrink: 0;
 }
 </style>

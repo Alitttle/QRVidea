@@ -1,9 +1,9 @@
-import { Controller, Get, Query, Req, Res, UseGuards } from '@nestjs/common';
+import { Controller, Get, Req, Res, UseGuards } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
-import { Request, Response } from 'express';
+import type { Response } from 'express';
 import { GoogleAuthGuard } from './google-auth.guard';
 import { AuthService } from './auth.service';
-import { GoogleOauthSessionUser } from './google-oauth.types';
+import type { GoogleOauthRequest } from './google-oauth.types';
 
 /**
  * OAuth2 回调挂在根路径，与 overseas-vod / global-live-server 一致。
@@ -19,14 +19,9 @@ export class GoogleOauthRedirectController {
   @UseGuards(GoogleAuthGuard)
   @Get('oauth2/redirect/google')
   async oauth2ForGoogle(
-    @Req() req: Request,
-    @Query() query: { state: string },
+    @Req() req: GoogleOauthRequest,
     @Res() res: Response,
   ) {
-    return this.authService.oauth2ForGoogle(
-      req as Request & { user?: GoogleOauthSessionUser },
-      query,
-      res,
-    );
+    return this.authService.oauth2ForGoogle(req, res);
   }
 }

@@ -7,16 +7,21 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
+import { registerHooks } from 'node:module';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 test('resolveSharePageFooterForEditor matches watch-page rules', async () => {
+  const hooks = registerHooks({ resolve(name, context, next) {
+    if (name === '@/utils/vod-private-runtime') return { url: 'data:text/javascript,export const resolveOfficialSiteUrl = value => value;', shortCircuit: true };
+    return next(name, context);
+  } });
   const {
     resolveSharePageFooterForEditor,
     DEFAULT_SHARE_PAGE_FOOTER_CONTENT,
     DEFAULT_SHARE_PAGE_FOOTER_URL,
     buildSharePageFooterMarkup
-  } = await import('../src/pages/custom-page/tools/share-page-footer.ts');
+  } = await import('../src/pages/custom-page/tools/share-page-footer.ts').finally(() => hooks.deregister());
 
   const free = resolveSharePageFooterForEditor({
     isFreePackageUser: 'Y',
@@ -48,7 +53,7 @@ test('resolveSharePageFooterForEditor matches watch-page rules', async () => {
   const html = buildSharePageFooterMarkup(custom);
   assert.match(html, /Mi empresa/);
   assert.match(html, /https:\/\/example.com\/es/);
-  assert.doesNotMatch(html, /QRVeo 提供技术支持/);
+  assert.doesNotMatch(html, /QRVidea 提供技术支持/);
 });
 
 test('build-full-html and canvas plugin consume share-page footer helper', () => {

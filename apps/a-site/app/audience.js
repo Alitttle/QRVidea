@@ -92,7 +92,7 @@
   $('#audience-detail-dialog').addEventListener('click',e=>{if(e.target.closest('[data-close-dialog]')&&(detailBusy||dirty&&!confirm(t('formDiscard')))){e.preventDefault();e.stopImmediatePropagation();}},true);
   $('#audience-export').addEventListener('click',async()=>{
     busy=true;render();try{const result=await fetch('/api/audience.csv?'+filters,{headers:{'X-Workspace-ID':me.workspace.id}});if(!result.ok){const err=await result.json();throw new Error(t(err.code||'errorGeneric'));}
-      const url=URL.createObjectURL(await result.blob()),link=document.createElement('a');link.href=url;link.download='qrveo-audience.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status('#audience-status','columnExported');
+      const url=URL.createObjectURL(await result.blob()),link=document.createElement('a');link.href=url;link.download='qrvidea-audience.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status('#audience-status','columnExported');
     }catch(e){status('#audience-status','',e.message);}finally{busy=false;render();}
   });
   function selection(){

@@ -12,7 +12,6 @@ import { EoClientService } from '../custom-domain/eo/eo-client.service';
 import { EoConfigService } from '../custom-domain/eo/eo-config.service';
 import { CustomDomain } from '../custom-domain/entity/custom-domain.entity';
 import { CustomDomainStatus } from '../custom-domain/enum/custom-domain-status.enum';
-import { UnionUserManager } from '../resource-check/union-user-manager.service';
 import { EO_WATCH_PURGE_QUEUE } from '../common/redisStaticVal';
 import { outputLogger } from '../common/initLogger';
 
@@ -48,9 +47,6 @@ describe('WatchCdnPurgeService', () => {
     getConfig: jest.fn().mockReturnValue({ zoneId: 'zone-test' }),
   };
   const customDomainRepository = { find: jest.fn() };
-  const unionUserManager = {
-    getUnionIdByVodUserId: jest.fn().mockResolvedValue('union-1'),
-  };
 
   const collectPurgeCalls = () =>
     eoClient.createPurgeTask.mock.calls.map(
@@ -92,7 +88,6 @@ describe('WatchCdnPurgeService', () => {
     eoConfigService.isZoneConfigured.mockReturnValue(true);
     eoConfigService.getConfig.mockReturnValue({ zoneId: 'zone-test' });
     customDomainRepository.find.mockResolvedValue([]);
-    unionUserManager.getUnionIdByVodUserId.mockResolvedValue('union-1');
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         WatchCdnPurgeService,
@@ -103,7 +98,6 @@ describe('WatchCdnPurgeService', () => {
           provide: getRepositoryToken(CustomDomain, 'polyv'),
           useValue: customDomainRepository,
         },
-        { provide: UnionUserManager, useValue: unionUserManager },
         {
           provide: 'default_IORedisModuleConnectionToken',
           useValue: redisMock,
@@ -251,26 +245,21 @@ describe('WatchCdnPurgeService', () => {
         url.includes('entry=qrcode'),
       ),
     ).toBe(false);
-    // 自定义域名：ccUserId → unionid 后入队，EO 目录刷新由 worker 批量执行
-    expect(unionUserManager.getUnionIdByVodUserId).toHaveBeenCalledWith(
-      'cc-user-1',
-    );
+    // 当前账户模型直接按素材所属主账户入队，worker 再查该账户的自定义域名。
     expect(mockRpush).toHaveBeenCalledWith(
       EO_WATCH_PURGE_QUEUE,
       JSON.stringify({
         kind: 'material',
-        userId: 'union-1',
+        userId: 'cc-user-1',
         materialId: '6547b8cf-cb78-43a7-9700-5636f1199afe',
       }),
     );
     expect(eoClient.createPurgeTask).not.toHaveBeenCalled();
   });
 
-  it('material purge：映射不到 unionid 时只刷平台默认域，不入 EO 队列', async () => {
-    unionUserManager.getUnionIdByVodUserId.mockResolvedValue(null);
-
+  it('material purge：缺少素材所属账号时只刷平台默认域，不入 EO 队列', async () => {
     await service.purgeMaterialPages([
-      { materialId: 'mid-1', ccUserId: 'cc-user-x' },
+      { materialId: 'mid-1', ccUserId: '' },
     ]);
 
     expect(cdnService.del).toHaveBeenCalledWith([

@@ -189,6 +189,8 @@ export interface Ext {
   filesize2: number;
   filesize3: number;
   mp4_link1: string;
+  mp4_link2?: string;
+  mp4_link3?: string;
   position1: number;
   position2: number;
   position3: number;

@@ -75,6 +75,7 @@ class StartPush extends EventEmitter {
       '-sc_threshold 0',
       '-max_interleave_delta 0',
       '-max_muxing_queue_size 100000',
+      '-movflags +faststart',
     ];
 
     const ffmpegEx = IS_RECORD ? ffmpeg(originPath) : (ffmpeg(originPath).inputOptions('-probesize', '50M', '-analyzeduration', '100M'));
@@ -83,6 +84,7 @@ class StartPush extends EventEmitter {
       // ffmpeg -i https://kingsway-static-1304028096.cos.na-siliconvalley.myqcloud.com/101160411447946835957/vod/video/recorded-video-1730709364541.webm -codec copy o.mp4
       outputOptions = [
         '-codec copy',
+        '-movflags +faststart',
       ];
     }
     await this.asyncProgress(20);

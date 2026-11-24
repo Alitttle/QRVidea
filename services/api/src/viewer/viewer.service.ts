@@ -676,19 +676,19 @@ export class ViewerService {
 
   private csvExportColumns() {
     return [
-      { key: 'phone', header: '手机号' },
-      { key: 'nickname', header: '昵称' },
-      { key: 'realName', header: '用户姓名' },
-      { key: 'tags', header: '标签' },
+      { key: 'phone', header: 'Teléfono' },
+      { key: 'nickname', header: 'Alias' },
+      { key: 'realName', header: 'Nombre' },
+      { key: 'tags', header: 'Etiquetas' },
     ] as const;
   }
 
-  /** 导出文件名：用户列表_YYYYMMDD.csv */
+  /** 墨西哥默认导出文件名，日期按服务器本地时间。 */
   getViewerListExportFilename(now = new Date()): string {
     const y = now.getFullYear();
     const m = String(now.getMonth() + 1).padStart(2, '0');
     const d = String(now.getDate()).padStart(2, '0');
-    return `用户列表_${y}${m}${d}.csv`;
+    return `QRVidea_usuarios_${y}${m}${d}.csv`;
   }
 
   /**
@@ -784,6 +784,7 @@ export class ViewerService {
     const stringifier = stringify({
       header: true,
       bom: true,
+      escape_formulas: true,
       columns: [...this.csvExportColumns()],
     });
 

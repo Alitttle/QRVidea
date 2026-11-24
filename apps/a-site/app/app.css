@@ -55,3 +55,6 @@ html.qrveo-auth-navigating .site-header {
   visibility: hidden !important;
   opacity: 0 !important;
 }
+
+/* Supplied QRVidea artwork uses its own tight viewport. */
+.brand img[src$="/qrvidea.svg"]{width:100%!important;height:100%!important;max-width:100%;object-fit:contain;transform:none!important;mix-blend-mode:multiply}.view-logo[src$="/qrvidea.svg"]{width:150px;height:auto;transform:none}

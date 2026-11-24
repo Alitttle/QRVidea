@@ -360,7 +360,7 @@
             }}
           </span>
           <div class="demo-landing-preview__device">
-            <small>QRVEO · CONTENT PAGE</small>
+            <small>QRVidea · CONTENT PAGE</small>
             <h3>{{ demoState.page.title }}</h3>
             <p>{{ demoState.page.subtitle }}</p>
             <button type="button">{{ demoState.page.cta }}</button>
@@ -945,9 +945,9 @@ function createInitialState(): DemoState {
       scans: 960
     },
     settings: {
-      workspaceName: 'QRVeo Demo Workspace',
+      workspaceName: 'QRVidea Demo Workspace',
       playbackDomain: 'https://demo-video.example.com',
-      footerText: 'Powered by QRVeo · Public demo',
+      footerText: 'Powered by QRVidea · Public demo',
       analytics: true,
       qrAlerts: true
     }

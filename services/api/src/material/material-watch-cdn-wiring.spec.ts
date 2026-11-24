@@ -51,19 +51,19 @@ describe('#23526 素材替换 → 观看页缓存清除 装配契约', () => {
     );
   });
 
-  it('CdnModule import ResourceCheckModule 且 ResourceCheckModule export UnionUserManager', () => {
+  it('CdnModule import ResourceCheckModule 且导出当前账户资源服务', () => {
     assert.equal(
       importsModule(read('src/cdn/cdn.module.ts'), 'ResourceCheckModule'),
       true,
-      'CdnModule 必须 import ResourceCheckModule（UnionUserManager 的来源）',
+      'CdnModule 必须 import ResourceCheckModule',
     );
     assert.equal(
       exportsModule(
         read('src/resource-check/resource-check.module.ts'),
-        'UnionUserManager',
+        'UserResourceAvailableService',
       ),
       true,
-      'ResourceCheckModule 必须 export UnionUserManager',
+      'ResourceCheckModule 必须导出当前使用的 UserResourceAvailableService',
     );
   });
 

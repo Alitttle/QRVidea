@@ -171,7 +171,7 @@ const cardName = computed(
     userInfo.value?.name ||
     userInfo.value?.email?.split('@')[0] ||
     userInfo.value?.childEmail?.split('@')[0] ||
-    'QRVeo'
+    'QRVidea'
 );
 
 const avatarText = computed(() => {

@@ -8,7 +8,10 @@ describe('Dockerfile.private installs ffmpeg/ffprobe', () => {
   );
 
   it('runtime stage installs ffmpeg package', () => {
-    expect(dockerfile).toMatch(/apt-get install[\s\S]*ffmpeg/);
-    expect(dockerfile).toMatch(/ffprobe -version/);
+    const runtimeStage = dockerfile.split(/FROM[^\n]+\sAS runtime\b/i)[1];
+    expect(runtimeStage).toBeDefined();
+    expect(runtimeStage).toMatch(/apt-get\s+(?:-o\s+\S+\s+)*install\b[^\n]*\bffmpeg\b/);
+    expect(runtimeStage).toMatch(/ffprobe -version/);
+    expect(runtimeStage).toMatch(/ffmpeg -version/);
   });
 });

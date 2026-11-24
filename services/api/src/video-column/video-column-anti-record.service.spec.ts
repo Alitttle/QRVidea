@@ -30,8 +30,9 @@ import { ClassifyService } from '../video/classify.service';
 import { Viewer } from '../viewer/entity/viewer.entity';
 import { ViewerOAuth } from '../viewer/entity/viewer-oauth.entity';
 import { ViewerService } from '../viewer/viewer.service';
-import { CcUser } from '../user/entity/cc-user.entity';
-import { PCSApiClient } from '../resource-check/pcs-api-client.service';
+import { UserResourceAvailableService } from '../resource-check/user-resource-available-service';
+import { PackageEntitlementService } from '../user/package-entitlement.service';
+import { CdnService } from '../cdn/cdn.service';
 import { WatchCdnPurgeService } from '../cdn/watch-cdn-purge.service';
 import { WhitelistService } from './whitelist.service';
 import { ColumnAntiRecordContextService } from '../video/column-anti-record-context.service';
@@ -96,7 +97,6 @@ describe('VideoColumnService antiRecord (PQYO-22908 需求3)', () => {
   let module: TestingModule;
   let videoColumnRepository: jest.Mocked<Repository<VideoColumn>>;
   let classifyService: jest.Mocked<any>;
-  let ccUserRepository: jest.Mocked<Repository<CcUser>>;
   let mockDataSource: DataSource & { transaction: jest.Mock };
   let mockPoolRepo: { find: jest.Mock; findOne: jest.Mock };
 
@@ -251,17 +251,19 @@ describe('VideoColumnService antiRecord (PQYO-22908 需求3)', () => {
           },
         },
         {
-          provide: getRepositoryToken(CcUser, 'polyv'),
-          useValue: {
-            findOne: jest.fn(),
-          },
+          provide: PackageEntitlementService,
+          useValue: { getVideoColumnMaxNum: jest.fn().mockResolvedValue(1) },
         },
         {
-          provide: PCSApiClient,
+          provide: UserResourceAvailableService,
           useValue: {
-            getResourceItemStateWithRetry: jest.fn(),
+            getSpaceItemStateByUserId: jest.fn().mockResolvedValue({
+              isNoAmountAndServiceExpired: () => false,
+              getPackageExpireDate: () => new Date(Date.now() + 86400000),
+            }),
           },
         },
+        { provide: CdnService, useValue: {} },
         {
           provide: WatchCdnPurgeService,
           useValue: {
@@ -293,7 +295,6 @@ describe('VideoColumnService antiRecord (PQYO-22908 需求3)', () => {
     service = module.get<VideoColumnService>(VideoColumnService);
     videoColumnRepository = module.get(getRepositoryToken(VideoColumn, 'default'));
     classifyService = module.get(ClassifyService);
-    ccUserRepository = module.get(getRepositoryToken(CcUser, 'polyv'));
   });
 
   afterAll(async () => {
@@ -301,9 +302,6 @@ describe('VideoColumnService antiRecord (PQYO-22908 需求3)', () => {
   });
 
   const allowCreate = () => {
-    (ccUserRepository.findOne as jest.Mock).mockResolvedValue({
-      packagetypeid: 50,
-    } as CcUser);
     (videoColumnRepository.createQueryBuilder as jest.Mock).mockReturnValue({
       leftJoin: jest.fn().mockReturnThis(),
       where: jest.fn().mockReturnThis(),

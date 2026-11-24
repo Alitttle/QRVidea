@@ -90,6 +90,7 @@ export default interface Config {
    * 如 http://nginx-vod:8080；缺省回退 vodHlsDomain
    */
   vodHlsInternalDomain?: string;
+  mediaInternalToken?: string;
 
   /** 私有化 RustFS 配置 */
   rustfsConfig?: RustfsConfig;

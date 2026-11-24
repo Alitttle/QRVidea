@@ -73,7 +73,7 @@
       row.append(checkTarget, content, link); return row;
     }));
     if (!visible.length) $('#qr-center-list').append(node('p', t('v3QrEmpty'), 'empty'));
-    document.title = `${t('v3QrTitle')} · QRveo`; $('#breadcrumb').textContent = t('v3QrTitle');
+    document.title = `${t('v3QrTitle')} · QRVidea`; $('#breadcrumb').textContent = t('v3QrTitle');
     preview();
   }
   for (const id of ['#qr-search', '#qr-state', '#qr-kind']) $(id).addEventListener(id === '#qr-search' ? 'input' : 'change', () => { selected.clear(); render(); });
@@ -92,7 +92,7 @@
     try {
       const blob = batch ? await binary('/api/qr/export', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...options, format, ids }) })
         : await binary(`/api/pages/${encodeURIComponent(page.id)}/qr.${format}?${new URLSearchParams({ ...options, styled: '1' })}`);
-      save(blob, batch ? `qrveo-codes.${format}` : `qrveo-${page.slug}.${format}`); status(t('v3QrDownloadDone'), !batch);
+      save(blob, batch ? `qrvidea-codes.${format}` : `qrvidea-${page.slug}.${format}`); status(t('v3QrDownloadDone'), !batch);
     } catch (error) { status(error.message, !batch); }
     finally { busy = false; controls(); }
   }

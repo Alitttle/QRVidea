@@ -20,7 +20,7 @@ function getNestedValue(obj: unknown, path: string): string {
 }
 
 test('video_upload i18n keys exist in all locales', () => {
-  const localeFiles = ['zh_CN', 'en_US', 'ko_KR', 'ja_JP'];
+  const localeFiles = ['zh_CN', 'zh_TW', 'en_US', 'es_ES', 'ko_KR', 'ja_JP'];
   const keyPaths = [
     'video_upload.page_title',
     'video_upload.label_video_directory',
@@ -32,7 +32,12 @@ test('video_upload i18n keys exist in all locales', () => {
     'video_upload.drag_hint',
     'video_upload.watermark_desc',
     'video_upload.watermark_pos_tr',
-    'video_upload.progress_completed'
+    'video_upload.progress_completed',
+    'video_upload.progress_error',
+    'video_upload.label_anti_record',
+    'video_upload.anti_record_enqueue_tip',
+    'video_upload.trial_limit',
+    'video_upload.limit_loading'
   ];
 
   for (const locale of localeFiles) {

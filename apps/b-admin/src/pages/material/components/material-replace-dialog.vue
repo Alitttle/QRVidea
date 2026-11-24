@@ -114,7 +114,7 @@ import {
   replaceMaterialSuccessApi,
   replaceMaterialCancelApi
 } from '@/apis/material';
-import { cosUploadFile, createCosClient } from '@/tools/cos-client';
+import { uploadMaterialReplacement } from '@/tools/material-replace-upload';
 import {
   MATERIAL_ACCEPT_TYPES,
   MATERIAL_SIZE_LIMITS,
@@ -333,25 +333,8 @@ async function handleSubmit() {
     uploadedMaterialId.value = material.materialId;
     uploadedTempKey.value = credential.tempKey;
 
-    const upload = credential.upload;
-    const cosCredential = {
-      accessKeyId: upload.AccessKeyId,
-      accessKeySecret: upload.AccessKeySecret,
-      securityToken: upload.SecurityToken,
-      bucket: upload.bucket,
-      region: upload.region || upload.endpoint,
-      endpoint: upload.endpoint,
-      domain: upload.domain,
-      cdnDomain: upload.cdnDomain
-    };
-    await cosUploadFile(createCosClient(cosCredential), {
-      credential: cosCredential,
-      key: credential.tempKey,
-      body: file,
-      timeout: 30 * 60 * 1000,
-      onProgress: (ratio) => {
-        progress.value = Math.floor(ratio * 100);
-      }
+    await uploadMaterialReplacement(file, credential, (ratio) => {
+      progress.value = Math.floor(ratio * 100);
     });
 
     phase.value = 'processing';

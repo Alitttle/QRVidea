@@ -56,7 +56,6 @@ export class StripePaymentProvider extends PaymentProvider {
     if (!rawBody) {
       throw new Error('Missing raw body for Stripe webhook');
     }
-    this.logger.error('Stripe webhook received', rawBody.toString());
     const event = await this.client.constructWebhookEvent(rawBody, sig);
 
     switch (event.type) {

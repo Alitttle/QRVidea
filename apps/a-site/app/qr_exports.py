@@ -68,12 +68,12 @@ def pdf(entries, settings):
     out = io.BytesIO()
     paper = A4 if settings['paper'] == 'A4' else letter
     document = canvas.Canvas(out, pagesize=paper, pageCompression=1)
-    document.setTitle('QRveo QR print sheet')
+    document.setTitle('QRVidea QR print sheet')
     slot_width, slot_height = (paper[0] - 28 * mm) / grid, (paper[1] - 40 * mm) / grid
     for slug, matrix in entries:
         document.setFont('Helvetica', 10)
         document.setFillColor(HexColor('#1f2933'))
-        document.drawString(14 * mm, paper[1] - 15 * mm, 'QRveo / ' + slug)
+        document.drawString(14 * mm, paper[1] - 15 * mm, 'QRVidea / ' + slug)
         side = settings['mm'] * mm
         for index in range(settings['copies']):
             left = 14 * mm + (index % grid) * slot_width + (slot_width - side) / 2

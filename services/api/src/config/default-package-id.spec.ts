@@ -1,29 +1,21 @@
-/**
- * Run: NODE_ENV=preRelease npx jest src/config/default-package-id.spec.ts --testTimeout=15000
- */
-describe('defaultPackageId', () => {
-  const originalEnv = process.env.NODE_ENV;
+describe('private default package consistency', () => {
+  const original = process.env;
+  afterEach(() => { process.env = original; jest.resetModules(); });
 
-  afterEach(() => {
-    process.env.NODE_ENV = originalEnv;
+  it('uses the declared private package in preRelease', () => {
+    process.env = { ...original, NODE_ENV: 'preRelease', DEPLOY_MODE: 'private' };
     jest.resetModules();
+    const config = require('./index').default;
+    const { PRIVATE_DEFAULT_PACKAGE_ID } = require('./private');
+    expect(config.defaultPackageId).toBe(PRIVATE_DEFAULT_PACKAGE_ID);
+    expect(config.defaultPackageId).toBe(9000);
   });
 
-  it('preRelease uses cuplayer free packagetype 49', () => {
-    process.env.NODE_ENV = 'preRelease';
-    jest.resetModules();
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const { default: config } = require('./index') as {
-      default: { defaultPackageId: number };
-    };
-    expect(config.defaultPackageId).toBe(49);
-  });
-
-  it('kingswayIntegration defaultPackageId is 49', () => {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const { kingswayIntegration } = require('./integration') as {
-      kingswayIntegration: { defaultPackageId: number };
-    };
-    expect(kingswayIntegration.defaultPackageId).toBe(49);
+  it('keeps the sanitized integration package consistent with the private entitlement', () => {
+    const { kingswayIntegration } = require('./integration');
+    const { PRIVATE_DEFAULT_PACKAGE_ID } = require('./private');
+    const { getEntitlementByPackagetypeId } = require('../user/config/package-entitlements.config');
+    expect(kingswayIntegration.defaultPackageId).toBe(PRIVATE_DEFAULT_PACKAGE_ID);
+    expect(getEntitlementByPackagetypeId(PRIVATE_DEFAULT_PACKAGE_ID).isFreeTier).toBe(false);
   });
 });

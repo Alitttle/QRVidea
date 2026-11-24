@@ -73,7 +73,7 @@ buckets:
   - name: vod-mp4
     policy: none
   - name: vod-material
-    policy: download
+    policy: none
 
 # 用 Job 建桶 + 设桶策略（chart 之外的官方 chart 没有这一步）
 bucketInit:

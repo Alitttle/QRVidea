@@ -20,10 +20,11 @@ test('sidebar logo header uses dark navy background instead of brand blue', () =
   assert.match(logoView, /rgb\(23,\s*37,\s*84\)/);
 });
 
-test('sidebar brand uses mark + white wordmark without contrast pill', () => {
+test('sidebar brand uses the supplied mark with a white wordmark', () => {
   assert.match(logoView, /\.sidebar-brand-mark/);
   assert.match(logoView, /\.sidebar-brand-wordmark[\s\S]*color:\s*#(?:fff|FFFFFF)\b/);
-  assert.doesNotMatch(logoView, /\.sidebar-brand[\s\S]*background:\s*#fff/);
+  assert.match(logoView, /:src="logo \+ '#mark'"/);
+  assert.doesNotMatch(logoView, /\.sidebar-brand-link\s*\{[^}]*background:\s*#fff/);
   assert.doesNotMatch(logoView, /box-shadow/);
-  assert.match(logoView, /height:\s*28px/);
+  assert.match(logoView, /\.sidebar-brand-mark\s*\{[^}]*height:\s*32px/);
 });

@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>QRveo</title>
-  <link rel="icon" href="/logo.png" type="image/png">
+  <title>QRVidea</title>
+  <link rel="icon" href="/qrvidea.svg#mark" type="image/svg+xml">
   <link rel="stylesheet" href="/app.css?v=20261029-auth-nav">
+  <link rel="stylesheet" href="/marketing.css">
   <link rel="stylesheet" href="/solutions.css">
   <link rel="stylesheet" href="/veo-support.css">
   <script src="/i18n.js?v=20261029-trial-benefits-v1" defer></script>
@@ -14,19 +15,19 @@
   <script src="/veo-assistant-boot.js" defer></script>
 </head>
 <body class="solutions-page">
-  <header class="solutions-header">
-    <div class="solutions-header__inner">
-      <a href="/" class="solutions-brand" aria-label="QRveo">
-        <img src="/logo.png" alt="QRveo">
+  <div class="marketing-nav-shell">
+    <header class="marketing-header">
+      <a href="/" class="brand">
+        <img src="/qrvidea.svg" alt="QRVidea">
       </a>
-      <nav class="solutions-nav" aria-label="Principal" data-i18n-aria-label="primaryNavigation">
+      <nav aria-label="Principal" data-i18n-aria-label="primaryNavigation">
         <a href="/" data-i18n="home">Inicio</a>
         <a href="/trial" data-solution-route="trial" data-i18n="trialNav">Prueba</a>
-        <a href="/plans" data-solution-route="plans" data-i18n="plansNav">套餐与额度</a>
-        <a href="/cases" data-solution-route="cases" data-i18n="casesNav">行业案例</a>
-        <a href="/faq" data-i18n="faqNav">常见问题</a>
+        <a href="/plans" data-solution-route="plans" data-i18n="plansNav">Planes y cuotas</a>
+        <a href="/cases" data-solution-route="cases" data-i18n="casesNav">Casos por sector</a>
+        <a href="/faq" data-i18n="faqNav">Preguntas frecuentes</a>
       </nav>
-      <div class="solutions-actions">
+      <div class="marketing-actions">
         <label class="language-control">
           <span class="sr-only" data-i18n="language">Idioma</span>
           <select data-language-select aria-label="Idioma">
@@ -35,29 +36,29 @@
             <option value="zh-CN">简体中文</option>
           </select>
         </label>
-        <a class="solutions-login" href="/login" data-auth-entry="login" data-i18n="signIn">Iniciar sesión</a>
-        <a class="solutions-cta" href="/register" data-auth-entry="register" data-i18n="createQr">Crear QR</a>
+        <a class="marketing-login" href="/login" data-auth-entry="login" data-i18n="signIn">Iniciar sesión</a>
+        <a class="marketing-cta" href="/register" data-auth-entry="register" data-i18n="createQr">Crear QR</a>
       </div>
-      <details class="solutions-mobile-menu">
+      <details class="mobile-menu">
         <summary data-i18n="menu">Menú</summary>
         <nav aria-label="Principal" data-i18n-aria-label="primaryNavigation">
           <a href="/" data-i18n="home">Inicio</a>
           <a href="/trial" data-solution-route="trial" data-i18n="trialNav">Prueba</a>
-          <a href="/plans" data-solution-route="plans" data-i18n="plansNav">套餐与额度</a>
-          <a href="/cases" data-solution-route="cases" data-i18n="casesNav">行业案例</a>
-          <a href="/faq" data-i18n="faqNav">常见问题</a>
+          <a href="/plans" data-solution-route="plans" data-i18n="plansNav">Planes y cuotas</a>
+          <a href="/cases" data-solution-route="cases" data-i18n="casesNav">Casos por sector</a>
+          <a href="/faq" data-i18n="faqNav">Preguntas frecuentes</a>
           <a href="/login" data-auth-entry="login" data-i18n="signIn">Iniciar sesión</a>
           <a href="/register" data-auth-entry="register" data-i18n="createQr">Crear QR</a>
         </nav>
       </details>
-    </div>
-  </header>
+    </header>
+  </div>
 
   <main class="solutions-stage">
     <iframe
       id="solution-page-frame"
       class="solutions-frame"
-      title="QRveo"
+      title="QRVidea"
       loading="eager"
       referrerpolicy="strict-origin-when-cross-origin"
     ></iframe>

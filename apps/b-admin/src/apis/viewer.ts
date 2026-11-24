@@ -98,7 +98,7 @@ export const exportViewerListApi = async (
   if (!response.ok) throw new Error('导出失败');
   const blob = await response.blob();
   const contentDisposition = response.headers.get('Content-Disposition');
-  let filename = '用户列表.csv';
+  let filename = 'QRVidea_usuarios.csv';
   if (contentDisposition) {
     const match = contentDisposition.match(
       /filename\*=UTF-8''([^;]+)|filename="?([^";]+)"?/i

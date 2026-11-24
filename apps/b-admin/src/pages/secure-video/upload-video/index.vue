@@ -137,7 +137,7 @@
           :can-upload-more="true"
         />
         <div class="upload-tips">
-          <p>{{ t('video_upload.tip1') }}</p>
+          <p>{{ uploadLimitTip }}</p>
           <p v-if="transcodeRuleDocUrl">
             {{ t('video_upload.tip2_before_link') }}
             <a
@@ -158,7 +158,7 @@
     <div class="upload-list-container">
       <div v-if="uploadFiles.length > 0" class="upload-list-header">
         <div class="progress-info">
-          <cuplayer-progress :percentage="totalProgress" :show-text="true" />
+          <cuplayer-progress :percentage="totalProgress" :status="uploadStatus" :show-text="true" />
         </div>
         <div class="actions">
           <span
@@ -199,6 +199,7 @@
             <div class="col col-progress">
               <cuplayer-progress
                 :percentage="file.progress"
+                :status="file.status"
                 :show-text="true"
               />
             </div>
@@ -224,7 +225,7 @@
               >
                 {{ t('video_upload.btn_cancel') }}
               </span>
-              <span class="action-btn" @click="editVideoInfo(file)">
+              <span v-if="file.status === 'done'" class="action-btn" @click="editVideoInfo(file)">
                 {{ t('video_upload.btn_edit') }}
               </span>
             </div>
@@ -267,6 +268,8 @@ import { getWatermarkUrl } from '@/tools/common';
 import AntiRecordSettingsDialog from '@/pages/secure-video/components/anti-record-settings-dialog.vue';
 import { isAntiRecordEnabled } from '@/pages/secure-video/utils/anti-record-preview';
 import { docsUrl } from '@/constants/brand';
+import { getTrialStatusApi } from '@/apis/trial';
+import type { TrialStatus } from '@/apis/trial';
 
 const {
   videoCategory,
@@ -279,6 +282,13 @@ const {
 } = useUploadVideo();
 
 const { t } = useI18n();
+const trialStatus = ref<TrialStatus | null | undefined>(undefined);
+const uploadLimitTip = computed(() => {
+  if (trialStatus.value === undefined) return t('video_upload.limit_loading');
+  if (!trialStatus.value) return t('video_upload.tip1');
+  const limits = trialStatus.value.limits;
+  return t('video_upload.trial_limit', { fileMB: limits.fileBytes / 1024 ** 2, totalMB: limits.storageBytes / 1024 ** 2, minutes: limits.videoSeconds / 60 });
+});
 
 /** 帮助文档外链：仅在配置了自有文档站（VITE_DOCS_URL）时展示，否则隐藏 */
 const transcodeRuleDocUrl = docsUrl('price/use.html?tid=info5');
@@ -299,6 +309,7 @@ const uploadRef = ref();
 // 通过ref获取上传组件暴露的 uploadFiles和 totalProgress
 const uploadFiles = computed(() => uploadRef.value?.uploadFiles ?? []);
 const totalProgress = computed(() => uploadRef.value?.totalProgress ?? 0);
+const uploadStatus = computed(() => uploadRef.value?.uploadStatus ?? 'ready');
 
 // 警告横幅显示状态
 const showWarningBanner = ref(true);
@@ -383,6 +394,7 @@ function openLupingExplain() {
 }
 
 onMounted(async () => {
+  getTrialStatusApi().then(value => { trialStatus.value = value; }).catch(() => { /* Keep the neutral limit message if status cannot be loaded. */ });
   await categoryListStore.initList();
   const result = await getGlobalVideoSettingApi();
   if (result && result.playProfile && result.playProfile.ext) {
@@ -788,6 +800,35 @@ onUnmounted(async () => {
     max-width: 100%;
     max-height: 100%;
     object-fit: contain;
+  }
+}
+@media (max-width: 1100px) {
+  .upload-container {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .upload-options {
+    width: 100%;
+    margin-right: 0;
+
+    .option-item .option-content {
+      width: 100%;
+    }
+  }
+
+  .upload-right-panel {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .upload-list-table {
+    overflow-x: auto;
+
+    .table-header,
+    .table-row {
+      min-width: 680px;
+    }
   }
 }
 </style>

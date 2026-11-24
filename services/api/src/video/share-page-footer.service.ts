@@ -12,7 +12,7 @@ import {
 /** 访客端页脚配置缓存 1 天（秒） */
 const SHARE_PAGE_FOOTER_FOR_WATCH_CACHE_TTL = 86400;
 
-export const DEFAULT_SHARE_PAGE_FOOTER_CONTENT = '技术支持：QRVeo二维码';
+export const DEFAULT_SHARE_PAGE_FOOTER_CONTENT = 'Tecnología de QRVidea';
 export const DEFAULT_SHARE_PAGE_FOOTER_URL = 'https://www.qrveo.com';
 
 export interface SharePageFooterView {

@@ -277,13 +277,13 @@ const zhCN: SolutionsCopy = {
     licenseLead: '站点主要使用系统字体、项目自有图标和开源二维码渲染库。'
   },
   trial: {
-    lead: '无需绑定银行卡。提交申请后获得专业版 14 天体验额度（30GB 存储、60GB/月流量），并由交付人员协助完成首批内容上线。',
+    lead: "从创建首个二维码开始试用 14 天。到期暂停公开访问，保留文件，升级后恢复。",
     includedTitle: '试用包含',
     includedItems: [
-      '专业版全部功能体验',
-      '30GB 存储 · 60GB/月观看流量',
-      '预估 1,860-2,300 次播放/月 · 100 个二维码',
-      '2 个子账号 · 首次配置与内容发布协助'
+      "3 个二维码 · 共 1,000 次扫描",
+      "500 MB 总空间 · 单文件最大 100 MB",
+      "视频最长 3 分钟 · 共 6 次转码",
+      "注册账户不会重置试用期"
     ],
     formTitle: '申请试用',
     company: '公司 / 组织名称',
@@ -428,13 +428,13 @@ const zhTW: SolutionsCopy = {
   },
   trial: {
     ...zhCN.trial,
-    lead: '無需綁定信用卡。提交申請後獲得專業版 14 天體驗額度（30GB 儲存、60GB/月流量），並由交付人員協助完成首批內容上線。',
+    lead: "從建立首個二維碼開始試用 14 天。到期暫停公開存取，保留檔案，升級後恢復。",
     includedTitle: '試用包含',
     includedItems: [
-      '專業版全部功能體驗',
-      '30GB 儲存 · 60GB/月觀看流量',
-      '預估 1,860-2,300 次播放/月 · 100 個 QR Code',
-      '2 個子帳號 · 首次配置與內容發佈協助'
+      "3 個二維碼 · 共 1,000 次掃描",
+      "500 MB 總空間 · 單檔最大 100 MB",
+      "影片最長 3 分鐘 · 共 6 次轉碼",
+      "註冊帳號不會重設試用期"
     ],
     formTitle: '申請試用',
     company: '公司 / 組織名稱',
@@ -596,13 +596,13 @@ const enUS: SolutionsCopy = {
       'The site mainly uses system fonts, project-owned icons and an open-source QR rendering library.'
   },
   trial: {
-    lead: 'No credit card required. Submit a request for a 14-day Professional trial (30GB storage, 60GB/month traffic) and get help with the first content rollout.',
+    lead: "Your 14-day trial starts with your first QR code. At expiry, public access pauses; files remain and access resumes with a plan upgrade.",
     includedTitle: 'Included in the trial',
     includedItems: [
-      'Every Professional-plan feature, for 14 days',
-      '30GB storage · 60GB viewing traffic per month',
-      'Est. 1,860-2,300 views/month · 100 QR codes',
-      '2 sub-accounts · setup and first publishing help'
+      "3 QR codes · 1,000 scans total",
+      "500 MB total storage · 100 MB per file",
+      "Videos up to 3 minutes · 6 transcodes total",
+      "Account registration does not reset the trial"
     ],
     formTitle: 'Request a trial',
     company: 'Company / organization',
@@ -714,7 +714,7 @@ const esES: SolutionsCopy = {
     detailLead:
       'Confirme cuotas, capacidades y límites de servicio antes de pagar.',
     selected: 'Consultando',
-    accountNote: 'Precio por cuenta · plazo anual · usuarios ilimitados',
+    accountNote: 'Consulta el precio, plazo y cuotas del plan seleccionado.',
     paymentNote:
       'El pago continúa por el proceso seguro existente sin modificar la sesión actual.',
     trialNote:
@@ -746,7 +746,12 @@ const esES: SolutionsCopy = {
     devicePass: 'Compatible',
     devicePending: 'Sin confirmar',
     checkAgain: 'Comprobar de nuevo',
-    faqTitle: 'Preguntas frecuentes'
+    faqTitle: 'Preguntas frecuentes',
+    faqs: [
+      { question: '¿Por qué el QR no se abre en mi celular?', answer: 'Una dirección 127.0.0.1 solo funciona en esa computadora. Usa una dirección de la red local o un dominio público y comprueba la conexión del celular.' },
+      { question: '¿Debo volver a imprimir el QR al cambiar un video?', answer: 'El QR conserva el enlace del contenido. Reemplaza el video o publica los cambios en la misma página.' },
+      { question: '¿Qué ocurre si la conexión es lenta?', answer: 'Prueba una calidad más baja o espera a que termine la carga. Comprueba la reproducción en el dispositivo de tus visitantes.' }
+    ]
   },
   acceptance: {
     ...enUS.acceptance,
@@ -760,7 +765,13 @@ const esES: SolutionsCopy = {
     print: 'Imprimir / PDF',
     reset: 'Borrar marcas',
     resetConfirm: '¿Borrar las comprobaciones guardadas en este navegador?',
-    exported: 'Registro de aceptación descargado'
+    exported: 'Registro de comprobaciones descargado',
+    stages: [
+      { title: '01 Subida y procesamiento', checks: ['Se completó la subida de un video real', 'El estado indica procesamiento, éxito o un error claro', 'Una subida fallida se puede reintentar o reanudar'] },
+      { title: '02 Publicación y QR', checks: ['Se publicó el contenido', 'El QR o enlace abre el contenido correcto', 'Los permisos, la contraseña y el vencimiento funcionan'] },
+      { title: '03 Reproducción en celular', checks: ['La página se abre en un navegador móvil', 'Funcionan el video, la calidad y la pantalla completa', 'Se probaron el giro de pantalla y una conexión lenta'] },
+      { title: '04 Resolución de problemas', checks: ['Se registraron los pasos, la fecha y el dispositivo', 'Se identificó dónde ocurre el error', 'Se volvió a probar el proceso después de corregirlo'] }
+    ]
   },
   resources: {
     ...enUS.resources,
@@ -779,13 +790,13 @@ const esES: SolutionsCopy = {
   },
   trial: {
     ...enUS.trial,
-    lead: 'Sin tarjeta. Solicite la prueba de 14 días del plan Profesional (30GB de almacenamiento, 60GB/mes) y reciba ayuda para publicar el primer contenido.',
+    lead: "La prueba de 14 días empieza con tu primer QR. Al vencer, se pausa el acceso público; se conservan los archivos y se restablece el acceso al mejorar el plan.",
     includedTitle: 'Incluye la prueba',
     includedItems: [
-      'Todas las funciones del plan Profesional, 14 días',
-      '30GB de almacenamiento · 60GB de tráfico/mes',
-      'Est. 1.860-2.300 reproducciones/mes · 100 códigos QR',
-      '2 subcuentas · ayuda de configuración y publicación'
+      "3 códigos QR · 1,000 escaneos en total",
+      "500 MB de espacio total · 100 MB por archivo",
+      "Videos de hasta 3 minutos · 6 conversiones en total",
+      "Crear una cuenta no reinicia la prueba"
     ],
     formTitle: 'Solicitar prueba',
     company: 'Empresa / organización',
@@ -902,13 +913,13 @@ const jaJP: SolutionsCopy = {
   },
   trial: {
     ...enUS.trial,
-    lead: 'クレジットカード不要。Professional プランの 14 日間トライアル（30GB ストレージ、月 60GB 転送量）を申請でき、初回コンテンツ公開まで支援します。',
+    lead: "最初のQRコード作成から14日間試用できます。期限後は公開を停止してファイルを保持し、プランのアップグレードで再開します。",
     includedTitle: '試用内容',
     includedItems: [
-      'Professional プランの全機能を 14 日間',
-      '30GB ストレージ · 60GB/月 視聴トラフィック',
-      '視聴回数 目安 1,860-2,300 回/月 · QR 100 件',
-      'サブアカウント 2 席 · 初期設定と公開支援'
+      "QRコード3個 · 合計1,000回のスキャン",
+      "合計500 MB · 1ファイル100 MBまで",
+      "動画は3分まで · 変換は合計6回",
+      "登録で試用期間はリセットされません"
     ],
     formTitle: '試用を申請',
     company: '会社 / 組織名',
@@ -1024,13 +1035,13 @@ const koKR: SolutionsCopy = {
   },
   trial: {
     ...enUS.trial,
-    lead: '신용카드가 필요 없습니다. Professional 플랜 14일 체험(30GB 저장소, 월 60GB 트래픽)을 신청하고 첫 콘텐츠 배포 지원을 받으세요.',
+    lead: "첫 QR 코드 생성부터 14일 동안 체험할 수 있습니다. 만료 후 공개 접근이 중지되며 파일은 보관됩니다. 요금제 업그레이드로 복원됩니다.",
     includedTitle: '체험 포함 내용',
     includedItems: [
-      'Professional 플랜의 모든 기능을 14일 간',
-      '30GB 저장소 · 월 60GB 시청 트래픽',
-      '월 시청 수 예상 1,860-2,300회 · QR코드 100개',
-      '서브 계정 2개 · 초기 설정 및 게시 지원'
+      "QR 코드 3개 · 총 스캔 1,000회",
+      "총 500 MB · 파일당 100 MB",
+      "영상 최대 3분 · 총 변환 6회",
+      "계정 등록으로 체험 기간이 초기화되지 않습니다"
     ],
     formTitle: '체험 신청',
     company: '회사 / 조직명',
@@ -1079,6 +1090,6 @@ export const SOLUTION_COPY: Record<Language, SolutionsCopy> = {
 export function useSolutionsCopy() {
   const { currentLang } = useI18n();
   return computed(
-    () => SOLUTION_COPY[currentLang.value] ?? SOLUTION_COPY[Language.ZH_CN]
+    () => SOLUTION_COPY[currentLang.value] ?? SOLUTION_COPY[Language.ES_ES]
   );
 }

@@ -4,7 +4,7 @@
 	import { BrandingLogoType } from '../types'
 	import { formatUrl } from '@/common/utils/utils'
 	import { useAppendPlayer } from '@/hooks/use-player/use-append-player';
-  import KingswayLogo from '../images/kingsway-player-logo.svg';
+  import { resolveBrandLogoUrl } from '../brand-logo-url';
 
   export let vodPlayer: VodPlayerCore;
   export let plugin: BrandingLogoPlugin;
@@ -30,8 +30,8 @@
       jumpUrl = emptyLink;
       break;
     case BrandingLogoType.Kingsway:
-      imageUrl = KingswayLogo;
-      jumpUrl = 'https://cn.kingswayvideo.com/';
+      imageUrl = resolveBrandLogoUrl(window.__KINGSWAY_PLAYER_SCRIPT__, import.meta.url);
+      jumpUrl = $logoJumpUrl ? formatUrl($logoJumpUrl) : '/';
       break;
     case BrandingLogoType.Custom:
       imageUrl = $logoImageUrl;
@@ -55,7 +55,7 @@
     target={jumpUrl === emptyLink ? '_self' : '_blank'}
     on:click={onClick}
   >
-    <img src={imageUrl} alt="" />
+    <img src={imageUrl} alt={$logoType === BrandingLogoType.Kingsway ? 'QRVidea' : ''} />
   </a>
 {/if}
 

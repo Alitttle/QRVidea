@@ -9,7 +9,6 @@ import { JwtService } from '@nestjs/jwt';
 import { RedisManager } from '../common/initRedis';
 import { Viewer } from '../viewer/entity/viewer.entity';
 import { ViewerToUser } from '../viewer/entity/viewer-to-user.entity';
-import { CensorService } from '../censor/censor.service';
 
 describe('WhitelistService', () => {
   let service: WhitelistService;
@@ -70,10 +69,6 @@ describe('WhitelistService', () => {
         {
           provide: JwtService,
           useValue: mockJwtService,
-        },
-        {
-          provide: CensorService,
-          useValue: { checkDefaultBadword: jest.fn().mockResolvedValue({ ok: true }) },
         },
       ],
     }).compile();

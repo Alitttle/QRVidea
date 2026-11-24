@@ -1,4 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import type { MaterialReplaceUploadCredential } from '../../cos/cos.service';
 import {
   IsString,
   IsNotEmpty,
@@ -515,7 +516,7 @@ export class MaterialReplaceCredentialDto {
   maxFileSize: number;
 
   @ApiProperty({
-    description: 'OSS 直传凭证',
+    description: '云端为STS；私有化为不含长期秘密的RustFS POST policy，provider=rustfs',
     type: 'object',
     properties: {
       AccessKeyId: { type: 'string' },
@@ -525,17 +526,12 @@ export class MaterialReplaceCredentialDto {
       endpoint: { type: 'string' },
       domain: { type: 'string' },
       cdnDomain: { type: 'string' },
+      provider: { type: 'string', enum: ['tencent-cos', 'rustfs'] },
+      dir: { type: 'string' },
+      postPolicy: { type: 'object', properties: { url: { type: 'string' }, fields: { type: 'object', additionalProperties: { type: 'string' } } } },
     },
   })
-  upload: {
-    AccessKeyId: string;
-    AccessKeySecret: string;
-    SecurityToken: string;
-    bucket: string;
-    endpoint: string;
-    domain: string;
-    cdnDomain: string;
-  };
+  upload: MaterialReplaceUploadCredential['upload'];
 }
 
 /** 替换成功上报（服务端不信任客户端传的 key / 文件名，只作参考） */

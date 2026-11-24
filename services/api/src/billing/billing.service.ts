@@ -26,6 +26,7 @@ import { UserPackageService } from '../user/user-package.service';
 import { PackagetypeService } from '../user/packagetype.service';
 import { RequestWithUser } from '../types/request';
 import config from '../config';
+import { isForeignStripeSource } from './payment/stripe/stripe-webhook-source';
 
 export type PackageProductDto = {
   productId: number;
@@ -82,11 +83,7 @@ export class BillingService {
         continue;
       }
       try {
-        const session =
-          await this.stripeClient.retrieveCheckoutSession(sessionId);
-        if (session.status === 'complete') {
-          await this.handleCheckoutCompleted(sessionId);
-        }
+        await this.handleCheckoutCompleted(sessionId);
       } catch {
         // Stripe 不可达时跳过该订单
       }
@@ -218,7 +215,7 @@ export class BillingService {
 
   async handleCheckoutCompleted(sessionId: string): Promise<void> {
     const order = await this.orderRepository.findOne({
-      where: { providerSessionId: sessionId },
+      where: { providerSessionId: sessionId, provider: 'stripe' },
     });
     if (!order) {
       throw new NotFoundException(`Order not found for session ${sessionId}`);
@@ -227,16 +224,51 @@ export class BillingService {
       return;
     }
 
-    await this.orderRepository.update(
-      { id: order.id },
-      { status: 'paid', paidAt: new Date() },
-    );
+    const session = await this.stripeClient.retrieveCheckoutSession(sessionId);
+    if (session.id !== sessionId || isForeignStripeSource(session.metadata)) {
+      throw new BadRequestException('Checkout session does not match this order');
+    }
+    if (session.status !== 'complete' ||
+      !['paid', 'no_payment_required'].includes(session.payment_status)) {
+      return;
+    }
 
-    await this.fulfillmentService.applyPackagePurchase({
-      userId: order.userId,
-      packagetypeId: Number(order.packagetypeId),
-      amountCny: Number(order.amountCny),
+    await this.orderRepository.manager.transaction(async manager => {
+      const locked = await manager.findOne(PaymentOrder, {
+        where: { providerSessionId: sessionId, provider: 'stripe' },
+        lock: { mode: 'pessimistic_write' },
+      });
+      if (!locked) throw new NotFoundException(`Order not found for session ${sessionId}`);
+      if (locked.status !== 'pending') return;
+      const expectedMetadata = {
+        userId: locked.userId, productId: String(locked.productId),
+        packagetypeId: String(locked.packagetypeId), orderId: String(locked.id),
+      };
+      if (Object.entries(expectedMetadata).some(([key, value]) =>
+        session.metadata?.[key] !== undefined && session.metadata[key] !== value)) {
+        throw new BadRequestException('Checkout metadata does not match this order');
+      }
+      // Serialize different orders for the same account as well as duplicate callbacks.
+      const user = await manager.findOne(User, {
+        where: { userId: locked.userId }, lock: { mode: 'pessimistic_write' },
+      });
+      if (!user) throw new NotFoundException(`User not found: ${locked.userId}`);
+      await this.fulfillmentService.applyPackagePurchase({
+        userId: locked.userId,
+        packagetypeId: Number(locked.packagetypeId),
+        amountCny: Number(locked.amountCny),
+      }, manager);
+      await manager.update(PaymentOrder, { id: locked.id }, { status: 'paid', paidAt: new Date() });
     });
+  }
+
+  async assertCheckoutOwner(sessionId: string, userId: string): Promise<void> {
+    if (!await this.orderRepository.findOne({
+      where: { providerSessionId: sessionId, userId, provider: 'stripe' },
+      select: ['id'],
+    })) {
+      throw new NotFoundException('Checkout session not found');
+    }
   }
 
   async markOrderCancelled(sessionId: string): Promise<void> {

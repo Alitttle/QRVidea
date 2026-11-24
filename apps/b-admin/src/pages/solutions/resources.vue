@@ -95,7 +95,7 @@
               <td>OS license</td>
             </tr>
             <tr>
-              <td>QRVeo brand and SVG icons</td>
+              <td>QRVidea brand and SVG icons</td>
               <td>Navigation and actions</td>
               <td>Project-owned</td>
             </tr>
@@ -208,7 +208,7 @@ async function copyCommand(command: { code: string }) {
 
 function downloadManifest() {
   const manifest = {
-    product: 'QRVeo Content Workspace',
+    product: 'QRVidea Content Workspace',
     version: '0.0.60',
     generatedAt: new Date().toISOString(),
     entries: entries.value.map((entry) => ({
@@ -231,7 +231,7 @@ function downloadManifest() {
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement('a');
   anchor.href = url;
-  anchor.download = 'qrveo-delivery-manifest.json';
+  anchor.download = 'qrvidea-delivery-manifest.json';
   document.body.appendChild(anchor);
   anchor.click();
   anchor.remove();

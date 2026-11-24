@@ -50,7 +50,7 @@ describe('BillingController private hard-off', () => {
   });
 
   it('blocks checkout status', async () => {
-    const res = await controller.getCheckoutStatus('sess');
+    const res = await controller.getCheckoutStatus('sess', { user: { userid: 'u1' } } as never);
     expect(res.statusCode).toBe(404);
   });
 

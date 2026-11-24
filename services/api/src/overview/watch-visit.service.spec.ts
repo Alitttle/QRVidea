@@ -1,4 +1,13 @@
 import { BadRequestException } from '@nestjs/common';
+jest.mock('../common/initRedis', () => ({
+  __esModule: true,
+  default: jest.fn().mockResolvedValue({
+    get: jest.fn().mockResolvedValue(null),
+    setex: jest.fn().mockResolvedValue('OK'),
+    del: jest.fn().mockResolvedValue(1),
+    status: 'ready',
+  }),
+}));
 import type { DataSource, Repository } from 'typeorm';
 import type Redis from 'ioredis';
 import type { CustomPage } from '../custom-page/entity/custom-page.entity';

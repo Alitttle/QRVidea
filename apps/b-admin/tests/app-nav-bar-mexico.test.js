@@ -1,5 +1,5 @@
 /**
- * QRVeo Mexico: sidebar exposes 内容分类, but not 专辑管理.
+ * QRVidea Mexico: sidebar exposes 内容分类, but not 专辑管理.
  *
  * Run: node --test --test-timeout=10000 tests/app-nav-bar-mexico.test.js
  */

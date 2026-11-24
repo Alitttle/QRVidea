@@ -240,7 +240,7 @@
     if (busy) return; busy = true; renderRows();
     try {
       const result = await request(`responses.csv?${filters}`), url = URL.createObjectURL(await result.blob());
-      const link = node('a'); link.href = url; link.download = 'qrveo-responses.csv'; document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+      const link = node('a'); link.href = url; link.download = 'qrvidea-responses.csv'; document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
       tell(t('exported'));
     } catch (error) {
       if ([401, 403].includes(error.status)) { rows = []; selected.clear(); total = 0; next = null; sources = {pages: [], forms: []}; renderSources(false); stale = true; }

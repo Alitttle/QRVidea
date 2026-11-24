@@ -64,8 +64,8 @@ describe('SharePageFooterService', () => {
     service = module.get(SharePageFooterService);
   });
 
-  it('Mexico default footer is QRVeo, not Cuplayer', () => {
-    expect(DEFAULT_SHARE_PAGE_FOOTER_CONTENT).toBe('技术支持：QRVeo二维码');
+  it('Mexico default footer is QRVidea, not Cuplayer', () => {
+    expect(DEFAULT_SHARE_PAGE_FOOTER_CONTENT).toBe('Tecnología de QRVidea');
     expect(DEFAULT_SHARE_PAGE_FOOTER_URL).toBe('https://www.qrveo.com');
     expect(DEFAULT_SHARE_PAGE_FOOTER_CONTENT).not.toMatch(/酷播/);
     expect(DEFAULT_SHARE_PAGE_FOOTER_URL).not.toMatch(/cuplayer\.com/);
@@ -80,13 +80,13 @@ describe('SharePageFooterService', () => {
     });
   });
 
-  it('returns QRVeo default footer for free package users', async () => {
+  it('returns QRVidea default footer for free package users', async () => {
     userGlobalService.isCuplayeFreePackageUser.mockResolvedValue(true);
 
     const result = await service.resolveForWatch('user-1');
 
     expect(result.visible).toBe(true);
-    expect(result.content).toBe('技术支持：QRVeo二维码');
+    expect(result.content).toBe('Tecnología de QRVidea');
     expect(result.url).toBe('https://www.qrveo.com');
     expect(userConfigItemRepository.find).not.toHaveBeenCalled();
   });

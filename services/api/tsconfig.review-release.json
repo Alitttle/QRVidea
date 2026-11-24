@@ -1,0 +1,7 @@
+{
+  "extends": "./tsconfig.build.json",
+  "compilerOptions": {
+    "outDir": "../../output/releases/review-moderation-20261120-r2/api/dist",
+    "incremental": false
+  }
+}

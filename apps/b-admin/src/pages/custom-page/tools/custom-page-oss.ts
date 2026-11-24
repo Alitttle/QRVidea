@@ -26,6 +26,7 @@ import { isRustfsMaterialUploadCredential } from '@/tools/material-upload-creden
 import { createRustfsUploader } from '@/components/upload-video/rustfs-upload';
 import type { MaterialUploadCredential } from '@/types/material';
 import type { UploadCredential } from '@/types/secure-video';
+import { request } from '@/request';
 
 const DRAFT_TIMEOUT = 12 * 60 * 60 * 1000;
 
@@ -55,6 +56,14 @@ async function putObject(
   filename: string
 ): Promise<string> {
   if (isRustfsMaterialUploadCredential(credential)) {
+    // Grants are for preview only. Persist stable owned object URLs in HTML and project JSON.
+    const response = await request.post<{ text: string }, { text: string }>(
+      '/media/restore-urls', { text: await body.text() }
+    );
+    const restored = response && typeof response === 'object' && 'data' in response
+      ? (response as { data: { text: string } }).data : response;
+    if (typeof restored?.text !== 'string') throw new Error('Invalid media normalization response');
+    body = new Blob([restored.text], { type: body.type });
     const file = toUploadFile(body, filename);
     const uploader = createRustfsUploader(
       file,

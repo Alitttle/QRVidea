@@ -1,6 +1,6 @@
-# QRveo 本地核心链路
+# QRVidea 本地核心链路
 
-**Veo Assistant（2026-10-28，方案 A）：**官网与 FAQ 使用自有规则解答和匿名咨询表单；FAQ 为统一知识源。线索仅归 QRveo 平台，独立 MySQL 存储，Mailpit 验证通知；独立 `/platform-ops` 使用专门运营账号，SaaS 账号不可访问。已移除 tawk.to。初始化和平台所有者创建见 [官网获客配置指南](support/SETUP.zh-CN.md)。上线前仍需真实隐私政策和正式邮件配置。
+**Veo Assistant（2026-10-28，方案 A）：**官网与 FAQ 使用自有规则解答和匿名咨询表单；FAQ 为统一知识源。线索仅归 QRVidea 平台，独立 MySQL 存储，Mailpit 验证通知；独立 `/platform-ops` 使用专门运营账号，SaaS 账号不可访问。已移除 tawk.to。初始化和平台所有者创建见 [官网获客配置指南](support/SETUP.zh-CN.md)。上线前仍需真实隐私政策和正式邮件配置。
 
 **当前聚合页编辑器：** 入口 `/custom-page`，GrapesJS + TypeScript 宿主，复用原版299项预设、35套模板、8主题，支持多媒体、三语内容、草稿/发布和工程导入导出。构建产物已包含在项目中，Python正常启动即可使用。说明及未迁移的原版动态专栏/四级分类差异见 [迁移说明](../12_原版聚合页迁移.md)。原受控编辑器代码保留用于旧布局兼容，不再作为新建入口。
 
@@ -141,7 +141,7 @@ Windows 首次使用运行 `powershell -ExecutionPolicy Bypass -File .\install-m
 
 开发测试可设置 `QRVEO_DATA_DIR` 使用独立目录，避免改动 `app/data/` 中已有内容。85 个集成测试覆盖试用及上传配额、账户/工作区隔离、四种角色与邀请、即时权限变更、旧数据迁移、素材版本与发布、续传/Range/真实转码、稳定二维码，以及密码变更、会话轮换/撤销/到期、恢复码单次使用与替换、限流持久化和失效、旧密码兼容、跨角色个人安全及会话上限；文件夹循环/层级/数量限制、批量原子性/引用保护、上传目录续传及旧数据兼容；内容编辑排序、封面版本/权限、历史分页与并发校验、回滚保留草稿及暂停状态。19 项专辑测试覆盖视频类型、分组边界与排序、原子校验、展示设置冻结、历史恢复、归档权限与媒体撤回、旧库升级，并新增开场媒体的版本/工作区/处理校验、引用保护、历史回收限制、颜色及按钮验证、旧展示快照兼容。核验记录位于项目根目录 `outputs/library-qa.md`、`outputs/media-processing-qa.md`、`outputs/team-qa.md`、`outputs/security-qa.md`、`outputs/folders-qa.md`、`outputs/editor-qa.md`、`outputs/albums-qa.md`、`outputs/album-appearance-qa.md`。
 
-二维码编码使用授权源码包 `mexico-official/vendor/qrcode` 中的 Python `qrcode` 8.2（BSD 许可）。许可文本随 `vendor/qrcode-8.2.dist-info/LICENSE` 保留；业务服务和 UI 为本目录的新实现。Logo 直接引用项目 `assets/QRveo-选定Logo原图.png`，未重绘。
+二维码编码使用授权源码包 `mexico-official/vendor/qrcode` 中的 Python `qrcode` 8.2（BSD 许可）。许可文本随 `vendor/qrcode-8.2.dist-info/LICENSE` 保留；业务服务和 UI 为本目录的新实现。当前品牌为 **QRVidea**，默认标志通过 `qrvidea.svg` 嵌入用户提供的 `QRVidea品牌标志设计.png` 原图，未重绘；图形图标使用 `qrvidea.svg#mark`。
 
 多分组迭代新增 6 项专辑测试：复用与原子去重、展示项独立排序/移动/移除、发布冻结与回滚、删除组后的保留规则、权限与共用封面、1000 处边界及幂等旧库迁移。全套 66 项通过（108.091 秒），见 `outputs/album-entries-tests.log` 与 [多分组核验](../outputs/album-entries-qa.md)。
 

@@ -156,40 +156,33 @@ else
   fail "RustFS GET ${RUSTFS_URL}/health → HTTP ${rustfs_health}（S3 API 健康端点，非对象路径）"
 fi
 
-# 桶策略断言：vod-material 匿名可读（download），vod-upload / vod-mp4 私有
+# 桶策略断言：所有业务桶保持私有，公开访问统一由媒体授权入口提供
 # 需一个真实对象才有意义 → 有 mc 且能拿到凭证时上传探针对象后断言
 assert_bucket_policy() {
   local access="$1" secret="$2"
-  local probe="e2e-probe/$(date +%s).txt"
+  local probe="e2e-probe/$(date +%s)-$$.txt"
   local alias="e2epolicy$$"
   if ! mc alias set "${alias}" "${RUSTFS_URL}" "${access}" "${secret}" >/dev/null 2>&1; then
     log "mc 无法访问 ${RUSTFS_URL}；跳过桶策略断言"
     return 0
   fi
-  printf 'e2e-probe' > /tmp/vod-e2e-probe.txt
-  local ok_put=0
-  mc cp /tmp/vod-e2e-probe.txt "${alias}/vod-material/${probe}" >/dev/null 2>&1 && ok_put=1
-  mc cp /tmp/vod-e2e-probe.txt "${alias}/vod-upload/${probe}" >/dev/null 2>&1 || true
-  if [[ "${ok_put}" -eq 1 ]]; then
-    local mat_code up_code
-    mat_code="$(curl -sS -o /dev/null -w '%{http_code}' --max-time 10 "${RUSTFS_URL}/vod-material/${probe}" 2>/dev/null || echo 000)"
-    up_code="$(curl -sS -o /dev/null -w '%{http_code}' --max-time 10 "${RUSTFS_URL}/vod-upload/${probe}" 2>/dev/null || echo 000)"
-    if [[ "${mat_code}" == "200" ]]; then
-      ok "vod-material 匿名 GET → 200（浏览器直读封面）"
+  local probe_file bucket code
+  probe_file="$(mktemp)"
+  printf 'e2e-probe' > "${probe_file}"
+  for bucket in vod-upload vod-mp4 vod-material; do
+    if mc cp "${probe_file}" "${alias}/${bucket}/${probe}" >/dev/null 2>&1; then
+      code="$(curl -sS -o /dev/null -w '%{http_code}' --max-time 10 "${RUSTFS_URL}/${bucket}/${probe}" 2>/dev/null || echo 000)"
+      if [[ "${code}" == "403" ]]; then
+        ok "${bucket} 匿名 GET → 403（保持私有）"
+      else
+        fail "${bucket} 匿名 GET → HTTP ${code}（期望 403，检查私有桶策略）"
+      fi
+      mc rm "${alias}/${bucket}/${probe}" >/dev/null 2>&1 || true
     else
-      fail "vod-material 匿名 GET → HTTP ${mat_code}（期望 200，检查 mc anonymous set download）"
+      fail "${bucket} 探针对象上传失败，无法确认桶权限"
     fi
-    if [[ "${up_code}" == "403" ]]; then
-      ok "vod-upload 匿名 GET → 403（保持私有）"
-    else
-      fail "vod-upload 匿名 GET → HTTP ${up_code}（期望 403，检查 mc anonymous set none）"
-    fi
-    mc rm "${alias}/vod-material/${probe}" >/dev/null 2>&1 || true
-    mc rm "${alias}/vod-upload/${probe}" >/dev/null 2>&1 || true
-  else
-    log "探针对象上传失败；跳过桶策略断言"
-  fi
-  rm -f /tmp/vod-e2e-probe.txt
+  done
+  rm -f "${probe_file}"
   mc alias remove "${alias}" >/dev/null 2>&1 || true
 }
 

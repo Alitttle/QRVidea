@@ -1,0 +1,10 @@
+{
+  "version": "2.0",
+  "statement": [
+    {
+      "effect": "allow",
+      "action": ["scf:InvokeFunction"],
+      "resource": ["qcs::scf:na-siliconvalley:uin/REPLACE_WITH_MAIN_ACCOUNT_UIN:namespace/default/function/videa-hls-transcode-v2"]
+    }
+  ]
+}

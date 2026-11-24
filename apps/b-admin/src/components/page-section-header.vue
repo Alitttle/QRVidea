@@ -7,7 +7,7 @@
       <div class="page-section-header__heading">
         <span class="page-section-header__eyebrow">
           <i aria-hidden="true"></i>
-          QRVeo Workspace
+          QRVidea · {{ t('common_nav.workspace') }}
         </span>
         <slot name="title">
           <h2 v-if="title" class="page-section-header__title">{{ title }}</h2>

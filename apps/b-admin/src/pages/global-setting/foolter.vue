@@ -111,7 +111,7 @@ const FOOTER_URL_MAX_LENGTH = 255;
 const footerSetting = ref<SharePageFoolterSettingResult>({
   isFreePackageUser: 'Y',
   sharePageFooterEnabled: 'Y',
-  sharePageFooterContent: '技术支持：QRVeo二维码',
+  sharePageFooterContent: 'QRVidea',
   sharePageFooterUrl: defaultSharePageFooterUrl()
 });
 

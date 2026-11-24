@@ -6,7 +6,7 @@
         返回官网
       </a>
       <div class="platform-login__brand-copy">
-        <span class="platform-login__eyebrow">QRVEO · PLATFORM CONTROL</span>
+        <span class="platform-login__eyebrow">QRVidea · PLATFORM CONTROL</span>
         <h1>平台内容治理中心</h1>
         <p>
           面向平台运营人员，统一处理跨账号视频审核、内容状态与审核记录。
@@ -75,7 +75,7 @@
         </form>
 
         <footer>
-          <span>普通商家请返回 QRVeo 后台登录</span>
+          <span>普通商家请返回 QRVidea 后台登录</span>
           <router-link to="/">返回用户后台</router-link>
         </footer>
       </div>

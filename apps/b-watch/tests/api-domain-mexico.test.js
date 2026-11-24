@@ -31,7 +31,7 @@ test('kingsway-front pm2 prod/uat use qrveo API domains', () => {
   assert.equal(pm2.env_uat.NUXT_SERVICE_API_DOMAIN, 'https://pre-api.qrveo.com');
 });
 
-test('wrangler QRVeo deploys use Mexico material CDN', () => {
+test('wrangler QRVidea deploys use Mexico material CDN', () => {
   const wrangler = fs.readFileSync(path.join(rootDir, '..', 'wrangler.toml'), 'utf8');
   const wranglerProd = fs.readFileSync(
     path.join(rootDir, '..', 'wrangler.prod.toml'),

@@ -1,6 +1,7 @@
 """Personal account security; independent of company roles and email delivery."""
 
 import hashlib
+import re
 import secrets
 import time
 
@@ -43,7 +44,10 @@ def initialize(db):
 
 
 def valid_password(value):
-    return isinstance(value, str) and PASSWORD_MIN <= len(value) <= PASSWORD_MAX
+    return (isinstance(value, str) and PASSWORD_MIN <= len(value) <= PASSWORD_MAX
+            and re.search(r'[a-z]', value) is not None
+            and re.search(r'[A-Z]', value) is not None
+            and re.search(r'[0-9]', value) is not None)
 
 
 def event(db, user_id, action):

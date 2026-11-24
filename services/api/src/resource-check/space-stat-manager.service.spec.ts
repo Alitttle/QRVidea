@@ -94,5 +94,31 @@ describe('SpaceStatManager', () => {
       );
       expect(ok).toBe(false);
     });
+
+    it('素材空间变更不增加视频数或登录次数，并且不修改调用方日期', async () => {
+      const indate = new Date(2026, 7, 10, 18, 30);
+      const before = indate.getTime();
+      const space = { userid: 'material-owner', indate, diskspace: 300 };
+      expect(await manager.updateSpaceStat(space, 0)).toBe(true);
+      const [sql, params] = query.mock.calls[0];
+      expect(params[1]).toBe('2026-08-10');
+      expect(params[4]).toBe(0);
+      expect(sql).toContain('`status`, `logintnum`) VALUES (?, ?, ?, ?, ?, 1, 0)');
+      expect(sql).not.toMatch(/`logintnum`\s*=/);
+      expect(space.indate).toBe(indate);
+      expect(indate.getTime()).toBe(before);
+    });
+
+    it('并发正负增量都各自提交单条原子语句', async () => {
+      const deltas = [100, 200, -50];
+      await expect(Promise.all(deltas.map(diskspace => manager.updateSpaceStat({
+        userid: 'same-owner', indate: new Date(2026, 7, 10), diskspace,
+      }, 0)))).resolves.toEqual([true, true, true]);
+      expect(query).toHaveBeenCalledTimes(3);
+      expect(query.mock.calls.map(([, params]) => params[3])).toEqual(deltas);
+      for (const [sql] of query.mock.calls) {
+        expect(sql).toContain('`videonum` = IFNULL(`videonum`, 0) + VALUES(`videonum`)');
+      }
+    });
   });
 });

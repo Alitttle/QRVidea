@@ -14,8 +14,8 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { createHmac } from 'crypto';
 import { CosService } from './cos.service';
-import AliClient from '../common/ali-credential';
-import { AliOssService } from '../ali-oss/ali-oss.service';
+import * as TencentSts from '../common/tencent-cos-credential';
+import { StorageProviderFactory } from '../storage/storage-provider.factory';
 import { STS_CREDENTIAL } from '../common/redisStaticVal';
 
 /**
@@ -23,6 +23,8 @@ import { STS_CREDENTIAL } from '../common/redisStaticVal';
  * 注意：jest.mock 的 factory 会被提到文件最前面，里面不能引用外部变量，所以均就地字面量；
  * 需要逐用例控制的 getUploadSetting 用 jest.requireMock 拿到 mock 后再设返回值。
  */
+jest.mock('../common/tencent-cos-credential', () => ({ getTencentCosStsCredential: jest.fn() }));
+
 jest.mock('../config/runtime-settings', () => ({
   getAliyunSetting: jest.fn().mockReturnValue({
     accessKeyId: 'config-ak',
@@ -50,11 +52,12 @@ const STS_TOKEN = 'sts-security-token';
 
 const buildStsCredential = (expiration: string) => ({
   credentials: {
-    accessKeyId: STS_AK,
-    accessKeySecret: STS_SK,
-    securityToken: STS_TOKEN,
-    expiration,
+    tmpSecretId: STS_AK,
+    tmpSecretKey: STS_SK,
+    sessionToken: STS_TOKEN,
   },
+  startTime: Math.floor(Date.now() / 1000),
+  expiredTime: Math.floor(new Date(expiration).getTime() / 1000),
 });
 
 const decodePolicy = (policy: string) =>
@@ -71,6 +74,7 @@ describe('CosService.getPostPolicy（WS2：小程序 PostObject 直传签名）'
   let redisMock: { get: jest.Mock; set: jest.Mock };
 
   beforeEach(async () => {
+    jest.clearAllMocks();
     apolloMock.getUploadSetting.mockReturnValue(undefined);
 
     redisMock = { get: jest.fn().mockResolvedValue(null), set: jest.fn() };
@@ -79,13 +83,13 @@ describe('CosService.getPostPolicy（WS2：小程序 PostObject 直传签名）'
       providers: [
         CosService,
         { provide: 'default_IORedisModuleConnectionToken', useValue: redisMock },
-        { provide: AliOssService, useValue: { delete: jest.fn() } },
+        { provide: StorageProviderFactory, useValue: { getProvider: jest.fn() } },
       ],
     }).compile();
 
     service = module.get(CosService);
 
-    jest.spyOn(AliClient, 'getCredential').mockResolvedValue(
+    jest.spyOn(TencentSts, 'getTencentCosStsCredential').mockResolvedValue(
       buildStsCredential(
         new Date(Date.now() + 2 * 60 * 60 * 1000).toISOString(),
       ) as any,
@@ -146,7 +150,7 @@ describe('CosService.getPostPolicy（WS2：小程序 PostObject 直传签名）'
     it('expiration 不超过 STS 凭证的过期时间，且在未来', async () => {
       const stsExpiration = new Date(Date.now() + 5 * 60 * 1000).toISOString();
       jest
-        .spyOn(AliClient, 'getCredential')
+        .spyOn(TencentSts, 'getTencentCosStsCredential')
         .mockResolvedValue(buildStsCredential(stsExpiration) as any);
 
       const result = await service.getPostPolicy();
@@ -175,7 +179,7 @@ describe('CosService.getPostPolicy（WS2：小程序 PostObject 直传签名）'
           ),
         ),
       );
-      const getCredentialSpy = jest.spyOn(AliClient, 'getCredential');
+      const getCredentialSpy = jest.spyOn(TencentSts, 'getTencentCosStsCredential');
 
       const result = await service.getPostPolicy();
 
@@ -185,7 +189,7 @@ describe('CosService.getPostPolicy（WS2：小程序 PostObject 直传签名）'
     });
 
     it('拿不到 STS 凭证时返回失败文案，不签发 policy', async () => {
-      jest.spyOn(AliClient, 'getCredential').mockResolvedValue(undefined as any);
+      jest.spyOn(TencentSts, 'getTencentCosStsCredential').mockResolvedValue(undefined as any);
 
       const result = await service.getPostPolicy();
 

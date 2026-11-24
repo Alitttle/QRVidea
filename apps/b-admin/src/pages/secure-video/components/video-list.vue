@@ -299,7 +299,9 @@
     <video-preview-dialog
       v-model="previewVisible"
       :video="targetVideo"
+      owner-preview
       @edit="handleEdit"
+      @share="onActionClick('qrCode', $event)"
     ></video-preview-dialog>
 
     <!-- 标题重命名 -->
@@ -410,6 +412,7 @@ import {
   saveVideoBasicSettingsApi
 } from '@/apis/secure-video';
 import { mergeAntiRecordExt } from '@/pages/secure-video/utils/anti-record-preview';
+import { canShareVideo } from '../utils/video-preview-access';
 import sourcePlayButton from '@/pages/secure-category/source-play-button.vue';
 
 const { t } = useI18n();
@@ -563,6 +566,13 @@ async function openReviewHistory(video: GetVideoListItem) {
 
 // 处理操作按钮点击事件
 const onActionClick = (type: string, video: GetVideoListItem) => {
+  if (
+    ['qrCode', 'embed', 'copyM3u8', 'viewPage'].includes(type) &&
+    !canShareVideo(video.status)
+  ) {
+    Toast.warning(t('video_preview_dialog.share_after_publish'));
+    return;
+  }
   switch (type) {
     case 'edit':
       handleEdit(video);

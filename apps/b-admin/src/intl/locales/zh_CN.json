@@ -338,7 +338,7 @@
     "resource_account": "账号信息",
     "resource_upgrade": "管理套餐",
     "help_kicker": "GUIDE",
-    "help_title": "快速上手 QRVeo",
+    "help_title": "快速上手 QRVidea",
     "help_description": "从第一个视频到第一条用户线索，按顺序完成最关键的四步。",
     "help_q1": "如何创建第一个视频二维码？",
     "help_a1": "进入视频管理，上传视频后在列表操作中选择生成二维码。二维码可用于海报、公众号、网站或线下物料。",
@@ -848,7 +848,7 @@
     "label_size": "视频原始大小:",
     "label_traffic": "播放流量消耗:",
     "label_hint_title": "高清压缩说明:",
-    "hint_body": "QRVeo平台自动对视频做高清、超清压缩,可极大节省用户流量消耗及运营成本。",
+    "hint_body": "QRVidea平台自动对视频做高清、超清压缩,可极大节省用户流量消耗及运营成本。",
     "label_watch_link": "视频观看链接:",
     "btn_copy_link": "复制链接",
     "preview_title": "视频预览",
@@ -909,6 +909,10 @@
     "anti_record_save_ok": "防录屏设置保存成功"
   },
   "video_preview_dialog": {
+    "share_after_publish": "视频发布后才可扫码观看或分享。",
+    "loading_preview": "正在加载视频预览…",
+    "preview_unavailable": "暂无可播放的预览。",
+    "retry_preview": "重试预览",
     "title": "视频预览",
     "btn_download_qr": "下载二维码",
     "btn_edit": "编辑内容",
@@ -1635,7 +1639,7 @@
     "upload_warn_bad_type": "文件「{name}」类型不符合要求",
     "upload_warn_too_large": "文件「{name}」超过大小限制",
     "upload_err_credential": "获取上传凭证失败",
-    "upload_err_auth": "登录已失效或后端未启动，请重新登录并确认 后端服务 已在 3015 端口运行",
+    "upload_err_auth": "登录已失效或服务暂不可用，请重新登录或稍后重试。",
     "upload_err_create_task": "创建上传任务失败",
     "upload_done_ok": "上传完成",
     "upload_done_partial": "部分文件上传失败，请检查后重试",
@@ -1763,7 +1767,9 @@
     "lang_ko_KR": "한국어",
     "lang_ja_JP": "日本語",
     "lang_zh_TW": "繁體中文",
-    "lang_es_ES": "Español"
+    "lang_es_ES": "Español",
+    "workspace": "工作台",
+    "brand_slogan": "扫码即看·数据即见"
   },
   "account_info": {
     "page_title": "账号信息",
@@ -1897,7 +1903,7 @@
     "placeholder_new": "请输入新密码",
     "placeholder_confirm": "确认新密码",
     "btn_save": "保存",
-    "err_pattern": "密码需为8~16位且包含数字与字母",
+    "err_pattern": "密码须为 8～20 位，并包含数字、大写和小写字母。",
     "err_mismatch": "两次输入密码不一致",
     "toast_change_ok": "修改密码成功",
     "toast_set_ok": "设置密码成功",
@@ -1947,22 +1953,22 @@
     "combo_slash": " / ",
     "popovers": {
       "pro_storage": "<div class='cb-popover-min'><b>视频存储空间</b>：用户上传视频内容所占用的存储空间大小，专业版用户提供的存储空间为30G。<br/>支持超大文件（单文件大于5G）视频上传，支持批量上传、支持断点续传。<blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：用户如果每个视频文件大小为200M，那么专业版的30G空间，可以存放约153个视频文件。</p></blockquote></div>",
-      "pro_traffic_m": "<div class='cb-popover-min'><b>视频观看流量</b>：用户观看视频时消耗的CDN加速流量，专业版用户提供的流量为60G/月。平台做了全CDN节点分发，观看者会从就近节点中获取视频进行播放，所以观看视频会非常快速和流畅，也因此会涉及观看视频时消耗的CDN加速流量。<br/><blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：用户原始视频文件大小为200M（5分钟时长），平台超清压缩编码后，用户完整观看一次该视频，大约只会消耗该视频大小1/3的流量，约66M左右。</p></blockquote><blockquote class='cb-popover-blockquote'><p class='text-gray'>QRVeo平台自带的标清、高清、超清视频编码机制，经测算，能节省视频文件本大小约40%-60%的流量消耗，能极大的节省用户流量成本，从而降低视频存储、视频服务的整体成本，深受用户欢迎。</p></blockquote></div>",
-      "pro_traffic_y": "<div class='cb-popover-min'><b>流量合计：12个月x60G=720G(年)</b>。平台做了全CDN节点分发，观看者会从就近节点中获取视频进行播放，所以观看视频会非常快速和流畅，支持100万人同时在线并发能力。<br/><blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：用户原始视频文件大小为200M（5分钟时长），平台超清压缩编码后，用户完整观看一次该视频，大约只会消耗该视频大小1/3的流量，约66M左右。</p></blockquote><blockquote class='cb-popover-blockquote'><p class='text-gray'>QRVeo平台自带的标清、高清、超清视频编码机制，经测算，能节省视频文件本大小约40%-60%的流量消耗，能极大的节省用户流量成本，从而降低视频存储、视频服务的整体成本，深受用户欢迎。</p></blockquote></div>",
+      "pro_traffic_m": "<div class='cb-popover-min'><b>视频观看流量</b>：用户观看视频时消耗的CDN加速流量，专业版用户提供的流量为60G/月。平台做了全CDN节点分发，观看者会从就近节点中获取视频进行播放，所以观看视频会非常快速和流畅，也因此会涉及观看视频时消耗的CDN加速流量。<br/><blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：用户原始视频文件大小为200M（5分钟时长），平台超清压缩编码后，用户完整观看一次该视频，大约只会消耗该视频大小1/3的流量，约66M左右。</p></blockquote><blockquote class='cb-popover-blockquote'><p class='text-gray'>QRVidea平台自带的标清、高清、超清视频编码机制，经测算，能节省视频文件本大小约40%-60%的流量消耗，能极大的节省用户流量成本，从而降低视频存储、视频服务的整体成本，深受用户欢迎。</p></blockquote></div>",
+      "pro_traffic_y": "<div class='cb-popover-min'><b>流量合计：12个月x60G=720G(年)</b>。平台做了全CDN节点分发，观看者会从就近节点中获取视频进行播放，所以观看视频会非常快速和流畅，支持100万人同时在线并发能力。<br/><blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：用户原始视频文件大小为200M（5分钟时长），平台超清压缩编码后，用户完整观看一次该视频，大约只会消耗该视频大小1/3的流量，约66M左右。</p></blockquote><blockquote class='cb-popover-blockquote'><p class='text-gray'>QRVidea平台自带的标清、高清、超清视频编码机制，经测算，能节省视频文件本大小约40%-60%的流量消耗，能极大的节省用户流量成本，从而降低视频存储、视频服务的整体成本，深受用户欢迎。</p></blockquote></div>",
       "cls_storage": "<div class='cb-popover-min'><b>视频存储空间</b>：用户上传视频内容所占用的存储空间大小，经典版用户提供的存储空间为40G。<br/>支持超大文件（单文件大于5G）视频上传，支持批量上传、支持断点续传。<blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：用户如果每个视频文件大小为200M，那么经典版的40G空间，可以存放约204个视频文件。</p></blockquote></div>",
-      "cls_traffic_m": "<div class='cb-popover-min'><b>视频观看流量</b>：用户观看视频时消耗的CDN加速流量，经典版用户提供的流量为100G/月。平台做了全CDN节点分发，观看者会从就近节点中获取视频进行播放，所以观看视频会非常快速和流畅，也因此会涉及观看视频时消耗的CDN加速流量。<br/><blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：用户原始视频文件大小为200M（5分钟时长），平台超清压缩编码后，用户完整观看一次该视频，大约只会消耗该视频大小1/3的流量，约66M左右。</p></blockquote><blockquote class='cb-popover-blockquote'><p class='text-gray'>QRVeo平台自带的标清、高清、超清视频编码机制，经测算，能节省视频文件本大小约40%-60%的流量消耗，能极大的节省用户流量成本，从而降低视频存储、视频服务的整体成本，深受用户欢迎。</p></blockquote></div>",
-      "cls_traffic_y": "<div class='cb-popover-min'><b>流量合计：12个月x100G=1200G(年)</b>。平台做了全CDN节点分发，观看者会从就近节点中获取视频进行播放，所以观看视频会非常快速和流畅，支持100万人同时在线并发能力。<br/><blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：用户原始视频文件大小为200M（5分钟时长），平台超清压缩编码后，用户完整观看一次该视频，大约只会消耗该视频大小1/3的流量，约66M左右。</p></blockquote><blockquote class='cb-popover-blockquote'><p class='text-gray'>QRVeo平台自带的标清、高清、超清视频编码机制，经测算，能节省视频文件本大小约40%-60%的流量消耗，能极大的节省用户流量成本，从而降低视频存储、视频服务的整体成本，深受用户欢迎。</p></blockquote></div>",
+      "cls_traffic_m": "<div class='cb-popover-min'><b>视频观看流量</b>：用户观看视频时消耗的CDN加速流量，经典版用户提供的流量为100G/月。平台做了全CDN节点分发，观看者会从就近节点中获取视频进行播放，所以观看视频会非常快速和流畅，也因此会涉及观看视频时消耗的CDN加速流量。<br/><blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：用户原始视频文件大小为200M（5分钟时长），平台超清压缩编码后，用户完整观看一次该视频，大约只会消耗该视频大小1/3的流量，约66M左右。</p></blockquote><blockquote class='cb-popover-blockquote'><p class='text-gray'>QRVidea平台自带的标清、高清、超清视频编码机制，经测算，能节省视频文件本大小约40%-60%的流量消耗，能极大的节省用户流量成本，从而降低视频存储、视频服务的整体成本，深受用户欢迎。</p></blockquote></div>",
+      "cls_traffic_y": "<div class='cb-popover-min'><b>流量合计：12个月x100G=1200G(年)</b>。平台做了全CDN节点分发，观看者会从就近节点中获取视频进行播放，所以观看视频会非常快速和流畅，支持100万人同时在线并发能力。<br/><blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：用户原始视频文件大小为200M（5分钟时长），平台超清压缩编码后，用户完整观看一次该视频，大约只会消耗该视频大小1/3的流量，约66M左右。</p></blockquote><blockquote class='cb-popover-blockquote'><p class='text-gray'>QRVidea平台自带的标清、高清、超清视频编码机制，经测算，能节省视频文件本大小约40%-60%的流量消耗，能极大的节省用户流量成本，从而降低视频存储、视频服务的整体成本，深受用户欢迎。</p></blockquote></div>",
       "pio_storage": "<div class='cb-popover-min'><b>视频存储空间</b>：用户上传视频内容所占用的存储空间大小，先锋版用户提供的存储空间为60G。<br/>支持超大文件（单文件大于5G）视频上传，支持批量上传、支持断点续传。<blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：用户如果每个视频文件大小为200M，那么经典版的60G空间，可以存放约307个视频文件。</p></blockquote></div>",
-      "pio_traffic_m": "<div class='cb-popover-min'><b>视频观看流量</b>：用户观看视频时消耗的CDN加速流量，先锋版用户提供的流量为145G/月。平台做了全CDN节点分发，观看者会从就近节点中获取视频进行播放，所以观看视频会非常快速和流畅，也因此会涉及观看视频时消耗的CDN加速流量。<br/><blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：用户原始视频文件大小为200M（5分钟时长），平台超清压缩编码后，用户完整观看一次该视频，大约只会消耗该视频大小1/3的流量，约66M左右。</p></blockquote><blockquote class='cb-popover-blockquote'><p class='text-gray'>QRVeo平台自带的标清、高清、超清视频编码机制，经测算，能节省视频文件本大小约40%-60%的流量消耗，能极大的节省用户流量成本，从而降低视频存储、视频服务的整体成本，深受用户欢迎。</p></blockquote></div>",
-      "pio_traffic_y": "<div class='cb-popover-min'><b>流量合计：12个月x145G=1740G(年)</b>。平台做了全CDN节点分发，观看者会从就近节点中获取视频进行播放，所以观看视频会非常快速和流畅，支持100万人同时在线并发能力。<br/><blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：用户原始视频文件大小为200M（5分钟时长），平台超清压缩编码后，用户完整观看一次该视频，大约只会消耗该视频大小1/3的流量，约66M左右。</p></blockquote><blockquote class='cb-popover-blockquote'><p class='text-gray'>QRVeo平台自带的标清、高清、超清视频编码机制，经测算，能节省视频文件本大小约40%-60%的流量消耗，能极大的节省用户流量成本，从而降低视频存储、视频服务的整体成本，深受用户欢迎。</p></blockquote></div>",
-      "exc_storage": "<div class='cb-popover-min'><b>视频存储空间</b>：用户上传视频内容所占用的存储空间大小，卓越版用户提供的存储空间高达为150G。<br/>支持超大文件（单文件大于5G）视频上传，支持批量上传、支持断点续传。<br/>QRVeo卓越版，能满足大部分企业用户的视频存储和播放需求，超高性价比。</div>",
-      "exc_traffic_m": "<div class='cb-popover-min'><b>视频观看流量</b>：用户观看视频时消耗的CDN加速流量，卓越版用户提供的流量为300G/月。平台做了全CDN节点分发，观看者会从就近节点中获取视频进行播放，所以观看视频会非常快速和流畅，也因此会涉及观看视频时消耗的CDN加速流量。<br/><blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：用户原始视频文件大小为200M（5分钟时长），平台超清压缩编码后，用户完整观看一次该视频，大约只会消耗该视频大小1/3的流量，约66M左右。</p></blockquote><blockquote class='cb-popover-blockquote'><p class='text-gray'>QRVeo平台自带的标清、高清、超清视频编码机制，经测算，能节省视频文件本大小约40%-60%的流量消耗，能极大的节省用户流量成本，从而降低视频存储、视频服务的整体成本，深受用户欢迎。</p></blockquote></div>",
-      "exc_traffic_y": "<div class='cb-popover-min'><b>流量合计：12个月x300G=3600G(年)</b>。平台做了全CDN节点分发，观看者会从就近节点中获取视频进行播放，所以观看视频会非常快速和流畅，支持100万人同时在线并发能力。<br/><blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：用户原始视频文件大小为200M（5分钟时长），平台超清压缩编码后，用户完整观看一次该视频，大约只会消耗该视频大小1/3的流量，约66M左右。</p></blockquote><blockquote class='cb-popover-blockquote'><p class='text-gray'>QRVeo平台自带的标清、高清、超清视频编码机制，经测算，能节省视频文件本大小约40%-60%的流量消耗，能极大的节省用户流量成本，从而降低视频存储、视频服务的整体成本，深受用户欢迎。</p></blockquote></div>",
-      "ent_storage": "<div class='cb-popover-min'><b>视频存储空间</b>：用户上传视频内容所占用的存储空间大小，企业版用户提供的存储空间高达为500G。<br/>支持超大文件（单文件大于5G）视频上传，支持批量上传、支持断点续传。<br/>QRVeo企业版，为视频存储和播放用量高需求的公司企业或其他机构组织，提供企业级优质视频服务。</div>",
-      "ent_traffic_m": "<div class='cb-popover-min'><b>视频观看流量</b>：用户观看视频时消耗的CDN加速流量，企业版用户提供的流量为1T/月。平台做了全CDN节点分发，观看者会从就近节点中获取视频进行播放，所以观看视频会非常快速和流畅，也因此会涉及观看视频时消耗的CDN加速流量。<br/><blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：用户原始视频文件大小为200M（5分钟时长），平台超清压缩编码后，用户完整观看一次该视频，大约只会消耗该视频大小1/3的流量，约66M左右。</p></blockquote><blockquote class='cb-popover-blockquote'><p class='text-gray'>QRVeo平台自带的标清、高清、超清视频编码机制，经测算，能节省视频文件本大小约40%-60%的流量消耗，能极大的节省用户流量成本，从而降低视频存储、视频服务的整体成本，深受用户欢迎。</p></blockquote></div>",
-      "ent_traffic_y": "<div class='cb-popover-min'><b>流量合计：12个月x1T=12T(年)</b>。平台做了全CDN节点分发，观看者会从就近节点中获取视频进行播放，所以观看视频会非常快速和流畅，支持100万人同时在线并发能力。<br/><blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：用户原始视频文件大小为200M（5分钟时长），平台超清压缩编码后，用户完整观看一次该视频，大约只会消耗该视频大小1/3的流量，约66M左右。</p></blockquote><blockquote class='cb-popover-blockquote'><p class='text-gray'>QRVeo平台自带的标清、高清、超清视频编码机制，经测算，能节省视频文件本大小约40%-60%的流量消耗，能极大的节省用户流量成本，从而降低视频存储、视频服务的整体成本，深受用户欢迎。</p></blockquote></div>",
+      "pio_traffic_m": "<div class='cb-popover-min'><b>视频观看流量</b>：用户观看视频时消耗的CDN加速流量，先锋版用户提供的流量为145G/月。平台做了全CDN节点分发，观看者会从就近节点中获取视频进行播放，所以观看视频会非常快速和流畅，也因此会涉及观看视频时消耗的CDN加速流量。<br/><blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：用户原始视频文件大小为200M（5分钟时长），平台超清压缩编码后，用户完整观看一次该视频，大约只会消耗该视频大小1/3的流量，约66M左右。</p></blockquote><blockquote class='cb-popover-blockquote'><p class='text-gray'>QRVidea平台自带的标清、高清、超清视频编码机制，经测算，能节省视频文件本大小约40%-60%的流量消耗，能极大的节省用户流量成本，从而降低视频存储、视频服务的整体成本，深受用户欢迎。</p></blockquote></div>",
+      "pio_traffic_y": "<div class='cb-popover-min'><b>流量合计：12个月x145G=1740G(年)</b>。平台做了全CDN节点分发，观看者会从就近节点中获取视频进行播放，所以观看视频会非常快速和流畅，支持100万人同时在线并发能力。<br/><blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：用户原始视频文件大小为200M（5分钟时长），平台超清压缩编码后，用户完整观看一次该视频，大约只会消耗该视频大小1/3的流量，约66M左右。</p></blockquote><blockquote class='cb-popover-blockquote'><p class='text-gray'>QRVidea平台自带的标清、高清、超清视频编码机制，经测算，能节省视频文件本大小约40%-60%的流量消耗，能极大的节省用户流量成本，从而降低视频存储、视频服务的整体成本，深受用户欢迎。</p></blockquote></div>",
+      "exc_storage": "<div class='cb-popover-min'><b>视频存储空间</b>：用户上传视频内容所占用的存储空间大小，卓越版用户提供的存储空间高达为150G。<br/>支持超大文件（单文件大于5G）视频上传，支持批量上传、支持断点续传。<br/>QRVidea卓越版，能满足大部分企业用户的视频存储和播放需求，超高性价比。</div>",
+      "exc_traffic_m": "<div class='cb-popover-min'><b>视频观看流量</b>：用户观看视频时消耗的CDN加速流量，卓越版用户提供的流量为300G/月。平台做了全CDN节点分发，观看者会从就近节点中获取视频进行播放，所以观看视频会非常快速和流畅，也因此会涉及观看视频时消耗的CDN加速流量。<br/><blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：用户原始视频文件大小为200M（5分钟时长），平台超清压缩编码后，用户完整观看一次该视频，大约只会消耗该视频大小1/3的流量，约66M左右。</p></blockquote><blockquote class='cb-popover-blockquote'><p class='text-gray'>QRVidea平台自带的标清、高清、超清视频编码机制，经测算，能节省视频文件本大小约40%-60%的流量消耗，能极大的节省用户流量成本，从而降低视频存储、视频服务的整体成本，深受用户欢迎。</p></blockquote></div>",
+      "exc_traffic_y": "<div class='cb-popover-min'><b>流量合计：12个月x300G=3600G(年)</b>。平台做了全CDN节点分发，观看者会从就近节点中获取视频进行播放，所以观看视频会非常快速和流畅，支持100万人同时在线并发能力。<br/><blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：用户原始视频文件大小为200M（5分钟时长），平台超清压缩编码后，用户完整观看一次该视频，大约只会消耗该视频大小1/3的流量，约66M左右。</p></blockquote><blockquote class='cb-popover-blockquote'><p class='text-gray'>QRVidea平台自带的标清、高清、超清视频编码机制，经测算，能节省视频文件本大小约40%-60%的流量消耗，能极大的节省用户流量成本，从而降低视频存储、视频服务的整体成本，深受用户欢迎。</p></blockquote></div>",
+      "ent_storage": "<div class='cb-popover-min'><b>视频存储空间</b>：用户上传视频内容所占用的存储空间大小，企业版用户提供的存储空间高达为500G。<br/>支持超大文件（单文件大于5G）视频上传，支持批量上传、支持断点续传。<br/>QRVidea企业版，为视频存储和播放用量高需求的公司企业或其他机构组织，提供企业级优质视频服务。</div>",
+      "ent_traffic_m": "<div class='cb-popover-min'><b>视频观看流量</b>：用户观看视频时消耗的CDN加速流量，企业版用户提供的流量为1T/月。平台做了全CDN节点分发，观看者会从就近节点中获取视频进行播放，所以观看视频会非常快速和流畅，也因此会涉及观看视频时消耗的CDN加速流量。<br/><blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：用户原始视频文件大小为200M（5分钟时长），平台超清压缩编码后，用户完整观看一次该视频，大约只会消耗该视频大小1/3的流量，约66M左右。</p></blockquote><blockquote class='cb-popover-blockquote'><p class='text-gray'>QRVidea平台自带的标清、高清、超清视频编码机制，经测算，能节省视频文件本大小约40%-60%的流量消耗，能极大的节省用户流量成本，从而降低视频存储、视频服务的整体成本，深受用户欢迎。</p></blockquote></div>",
+      "ent_traffic_y": "<div class='cb-popover-min'><b>流量合计：12个月x1T=12T(年)</b>。平台做了全CDN节点分发，观看者会从就近节点中获取视频进行播放，所以观看视频会非常快速和流畅，支持100万人同时在线并发能力。<br/><blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：用户原始视频文件大小为200M（5分钟时长），平台超清压缩编码后，用户完整观看一次该视频，大约只会消耗该视频大小1/3的流量，约66M左右。</p></blockquote><blockquote class='cb-popover-blockquote'><p class='text-gray'>QRVidea平台自带的标清、高清、超清视频编码机制，经测算，能节省视频文件本大小约40%-60%的流量消耗，能极大的节省用户流量成本，从而降低视频存储、视频服务的整体成本，深受用户欢迎。</p></blockquote></div>",
       "free_storage": "<div class='cb-popover-min'><b>视频存储空间</b>：用户上传视频内容所占用的存储空间大小，免费版用户提供的存储空间为5G。<br/><blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：用户如果每个视频文件大小为100M，那么免费版的5G空间，可以存放约51个视频文件。</p></blockquote></div>",
-      "free_traffic_m": "<div class='cb-popover-min'><b>视频观看流量</b>：用户观看视频时消耗的CDN加速流量，免费版用户提供的流量为12G/月。平台做了全CDN节点分发，观看者会从就近节点中获取视频进行播放，所以观看视频会非常快速和流畅，也因此会涉及观看视频时消耗的CDN加速流量。<br/><blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：用户原始视频文件大小为100M（5分钟时长），平台超清压缩编码后，用户完整观看一次该视频，大约只会消耗该视频大小1/3的流量，约33M左右。</p></blockquote><blockquote class='cb-popover-blockquote'><p class='text-gray'>QRVeo平台的标清、高清、超清编码机制，能极大的节省用户流量成本，从而降低视频存储、视频服务的整体成本，深受用户欢迎。</p></blockquote></div>",
+      "free_traffic_m": "<div class='cb-popover-min'><b>视频观看流量</b>：用户观看视频时消耗的CDN加速流量，免费版用户提供的流量为12G/月。平台做了全CDN节点分发，观看者会从就近节点中获取视频进行播放，所以观看视频会非常快速和流畅，也因此会涉及观看视频时消耗的CDN加速流量。<br/><blockquote class='cb-popover-blockquote'><p class='text-gray'>例如：用户原始视频文件大小为100M（5分钟时长），平台超清压缩编码后，用户完整观看一次该视频，大约只会消耗该视频大小1/3的流量，约33M左右。</p></blockquote><blockquote class='cb-popover-blockquote'><p class='text-gray'>QRVidea平台的标清、高清、超清编码机制，能极大的节省用户流量成本，从而降低视频存储、视频服务的整体成本，深受用户欢迎。</p></blockquote></div>",
       "free_validity": "<div class='cb-popover-min'><b>有效期</b>：免费版用户视频播放有效期为7天，用户升级付费套餐后可以延长视频播放有效期，且保持原观看地址、视频二维码不变。<br/>用户升级咨询 135-4872-5945</div>",
       "free_views": "<div class='cb-popover-min'><b>预估观看次数</b>：免费版12G流量，以5分钟时长的视频为例，预计观看次数为372-600次/月；<br/>以3分钟时长的视频为例，预计观看次数为558-750次/月。</div>"
     },
@@ -1992,7 +1998,7 @@
     "contract_desc": "如果您方有合同要求，您可以随时联系官方企业客服获取合同文件。请点击如下链接，扫码添加客服微信。",
     "btn_contact": "联系客服",
     "contact_dialog_title": "联系我们",
-    "contact_dialog_qr_alt": "QRVeo 二维码-售前咨询",
+    "contact_dialog_qr_alt": "QRVidea 二维码-售前咨询",
     "contact_dialog_tips_html": "提示说明：<br/>1、所有业务均开出增值税电子普通发票，如果您有其他疑问，可以随时扫码添加官方企业客服，进行咨询 。<br/>2、如果您需要申请合同，也可联系客服。<br/>3、联系电话：135-4872-5945",
     "contact_dialog_about_lead": "您如果需要了解我们公司，可以查看",
     "contact_dialog_about_link": "关于我们"
@@ -2041,7 +2047,7 @@
     },
     "plans": {
       "pro": {
-        "platform_cuplayer": "QRVeo专业版",
+        "platform_cuplayer": "QRVidea专业版",
         "platform_other": "其他平台",
         "quality_cuplayer": "自动生成标清/高清/超清",
         "quality_other": "单清晰度",
@@ -2053,7 +2059,7 @@
         "upload_other": "不支持超大文件"
       },
       "classic": {
-        "platform_cuplayer": "QRVeo经典版",
+        "platform_cuplayer": "QRVidea经典版",
         "platform_other": "其他平台",
         "quality_cuplayer": "自动生成标清/高清/超清",
         "quality_other": "单清晰度",
@@ -2065,7 +2071,7 @@
         "upload_other": "不支持超大文件"
       },
       "pioneer": {
-        "platform_cuplayer": "QRVeo先锋版",
+        "platform_cuplayer": "QRVidea先锋版",
         "platform_other": "其他平台",
         "quality_cuplayer": "自动生成标清/高清/超清",
         "quality_other": "单清晰度",
@@ -2077,7 +2083,7 @@
         "upload_other": "不支持超大文件"
       },
       "excellent": {
-        "platform_cuplayer": "QRVeo卓越版",
+        "platform_cuplayer": "QRVidea卓越版",
         "platform_other": "其他平台",
         "quality_cuplayer": "自动生成标清/高清/超清",
         "quality_other": "单清晰度",
@@ -2089,8 +2095,8 @@
         "upload_other": "不支持超大文件"
       },
       "enterprise": {
-        "platform_cuplayer": "QRVeo企业版",
-        "platform_other": "QRVeo专业版",
+        "platform_cuplayer": "QRVidea企业版",
+        "platform_other": "QRVidea专业版",
         "quality_cuplayer": "自动生成高清、超清画质",
         "quality_other": "自动生成高清、超清画质",
         "traffic_cuplayer_html": "<span class=\"cOrange fb\">1T</span>/月 (<span class=\"cOrange fb\">12T</span>/年)",
@@ -2101,7 +2107,7 @@
         "space_other_html": "存储空间 <span class=\"cOrange fb\">30G</span>"
       },
       "standard": {
-        "platform_cuplayer": "QRVeo标准版",
+        "platform_cuplayer": "QRVidea标准版",
         "platform_other": "其他平台",
         "quality_cuplayer": "自动生成标清/高清/超清",
         "quality_other": "单清晰度",
@@ -2113,8 +2119,8 @@
         "upload_other": "不支持超大文件"
       },
       "premium": {
-        "platform_cuplayer": "QRVeo豪华版",
-        "platform_other": "QRVeo标准版",
+        "platform_cuplayer": "QRVidea豪华版",
+        "platform_other": "QRVidea标准版",
         "quality_cuplayer": "自动生成高清、超清画质",
         "quality_other": "自动生成高清、超清画质",
         "traffic_cuplayer_html": "<span class=\"cOrange fb\">1T</span>/月 (<span class=\"cOrange fb\">12T</span>/年)",
@@ -2125,8 +2131,8 @@
         "space_other_html": "存储空间 <span class=\"cOrange fb\">60G</span>"
       },
       "free": {
-        "dialog_title": "QRVeo免费版与其他平台对比",
-        "platform_cuplayer": "QRVeo免费版",
+        "dialog_title": "QRVidea免费版与其他平台对比",
+        "platform_cuplayer": "QRVidea免费版",
         "platform_other": "其他平台免费版",
         "traffic_cuplayer_html": "<span class=\"cOrange fb\">12G</span>/月 (<span class=\"cOrange fb\">有效期：7天</span>)<br><span class=\"badge badge-success\">升级可延长有效期 </span> <span class=\"badge badge-warning\">二维码保持不变</span>",
         "traffic_other": "流量较少",
@@ -2134,7 +2140,7 @@
         "views_other": "只支持试看几次",
         "ads_cuplayer": "无广告、无水印",
         "ads_other": "有广告",
-        "footer_note_html": "即日起，新注册的QRVeo免费版用户<span class=\"cOrange fb\">有效期为7天</span>，可升级可延长有效期，二维码不变。视频存储空间5G，每个月12G观看流量。 "
+        "footer_note_html": "即日起，新注册的QRVidea免费版用户<span class=\"cOrange fb\">有效期为7天</span>，可升级可延长有效期，二维码不变。视频存储空间5G，每个月12G观看流量。 "
       }
     },
     "links": {
@@ -2545,8 +2551,13 @@
     "watermark_pos_br": "右下角",
     "watermark_desc": "压图片水印(位于视频的{position})",
     "progress_completed": "已完成",
+    "progress_error": "上传失败",
+    "progress_paused": "已暂停",
+    "progress_cancelled": "已取消",
+    "trial_limit": "试用：单文件不超过 {fileMB} MB，视频不超过 {minutes} 分钟，总空间 {totalMB} MB。",
+    "limit_loading": "上传限制取决于套餐，上传时会校验。",
     "tip1_before_link": "1. 视频文件的大小不能超过2GB，如果上传大视频文件或大批量视频，请使用",
-    "tip1_link": "QRVeo上传客户端",
+    "tip1_link": "QRVidea上传客户端",
     "tip1_after": "。",
     "label_anti_record": "防录屏设置：",
     "anti_record_configured": "已配置",
@@ -2633,6 +2644,8 @@
     "replace_hint": "点击更换"
   },
   "login_page": {
+    "legal_privacy": "隐私声明",
+    "legal_terms": "服务条款",
     "logo_title": "{brand} 视频平台",
     "back_official": "返回官网",
     "title_login": "欢迎登录 {brand}",
@@ -2642,7 +2655,7 @@
     "login_or": "或",
     "placeholder_email": "请输入邮箱",
     "placeholder_password": "请输入登录密码",
-    "placeholder_set_password": "请设置登录密码（5-16位）",
+    "placeholder_set_password": "密码：8～20 位，包含大写、小写字母和数字",
     "placeholder_confirm_password": "请再次输入密码",
     "placeholder_nickname": "昵称（选填）",
     "placeholder_email_code": "请输入邮箱验证码",
@@ -2666,7 +2679,7 @@
     "toast_login_fail": "登录失败",
     "toast_session_expired": "登录已过期，请重新登录",
     "toast_login_session_missing": "登录会话创建失败，请重试",
-    "toast_password_length": "密码长度需为 5-16 位",
+    "toast_password_length": "密码须为 8～20 位，并包含数字、大写和小写字母。",
     "toast_password_mismatch": "两次输入的密码不一致",
     "toast_register_success": "注册成功",
     "toast_register_fail": "注册失败",
@@ -2674,7 +2687,13 @@
     "toast_email_code_sent": "验证码已发送，请查收邮件",
     "toast_email_code_send_fail": "验证码发送失败",
     "toast_email_required_for_code": "请先输入邮箱",
-    "toast_google_unavailable": "Google 登录暂未配置，请联系管理员启用"
+    "toast_google_unavailable": "Google 登录暂未配置，请联系管理员启用",
+    "flow_content": "视频 · 页面 · 文件",
+    "flow_share": "二维码 · 链接 · 联系人",
+    "flow_data": "播放 · 访问 · 表单",
+    "pillar_content": "内容",
+    "pillar_audience": "受众",
+    "pillar_data": "数据"
   },
   "video_audit_progress": {
     "title": "视频审核记录",
@@ -2688,7 +2707,7 @@
     "load_failed": "审核记录加载失败"
   },
   "auth_modal": {
-    "eyebrow": "QRVEO · 工作区",
+    "eyebrow": "QRVidea · 工作区",
     "login_title": "登录后台",
     "login_description": "使用现有账号继续管理内容。",
     "register_title": "创建账号",
@@ -2706,7 +2725,7 @@
     "switch_to_register": "还没有账号？立即注册",
     "switch_to_login": "已有账号？直接登录",
     "trial_title": "也可以先体验",
-    "trial_note": "无需填写账号信息，可直接创建 14 天试用空间并进入后台。",
+    "trial_note": "无需填写账号信息即可创建空间；从创建首个二维码起算 14 天。",
     "close": "关闭登录注册窗口",
     "close_start_trial": "开始免注册试用"
   },
@@ -2754,7 +2773,7 @@
     "field_username": "用户名称",
     "field_username_placeholder": "请输入用户名称",
     "field_password": "用户密码",
-    "field_password_placeholder": "请输入子账号登录密码",
+    "field_password_placeholder": "8–20位，必须包含数字及大小写字母",
     "field_password_optional": "用户密码（不填则不改）",
     "field_phone": "手机号",
     "field_role": "角色",
@@ -2798,7 +2817,7 @@
   },
   "custom_domain": {
     "page_title": "观看页自定义域名",
-    "page_subtitle": "配置完成后，观众可通过客户自有域名访问QRVeo观看页。客户仍需在自己的 DNS 服务商后台完成 CNAME 解析。",
+    "page_subtitle": "配置完成后，观众可通过客户自有域名访问QRVidea观看页。客户仍需在自己的 DNS 服务商后台完成 CNAME 解析。",
     "step_domain_info": "域名信息",
     "step_cname": "配置CNAME",
     "step_done": "完成",
@@ -3133,7 +3152,7 @@
     "cta_buy": "立即升级",
     "cta_sales": "联系销售",
     "price_note": "价格以墨西哥比索计价并含 IVA（16%），最终金额以支付页确认为准。",
-    "trial_note": "可免费试用 {d} 天，包含专业版全部功能。",
+    "trial_note": "从首个二维码起试用 {d} 天，使用本页列出的体验额度。",
     "keep_qr_note": "升级后二维码与观看地址不变，无需重新印刷。",
     "compare_title": "套餐功能对比",
     "compare_subtitle": "以下配额按年付周期计。",
@@ -3232,7 +3251,7 @@
     "val_sub_accounts": "{n}",
     "row_analytics": "观看分析",
     "trial_days_label": "{d} 天",
-    "trial_pro_only_note": "14 天免费试用仅开放专业版权益。",
+    "trial_pro_only_note": "试用按本页列出的体验额度执行，不包含付费套餐额度。",
     "trial_blocked_kicker": "暂不可开启试用",
     "trial_blocked_title": "当前套餐不支持开启 14 天试用",
     "trial_blocked_desc": "免费试用仅面向专业版开放。你当前的经典版、卓越版或企业版已包含更高档位能力，可在套餐页查看换档方案，或联系客户经理调整。",
@@ -3261,11 +3280,12 @@
     "private_purchase_support": "联系客户经理",
     "private_purchase_email_invalid": "请填写有效的联系邮箱。",
     "private_purchase_storage_error": "浏览器暂时无法保存申请，请复制订单信息后联系客户经理。",
-    "private_purchase_order_line": "QRVeo 购买申请 {orderId} | 套餐：{plan} | 计费：{cycle} | 金额：{amount} | 联系邮箱：{email}",
+    "private_purchase_order_line": "QRVidea 购买申请 {orderId} | 套餐：{plan} | 计费：{cycle} | 金额：{amount} | 联系邮箱：{email}",
     "trial_kicker": "{plan} · {d} 天试用",
     "trial_page_lead": "无需绑定银行卡，即可在 {d} 天内体验{plan}的全部权益；到期后可继续使用该套餐，二维码与观看地址保持不变。",
     "trial_days_unit": "天",
     "trial_included_title": "{plan}包含",
-    "trial_plan_label": "试用套餐"
+    "trial_plan_label": "试用套餐",
+    "trial_next_step": "进入工作区创建首个二维码，并查看试用状态。注册账户不会重新获得 14 天试用。"
   }
 }

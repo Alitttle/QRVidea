@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { EntityManager, Repository } from 'typeorm';
 import { User } from '../user/entity/user.entity';
 import { PackagetypeService } from '../user/packagetype.service';
 import { UserPackageService } from '../user/user-package.service';
@@ -18,9 +18,10 @@ export class PackageFulfillmentService {
     userId: string;
     packagetypeId: number;
     amountCny: number;
-  }): Promise<void> {
+  }, manager?: EntityManager): Promise<void> {
     const { userId, packagetypeId, amountCny } = options;
-    const user = await this.userRepository.findOne({
+    const users = manager?.getRepository(User) ?? this.userRepository;
+    const user = await users.findOne({
       where: { userId },
       select: ['userId'],
     });
@@ -39,6 +40,7 @@ export class PackageFulfillmentService {
       packagetype,
       amountCny,
       extendFromExistingExpiry: true,
+      manager,
     });
   }
 }

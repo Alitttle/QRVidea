@@ -23,8 +23,9 @@ const footer = home.match(/<footer class="marketing-footer">[\s\S]*?<\/footer>/)
 if (!nav || !footer) throw new Error('Marketing navigation/footer not found');
 const html = `<!doctype html>
 <html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Preguntas frecuentes · QRveo</title><meta name="description" content="Respuestas sobre códigos QR, archivos, plantillas, publicación y tu cuenta de QRveo.">
-<link rel="icon" href="/logo.png" type="image/png"><link rel="stylesheet" href="/app.css"><link rel="stylesheet" href="/marketing.css"><link rel="stylesheet" href="/marketing-v3.css"><link rel="stylesheet" href="/faq.css">
+<title>Preguntas frecuentes · QRVidea</title><meta name="description" content="Respuestas sobre códigos QR, archivos, plantillas, publicación y tu cuenta de QRVidea.">
+<link rel="canonical" href="https://videa.qrveo.com/faq">
+<link rel="icon" href="/qrvidea.svg#mark" type="image/svg+xml"><link rel="stylesheet" href="/app.css"><link rel="stylesheet" href="/marketing.css"><link rel="stylesheet" href="/marketing-v3.css"><link rel="stylesheet" href="/faq.css">
 <link rel="preload" as="image" href="/faq-hero.png">
 <link rel="stylesheet" href="/veo-support.css">
 <script src="/i18n.js" defer></script><script src="/ui-v3-i18n.js" defer></script><script src="/faq.js" defer></script>

@@ -9,7 +9,7 @@ import {
 /** 所有语言必须包含相同 key；缺失时按 西班牙语 → 其它语种 回退 */
 const messages: Record<string, Record<string, string>> = {
   'zh-CN': {
-    support: '技术支持：QRVeo二维码',
+    support: '技术支持：QRVidea二维码',
     column: '视频专栏',
     selectColumn: '选择一个专栏开始观看',
     videoCount: '{count} 个视频',
@@ -149,7 +149,7 @@ const messages: Record<string, Record<string, string>> = {
     vfSubmitGeneric: '提交失败，请稍后重试'
   },
   'en-US': {
-    support: 'Technical support: QRVeo',
+    support: 'Technical support: QRVidea',
     column: 'Video Columns',
     selectColumn: 'Select a column to start watching',
     videoCount: '{count} videos',
@@ -290,7 +290,7 @@ const messages: Record<string, Record<string, string>> = {
     vfSubmitGeneric: 'Submission failed. Please try again.'
   },
   'ko-KR': {
-    support: '기술 지원: QRVeo',
+    support: '기술 지원: QRVidea',
     column: '비디오 칼럼',
     selectColumn: '시청을 시작할 칼럼을 선택하세요',
     videoCount: '동영상 {count}개',
@@ -431,7 +431,7 @@ const messages: Record<string, Record<string, string>> = {
     vfSubmitGeneric: '제출에 실패했습니다. 잠시 후 다시 시도해 주세요.'
   },
   'ja-JP': {
-    support: 'テクニカルサポート：QRVeo',
+    support: 'テクニカルサポート：QRVidea',
     column: '動画コラム',
     selectColumn: '視聴するコラムを選択してください',
     videoCount: '{count} 本の動画',
@@ -572,7 +572,7 @@ const messages: Record<string, Record<string, string>> = {
     vfSubmitGeneric: '送信に失敗しました。しばらくしてから再試行してください。'
   },
   'zh-TW': {
-    support: '技術支援：QRVeo',
+    support: '技術支援：QRVidea',
     column: '影片專欄',
     selectColumn: '選擇一個專欄開始觀看',
     videoCount: '{count} 部影片',
@@ -717,7 +717,7 @@ const messages: Record<string, Record<string, string>> = {
 /** 西班牙语：基于 en-US 结构，覆盖常用界面文案 */
 messages['es-ES'] = {
   ...messages['en-US'],
-  support: 'Soporte técnico: QRVeo',
+  support: 'Soporte técnico: QRVidea',
   column: 'Columnas de video',
   selectColumn: 'Selecciona una columna para empezar a ver',
   videoCount: '{count} videos',

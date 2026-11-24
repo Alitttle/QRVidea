@@ -1,7 +1,8 @@
 <script lang="ts">
-	import { getEventPosition, numberToFixed, objectToStyle } from "@/common/utils/utils"
+	import { getEventPosition, objectToStyle } from "@/common/utils/utils"
 	import { isMobile } from "@packages/utils/js"
-	import { createEventDispatcher } from "svelte";
+	import { createEventDispatcher, onDestroy } from "svelte";
+  import { sliderValueFromPosition } from './slider-value';
   import SliderBarFollow from "./slider-bar-follow.svelte";
 
   /** 滑块绑定值 */
@@ -38,6 +39,7 @@
 
   /** 是否拖拽中 */
   let isDragging = false;
+  let pointerId: number | null = null;
   /** 是否 hover 中 */
   let isHovering = false;
 
@@ -86,7 +88,7 @@
 
   /** 内部轨道的长度百分比 */
   $: innerTrackLengthPercent = (() => {
-    const percentNum = (100 * (currentValue - min)) / (max - min);
+    const percentNum = max > min ? (100 * (currentValue - min)) / (max - min) : 0;
     return `${percentNum > 100 ? 100 : percentNum}%`;
   })();
 
@@ -109,7 +111,10 @@
     return styles;
   })();
 
-  function onMouseDown(event: MouseEvent | TouchEvent) {
+  function onMouseDown(event: PointerEvent) {
+    if (!event.isPrimary || event.button !== 0 || isDragging) return;
+    event.preventDefault();
+    pointerId = event.pointerId;
     const eventPosition = getEventPosition(event);
     let clientNumber = eventPosition.clientX;
     if (direction === 'vertical') {
@@ -121,7 +126,9 @@
     listenWindowEvent();
   }
 
-  function onMouseMove(event: MouseEvent | TouchEvent) {
+  function onMouseMove(event: PointerEvent) {
+    if (event.pointerId !== pointerId) return;
+    event.preventDefault();
     const eventPosition = getEventPosition(event);
     let clientNumber = eventPosition.clientX;
     if (direction === 'vertical') {
@@ -132,8 +139,10 @@
     onTrackMouseMove(event);
   }
 
-  function onMouseUp() {
+  function onMouseUp(event: PointerEvent) {
+    if (!isDragging || event.pointerId !== pointerId) return;
     isDragging = false;
+    pointerId = null;
     removeListenWindowEvent();
     diapatch('drag-end', currentValue);
 
@@ -156,25 +165,29 @@
 
   function listenWindowEvent(): void {
     removeListenWindowEvent();
-    if (isMobile) {
-      window.addEventListener('touchmove', onMouseMove, true);
-      window.addEventListener('touchend', onMouseUp, true);
-      window.addEventListener('touchcancel', onMouseUp, true);
-    } else {
-      window.addEventListener('mousemove', onMouseMove, true);
-      window.addEventListener('mouseup', onMouseUp, true);
-    }
+    window.addEventListener('pointermove', onMouseMove, { capture: true, passive: false });
+    window.addEventListener('pointerup', onMouseUp, true);
+    window.addEventListener('pointercancel', onMouseUp, true);
   }
 
   function removeListenWindowEvent(): void {
-    if (isMobile) {
-      window.removeEventListener('touchmove', onMouseMove, true);
-      window.removeEventListener('touchend', onMouseUp, true);
-      window.removeEventListener('touchcancel', onMouseUp, true);
-    } else {
-      window.removeEventListener('mousemove', onMouseMove, true);
-      window.removeEventListener('mouseup', onMouseUp, true);
-    }
+    if (typeof window === 'undefined') return;
+    window.removeEventListener('pointermove', onMouseMove, true);
+    window.removeEventListener('pointerup', onMouseUp, true);
+    window.removeEventListener('pointercancel', onMouseUp, true);
+  }
+  onDestroy(removeListenWindowEvent);
+
+  function onKeyDown(event: KeyboardEvent) {
+    const step = Math.max(1, (max - min) / 100);
+    const next = event.key === 'Home' ? min : event.key === 'End' ? max :
+      ['ArrowLeft', 'ArrowDown'].includes(event.key) ? currentValue - step :
+      ['ArrowRight', 'ArrowUp'].includes(event.key) ? currentValue + step : null;
+    if (next === null) return;
+    event.preventDefault();
+    event.stopPropagation();
+    value = currentValue = Math.min(max, Math.max(min, next));
+    diapatch('drag-end', currentValue);
   }
 
   /**
@@ -183,25 +196,7 @@
    */
   function computedValue(clientNumber: number, setValue = true): number | undefined {
     const bound = containerRef.getBoundingClientRect();
-    const totalLength = direction === 'vertical' ? bound.height : bound.width;
-    const startPoint = direction === 'vertical' ? bound.bottom : bound.left;
-
-    let pointLength = clientNumber - startPoint;
-    if (direction === 'vertical' && pointLength > 0) {
-      return;
-    }
-    if (direction === 'horizontal' && pointLength < 0) {
-      pointLength = 0;
-    }
-    pointLength = Math.abs(pointLength);
-
-    let percent = pointLength / totalLength;
-    if (percent > 1) {
-      percent = 1;
-    } else if (percent < 0) {
-      percent = 0;
-    }
-    const newValue = numberToFixed(min + (max - min) * percent);
+    const newValue = sliderValueFromPosition(clientNumber, bound, min, max, direction);
 
     if (setValue && newValue !== currentValue) {
       currentValue = newValue;
@@ -223,13 +218,17 @@
   class:is-hovering={isHovering}
   style={objectToStyle(containerStyle)}
   bind:this={containerRef}
-  on:mousedown={onMouseDown}
-  on:mouseup={onMouseUp}
+  role="slider"
+  tabindex="0"
+  aria-label="Ajustar valor"
+  aria-valuemin={min}
+  aria-valuemax={max}
+  aria-valuenow={currentValue}
+  aria-orientation={direction}
+  on:keydown={onKeyDown}
+  on:pointerdown={onMouseDown}
   on:mousemove={onTrackMouseMove}
   on:mouseout={() => isHovering = false}
-  on:touchstart={onMouseDown}
-  on:touchcancel={onMouseUp}
-  on:touchend={onMouseUp}
 >
   <div
     class="kwplayer-slider-bar__wrap-track"
@@ -255,6 +254,7 @@
 .kwplayer-slider-bar {
   position: relative;
   cursor: pointer;
+  touch-action: none;
 
   &.kwplayer-slider-bar--mobile {
     cursor: default;

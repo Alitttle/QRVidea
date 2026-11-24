@@ -36,6 +36,7 @@ import { buildCosImageUrl } from "~/components/common/image/url-utils";
 import { resolveHlsDomain, toM3u8Url as buildM3u8Url } from "~/utils/hls-domain";
 import { shouldRedirectClosedQrPreview } from "./qr-preview-guard";
 import { LayoutResponse } from "~/stores/use-layout-store";
+import { withWatchBase } from "~/utils/watch-base";
 import {
   CATALOG_PLAYER_CONTACTS_KEY,
   useCatalogPlayerContactsQuery,
@@ -238,7 +239,7 @@ function handleActiveVideoChange(title: string) {
   }
 }
 
-const currentLanguage = ref("English");
+const currentLanguage = ref("Spanish");
 const languageList = ref<string[]>([]);
 if (lang.value) {
   const config = languageStore.getLanguageConfig(lang.value);
@@ -326,7 +327,7 @@ useHead(() => {
         icoUrl:
           catalogSite.value.shell?.settings?.faviconUrl ||
           data.value?.favicon ||
-          "/favicon.ico",
+          withWatchBase("/qrvidea.svg#mark", runtimeConfig.app.baseURL),
       }),
     ],
     meta: getMetas({

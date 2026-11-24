@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { ForbiddenException, Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Like, In, Repository } from 'typeorm';
 import OpenAI from 'openai';
@@ -111,10 +111,17 @@ export class CustomPageService {
     };
   }
 
+  private assertAccountId(userid: string): void {
+    if (typeof userid !== 'string' || !userid.trim()) {
+      throw new ForbiddenException('Falta el identificador de la cuenta.');
+    }
+  }
+
   async getList(
     userid: string,
     params: CustomPageListDto,
   ): Promise<CustomPageListResDto> {
+    this.assertAccountId(userid);
     const page = params.page ?? 1;
     const pageSize = params.pageSize ?? 20;
 
@@ -125,12 +132,6 @@ export class CustomPageService {
     if (params.keyword?.trim()) {
       Object.assign(where, {
         pageName: Like(`%${params.keyword.trim()}%`),
-      });
-    }
-
-    if (params.userid?.trim()) {
-      Object.assign(where, {
-        userid: params.userid.trim(),
       });
     }
 
@@ -214,6 +215,7 @@ export class CustomPageService {
   }
 
   async getById(userid: string, id: string) {
+    this.assertAccountId(userid);
     const entity = await this.customPageRepository.findOne({
       where: {
         id,
@@ -229,6 +231,7 @@ export class CustomPageService {
   }
 
   async create(userid: string, dto: CreateCustomPageDto) {
+    this.assertAccountId(userid);
     const now = new Date();
     const entity = this.customPageRepository.create({
       userid,
@@ -248,6 +251,7 @@ export class CustomPageService {
   }
 
   async update(userid: string, id: string, dto: UpdateCustomPageDto) {
+    this.assertAccountId(userid);
     const entity = await this.customPageRepository.findOne({
       where: {
         id,
@@ -319,6 +323,7 @@ export class CustomPageService {
   }
 
   async delete(userid: string, id: string) {
+    this.assertAccountId(userid);
     const entity = await this.customPageRepository.findOne({
       where: {
         id,
@@ -379,6 +384,7 @@ export class CustomPageService {
   }
 
   async publish(userid: string, id: string, dto: PublishCustomPageDto) {
+    this.assertAccountId(userid);
     const entity = await this.customPageRepository.findOne({
       where: {
         id,
@@ -407,6 +413,7 @@ export class CustomPageService {
    * 取消发布：状态改为 draft，清除 fullHtmlUrl/fullHtmlHash，并删除 OSS 上对应的页面文件（与 get-meterial-credential 上传的素材同桶）。
    */
   async unpublish(userid: string, id: string) {
+    this.assertAccountId(userid);
     const entity = await this.customPageRepository.findOne({
       where: {
         id,

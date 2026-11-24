@@ -138,7 +138,7 @@
         >
           <header class="mobile-drawer__head">
             <div>
-              <strong>{{ BRAND_SLOGAN }}</strong>
+              <strong>{{ t('common_nav.brand_slogan') || BRAND_SLOGAN }}</strong>
               <span>{{ t('common_nav.product_subtitle') }}</span>
             </div>
             <button

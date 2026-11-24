@@ -1,9 +1,11 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, ForbiddenException, Optional, OnModuleInit } from '@nestjs/common';
+import { TrialService } from '../trial/trial.service';
+import { TRIAL_LIMITS } from '../trial/trial-policy';
 import { JwtService } from '@nestjs/jwt';
 import { InjectRedis } from '@nestjs-modules/ioredis';
 import { InjectRepository } from '@nestjs/typeorm';
 import Redis from 'ioredis';
-import { Repository } from 'typeorm';
+import { In, Repository } from 'typeorm';
 import axios from 'axios';
 import { Readable } from 'node:stream';
 import ffmpeg from 'fluent-ffmpeg';
@@ -45,11 +47,14 @@ import { mergeAntiRecordExtraIntoExt } from '../video/upload-queue-anti-record';
 import { applyVideoDurationToExt } from '../video/video-duration.util';
 import { parseJson } from '../common/utils';
 import { resolveCatatreeForCataid } from '../cata/resolve-catatree';
+import { ScfTranscodeService } from './scf-transcode.service';
+import { isScfEncoder, ScfJob, scfMp4Key } from './scf.protocol';
+import { VideoModerationService } from '../moderation/video-moderation.service';
 const ONE_DAY = 24 * 60 * 60;
 const encoderConfig = config.encoder;
 
 @Injectable()
-export class EncoderService {
+export class EncoderService implements OnModuleInit {
   private readonly logger = new Logger(EncoderService.name);
 
   constructor(
@@ -63,7 +68,36 @@ export class EncoderService {
     private readonly uploadVideoQueueRepository: Repository<UploadVideoQueue>,
     @InjectRepository(VideoLog, 'polyv')
     private readonly videoLogRepository: Repository<VideoLog>,
+    private readonly trialService: TrialService,
+    @Optional() private readonly scf?: ScfTranscodeService,
+    @Optional() private readonly moderation?: VideoModerationService,
   ) {}
+
+  onModuleInit(): void {
+    if (isScfEncoder()) {
+      if (config.deployMode !== 'private' || !this.scf) throw Error('SCF encoding requires private RustFS deployment');
+      this.scf.start({
+        complete: job => this.completeScfJob(job),
+        fail: job => this.failScfJob(job),
+        progress: job => this.progressScfJob(job),
+      });
+    }
+  }
+
+  async validateTrialUpload(userId: string, id: string, source: string): Promise<void> {
+    if (!await this.trialService.isTrial(userId)) return;
+    const provider = this.storageFactory.getProvider();
+    if (!(provider instanceof RustfsProvider)) throw new Error('Trial upload requires a bounded storage policy');
+    const ref = provider.parseObjectRef(source);
+    if (!ref || ref.bucket !== 'video') throw new Error('Invalid trial video source');
+    const url = await provider.presignGet(ref);
+    const info = await new Promise<ffmpeg.FfprobeData>((resolve, reject) => {
+      ffmpeg.ffprobe(url, (error, data) => error ? reject(error) : resolve(data));
+    });
+    const duration = Number(info.format?.duration);
+    if (!Number.isFinite(duration) || duration <= 0 || duration > TRIAL_LIMITS.videoSeconds) throw new ForbiddenException({ code: 'TRIAL_DURATION_LIMIT', message: 'La prueba permite videos de hasta 3 minutos.' });
+    await this.trialService.reserveUpload(userId, id, Number(info.format?.size));
+  }
 
   /** 上传成功后异步启动编码，不阻塞上传接口 */
   scheduleEncodeAfterUpload(queue: UploadVideoQueue): void {
@@ -103,6 +137,7 @@ export class EncoderService {
   }
 
   async startEncodeFromQueue(queue: UploadVideoQueue) {
+    if (isScfEncoder() && await this.scf?.active(queue.userid, queue.videoPoolId)) return;
     const sourceUrl = queue.filePath || queue.ossFilePath;
     if (!sourceUrl) {
       throw new Error('missing source url');
@@ -132,11 +167,12 @@ export class EncoderService {
     ossFilePath?: string;
   }) {
     const { name, accountId, id, failCount = 0, index = 0 } = options;
+    if (isScfEncoder() && await this.scf?.active(accountId, id)) return;
     const sourceUrl = await this.resolveSourceUrlForEncode(
       options.sourceUrl,
       options.ossFilePath,
     );
-    const token = await this.getToken({ userId: accountId, username: name });
+    const token = isScfEncoder() ? '' : await this.getToken({ userId: accountId, username: name });
     const lockKey = `${VIDEO_ENCODE_CONTAINER}:lock:${id}`;
     const lock = await this.redis.set(lockKey, '1', 'EX', 1000, 'NX');
     if (lock !== 'OK') {
@@ -156,6 +192,7 @@ export class EncoderService {
       if (!videoInfo) {
         throw new Error('ffprobe failed');
       }
+      await this.trialService.reserveTranscode(accountId, id, Number(videoInfo.format?.duration), Number(videoInfo.format?.size));
       await this.saveVideoDurationToExt(
         accountId,
         id,
@@ -168,7 +205,7 @@ export class EncoderService {
       const audioStream = this.getMaxBitrateStream(videoInfo.streams, 'audio');
       const { audioBitrate, sourceVedioBitrate } = this.getBitrate({
         ab: parseInt(String(audioStream?.bit_rate || 0)),
-        vb: parseInt(String(videoStream.bit_rate || 0)),
+        vb: parseInt(String(videoStream.bit_rate || Math.max(0, Number(videoInfo.format?.bit_rate || 0) - Number(audioStream?.bit_rate || 0)))),
       });
       const tasks = this.getTask({
         sourceVedioBitrate,
@@ -176,6 +213,21 @@ export class EncoderService {
         height: videoStream.height,
         rotation: videoStream.rotation,
       });
+      if (isScfEncoder()) {
+        const provider = this.storageFactory.getProvider();
+        if (!(provider instanceof RustfsProvider) || !this.scf) throw Error('SCF requires RustFS storage');
+        const source = provider.parseObjectRef(options.ossFilePath || options.sourceUrl);
+        const bytes = Number(videoInfo.format?.size);
+        if (!source || source.bucket !== 'video' || !Number.isSafeInteger(bytes) || bytes < 1 || !tasks.length) throw Error('Invalid SCF source');
+        // Persist processing logs before making the durable job visible to the dispatcher.
+        for (const task of tasks) await this.upsertVideoLogProcessing(id, accountId, task.br, task.bitrate);
+        await this.scf.submit({
+          owner: accountId, videoId: id, source: { bucket: 'video', key: source.key, bytes },
+          duration: Number(videoInfo.format?.duration),
+          variants: tasks.map(task => ({ width: Math.max(2, Math.floor(task.width / 2) * 2), height: Math.max(2, Math.floor(task.height / 2) * 2), br: task.br, bitrate: task.bitrate, audioBitrate })),
+        });
+        return;
+      }
       await this.redis.set(
         `${ENCODE_TASK_COUNT}:${id}`,
         String(tasks.length),
@@ -200,15 +252,18 @@ export class EncoderService {
         ),
       );
     } catch (error) {
-      console.log('addVideo error', error);
-      this.logger.error({
-        type: 'addVideo',
-        error: error instanceof Error ? error.message : String(error),
-        id,
-        sourceUrl,
-        name,
-        accountId,
-      });
+      if (isScfEncoder()) {
+        // FFprobe errors can contain a signed input URL. Never log that error object/URL in the SCF path.
+        this.logger.error({ type: 'addVideo.scf', code: 'SCF_TASK_PREPARATION_FAILED', id, accountId });
+        await this.updateVideoPoolStatus(accountId, id, VideoPoolStatus.FAIL);
+      } else {
+        console.log('addVideo error', error);
+        this.logger.error({
+          type: 'addVideo',
+          error: error instanceof Error ? error.message : String(error),
+          id, sourceUrl, name, accountId,
+        });
+      }
       await this.uploadVideoQueueRepository.update(
         { videoPoolId: id },
         { status: UploadVideoQueueStatus.FAIL },
@@ -216,6 +271,63 @@ export class EncoderService {
     } finally {
       await this.redis.del(lockKey);
     }
+  }
+
+  /** SCF results are replayable database assignments, without the legacy DECR counter or K8s job deletion. */
+  async completeScfJob(job: ScfJob): Promise<void> {
+    const provider = this.storageFactory.getProvider();
+    if (!(provider instanceof RustfsProvider) || !job.outputs || !job.executionId) throw Error('Invalid SCF result');
+    const repo = VideoPoolEntityFactory.getRepository(job.owner);
+    const links: Array<{ variant: ScfJob['variants'][number]; url: string; size: number }> = [];
+    for (const variant of job.variants) {
+      const key = scfMp4Key(job, variant), output = job.outputs.find(item => item.br === variant.br)!;
+      const bytes = await provider.headObjectSize('mp4', key);
+      if (bytes !== output.size || !await provider.headObjectSize('mp4', key + '/index.m3u8') || !await provider.headObjectSize('mp4', key + '/cover.jpg')) throw Error('Incomplete SCF outputs');
+      const url = provider.getPublicUrl({ bucket: 'mp4', key });
+      await this.videoLogRepository.update({ video_pool_id: job.videoId, userid: job.owner, br: variant.br }, { status: VideoPoolStatus.SUCCESS, percent: 100, field1: url, logtime: String(Date.now()) });
+      links.push({ variant, url, size: bytes });
+    }
+    const pool = await repo.findOne({ where: { video_pool_id: job.videoId, userid: job.owner } });
+    if (!pool || Number(pool.status) < 0) throw Error('SCF video no longer exists');
+    const ext = (parseJson(pool.ext || '{}') || {}) as unknown as Ext & { scf_job_id?: string };
+    if (ext.scf_job_id !== job.jobId) {
+      const resolutions: string[] = [], bitrates: string[] = [];
+      ext.mp4_link1 = ext.mp4_link2 = ext.mp4_link3 = '';
+      ext.m3u8_link1 = ext.m3u8_link2 = ext.m3u8_link3 = '';
+      for (const { variant: v, url, size } of links) {
+        this.assignBitrateLinks(ext, v.br, url, url + '/index.m3u8');
+        resolutions[v.br - 1] = `${v.width}x${v.height}`;
+        bitrates[v.br - 1] = String(v.bitrate);
+        if (v.br === 1) ext.filesize1 = size;
+        if (v.br === 2) ext.filesize2 = size;
+        if (v.br === 3) ext.filesize3 = size;
+      }
+      const best = [...links].sort((a, b) => b.variant.br - a.variant.br)[0];
+      ext.default_videolink = best.url;
+      ext.default_hls_videolink = best.url + '/index.m3u8';
+      ext.my_br = String(best.variant.br);
+      ext.resolution = resolutions.join(','); ext.out_br = bitrates.join(',');
+      ext.coverimage = ext.first_image = ext.first_image_b = best.url + '/cover.jpg';
+      ext.scf_job_id = job.jobId;
+      // One compare-and-set assignment protects all bitrates and concurrent owner edits on retry/replica takeover.
+      const result = await repo.update({ video_pool_id: job.videoId, userid: job.owner, ext: pool.ext }, { ext: JSON.stringify(ext), lmodify: String(Date.now()) });
+      if (result.affected !== 1) throw Error('Concurrent SCF metadata update; retry');
+    }
+    await this.uploadVideoQueueRepository.update({ videoPoolId: job.videoId, userid: job.owner }, { status: UploadVideoQueueStatus.SUCCESS });
+    // A replay after a process crash must preserve a video already reviewed/published by its owner.
+    await repo.update({ video_pool_id: job.videoId, userid: job.owner, status: In([VideoPoolStatus.PROCESSING, VideoPoolStatus.FAIL]) }, { status: VideoPoolStatus.WAITING_REVIEW, lmodify: String(Date.now()) });
+    await this.moderation?.enqueue(job);
+  }
+
+  async failScfJob(job: ScfJob): Promise<void> {
+    await this.uploadVideoQueueRepository.update({ videoPoolId: job.videoId, userid: job.owner }, { status: UploadVideoQueueStatus.FAIL });
+    await this.videoLogRepository.update({ video_pool_id: job.videoId, userid: job.owner, status: VideoPoolStatus.PROCESSING }, { status: VideoPoolStatus.FAIL });
+    const repo = VideoPoolEntityFactory.getRepository(job.owner);
+    await repo.update({ video_pool_id: job.videoId, userid: job.owner, status: VideoPoolStatus.PROCESSING }, { status: VideoPoolStatus.FAIL, lmodify: String(Date.now()) });
+  }
+
+  async progressScfJob(job: ScfJob): Promise<void> {
+    await this.videoLogRepository.update({ video_pool_id: job.videoId, userid: job.owner, status: VideoPoolStatus.PROCESSING }, { percent: job.progress || 0 });
   }
 
   private async startEncoderJob(options: {
@@ -548,6 +660,7 @@ export class EncoderService {
     });
     try {
       const response = await axios.get(probeUrl, {
+        headers: { 'X-QRVeo-Media-Internal': config.mediaInternalToken || '' },
         responseType: 'arraybuffer',
         timeout: 30_000,
         validateStatus: (status) => status === 200,
@@ -940,18 +1053,17 @@ export class EncoderService {
     streams: ffmpeg.FfprobeData['streams'],
     type: 'video' | 'audio',
   ) {
-    const arr = streams
-      .filter((stream) => stream.codec_type === type)
-      .filter((stream) => stream.bit_rate)
-      .filter((stream) => typeof stream.bit_rate === 'number');
+    const matching = streams.filter((stream) => stream.codec_type === type);
+    const arr = matching.filter((stream) => Number.isFinite(Number(stream.bit_rate)) && Number(stream.bit_rate) > 0);
     if (arr.length > 1) {
       return arr.reduce((prev, current) =>
-        prev.bit_rate && current.bit_rate && prev.bit_rate > current.bit_rate
+          Number(prev.bit_rate) > Number(current.bit_rate)
           ? prev
           : current,
       );
     }
-    return arr[0] || null;
+    // WebM and some camera files omit per-stream bit_rate; absence of bitrate is not absence of video/audio.
+    return arr[0] || matching[0] || null;
   }
 
   private normalizeSourceUrl(sourceUrl: string) {

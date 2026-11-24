@@ -108,7 +108,7 @@ const config: Config = {
     pass: '',
     SMTP: 'c2.icoremail.net',
     IMAP: 'c2.icoremail.net',
-    name: 'QRVeo',
+    name: 'QRVidea',
     port: 25,
     secure: false,
   },
@@ -162,6 +162,19 @@ const config: Config = {
   // Google OAuth must be resolved after the environment and private overlays;
   // otherwise an empty cloud/default value can overwrite deployment secrets.
   googleConfig,
+
+  ...(deployMode !== 'private' ? {
+    payConfig: {
+      ...envConfig.payConfig,
+      publicKey: process.env.STRIPE_PUBLIC_KEY?.trim() || envConfig.payConfig.publicKey,
+      privateKey: process.env.STRIPE_SECRET_KEY?.trim() || envConfig.payConfig.privateKey,
+      endpointSecret: process.env.STRIPE_WEBHOOK_SECRET?.trim() || envConfig.payConfig.endpointSecret,
+      stripePrices: {
+        standard: process.env.STRIPE_PRICE_STANDARD?.trim() || envConfig.payConfig.stripePrices.standard,
+        premium: process.env.STRIPE_PRICE_PREMIUM?.trim() || envConfig.payConfig.stripePrices.premium,
+      },
+    },
+  } : {}),
 
   ...(process.env.FRONT_END_URL
     ? { frontEndUrl: process.env.FRONT_END_URL }

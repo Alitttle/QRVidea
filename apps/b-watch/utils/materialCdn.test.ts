@@ -68,7 +68,7 @@ test('does not force cuplayer material on v.qrveo.com', () => {
   )
 })
 
-test('uses QRVeo default when pre-v.qrveo.com has no runtime base', () => {
+test('uses QRVidea default when pre-v.qrveo.com has no runtime base', () => {
   assert.equal(
     resolveMaterialCdnBase({
       isClient: true,
@@ -80,7 +80,7 @@ test('uses QRVeo default when pre-v.qrveo.com has no runtime base', () => {
   )
 })
 
-test('uses runtime QRVeo CDN on pre-v.qrveo.com', () => {
+test('uses runtime QRVidea CDN on pre-v.qrveo.com', () => {
   assert.equal(
     resolveMaterialCdnBase({
       isClient: true,
@@ -92,7 +92,7 @@ test('uses runtime QRVeo CDN on pre-v.qrveo.com', () => {
   )
 })
 
-test('prefers runtime material CDN so QRVeo does not hit cuplayer traffic pool', () => {
+test('prefers runtime material CDN so QRVidea does not hit cuplayer traffic pool', () => {
   assert.equal(
     resolveCustomPageProxyOrigin({
       runtimeMaterialCdnBase: `${MATERIAL_CDN_QRVEO}/`,
@@ -122,7 +122,7 @@ test('does not proxy Mexico custom pages to the cuplayer test pool', () => {
   )
 })
 
-test('falls back to QRVeo origin for Mexico local dev', () => {
+test('falls back to QRVidea origin for Mexico local dev', () => {
   assert.equal(
     resolveCustomPageProxyOrigin({
       runtimeMaterialCdnBase: undefined,

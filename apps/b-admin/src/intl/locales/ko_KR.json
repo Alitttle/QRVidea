@@ -166,7 +166,7 @@
     "resource_account": "계정 정보",
     "resource_upgrade": "요금제 관리",
     "help_kicker": "가이드",
-    "help_title": "QRVeo 시작하기",
+    "help_title": "QRVidea 시작하기",
     "help_description": "첫 동영상에서 첫 사용자 리드까지 꼭 필요한 네 단계를 순서대로 진행하세요.",
     "help_q1": "첫 동영상 QR 코드는 어떻게 만드나요?",
     "help_a1": "동영상 관리에서 파일을 업로드한 뒤 행 작업에서 QR 생성을 선택합니다. 인쇄물, SNS, 웹, 오프라인에서 사용할 수 있습니다.",
@@ -1058,7 +1058,8 @@
     "err_replace_extension_mismatch": ".{ext} 확장자 파일을 선택해 주세요",
     "err_replace_no_file": "교체할 파일을 먼저 선택해 주세요",
     "err_replace_too_large": "파일이 크기 제한({max})을 초과했습니다",
-    "selector_pdf_replace_hint": "PDF를 교체해도 페이지 링크와 QR 코드는 그대로 유지됩니다."
+    "selector_pdf_replace_hint": "PDF를 교체해도 페이지 링크와 QR 코드는 그대로 유지됩니다.",
+    "upload_err_auth": "세션이 만료되었거나 서비스를 이용할 수 없습니다. 다시 로그인하거나 나중에 시도하세요."
   },
   "common_nav": {
     "switch_old": "기존 콘솔로 전환",
@@ -1103,7 +1104,9 @@
     "lang_ko_KR": "한국어",
     "lang_ja_JP": "日本語",
     "lang_zh_TW": "繁體中文",
-    "lang_es_ES": "Español"
+    "lang_es_ES": "Español",
+    "workspace": "작업 공간",
+    "brand_slogan": "스캔으로 시청 · 데이터 확인"
   },
   "account_info": {
     "page_title": "계정 정보",
@@ -1238,7 +1241,7 @@
     "placeholder_new": "새 비밀번호를 입력하세요",
     "placeholder_confirm": "새 비밀번호 확인",
     "btn_save": "저장",
-    "err_pattern": "비밀번호는 8~16자이며 숫자와 문자를 포함해야 합니다",
+    "err_pattern": "비밀번호는 8~20자이며 대문자, 소문자, 숫자를 각각 포함해야 합니다.",
     "err_mismatch": "두 비밀번호가 일치하지 않습니다",
     "toast_change_ok": "비밀번호가 변경되었습니다",
     "toast_set_ok": "비밀번호가 설정되었습니다",
@@ -1324,7 +1327,7 @@
     "contract_desc": "계약서가 필요하면 공식 고객센터에 연락해 계약 파일을 받으세요. 아래 링크를 눌러 WeChat QR 코드를 스캔해 추가하세요.",
     "btn_contact": "고객센터 문의",
     "contact_dialog_title": "문의하기",
-    "contact_dialog_qr_alt": "QRVeo WeChat 고객센터 QR 코드",
+    "contact_dialog_qr_alt": "QRVidea WeChat 고객센터 QR 코드",
     "contact_dialog_tips_html": "안내:<br/>1. 모든 서비스에 부가가치세 전자 일반 세금계산서가 발행됩니다. QR 코드를 스캔해 공식 WeChat 고객센터를 추가하세요.<br/>2. 계약서가 필요하면 고객센터에 문의하세요.<br/>3. 전화: 135-4872-5945",
     "contact_dialog_about_lead": "회사에 대해 더 알아보려면",
     "contact_dialog_about_link": "회사 소개"
@@ -1373,7 +1376,7 @@
     },
     "plans": {
       "pro": {
-        "platform_cuplayer": "QRVeo 프로페셔널",
+        "platform_cuplayer": "QRVidea 프로페셔널",
         "platform_other": "다른 플랫폼",
         "quality_cuplayer": "SD/HD/UHD 자동 생성",
         "quality_other": "단일 화질만",
@@ -1385,7 +1388,7 @@
         "upload_other": "초대용량 파일 미지원"
       },
       "classic": {
-        "platform_cuplayer": "QRVeo 클래식",
+        "platform_cuplayer": "QRVidea 클래식",
         "platform_other": "다른 플랫폼",
         "quality_cuplayer": "SD/HD/UHD 자동 생성",
         "quality_other": "단일 화질만",
@@ -1397,7 +1400,7 @@
         "upload_other": "초대용량 파일 미지원"
       },
       "pioneer": {
-        "platform_cuplayer": "QRVeo 파이오니어",
+        "platform_cuplayer": "QRVidea 파이오니어",
         "platform_other": "다른 플랫폼",
         "quality_cuplayer": "SD/HD/UHD 자동 생성",
         "quality_other": "단일 화질만",
@@ -1409,7 +1412,7 @@
         "upload_other": "초대용량 파일 미지원"
       },
       "excellent": {
-        "platform_cuplayer": "QRVeo 엑설런트",
+        "platform_cuplayer": "QRVidea 엑설런트",
         "platform_other": "다른 플랫폼",
         "quality_cuplayer": "SD/HD/UHD 자동 생성",
         "quality_other": "단일 화질만",
@@ -1421,8 +1424,8 @@
         "upload_other": "초대용량 파일 미지원"
       },
       "enterprise": {
-        "platform_cuplayer": "QRVeo 엔터프라이즈",
-        "platform_other": "QRVeo 프로페셔널",
+        "platform_cuplayer": "QRVidea 엔터프라이즈",
+        "platform_other": "QRVidea 프로페셔널",
         "quality_cuplayer": "HD/UHD 자동 생성",
         "quality_other": "HD/UHD 자동 생성",
         "traffic_cuplayer_html": "<span class=\"cOrange fb\">1TB</span>/월 (<span class=\"cOrange fb\">12TB</span>/년)",
@@ -1433,7 +1436,7 @@
         "space_other_html": "저장공간 <span class=\"cOrange fb\">30GB</span>"
       },
       "standard": {
-        "platform_cuplayer": "QRVeo 스탠다드",
+        "platform_cuplayer": "QRVidea 스탠다드",
         "platform_other": "다른 플랫폼",
         "quality_cuplayer": "SD/HD/UHD 자동 생성",
         "quality_other": "단일 화질만",
@@ -1445,8 +1448,8 @@
         "upload_other": "초대용량 파일 미지원"
       },
       "premium": {
-        "platform_cuplayer": "QRVeo 프리미엄",
-        "platform_other": "QRVeo 스탠다드",
+        "platform_cuplayer": "QRVidea 프리미엄",
+        "platform_other": "QRVidea 스탠다드",
         "quality_cuplayer": "HD/UHD 자동 생성",
         "quality_other": "HD/UHD 자동 생성",
         "traffic_cuplayer_html": "<span class=\"cOrange fb\">1TB</span>/월 (<span class=\"cOrange fb\">12TB</span>/년)",
@@ -1457,8 +1460,8 @@
         "space_other_html": "저장 공간 <span class=\"cOrange fb\">60G</span>"
       },
       "free": {
-        "dialog_title": "QRVeo Cloud 무료 vs 타사 무료 요금제",
-        "platform_cuplayer": "QRVeo Cloud 무료",
+        "dialog_title": "QRVidea Cloud 무료 vs 타사 무료 요금제",
+        "platform_cuplayer": "QRVidea Cloud 무료",
         "platform_other": "타사 무료 요금제",
         "traffic_cuplayer_html": "<span class=\"cOrange fb\">12GB</span>/월 (<span class=\"cOrange fb\">유효기간: 7일</span>)<br><span class=\"badge badge-success\">업그레이드로 기간 연장 </span> <span class=\"badge badge-warning\">QR 코드 유지</span>",
         "traffic_other": "트래픽이 적은 편",
@@ -1466,7 +1469,7 @@
         "views_other": "체험 시청만 가능",
         "ads_cuplayer": "광고·워터마크 없음",
         "ads_other": "광고 포함",
-        "footer_note_html": "즉시부터 신규 QRVeo Cloud 무료 계정의 <span class=\"cOrange fb\">유효기간은 7일</span>입니다. 업그레이드로 연장할 수 있으며 QR 코드는 그대로입니다. 저장공간 5GB, 매월 12GB 시청 트래픽. "
+        "footer_note_html": "즉시부터 신규 QRVidea Cloud 무료 계정의 <span class=\"cOrange fb\">유효기간은 7일</span>입니다. 업그레이드로 연장할 수 있으며 QR 코드는 그대로입니다. 저장공간 5GB, 매월 12GB 시청 트래픽. "
       }
     },
     "links": {
@@ -1875,6 +1878,11 @@
     "watermark_pos_br": "오른쪽 아래",
     "watermark_desc": "이미지 워터마크(동영상 {position})",
     "progress_completed": "완료됨",
+    "progress_error": "업로드 실패",
+    "progress_paused": "일시 중지",
+    "progress_cancelled": "취소됨",
+    "trial_limit": "체험: 파일당 {fileMB} MB, 동영상당 {minutes}분, 총 {totalMB} MB까지.",
+    "limit_loading": "업로드 시 요금제 제한을 확인합니다.",
     "tip1_before_link": "1. 파일당 최대 2GB입니다. 대용량·대량 업로드는",
     "tip1_link": "쿠보 클라우드 데스크톱 업로더",
     "tip1_after": "를 이용하세요.",
@@ -2096,6 +2104,10 @@
     "anti_record_save_ok": "녹화 방지 설정 저장 성공"
   },
   "video_preview_dialog": {
+    "share_after_publish": "동영상이 게시된 후 QR 코드로 시청하거나 공유할 수 있습니다.",
+    "loading_preview": "동영상 미리보기를 불러오는 중…",
+    "preview_unavailable": "재생할 수 있는 미리보기가 없습니다.",
+    "retry_preview": "미리보기 다시 시도",
     "title": "동영상 미리보기",
     "btn_download_qr": "QR 다운로드",
     "btn_edit": "콘텐츠 편집",
@@ -2619,6 +2631,8 @@
   "e93cb6cc8d5978ed": "비밀번호를 입력하세요",
   "ea6fe5be9c9c7936": "올바른 이메일 형식을 입력하세요",
   "login_page": {
+    "legal_privacy": "개인정보 처리 안내",
+    "legal_terms": "서비스 약관",
     "logo_title": "{brand} 영상 플랫폼",
     "back_official": "공식 홈페이지로",
     "title_login": "{brand}에 로그인",
@@ -2628,7 +2642,7 @@
     "login_or": "또는",
     "placeholder_email": "이메일을 입력하세요",
     "placeholder_password": "로그인 비밀번호를 입력하세요",
-    "placeholder_set_password": "로그인 비밀번호 설정 (5–16자)",
+    "placeholder_set_password": "비밀번호: 8~20자, 대문자·소문자·숫자",
     "placeholder_confirm_password": "비밀번호를 다시 입력하세요",
     "placeholder_nickname": "닉네임 (선택)",
     "placeholder_email_code": "이메일 인증 코드를 입력하세요",
@@ -2652,7 +2666,7 @@
     "toast_login_fail": "로그인에 실패했습니다",
     "toast_session_expired": "세션이 만료되었습니다. 다시 로그인해 주세요.",
     "toast_login_session_missing": "로그인 세션을 만들지 못했습니다. 다시 시도해 주세요.",
-    "toast_password_length": "비밀번호는 5~16자여야 합니다",
+    "toast_password_length": "비밀번호는 8~20자이며 대문자, 소문자, 숫자를 각각 포함해야 합니다.",
     "toast_password_mismatch": "비밀번호가 일치하지 않습니다",
     "toast_register_success": "가입이 완료되었습니다",
     "toast_register_fail": "가입에 실패했습니다",
@@ -2660,7 +2674,13 @@
     "toast_email_code_sent": "코드를 보냈습니다. 이메일을 확인하세요",
     "toast_email_code_send_fail": "코드를 보내지 못했습니다",
     "toast_email_required_for_code": "먼저 이메일을 입력하세요",
-    "toast_google_unavailable": "Google 로그인이 설정되지 않았습니다. 관리자에게 문의하세요."
+    "toast_google_unavailable": "Google 로그인이 설정되지 않았습니다. 관리자에게 문의하세요.",
+    "flow_content": "동영상 · 페이지 · 파일",
+    "flow_share": "QR 코드 · 링크 · 연락처",
+    "flow_data": "재생 · 방문 · 양식",
+    "pillar_content": "콘텐츠",
+    "pillar_audience": "잠재고객",
+    "pillar_data": "데이터"
   },
   "video_audit_progress": {
     "title": "영상 검토 기록",
@@ -2674,7 +2694,7 @@
     "load_failed": "검토 기록을 불러오지 못했습니다"
   },
   "auth_modal": {
-    "eyebrow": "QRVEO · 워크스페이스",
+    "eyebrow": "QRVidea · 워크스페이스",
     "login_title": "콘솔에 로그인",
     "login_description": "기존 계정으로 콘텐츠 관리를 계속하세요.",
     "register_title": "계정 만들기",
@@ -2692,7 +2712,7 @@
     "switch_to_register": "계정이 없으신가요? 지금 가입",
     "switch_to_login": "이미 계정이 있으신가요? 로그인",
     "trial_title": "먼저 체험할 수도 있습니다",
-    "trial_note": "계정 정보 없이 14일 체험 워크스페이스를 만들고 콘솔로 이동합니다.",
+    "trial_note": "계정 정보 없이 작업 공간을 만드세요. 14일 기간은 첫 QR 코드 생성부터 시작됩니다.",
     "close": "로그인 창 닫기",
     "close_start_trial": "무가입 체험 시작"
   },
@@ -2865,7 +2885,7 @@
     "field_username": "User name",
     "field_username_placeholder": "Enter the user name",
     "field_password": "User password",
-    "field_password_placeholder": "Enter the sub-account login password",
+    "field_password_placeholder": "8–20자, 영문 대문자·소문자·숫자 포함",
     "field_password_optional": "User password (optional)",
     "field_phone": "Phone",
     "field_role": "Role",
@@ -3119,7 +3139,7 @@
     "cta_buy": "지금 업그레이드",
     "cta_sales": "영업팀 문의",
     "price_note": "가격은 멕시코 페소(IVA 16% 포함)이며 최종 금액은 결제 화면에서 확정됩니다.",
-    "trial_note": "{d}일 무료 체험에서 Professional 기능을 모두 사용하세요.",
+    "trial_note": "첫 QR 코드부터 {d}일 동안 명시된 체험 한도로 이용합니다.",
     "keep_qr_note": "업그레이드해도 QR코드와 시청 URL은 그대로입니다.",
     "compare_title": "플랜 비교",
     "compare_subtitle": "표시된 용량은 모두 연간 결제 기준입니다.",
@@ -3218,7 +3238,7 @@
     "val_sub_accounts": "{n}",
     "row_analytics": "시청 분석",
     "trial_days_label": "{d}일",
-    "trial_pro_only_note": "14일 무료 체험은 Professional 플랜 기능만 활성화됩니다.",
+    "trial_pro_only_note": "체험에는 이 페이지의 한도가 적용됩니다. 유료 요금제의 할당량은 포함되지 않습니다.",
     "trial_blocked_kicker": "체험 이용 불가",
     "trial_blocked_title": "현재 플랜은 14일 체험을 지원하지 않습니다",
     "trial_blocked_desc": "무료 체험은 Professional 플랜 전용입니다. 현재 Classic 이상 플랜은 상위 기능을 포함하므로 플랜 페이지에서 변경하거나 담당자에게 문의하세요.",
@@ -3247,11 +3267,12 @@
     "private_purchase_support": "담당자에게 문의",
     "private_purchase_email_invalid": "유효한 연락 이메일을 입력해 주세요.",
     "private_purchase_storage_error": "브라우저에서 요청을 저장하지 못했습니다. 주문 정보를 복사해 담당자에게 문의해 주세요.",
-    "private_purchase_order_line": "QRVeo 구매 요청 {orderId} | 플랜: {plan} | 결제: {cycle} | 금액: {amount} | 연락처: {email}",
+    "private_purchase_order_line": "QRVidea 구매 요청 {orderId} | 플랜: {plan} | 결제: {cycle} | 금액: {amount} | 연락처: {email}",
     "trial_kicker": "{plan} {d}일 체험",
     "trial_page_lead": "카드 등록 없이 {d}일 동안 {plan}의 모든 기능을 체험할 수 있습니다. 종료 후 동일 플랜을 유지해도 QR코드와 시청 URL은 그대로입니다.",
     "trial_days_unit": "일",
     "trial_included_title": "{plan} 포함 항목",
-    "trial_plan_label": "체험 플랜"
+    "trial_plan_label": "체험 플랜",
+    "trial_next_step": "작업 공간에서 첫 QR 코드를 만들고 체험 상태를 확인하세요. 계정 등록으로 14일 기간이 초기화되지 않습니다."
   }
 }

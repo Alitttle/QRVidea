@@ -6,7 +6,7 @@ export interface SharePageFooterView {
 
 export const DEFAULT_SHARE_PAGE_FOOTER: SharePageFooterView = {
   visible: true,
-  content: '技术支持：QRVeo二维码',
+  content: 'Tecnología de QRVidea',
   url: 'https://www.qrveo.com',
 }
 
@@ -22,7 +22,8 @@ export function buildSharePageFooterHtml(footer: SharePageFooterView): string {
   if (!footer.visible) {
     return ''
   }
-  const content = escapeHtmlAttr(footer.content)
+  const legacy = /^(?:技术支持[：:]?\s*|Tecnología de\s*|Powered by\s*)?(?:QR\s?Videa|QRVeo|QRveo|QRvideo)(?:二维码|提供技术支持)?$/i
+  const content = escapeHtmlAttr(legacy.test(footer.content.trim()) ? DEFAULT_SHARE_PAGE_FOOTER.content : footer.content)
   const url = escapeHtmlAttr(footer.url)
   return `<footer class="c-mobile-page-footer"><a href="${url}" target="_blank" rel="noopener">${content}</a></footer>`
 }

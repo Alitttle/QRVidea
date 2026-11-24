@@ -125,7 +125,7 @@ export class TeamCollaborationService {
             owner?.company?.trim() ||
             owner?.name?.trim() ||
             user.name?.trim() ||
-            'QRVeo 团队协作',
+            'QRVidea',
         }),
       );
     }

@@ -7,7 +7,7 @@ describe('email config', () => {
         user: 'service@kingswayvideo.com',
         SMTP: 'c2.icoremail.net',
         IMAP: 'c2.icoremail.net',
-        name: 'QRVeo',
+        name: 'QRVidea',
         port: 25,
         secure: false,
       }),

@@ -213,7 +213,7 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: {
-        lang: "en",
+        lang: "es-MX",
       },
       meta: [
         {
@@ -223,9 +223,10 @@ export default defineNuxtConfig({
       ],
       link: [
         {
+          key: "site-favicon",
           rel: "icon",
-          type: "image/x-icon",
-          href: "/favicon.ico",
+          type: "image/svg+xml",
+          href: "/qrvidea.svg#mark",
         },
         {
           rel: "dns-prefetch",
@@ -509,6 +510,12 @@ export default defineNuxtConfig({
     langDir: "locales",
     locales: [
       {
+        code: "es",
+        iso: "es-MX",
+        file: "es.ts",
+        name: "Español",
+      },
+      {
         code: "en",
         iso: "en-US",
         file: "en.ts",
@@ -521,7 +528,7 @@ export default defineNuxtConfig({
         name: "简体中文",
       },
     ],
-    defaultLocale: "en",
+    defaultLocale: "es",
     strategy: "no_prefix",
     detectBrowserLanguage: false,
   },

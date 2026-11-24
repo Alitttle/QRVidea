@@ -85,7 +85,10 @@ export function startGoogleLogin(redirectUrl: string): void {
     throw new Error('OAuth redirect URL is required');
   }
 
-  const url = new URL(`${apiHost.replace(/\/+$/, '')}/auth/login/google`);
+  const url = new URL(
+    `${apiHost.replace(/\/+$/, '')}/auth/login/google`,
+    window.location.origin
+  );
   url.searchParams.set('redirectUrl', redirectUrl);
   window.location.assign(url.toString());
 }

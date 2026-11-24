@@ -1,3 +1,4 @@
+import { TrialService } from '../trial/trial.service';
 /**
  * WS2 验收契约测试 —— `GET /cos/get-post-policy` 的鉴权与路由（D3 / D7）
  *
@@ -33,6 +34,7 @@ describe('CosController get-post-policy（WS2 验收点 1）', () => {
     const module: TestingModule = await Test.createTestingModule({
       controllers: [CosController],
       providers: [
+        { provide: TrialService, useValue: { isTrial: jest.fn().mockResolvedValue(false) } },
         { provide: CosService, useValue: cosServiceMock },
         { provide: VideoColumnService, useValue: { getUserIdByColumnRid: jest.fn() } },
         {

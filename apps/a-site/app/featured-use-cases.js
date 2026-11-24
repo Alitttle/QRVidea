@@ -31,9 +31,9 @@
   ];
 
   I18n.extend({
-    'es-MX': { casesKicker: 'CASOS DE USO', casesTitle: 'Un código QR. Infinitas posibilidades.', casesIntro: 'Descubre cómo QRveo conecta productos, experiencias y personas a través de contenido multimedia.', casesNote: 'Demostraciones de aplicación por industria.' },
-    en: { casesKicker: 'USE CASES', casesTitle: 'One QR code. Endless possibilities.', casesIntro: 'Discover how QRveo connects products, experiences, and people through multimedia content.', casesNote: 'Illustrative applications across industries.' },
-    'zh-CN': { casesKicker: '行业应用', casesTitle: '一个二维码，无限可能。', casesIntro: '看看 QRveo 如何通过多媒体内容，连接产品、体验与人。', casesNote: '以下展示为行业应用演示。' },
+    'es-MX': { casesKicker: 'CASOS DE USO', casesTitle: 'Un código QR. Infinitas posibilidades.', casesIntro: 'Descubre cómo QRVidea conecta productos, experiencias y personas a través de contenido multimedia.', casesNote: 'Demostraciones de aplicación por industria.' },
+    en: { casesKicker: 'USE CASES', casesTitle: 'One QR code. Endless possibilities.', casesIntro: 'Discover how QRVidea connects products, experiences, and people through multimedia content.', casesNote: 'Illustrative applications across industries.' },
+    'zh-CN': { casesKicker: '行业应用', casesTitle: '一个二维码，无限可能。', casesIntro: '看看 QRVidea 如何通过多媒体内容，连接产品、体验与人。', casesNote: '以下展示为行业应用演示。' },
   });
 
   function UseCaseCard(useCase) {

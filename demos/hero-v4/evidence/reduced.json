@@ -1,0 +1,114 @@
+{
+  "viewport": [
+    1440,
+    900
+  ],
+  "browser": "157.0.8103.79",
+  "checks": {
+    "noMediaFileOnLoad": {
+      "pass": true,
+      "detail": []
+    },
+    "layout": {
+      "pass": true,
+      "detail": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "height": 900,
+        "ctaBottom": 673,
+        "ctaHit": true,
+        "totalHeight": 1032
+      }
+    },
+    "renderer": {
+      "pass": true,
+      "detail": "webgl"
+    },
+    "reducedMotionIdle": {
+      "pass": true,
+      "detail": {
+        "elapsedSeconds": 3.05,
+        "renderedFrames": 0,
+        "fps": 0.0,
+        "scene": {
+          "frames": 2,
+          "dpr": 1,
+          "drawCalls": 52,
+          "triangles": 21035,
+          "progress": 1,
+          "visible": true,
+          "reducedMotion": true,
+          "mobile": false,
+          "parallaxX": 0,
+          "parallaxY": 0,
+          "focus": null,
+          "hover": null,
+          "targetFps": 60
+        }
+      }
+    },
+    "qrAndDirectExample": {
+      "pass": true,
+      "detail": "qr"
+    },
+    "textEntry": {
+      "pass": true,
+      "detail": "audio"
+    },
+    "consoleAndHttp": {
+      "pass": true,
+      "detail": {
+        "errors": [],
+        "httpErrors": []
+      }
+    }
+  },
+  "browserUA": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+  "performance": {
+    "domContentLoadedMs": 19,
+    "loadMs": 122,
+    "fcpMs": 548,
+    "lcpMs": 548,
+    "timeToWebglReadyMs": 697,
+    "transferBytes": 436104,
+    "resourceCount": 15,
+    "startupRequests": [
+      "/hero-demo/assets/glass-wave.webp",
+      "/hero-demo/assets/manrope-latin.woff2",
+      "/hero-demo/assets/preview.css",
+      "/hero-demo/hero.css",
+      "/hero-demo/hero.js",
+      "/hero-demo/assets/demo-qr.png",
+      "/hero-demo/assets/qrvidea.webp",
+      "/hero-demo/media.js",
+      "/hero-demo/scene.js",
+      "/hero-demo/assets/flor-poster.webp",
+      "/hero-demo/assets/sendero.webp",
+      "/hero-demo/geometry.js",
+      "/hero-demo/vendor/three.module.min.js",
+      "/hero-demo/assets/brand-mark.png",
+      "/hero-demo/vendor/three.core.min.js"
+    ]
+  },
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "renderSample": {
+    "elapsedSeconds": 3.05,
+    "renderedFrames": 0,
+    "fps": 0.0,
+    "scene": {
+      "frames": 2,
+      "dpr": 1,
+      "drawCalls": 52,
+      "triangles": 21035,
+      "progress": 1,
+      "visible": true,
+      "reducedMotion": true,
+      "mobile": false,
+      "parallaxX": 0,
+      "parallaxY": 0,
+      "focus": null,
+      "hover": null,
+      "targetFps": 60
+    }
+  }
+}

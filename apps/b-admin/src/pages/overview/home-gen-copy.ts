@@ -47,7 +47,7 @@ export interface HomeGenCopy {
 const ZH_CN: HomeGenCopy = {
   title: '二维码生成工作台',
   tabsLabel: '选择要生成二维码的内容类型',
-  eyebrow: 'QRVEO · QR STUDIO',
+  eyebrow: 'QRVidea · QR 创作台',
   lead: '链接、图像、视频、音频、文件，五类内容在首页直接生成二维码：输入即预览，产出即可下载、可分享。',
   tabLink: '链接',
   tabImage: '图像',
@@ -87,7 +87,7 @@ const ZH_CN: HomeGenCopy = {
 const EN_US: HomeGenCopy = {
   title: 'QR generator studio',
   tabsLabel: 'Pick what the QR code should carry',
-  eyebrow: 'QRVEO · QR STUDIO',
+  eyebrow: 'QRVidea · QR STUDIO',
   lead: 'Links, images, videos, audio and files: generate a QR code right on the homepage. Type or drop, preview instantly, download and share.',
   tabLink: 'Link',
   tabImage: 'Image',
@@ -130,7 +130,7 @@ const EN_US: HomeGenCopy = {
 const ZH_TW: HomeGenCopy = {
   title: '二維碼生成工作台',
   tabsLabel: '選擇要生成二維碼的內容類型',
-  eyebrow: 'QRVEO · QR STUDIO',
+  eyebrow: 'QRVidea · QR 創作台',
   lead: '連結、圖像、影片、音訊、檔案，五類內容在首頁直接生成二維碼：輸入即預覽，產出即可下載、可分享。',
   tabLink: '連結',
   tabImage: '圖像',
@@ -170,7 +170,7 @@ const ZH_TW: HomeGenCopy = {
 const ES_ES: HomeGenCopy = {
   title: 'Estudio de códigos QR',
   tabsLabel: 'Elige qué llevará el código QR',
-  eyebrow: 'QRVEO · QR STUDIO',
+  eyebrow: 'QRVidea · CREADOR DE QR',
   lead: 'Enlaces, imágenes, videos, audio y archivos: genera el código QR aquí mismo. Escribe o suelta, previsualiza al instante, descarga y comparte.',
   tabLink: 'Enlace',
   tabImage: 'Imagen',
@@ -213,7 +213,7 @@ const ES_ES: HomeGenCopy = {
 const JA_JP: HomeGenCopy = {
   title: 'QRコード生成スタジオ',
   tabsLabel: 'QRに載せる内容を選んでください',
-  eyebrow: 'QRVEO · QR STUDIO',
+  eyebrow: 'QRVidea · QR コード作成',
   lead: 'リンク・画像・動画・音声・ファイルの5種類をトップページでそのままQR化。入力すれば即プレビュー、生成物はダウンロードと共有可能です。',
   tabLink: 'リンク',
   tabImage: '画像',
@@ -256,7 +256,7 @@ const JA_JP: HomeGenCopy = {
 const KO_KR: HomeGenCopy = {
   title: 'QR 코드 생성 스튜디오',
   tabsLabel: 'QR에 담을 내용을 선택하세요',
-  eyebrow: 'QRVEO · QR STUDIO',
+  eyebrow: 'QRVidea · QR 코드 만들기',
   lead: '링크·이미지·영상·오디오·파일, 다섯 종류를 홈에서 바로 QR로 만듭니다. 입력 즉시 미리보기, 결과물은 다운로드와 공유가 가능합니다.',
   tabLink: '링크',
   tabImage: '이미지',
@@ -307,5 +307,5 @@ const COPY: Record<string, HomeGenCopy> = {
 
 export function useHomeGenCopy() {
   const { currentLang } = useI18n();
-  return computed(() => COPY[currentLang.value] || COPY[Language.ZH_CN]);
+  return computed(() => COPY[currentLang.value] || COPY[Language.ES_ES]);
 }

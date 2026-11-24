@@ -11,12 +11,11 @@ import { Material, MaterialType } from './entity/material.entity';
 import { MaterialGroup } from './entity/material-group.entity';
 import { MaterialReplaceLog } from './entity/material-replace-log.entity';
 import { MaterialService } from './material.service';
-import { CcUser } from '../user/entity/cc-user.entity';
+import { UserService } from '../user/user.service';
 import { UserResourceAvailableService } from '../resource-check/user-resource-available-service';
-import { SpaceStatService } from '../java-service/space-stat/space-stat.service';
+import { SpaceStatManager } from '../resource-check/space-stat-manager.service';
 import { MaterialCdnService } from '../cdn/material-cdn.service';
 import { WatchCdnPurgeService } from '../cdn/watch-cdn-purge.service';
-import { CensorService } from '../censor/censor.service';
 import { AliOssService } from '../ali-oss/ali-oss.service';
 import { CacheManagerService } from '../cache-manager/cache-manager.service';
 
@@ -71,7 +70,7 @@ describe('MaterialService 删除/改名素材 → 清 cuplayer-watch 预览页�
           useValue: { save: jest.fn(), insert: jest.fn() },
         },
         {
-          provide: getRepositoryToken(CcUser, 'polyv'),
+          provide: UserService,
           useValue: { findOne: jest.fn(), find: jest.fn() },
         },
         {
@@ -80,12 +79,11 @@ describe('MaterialService 删除/改名素材 → 清 cuplayer-watch 预览页�
         },
         {
           provide: UserResourceAvailableService,
-          useValue: { getSpaceItemState: jest.fn() },
+          useValue: { getSpaceItemStateByUserId: jest.fn() },
         },
-        { provide: SpaceStatService, useValue: { updateDiskspace: jest.fn() } },
+        { provide: SpaceStatManager, useValue: { updateSpaceStat: jest.fn() } },
         { provide: MaterialCdnService, useValue: materialCdnService },
         { provide: WatchCdnPurgeService, useValue: watchCdnPurgeService },
-        { provide: CensorService, useValue: { pornIdentify: jest.fn() } },
         { provide: AliOssService, useValue: { delete: jest.fn() } },
         {
           provide: CacheManagerService,

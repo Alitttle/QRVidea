@@ -11,9 +11,13 @@ import { UploadVideoQueue } from '../video/entity/video_pool.entity';
 import { VideoLog } from '../video/entity/video_log.entity';
 import { InternalAuthGuard } from '../auth/guards/internal-auth.guard';
 import { CosCoreModule } from '../cos/cos-core.module';
+import { ScfController } from './scf.controller';
+import { ScfTranscodeService } from './scf-transcode.service';
+import { VideoModerationModule } from '../moderation/video-moderation.module';
 
 @Module({
   imports: [
+    VideoModerationModule,
     JwtModule.register({
       secret: config.jwtConfig.secret,
       signOptions: { expiresIn: config.jwtConfig.expireTime },
@@ -21,13 +25,14 @@ import { CosCoreModule } from '../cos/cos-core.module';
     TypeOrmModule.forFeature([UploadVideoQueue, VideoLog], 'polyv'),
     CosCoreModule,
   ],
-  controllers: [EncoderController],
+  controllers: [EncoderController, ScfController],
   providers: [
     EncoderService,
     EncodeQueueService,
     K8sJobRunner,
     K8sJobService,
     InternalAuthGuard,
+    ScfTranscodeService,
   ],
   exports: [EncoderService, EncodeQueueService, K8sJobRunner, K8sJobService],
 })

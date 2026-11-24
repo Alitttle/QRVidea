@@ -9,9 +9,9 @@
         to="/secure/dashboard"
         :aria-label="t('nav_sidebar.dashboard')"
       >
-        <span class="app-sidebar-nav__brand-mark" aria-hidden="true">Q</span>
+        <img class="app-sidebar-nav__brand-mark" src="/images/qrvidea.svg#mark" alt="" />
         <span class="app-sidebar-nav__brand-copy">
-          <strong>QRVeo</strong>
+          <strong>QRVidea</strong>
           <small>{{ t('common_nav.main_navigation') }}</small>
         </span>
       </router-link>
@@ -344,8 +344,8 @@ onBeforeUnmount(() => {
   width: 32px;
   height: 32px;
   border-radius: 10px;
-  background: #0f766e;
-  box-shadow: 0 8px 20px rgb(15 118 110 / 18%);
+  background: #fff;
+  object-fit: contain;
   color: #ffffff;
   font-size: 15px;
   font-weight: 800;

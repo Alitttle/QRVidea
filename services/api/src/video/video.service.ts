@@ -80,6 +80,7 @@ import { User } from '../user/entity/user.entity';
 import { isChildRestrictedToOwnVideos } from '../user-children/child-login-acl';
 import { Readable } from 'stream';
 import QRCode from 'qrcode';
+import { TrialService } from '../trial/trial.service';
 import {
   getVPoolIdFromVid,
   isLikelyVideoIdKeyword,
@@ -247,6 +248,7 @@ export class VideoService {
      * ViewUrlService 只作为内部服务保留。
      */
     @Optional() private readonly viewUrlService?: ViewUrlService,
+    @Optional() private readonly trialService?: TrialService,
   ) {}
 
   // 上传视频
@@ -1131,6 +1133,7 @@ export class VideoService {
     if (target.status !== UploadVideoQueueStatus.PRE_UPLOADING) {
       return portResult.fail('数据状态错误');
     }
+    await this.encoderService.validateTrialUpload(userid, videoPoolId, videoUrl);
 
     const ossFilePath = this.getPathName(videoUrl);
     const nextStatus = ['preRelease', 'production'].includes(env)
@@ -1224,7 +1227,7 @@ export class VideoService {
   // 上传视频失败
   async uploadVideoFail(userid: string, body: UploadVideoFailDto) {
     const { videoPoolId, failReason } = body;
-    await this.uploadVideoQueueRepository.update(
+    const updated = await this.uploadVideoQueueRepository.update(
       {
         userid,
         videoPoolId,
@@ -1232,6 +1235,7 @@ export class VideoService {
       },
       { status: UploadVideoQueueStatus.ERROR },
     );
+    if (updated?.affected) await this.trialService?.releaseUpload(userid, videoPoolId);
     await this.redis.zrem(
       UPLOADING_VIDEO_LIST,
       JSON.stringify({ userId: userid, videoPoolId }),
@@ -1247,6 +1251,8 @@ export class VideoService {
   // 取消上传视频
   async cancelUpload(userid: string, body: CancelUploadDto) {
     const { videoPoolIdList } = body;
+    const pending = this.trialService && await this.trialService.isTrial(userid)
+      ? await this.uploadVideoQueueRepository.find({ where: { userid, videoPoolId: In(videoPoolIdList), status: UploadVideoQueueStatus.PRE_UPLOADING } }) : [];
     await this.uploadVideoQueueRepository.update(
       {
         userid,
@@ -1255,6 +1261,7 @@ export class VideoService {
       },
       { status: UploadVideoQueueStatus.DELETED },
     );
+    for (const row of pending) await this.trialService?.releaseUpload(userid, row.videoPoolId);
     return portResult.success('');
   }
 

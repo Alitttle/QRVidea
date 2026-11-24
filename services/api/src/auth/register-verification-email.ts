@@ -15,56 +15,56 @@ type RegisterVerificationEmailCopy = {
 
 const COPY: Record<ResetPasswordEmailLocale, RegisterVerificationEmailCopy> = {
   zh_CN: {
-    subject: 'QRVeo 注册验证码',
+    subject: 'QRVidea 注册验证码',
     greeting: '您好，',
-    intro: '您正在注册 QRVeo 账号，请使用以下验证码完成注册（3 分钟内有效）：',
+    intro: '您正在注册 QRVidea 账号，请使用以下验证码完成注册（3 分钟内有效）：',
     codeLabel: '验证码',
     footer:
-      '此为系统邮件，请勿回复。如非本人操作，请忽略此邮件。Copyright QRVeo All Rights Reserved',
+      '此为系统邮件，请勿回复。如非本人操作，请忽略此邮件。Copyright QRVidea All Rights Reserved',
   },
   zh_TW: {
-    subject: 'QRVeo 註冊驗證碼',
+    subject: 'QRVidea 註冊驗證碼',
     greeting: '您好，',
-    intro: '您正在註冊 QRVeo 帳號，請使用以下驗證碼完成註冊（3 分鐘內有效）：',
+    intro: '您正在註冊 QRVidea 帳號，請使用以下驗證碼完成註冊（3 分鐘內有效）：',
     codeLabel: '驗證碼',
     footer:
-      '此為系統郵件，請勿回覆。如非本人操作，請忽略此郵件。Copyright QRVeo All Rights Reserved',
+      '此為系統郵件，請勿回覆。如非本人操作，請忽略此郵件。Copyright QRVidea All Rights Reserved',
   },
   en_US: {
-    subject: 'Your QRVeo registration code',
+    subject: 'Your QRVidea registration code',
     greeting: 'Hello,',
     intro:
-      'You are registering a QRVeo account. Use the code below to complete registration (valid for 3 minutes):',
+      'You are registering a QRVidea account. Use the code below to complete registration (valid for 3 minutes):',
     codeLabel: 'Verification code',
     footer:
-      'This is an automated message. Please do not reply. If you did not request this, you can ignore this email. Copyright QRVeo All Rights Reserved',
+      'This is an automated message. Please do not reply. If you did not request this, you can ignore this email. Copyright QRVidea All Rights Reserved',
   },
   es_ES: {
-    subject: 'Código de verificación de registro QRVeo',
+    subject: 'Código de verificación de registro QRVidea',
     greeting: 'Hola,',
     intro:
-      'Estás registrando una cuenta QRVeo. Usa el siguiente código para completar el registro (válido durante 3 minutos):',
+      'Estás registrando una cuenta QRVidea. Usa el siguiente código para completar el registro (válido durante 3 minutos):',
     codeLabel: 'Código de verificación',
     footer:
-      'Este es un mensaje automático. No respondas. Si no solicitaste esto, ignora este correo. Copyright QRVeo All Rights Reserved',
+      'Este es un mensaje automático. No respondas. Si no solicitaste esto, ignora este correo. © QRVidea. Todos los derechos reservados.',
   },
   ko_KR: {
-    subject: 'QRVeo 회원가입 인증 코드',
+    subject: 'QRVidea 회원가입 인증 코드',
     greeting: '안녕하세요,',
     intro:
-      'QRVeo 계정을 등록 중입니다. 아래 인증 코드로 가입을 완료하세요(3분간 유효):',
+      'QRVidea 계정을 등록 중입니다. 아래 인증 코드로 가입을 완료하세요(3분간 유효):',
     codeLabel: '인증 코드',
     footer:
-      '시스템 메일입니다. 회신하지 마세요. 본인이 요청하지 않았다면 무시하셔도 됩니다. Copyright QRVeo All Rights Reserved',
+      '시스템 메일입니다. 회신하지 마세요. 본인이 요청하지 않았다면 무시하셔도 됩니다. Copyright QRVidea All Rights Reserved',
   },
   ja_JP: {
-    subject: 'QRVeo 登録確認コード',
+    subject: 'QRVidea 登録確認コード',
     greeting: 'こんにちは、',
     intro:
-      'QRVeo アカウントの登録手続き中です。以下の確認コードで登録を完了してください（3分間有効）：',
+      'QRVidea アカウントの登録手続き中です。以下の確認コードで登録を完了してください（3分間有効）：',
     codeLabel: '確認コード',
     footer:
-      'システムメールのため返信しないでください。心当たりがない場合は無視してください。Copyright QRVeo All Rights Reserved',
+      'システムメールのため返信しないでください。心当たりがない場合は無視してください。Copyright QRVidea All Rights Reserved',
   },
 };
 

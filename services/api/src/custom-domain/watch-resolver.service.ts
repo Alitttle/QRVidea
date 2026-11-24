@@ -16,6 +16,8 @@ import { CustomDomainService } from './custom-domain.service';
 import { AssertAccessDto } from './dto/custom-domain.dto';
 import { CustomDomainStatus } from './enum/custom-domain-status.enum';
 import { isPlatformDefaultHost, normalizeHost } from './utils/domain-name.util';
+import { TrialService } from '../trial/trial.service';
+import { VideoPoolEntityFactory } from '../video/entity/video_pool.entity';
 
 const CUSTOM_PAGE_UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -32,6 +34,7 @@ export class WatchResolverService {
     /** #23525 D2：自定义域下 /material/:id 需要由素材反查归属（material.userid 是 ccUserId） */
     @InjectRepository(Material, 'polyv')
     private readonly materialRepository: Repository<Material>,
+    private readonly trialService: TrialService,
   ) {}
 
   async assertAccess(dto: AssertAccessDto): Promise<{ result: 'allow' }> {
@@ -60,7 +63,7 @@ export class WatchResolverService {
     return { result: 'allow' };
   }
 
-  private async resolveOwnerUserId(
+  async resolveOwnerUserId(
     pageType: AssertAccessDto['pageType'],
     resourceId: string,
   ): Promise<string | null> {
@@ -75,7 +78,10 @@ export class WatchResolverService {
 
     if (pageType === 'video') {
       const videoPoolId = getVPoolIdFromVid(trimmed);
-      return videoPoolId.substring(0, 10) || null;
+      const userId = videoPoolId.substring(0, 10);
+      if (!/^[a-zA-Z0-9]{10}$/.test(userId)) return null;
+      const pool = await VideoPoolEntityFactory.getRepository(userId).findOne({ where: { video_pool_id: videoPoolId, userid: userId } });
+      return pool?.userid || null;
     }
 
     if (pageType === 'album') {
@@ -130,6 +136,8 @@ export class WatchResolverService {
     dto: AssertAccessDto,
   ): Promise<{ result: 'allow' }> {
     const host = normalizeHost(dto.host);
+    const trialOwner = await this.resolveOwnerUserId(dto.pageType, dto.resourceId);
+    if (trialOwner) await this.trialService.assertPublic(trialOwner);
     if (isPlatformDefaultHost(host)) {
       return { result: 'allow' };
     }

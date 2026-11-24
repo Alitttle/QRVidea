@@ -174,7 +174,7 @@ document.querySelectorAll('[data-auth-entry]').forEach(entry => {
   resize(); sync();
 })();
 
-/* QRveo partners module */
+/* QRVidea partners module */
 (() => {
   const section = document.querySelector('#socios');
   if (!section || !window.I18n) return;
@@ -304,7 +304,7 @@ document.querySelectorAll('[data-auth-entry]').forEach(entry => {
   brandBanner();
 })();
 
-/*! QRveo partner carousel: adapted from React Bits, Copyright (c) 2026 David Haz. MIT + Commons Clause; license retained in app/partners/reference/LICENSE.md. */
+/*! QRVidea partner carousel: adapted from React Bits, Copyright (c) 2026 David Haz. MIT + Commons Clause; license retained in app/partners/reference/LICENSE.md. */
 "use strict";(()=>{var od=Object.create;var s0=Object.defineProperty;var hd=Object.getOwnPropertyDescriptor;var gd=Object.getOwnPropertyNames;var Sd=Object.getPrototypeOf,bd=Object.prototype.hasOwnProperty;var tt=(l,t)=>()=>(t||l((t={exports:{}}).exports,t),t.exports);var Ed=(l,t,a,u)=>{if(t&&typeof t=="object"||typeof t=="function")for(let e of gd(t))!bd.call(l,e)&&e!==a&&s0(l,e,{get:()=>t[e],enumerable:!(u=hd(t,e))||u.enumerable});return l};var Ma=(l,t,a)=>(a=l!=null?od(Sd(l)):{},Ed(t||!l||!l.__esModule?s0(a,"default",{value:l,enumerable:!0}):a,l));var A0=tt(F=>{"use strict";/**
  * @license React
  * scheduler.production.js

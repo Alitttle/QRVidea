@@ -74,6 +74,7 @@ const uploadHighlight = ref(false);
 const {
   uploadFiles,
   totalProgress,
+  uploadStatus,
   pause,
   resume,
   cancel,
@@ -139,6 +140,7 @@ function resetData() {
 defineExpose({
   uploadFiles,
   totalProgress,
+  uploadStatus,
   triggerFileInput,
   onDropFiles,
   pause,

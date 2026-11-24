@@ -338,7 +338,7 @@
     "resource_account": "Account details",
     "resource_upgrade": "Manage plan",
     "help_kicker": "GUIDE",
-    "help_title": "Get started with QRVeo",
+    "help_title": "Get started with QRVidea",
     "help_description": "Move from your first video to your first identified lead with four essential steps.",
     "help_q1": "How do I create my first video QR code?",
     "help_a1": "Open video management, upload a video, then choose Generate QR from its row actions. Use it on print, social, websites, or offline media.",
@@ -908,6 +908,10 @@
     "anti_record_save_ok": "Anti-recording settings saved"
   },
   "video_preview_dialog": {
+    "share_after_publish": "You can share the video or watch it by scanning its QR code after it is published.",
+    "loading_preview": "Loading video preview…",
+    "preview_unavailable": "No playable preview is available.",
+    "retry_preview": "Retry preview",
     "title": "Video preview",
     "btn_download_qr": "Download QR",
     "btn_edit": "Edit content",
@@ -1635,7 +1639,7 @@
     "upload_warn_bad_type": "File \"{name}\" is not an allowed type",
     "upload_warn_too_large": "File \"{name}\" exceeds the size limit",
     "upload_err_credential": "Could not get upload credentials",
-    "upload_err_auth": "Session expired or backend unavailable. Please log in again and ensure 后端服务 is running on port 3015",
+    "upload_err_auth": "Your session expired or the service is unavailable. Sign in again or try later.",
     "upload_err_create_task": "Could not create upload task",
     "upload_done_ok": "Upload finished",
     "upload_done_partial": "Some files failed to upload",
@@ -1763,7 +1767,9 @@
     "lang_ko_KR": "한국어",
     "lang_ja_JP": "日本語",
     "lang_zh_TW": "繁體中文",
-    "lang_es_ES": "Español"
+    "lang_es_ES": "Español",
+    "workspace": "Workspace",
+    "brand_slogan": "Scan to watch · See your data"
   },
   "account_info": {
     "page_title": "Account information",
@@ -1897,7 +1903,7 @@
     "placeholder_new": "Enter new password",
     "placeholder_confirm": "Confirm new password",
     "btn_save": "Save",
-    "err_pattern": "Password must be 8–16 characters and include letters and numbers",
+    "err_pattern": "Use 8–20 characters with at least one uppercase letter, one lowercase letter and one number.",
     "err_mismatch": "The two passwords do not match",
     "toast_change_ok": "Password updated",
     "toast_set_ok": "Password set successfully",
@@ -1992,7 +1998,7 @@
     "contract_desc": "If you need a contract, contact our official support for contract documents. Tap below to scan and add us on WeChat.",
     "btn_contact": "Contact support",
     "contact_dialog_title": "Contact us",
-    "contact_dialog_qr_alt": "QRVeo WeChat support QR code",
+    "contact_dialog_qr_alt": "QRVidea WeChat support QR code",
     "contact_dialog_tips_html": "Notes:<br/>1. All services include VAT e-invoices. Scan the QR code to add our WeChat support for help.<br/>2. Contact support to request a contract.<br/>3. Phone: 135-4872-5945",
     "contact_dialog_about_lead": "To learn more about our company, see",
     "contact_dialog_about_link": "About us"
@@ -2041,7 +2047,7 @@
     },
     "plans": {
       "pro": {
-        "platform_cuplayer": "QRVeo Professional",
+        "platform_cuplayer": "QRVidea Professional",
         "platform_other": "Other platforms",
         "quality_cuplayer": "Auto SD / HD / UHD renditions",
         "quality_other": "Single quality only",
@@ -2053,7 +2059,7 @@
         "upload_other": "No very large file support"
       },
       "classic": {
-        "platform_cuplayer": "QRVeo Classic",
+        "platform_cuplayer": "QRVidea Classic",
         "platform_other": "Other platforms",
         "quality_cuplayer": "Auto SD / HD / UHD renditions",
         "quality_other": "Single quality only",
@@ -2065,7 +2071,7 @@
         "upload_other": "No very large file support"
       },
       "pioneer": {
-        "platform_cuplayer": "QRVeo Pioneer",
+        "platform_cuplayer": "QRVidea Pioneer",
         "platform_other": "Other platforms",
         "quality_cuplayer": "Auto SD / HD / UHD renditions",
         "quality_other": "Single quality only",
@@ -2077,7 +2083,7 @@
         "upload_other": "No very large file support"
       },
       "excellent": {
-        "platform_cuplayer": "QRVeo Excellent",
+        "platform_cuplayer": "QRVidea Excellent",
         "platform_other": "Other platforms",
         "quality_cuplayer": "Auto SD / HD / UHD renditions",
         "quality_other": "Single quality only",
@@ -2089,8 +2095,8 @@
         "upload_other": "No very large file support"
       },
       "enterprise": {
-        "platform_cuplayer": "QRVeo Enterprise",
-        "platform_other": "QRVeo Professional",
+        "platform_cuplayer": "QRVidea Enterprise",
+        "platform_other": "QRVidea Professional",
         "quality_cuplayer": "Auto HD and UHD renditions",
         "quality_other": "Auto HD and UHD renditions",
         "traffic_cuplayer_html": "<span class=\"cOrange fb\">1&nbsp;TB</span>/mo (<span class=\"cOrange fb\">12&nbsp;TB</span>/yr)",
@@ -2101,7 +2107,7 @@
         "space_other_html": "Storage <span class=\"cOrange fb\">30&nbsp;GB</span>"
       },
       "standard": {
-        "platform_cuplayer": "QRVeo Standard",
+        "platform_cuplayer": "QRVidea Standard",
         "platform_other": "Other platforms",
         "quality_cuplayer": "Auto SD / HD / UHD renditions",
         "quality_other": "Single quality only",
@@ -2113,8 +2119,8 @@
         "upload_other": "No very large file support"
       },
       "premium": {
-        "platform_cuplayer": "QRVeo Premium",
-        "platform_other": "QRVeo Standard",
+        "platform_cuplayer": "QRVidea Premium",
+        "platform_other": "QRVidea Standard",
         "quality_cuplayer": "Auto HD and UHD renditions",
         "quality_other": "Auto HD and UHD renditions",
         "traffic_cuplayer_html": "<span class=\"cOrange fb\">1&nbsp;TB</span>/mo (<span class=\"cOrange fb\">12&nbsp;TB</span>/yr)",
@@ -2125,8 +2131,8 @@
         "space_other_html": "Storage <span class=\"cOrange fb\">60G</span>"
       },
       "free": {
-        "dialog_title": "QRVeo Cloud Free vs other free tiers",
-        "platform_cuplayer": "QRVeo Cloud Free",
+        "dialog_title": "QRVidea Cloud Free vs other free tiers",
+        "platform_cuplayer": "QRVidea Cloud Free",
         "platform_other": "Other free tiers",
         "traffic_cuplayer_html": "<span class=\"cOrange fb\">12&nbsp;GB</span>/mo (<span class=\"cOrange fb\">valid for 7 days</span>)<br><span class=\"badge badge-success\">Upgrade to extend validity </span> <span class=\"badge badge-warning\">QR code stays the same</span>",
         "traffic_other": "Less traffic",
@@ -2134,7 +2140,7 @@
         "views_other": "Trial views only",
         "ads_cuplayer": "No ads or watermark",
         "ads_other": "Includes ads",
-        "footer_note_html": "Effective immediately, new QRVeo Cloud Free accounts have a <span class=\"cOrange fb\">7-day validity</span>. Upgrade to extend validity while keeping the same QR code. Includes 5&nbsp;GB storage and 12&nbsp;GB viewing traffic per month. "
+        "footer_note_html": "Effective immediately, new QRVidea Cloud Free accounts have a <span class=\"cOrange fb\">7-day validity</span>. Upgrade to extend validity while keeping the same QR code. Includes 5&nbsp;GB storage and 12&nbsp;GB viewing traffic per month. "
       }
     },
     "links": {
@@ -2545,8 +2551,13 @@
     "watermark_pos_br": "bottom right",
     "watermark_desc": "Image watermark ({position})",
     "progress_completed": "Completed",
+    "progress_error": "Upload failed",
+    "progress_paused": "Paused",
+    "progress_cancelled": "Cancelled",
+    "trial_limit": "Trial: up to {fileMB} MB per file, {minutes} minutes per video and {totalMB} MB in total.",
+    "limit_loading": "Upload limits depend on your plan and are checked when uploading.",
     "tip1_before_link": "1. Each file must be 2GB or smaller. For large files or bulk uploads, use the",
-    "tip1_link": "QRVeo desktop uploader",
+    "tip1_link": "QRVidea desktop uploader",
     "tip1_after": ".",
     "label_anti_record": "Anti-recording:",
     "anti_record_configured": "Configured",
@@ -2633,6 +2644,8 @@
     "replace_hint": "Click to replace"
   },
   "login_page": {
+    "legal_privacy": "Privacy notice",
+    "legal_terms": "Terms of service",
     "logo_title": "{brand} Video Platform",
     "back_official": "Back to website",
     "title_login": "Welcome to {brand}",
@@ -2642,7 +2655,7 @@
     "login_or": "or",
     "placeholder_email": "Enter your email",
     "placeholder_password": "Enter your password",
-    "placeholder_set_password": "Set password (5–16 characters)",
+    "placeholder_set_password": "Password: 8–20 characters, uppercase, lowercase and numbers",
     "placeholder_confirm_password": "Confirm password",
     "placeholder_nickname": "Nickname (optional)",
     "placeholder_email_code": "Enter the email code",
@@ -2666,7 +2679,7 @@
     "toast_login_fail": "Sign-in failed",
     "toast_session_expired": "Your session has expired. Please sign in again.",
     "toast_login_session_missing": "Could not create a sign-in session. Please try again.",
-    "toast_password_length": "Password must be 5–16 characters",
+    "toast_password_length": "Use 8–20 characters with at least one uppercase letter, one lowercase letter and one number.",
     "toast_password_mismatch": "Passwords do not match",
     "toast_register_success": "Registration successful",
     "toast_register_fail": "Registration failed",
@@ -2674,7 +2687,13 @@
     "toast_email_code_sent": "Code sent. Check your email",
     "toast_email_code_send_fail": "Failed to send the code",
     "toast_email_required_for_code": "Enter your email first",
-    "toast_google_unavailable": "Google sign-in is not configured. Please contact your administrator."
+    "toast_google_unavailable": "Google sign-in is not configured. Please contact your administrator.",
+    "flow_content": "Videos · Pages · Files",
+    "flow_share": "QR codes · Links · Contacts",
+    "flow_data": "Plays · Visits · Forms",
+    "pillar_content": "Content",
+    "pillar_audience": "Audience",
+    "pillar_data": "Data"
   },
   "video_audit_progress": {
     "title": "Video review history",
@@ -2688,7 +2707,7 @@
     "load_failed": "Could not load review history"
   },
   "auth_modal": {
-    "eyebrow": "QRVEO · WORKSPACE",
+    "eyebrow": "QRVidea · WORKSPACE",
     "login_title": "Sign in to the console",
     "login_description": "Use your existing account to keep managing content.",
     "register_title": "Create an account",
@@ -2706,7 +2725,7 @@
     "switch_to_register": "No account yet? Register now",
     "switch_to_login": "Already have an account? Sign in",
     "trial_title": "You can also try it first",
-    "trial_note": "Create a 14-day trial workspace and enter the console without account details.",
+    "trial_note": "Create a workspace without account details. The 14 days start with your first QR.",
     "close": "Close sign-in window",
     "close_start_trial": "Start no-registration trial"
   },
@@ -2879,7 +2898,7 @@
     "field_username": "User name",
     "field_username_placeholder": "Enter the user name",
     "field_password": "User password",
-    "field_password_placeholder": "Enter the sub-account login password",
+    "field_password_placeholder": "8–20 characters with uppercase, lowercase and numbers",
     "field_password_optional": "User password (optional)",
     "field_phone": "Phone",
     "field_role": "Role",
@@ -3133,7 +3152,7 @@
     "cta_buy": "Upgrade",
     "cta_sales": "Talk to sales",
     "price_note": "Prices in Mexican pesos, VAT included. The final amount is confirmed at checkout.",
-    "trial_note": "{d}-day free trial with every Professional-tier feature.",
+    "trial_note": "{d}-day trial from your first QR, with the stated trial limits.",
     "keep_qr_note": "Upgrading keeps the same QR code and viewing URL.",
     "compare_title": "Compare plans",
     "compare_subtitle": "All quotas shown per annual billing cycle.",
@@ -3173,7 +3192,7 @@
     "val_validity_days": "{d} days",
     "val_quality_sd": "SD",
     "val_quality_uhd": "SD / HD / UHD",
-    "val_official_footer": "QRVeo branding",
+    "val_official_footer": "QRVidea branding",
     "val_custom_footer": "Custom / removable",
     "val_analytics_basic": "Basic",
     "val_analytics_full": "Full + export",
@@ -3185,7 +3204,7 @@
     "hl_sd_quality": "SD playback",
     "hl_uhd": "UHD encoding",
     "hl_custom_footer": "Custom footer",
-    "hl_official_footer": "QRVeo branding",
+    "hl_official_footer": "QRVidea branding",
     "hl_no_expiry": "No video expiry",
     "hl_columns": "Columns & albums",
     "hl_albums": "Albums",
@@ -3232,7 +3251,7 @@
     "val_sub_accounts": "{n}",
     "row_analytics": "View analytics",
     "trial_days_label": "{d} days",
-    "trial_pro_only_note": "The 14-day free trial enables Professional-plan features only.",
+    "trial_pro_only_note": "The trial uses the limits listed here, not the quotas of a paid plan.",
     "trial_blocked_kicker": "Trial unavailable",
     "trial_blocked_title": "Your current plan does not include the 14-day trial",
     "trial_blocked_desc": "The free trial is limited to the Professional plan. If you are already on Classic, Excellent or Enterprise you keep higher-tier features — check the plans page to switch tiers or contact your account manager.",
@@ -3261,11 +3280,12 @@
     "private_purchase_support": "Contact account manager",
     "private_purchase_email_invalid": "Enter a valid contact email.",
     "private_purchase_storage_error": "The browser could not save this request. Copy the order details and contact your account manager.",
-    "private_purchase_order_line": "QRVeo purchase request {orderId} | Plan: {plan} | Billing: {cycle} | Amount: {amount} | Contact: {email}",
+    "private_purchase_order_line": "QRVidea purchase request {orderId} | Plan: {plan} | Billing: {cycle} | Amount: {amount} | Contact: {email}",
     "trial_kicker": "{d}-day {plan} trial",
     "trial_page_lead": "Try every {plan}-plan feature for {d} days, no card required. When it ends you can keep the same plan — your QR codes and viewing URLs stay unchanged.",
     "trial_days_unit": "DAYS",
     "trial_included_title": "What the {plan} plan includes",
-    "trial_plan_label": "Trial plan"
+    "trial_plan_label": "Trial plan",
+    "trial_next_step": "Open your workspace to create your first QR and check your trial status. Registering an account does not restart the 14 days."
   }
 }

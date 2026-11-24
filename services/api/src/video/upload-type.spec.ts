@@ -147,11 +147,11 @@ describe('D13 ④：上传登记落库的 uploadType（可观测结果）', () =
       exists: jest.fn().mockResolvedValue(false),
       save: jest.fn().mockResolvedValue([]),
     };
-    (service as any).ccUserRepository = {
-      findOne: jest.fn().mockResolvedValue({ userid: 'cc-user-1', packagetypeid: 3 }),
+    (service as any).userRepository = {
+      findOne: jest.fn().mockResolvedValue({ userId: 'cc-user-1', packagetypeId: 3 }),
     };
     (service as any).userResourceAvailableService = {
-      getSpaceItemState: jest.fn().mockResolvedValue({
+      getSpaceItemStateByUserId: jest.fn().mockResolvedValue({
         getDisplayTotalAvailable: () => 100 * GB,
         isNoAmountAndOutOfAvailable: () => false,
       }),

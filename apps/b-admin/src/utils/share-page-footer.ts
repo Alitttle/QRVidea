@@ -25,6 +25,7 @@ const VENDOR_TEXT_PATTERN = /酷播云|酷播|cuplayer|CuPlayer|Cuplayer/g;
 const VENDOR_HOST_PATTERN = /(?:https?:\/\/)?(?:www\.)?cuplayer\.com/i;
 
 export function sanitizeSharePageFooterText(value: string): string {
+  if (/^(?:技术支持[：:]?\s*|Tecnología de\s*|Powered by\s*)?(?:QR\s?Videa|QRVeo|QRveo|QRvideo)(?:二维码|提供技术支持)?$/i.test(String(value || '').trim())) return SUPPORT_FOOTER_TEXT;
   const cleaned = String(value || '').replace(VENDOR_TEXT_PATTERN, BRAND_NAME);
   return cleaned.trim() ? cleaned : SUPPORT_FOOTER_TEXT;
 }

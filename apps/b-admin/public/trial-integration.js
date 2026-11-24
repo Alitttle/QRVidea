@@ -187,7 +187,15 @@
       upgrade: '补登正式账号',
       officialBack: '← 回到官网',
       officialBackLabel: '回到官网',
-      copyright: '版权所有 ©'
+      copyright: '版权所有 ©',
+      creatingTrial: '正在创建试用空间…', trialUnavailable: '暂时无法创建试用空间。',
+      sessionMissing: '服务端没有返回有效的登录凭证。', requestFailed: '请求失败',
+      upgradeNote: '当前试用空间会保留。设置邮箱和密码后，即可登录正式账号。',
+      email: '登录邮箱', name: '联系人姓名', company: '公司/组织（选填）',
+      password: '登录密码', confirmPassword: '确认密码', later: '稍后再说',
+      upgradeSubmit: '升级为正式账号', passwordMismatch: '两次输入的密码不一致。',
+      upgrading: '正在升级…', upgraded: '正式账号已创建，可以使用这个邮箱登录。',
+      upgradeFailed: '升级失败，请稍后重试。'
     },
     zh_TW: {
       trial: '14 天免費試用',
@@ -195,7 +203,15 @@
       upgrade: '補登正式帳號',
       officialBack: '← 回到官網',
       officialBackLabel: '回到官網',
-      copyright: '版權所有 ©'
+      copyright: '版權所有 ©',
+      creatingTrial: '正在建立試用空間…', trialUnavailable: '暫時無法建立試用空間。',
+      sessionMissing: '服務端未傳回有效的登入憑證。', requestFailed: '請求失敗',
+      upgradeNote: '目前的試用空間會保留。設定電子郵件和密碼後，即可登入正式帳號。',
+      email: '登入電子郵件', name: '聯絡人姓名', company: '公司/組織（選填）',
+      password: '登入密碼', confirmPassword: '確認密碼', later: '稍後再說',
+      upgradeSubmit: '升級為正式帳號', passwordMismatch: '兩次輸入的密碼不一致。',
+      upgrading: '正在升級…', upgraded: '正式帳號已建立，可以使用這個電子郵件登入。',
+      upgradeFailed: '升級失敗，請稍後再試。'
     },
     en_US: {
       trial: '14-day free trial',
@@ -203,7 +219,15 @@
       upgrade: 'Add formal account',
       officialBack: '← Back to website',
       officialBackLabel: 'Back to website',
-      copyright: 'Copyright ©'
+      copyright: 'Copyright ©',
+      creatingTrial: 'Creating your trial workspace…', trialUnavailable: 'Could not create your trial workspace.',
+      sessionMissing: 'The service did not return a valid session.', requestFailed: 'Request failed',
+      upgradeNote: 'Your trial workspace will be kept. Set an email and password to sign in to your account.',
+      email: 'Email', name: 'Contact name', company: 'Company or organization (optional)',
+      password: 'Password', confirmPassword: 'Confirm password', later: 'Later',
+      upgradeSubmit: 'Create account', passwordMismatch: 'The passwords do not match.',
+      upgrading: 'Creating account…', upgraded: 'Account created. You can sign in with this email.',
+      upgradeFailed: 'Could not create the account. Please try again.'
     },
     es_ES: {
       trial: 'Prueba gratis de 14 días',
@@ -211,7 +235,15 @@
       upgrade: 'Añadir cuenta formal',
       officialBack: '← Volver al sitio web',
       officialBackLabel: 'Volver al sitio web',
-      copyright: 'Derechos de autor ©'
+      copyright: 'Derechos de autor ©',
+      creatingTrial: 'Creando tu espacio de prueba…', trialUnavailable: 'No se pudo crear tu espacio de prueba.',
+      sessionMissing: 'El servicio no devolvió una sesión válida.', requestFailed: 'No se pudo completar la solicitud',
+      upgradeNote: 'Tu espacio de prueba se conservará. Define un correo y una contraseña para iniciar sesión en tu cuenta.',
+      email: 'Correo electrónico', name: 'Nombre de contacto', company: 'Empresa u organización (opcional)',
+      password: 'Contraseña', confirmPassword: 'Confirma la contraseña', later: 'Más tarde',
+      upgradeSubmit: 'Crear cuenta', passwordMismatch: 'Las contraseñas no coinciden.',
+      upgrading: 'Creando cuenta…', upgraded: 'Cuenta creada. Ya puedes iniciar sesión con este correo.',
+      upgradeFailed: 'No se pudo crear la cuenta. Inténtalo de nuevo.'
     },
     ja_JP: {
       trial: '14日間無料トライアル',
@@ -219,7 +251,15 @@
       upgrade: '正式アカウントを追加',
       officialBack: '← 公式サイトに戻る',
       officialBackLabel: '公式サイトに戻る',
-      copyright: '著作権 ©'
+      copyright: '著作権 ©',
+      creatingTrial: '試用スペースを作成中…', trialUnavailable: '試用スペースを作成できませんでした。',
+      sessionMissing: '有効なセッションが返されませんでした。', requestFailed: 'リクエストに失敗しました',
+      upgradeNote: '試用スペースは保持されます。メールアドレスとパスワードを設定してログインできます。',
+      email: 'メールアドレス', name: '担当者名', company: '会社・団体（任意）',
+      password: 'パスワード', confirmPassword: 'パスワードの確認', later: '後で',
+      upgradeSubmit: 'アカウントを作成', passwordMismatch: 'パスワードが一致しません。',
+      upgrading: 'アカウントを作成中…', upgraded: 'アカウントを作成しました。このメールアドレスでログインできます。',
+      upgradeFailed: 'アカウントを作成できませんでした。もう一度お試しください。'
     },
     ko_KR: {
       trial: '14일 무료 체험',
@@ -227,7 +267,15 @@
       upgrade: '정식 계정으로 전환',
       officialBack: '← 공식 사이트로 돌아가기',
       officialBackLabel: '공식 사이트로 돌아가기',
-      copyright: '저작권 ©'
+      copyright: '저작권 ©',
+      creatingTrial: '체험 공간을 만드는 중…', trialUnavailable: '체험 공간을 만들지 못했습니다.',
+      sessionMissing: '유효한 세션이 반환되지 않았습니다.', requestFailed: '요청에 실패했습니다',
+      upgradeNote: '체험 공간은 유지됩니다. 이메일과 비밀번호를 설정하면 계정에 로그인할 수 있습니다.',
+      email: '이메일', name: '담당자 이름', company: '회사 또는 조직 (선택)',
+      password: '비밀번호', confirmPassword: '비밀번호 확인', later: '나중에',
+      upgradeSubmit: '계정 만들기', passwordMismatch: '비밀번호가 일치하지 않습니다.',
+      upgrading: '계정을 만드는 중…', upgraded: '계정이 생성되었습니다. 이 이메일로 로그인할 수 있습니다.',
+      upgradeFailed: '계정을 만들지 못했습니다. 다시 시도해 주세요.'
     }
   };
   let autoStarted = false;
@@ -338,7 +386,9 @@
                 ? 'ja'
                 : language === 'ko_KR'
                   ? 'ko'
-                  : 'zh-CN';
+                  : language === 'zh_CN'
+                    ? 'zh-CN'
+                    : 'es-MX';
     }
   }
 
@@ -400,14 +450,14 @@
     const language = window.localStorage.getItem(
       'cuplayer-admin-language'
     );
-    return AUTH_COPY[language] || AUTH_COPY.zh_CN;
+    return AUTH_COPY[language] || AUTH_COPY.es_ES;
   }
 
   function qrStyleCopy() {
     const language = window.localStorage.getItem(
       'cuplayer-admin-language'
     );
-    return QR_STYLE_COPY[language] || QR_STYLE_COPY.zh_CN;
+    return QR_STYLE_COPY[language] || QR_STYLE_COPY.es_ES;
   }
 
   function readCookie(name) {
@@ -579,7 +629,7 @@
     ) {
       throw new Error(
         (payload && (payload.message || payload.error?.desc)) ||
-          `请求失败 (${response.status})`
+          `${authCopy().requestFailed} (${response.status})`
       );
     }
     return payload.data || {};
@@ -637,7 +687,7 @@
     busy = true;
     if (button) {
       button.disabled = true;
-      button.textContent = '正在创建试用空间…';
+      button.textContent = authCopy().creatingTrial;
     }
     try {
       const data = await api('/auth/trial', {
@@ -647,7 +697,7 @@
         omitAuth: true
       });
       if (!data.token) {
-        throw new Error('服务端没有返回试用登录凭证');
+        throw new Error(authCopy().sessionMissing);
       }
       window.localStorage.setItem(TOKEN_KEY, data.token);
       writeSessionCookie(data.token);
@@ -667,7 +717,7 @@
       }
       enterCurrentWorkspace();
     } catch (error) {
-      setNotice(error.message || '暂时无法创建试用空间', 'error');
+      setNotice(error.message || authCopy().trialUnavailable, 'error');
       if (button) {
         button.disabled = false;
         button.textContent = authCopy().trial;
@@ -1594,27 +1644,28 @@
 
   function buildUpgradeDialog() {
     if (document.getElementById('qrveo-trial-upgrade-dialog')) return;
+    const copy = authCopy();
     const dialog = document.createElement('dialog');
     dialog.id = 'qrveo-trial-upgrade-dialog';
     dialog.className = 'qrveo-trial-dialog';
     dialog.innerHTML = `
       <form>
-        <h2>补登正式账号</h2>
-        <p>当前试用空间会原样保留。设置登录邮箱和密码后，可从 b 网站正常登录。</p>
-        <label for="qrveo-trial-email">登录邮箱</label>
+        <h2>${copy.upgrade}</h2>
+        <p>${copy.upgradeNote}</p>
+        <label for="qrveo-trial-email">${copy.email}</label>
         <input id="qrveo-trial-email" type="email" required maxlength="50" autocomplete="email">
-        <label for="qrveo-trial-name">联系人姓名</label>
+        <label for="qrveo-trial-name">${copy.name}</label>
         <input id="qrveo-trial-name" required maxlength="64" autocomplete="name">
-        <label for="qrveo-trial-company">公司/组织（选填）</label>
+        <label for="qrveo-trial-company">${copy.company}</label>
         <input id="qrveo-trial-company" maxlength="255" autocomplete="organization">
-        <label for="qrveo-trial-password">登录密码</label>
-        <input id="qrveo-trial-password" type="password" required minlength="8" maxlength="16" autocomplete="new-password">
-        <label for="qrveo-trial-password-confirm">确认密码</label>
-        <input id="qrveo-trial-password-confirm" type="password" required minlength="8" maxlength="16" autocomplete="new-password">
+        <label for="qrveo-trial-password">${copy.password}</label>
+        <input id="qrveo-trial-password" type="password" required minlength="8" maxlength="20" autocomplete="new-password" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{8,20}">
+        <label for="qrveo-trial-password-confirm">${copy.confirmPassword}</label>
+        <input id="qrveo-trial-password-confirm" type="password" required minlength="8" maxlength="20" autocomplete="new-password">
         <p class="qrveo-trial-dialog-status" role="status"></p>
         <div class="qrveo-trial-dialog-actions">
-          <button type="button" data-close>稍后再说</button>
-          <button type="submit">升级为正式账号</button>
+          <button type="button" data-close>${copy.later}</button>
+          <button type="submit">${copy.upgradeSubmit}</button>
         </div>
       </form>
     `;
@@ -1633,13 +1684,13 @@
         '#qrveo-trial-password-confirm'
       ).value;
       if (password !== confirmPassword) {
-        status.textContent = '两次输入的密码不一致。';
+        status.textContent = authCopy().passwordMismatch;
         return;
       }
       busy = true;
       const submit = dialog.querySelector('button[type="submit"]');
       submit.disabled = true;
-      submit.textContent = '正在升级…';
+      submit.textContent = authCopy().upgrading;
       status.textContent = '';
       try {
         const data = await api('/auth/trial/upgrade', {
@@ -1653,17 +1704,17 @@
           })
         });
         if (!data.token) {
-          throw new Error('服务端没有返回新的登录凭证');
+          throw new Error(authCopy().sessionMissing);
         }
         window.localStorage.setItem(TOKEN_KEY, data.token);
         window.localStorage.removeItem(TRIAL_KEY);
         dialog.close();
-        setNotice('正式账号已创建，可以直接使用这个邮箱登录。');
+        setNotice(authCopy().upgraded);
         window.setTimeout(() => window.location.reload(), 300);
       } catch (error) {
-        status.textContent = error.message || '升级失败，请稍后重试。';
+        status.textContent = error.message || authCopy().upgradeFailed;
         submit.disabled = false;
-        submit.textContent = '升级为正式账号';
+        submit.textContent = authCopy().upgradeSubmit;
       } finally {
         busy = false;
       }
@@ -1713,7 +1764,7 @@
 
   function localizedDynamicContentLabel(value) {
     const language =
-      window.localStorage.getItem('cuplayer-admin-language') || 'zh_CN';
+      window.localStorage.getItem('cuplayer-admin-language') || 'es_ES';
     const source = String(value || '').trim();
     if (!source) return '';
     for (const group of Object.values(DYNAMIC_CONTENT_LABELS)) {

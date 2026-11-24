@@ -2,10 +2,10 @@
 chcp 65001 >nul
 setlocal enabledelayedexpansion
 cd /d "%~dp0app"
-title QRveo 本地网站
+title QRVidea 本地网站
 
 echo ============================================
-echo   QRveo 本地网站启动器
+echo   QRVidea 本地网站启动器
 echo ============================================
 echo.
 
@@ -67,7 +67,7 @@ if defined BUSY (
 
 rem ---- 4. 启动服务（独立窗口，最小化）----
 echo [1/2] 正在启动服务 ...
-start "QRveo 服务 - 关闭此窗口即停止网站" /min cmd /c "%PY% -u server.py 1>>data\server.log 2>>data\server-error.log"
+start "QRVidea 服务 - 关闭此窗口即停止网站" /min cmd /c "%PY% -u server.py 1>>data\server.log 2>>data\server-error.log"
 
 set "READY="
 for /l %%i in (1,1,40) do (
@@ -107,7 +107,7 @@ echo   启动完成
 echo   本机访问 : http://127.0.0.1:%PORT%/
 if defined LANIP echo   手机访问 : http://!LANIP!:%PORT%/  ^(需同一 WiFi^)
 echo.
-echo   停止网站 : 关闭任务栏里最小化的 "QRveo 服务" 窗口
+echo   停止网站 : 关闭任务栏里最小化的 "QRVidea 服务" 窗口
 echo   日志位置 : app\data\server.log
 echo ============================================
 echo.

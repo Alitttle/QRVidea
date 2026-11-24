@@ -20,10 +20,11 @@ export type UploadCredentialResult = {
 };
 
 export interface StorageProvider {
-  getVideoUploadCredential(): Promise<UploadCredentialResult | null>;
+  getVideoUploadCredential(maxBytes?: number): Promise<UploadCredentialResult | null>;
   getMaterialUploadCredential(
     userId: string,
     hasDate?: boolean,
+    maxBytes?: number,
   ): Promise<UploadCredentialResult | null>;
   uploadObject(options: {
     bucket: 'video' | 'mp4' | 'material';

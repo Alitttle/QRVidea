@@ -6,6 +6,7 @@ import config from '../config';
 import { EncodeQueueItem, EncodeQueueService } from './encode-queue.service';
 import { EncodeJobResources } from './job-runner.interface';
 import { K8sJobRunner } from './k8s-job-runner';
+import { isScfEncoder } from './scf.protocol';
 
 const DISPATCH_INTERVAL_MS = 3000;
 
@@ -30,7 +31,7 @@ export class EncodeDispatcherService {
 
   /** 仅 private + 非 compose 时由 Interval 触发 */
   isEnabled(): boolean {
-    return config.deployMode === 'private' && config.deployTarget !== 'compose';
+    return !isScfEncoder() && config.deployMode === 'private' && config.deployTarget !== 'compose';
   }
 
   @Interval(DISPATCH_INTERVAL_MS)

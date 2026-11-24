@@ -2,17 +2,18 @@ import { useStyle } from "~/hooks/use-style";
 import { CssVarKey } from "~/hooks/use-style/enum";
 import type { BrandInfo } from "~/interface/brand";
 import { isLightColor } from "~/utils/color";
+import { withWatchBase } from "~/utils/watch-base";
 
 export const useBrandStore = defineStore("brand", () => {
   const { setCssVar } = useStyle();
 
   const defaultBrand: BrandInfo = {
     id: 0,
-    name: "kingsway",
+    name: "QRVidea",
     pageBackgroundColor: "#ffffff",
     logo: "",
-    favicon: "/favicon.ico",
-    buttonColor: "#5C00CB",
+    favicon: withWatchBase("/qrvidea.svg#mark", useRuntimeConfig().app.baseURL),
+    buttonColor: "#064E3B",
     buttonTextColor: "#ffffff",
   };
 

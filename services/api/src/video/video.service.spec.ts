@@ -131,6 +131,7 @@ describe('VideoService', () => {
   let mockVideoMonthlyRepo: jest.Mocked<Repository<any>>;
   const mockSession: import('../types/request').UserForToken = {
     userid: 'test-user-id',
+    ccUserId: 'test-user-id',
     username: 'test-username',
     email: 'test-email',
     name: 'Test User',
@@ -149,6 +150,7 @@ describe('VideoService', () => {
     // Create mock repositories and Redis
     const mockUserRepository = {
       exists: jest.fn(),
+      findOne: jest.fn().mockResolvedValue({ userId: 'test-user-id', packagetypeId: 3 }),
     };
 
     const mockUploadVideoQueueRepository = {
@@ -238,6 +240,7 @@ describe('VideoService', () => {
     };
 
     encoderService = {
+      validateTrialUpload: jest.fn().mockResolvedValue(undefined),
       scheduleEncodeAfterUpload: jest.fn(),
     };
 
@@ -705,7 +708,7 @@ describe('VideoService', () => {
       });
     });
 
-    it('writes a published video_pool row when encoder is disabled', async () => {
+    it('keeps an uploaded video pending review when encoder is disabled', async () => {
       const enabled = config.encoder.enabled;
       Object.defineProperty(config.encoder, 'enabled', {
         value: false,
@@ -748,7 +751,7 @@ describe('VideoService', () => {
         const saved = mockVideoRepo.save.mock.calls[0][0] as Video_Pool;
         expect(saved.video_pool_id).toBe(videoPoolId);
         expect(saved.userid).toBe(userid);
-        expect(saved.status).toBe(VideoPoolStatus.PUBLISHED);
+        expect(saved.status).toBe(VideoPoolStatus.WAITING_REVIEW);
         expect(saved.status).not.toBe(VideoPoolStatus.USER_DELETED);
         expect(saved.cataid).toBe('1');
         expect(saved.field1).toBe('');
@@ -1284,6 +1287,7 @@ describe('VideoService', () => {
         { video_pool_id: vPoolId },
         {
           ext: expect.stringContaining('"title":"【第十三节】关系与逻辑.mp4"'),
+          describ: 'Updated video introduction',
           lmodify: expect.any(String),
         },
       );
@@ -1789,15 +1793,13 @@ describe('VideoService', () => {
   });
 
   describe('saveVideoBase - 标题', () => {
-    it('still succeeds when preview cache clean times out', async () => {
+    it('cleans the current video cache after saving a title', async () => {
       mockVideoRepo.findOne.mockResolvedValue({
         video_pool_id: 'v1234567890',
         ext: '{}',
       });
       mockVideoRepo.update.mockResolvedValue({ affected: 1 } as any);
-      (service as any).hlsApiService.cleanPreviewVideoCache.mockRejectedValue(
-        new Error('HLS API request timeout'),
-      );
+      const cleanCache = (service as any).cacheManagerService.cleanVideoCache;
 
       const result = await service.saveVideoBase('test-user-id', {
         videoPoolId: 'v1234567890_a',
@@ -1805,6 +1807,7 @@ describe('VideoService', () => {
       });
 
       expect(result.success).toBe(true);
+      expect(cleanCache).toHaveBeenCalledWith('v1234567890');
       expect(mockVideoRepo.update).toHaveBeenCalledWith(
         { video_pool_id: 'v1234567890_a' },
         expect.objectContaining({ title: '新标题' }),

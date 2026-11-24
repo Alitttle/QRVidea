@@ -103,7 +103,7 @@
       const response = await fetch('/api/analytics.csv?' + applied, { headers: { 'X-Workspace-ID': me.workspace.id } });
       if (!response.ok) { const error = await response.json(); throw new Error(t(error.code || 'errorGeneric')); }
       const url = URL.createObjectURL(await response.blob());
-      const link = document.createElement('a'); link.href = url; link.download = `qrveo-${data.start}-${data.end}.csv`; link.click();
+      const link = document.createElement('a'); link.href = url; link.download = `qrvidea-${data.start}-${data.end}.csv`; link.click();
       setTimeout(() => URL.revokeObjectURL(url), 30000); status(t('analyticsExported'));
     } catch (error) { status(error.name === 'TypeError' ? t('errorConnection') : error.message || t('errorConnection'), true); }
     finally { loading = false; controls(); }

@@ -1,0 +1,96 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "browser": "157.0.8103.79",
+  "checks": {
+    "noMediaFileOnLoad": {
+      "pass": true,
+      "detail": []
+    },
+    "layout": {
+      "pass": true,
+      "detail": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "ctaBottom": 455,
+        "ctaHit": true,
+        "totalHeight": 1150
+      }
+    },
+    "renderer": {
+      "pass": true,
+      "detail": "2d"
+    },
+    "preview-photo": {
+      "pass": true,
+      "detail": [
+        600,
+        800
+      ]
+    },
+    "qrAndDirectExample": {
+      "pass": true,
+      "detail": "qr"
+    },
+    "textEntry": {
+      "pass": true,
+      "detail": "audio"
+    },
+    "restore3DAfterLowFps": {
+      "pass": true,
+      "detail": {
+        "frames": 30,
+        "dpr": 1.35,
+        "drawCalls": 52,
+        "triangles": 11583,
+        "progress": 0.8770582346054443,
+        "visible": true,
+        "reducedMotion": false,
+        "mobile": true,
+        "parallaxX": 0,
+        "parallaxY": 0,
+        "focus": null,
+        "hover": null,
+        "targetFps": 30
+      }
+    },
+    "consoleAndHttp": {
+      "pass": true,
+      "detail": {
+        "errors": [],
+        "httpErrors": []
+      }
+    }
+  },
+  "autoFallbackMs": 5929,
+  "browserUA": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.7390.37 Mobile Safari/537.36",
+  "performance": {
+    "domContentLoadedMs": 25,
+    "loadMs": 125,
+    "fcpMs": 524,
+    "lcpMs": 524,
+    "timeToWebglReadyMs": 675,
+    "transferBytes": 436104,
+    "resourceCount": 15,
+    "startupRequests": [
+      "/hero-demo/assets/glass-wave.webp",
+      "/hero-demo/assets/manrope-latin.woff2",
+      "/hero-demo/assets/preview.css",
+      "/hero-demo/hero.css",
+      "/hero-demo/assets/demo-qr.png",
+      "/hero-demo/assets/qrvidea.webp",
+      "/hero-demo/hero.js",
+      "/hero-demo/media.js",
+      "/hero-demo/scene.js",
+      "/hero-demo/assets/flor-poster.webp",
+      "/hero-demo/assets/sendero.webp",
+      "/hero-demo/vendor/three.module.min.js",
+      "/hero-demo/geometry.js",
+      "/hero-demo/assets/brand-mark.png",
+      "/hero-demo/vendor/three.core.min.js"
+    ]
+  }
+}

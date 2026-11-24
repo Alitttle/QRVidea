@@ -1,7 +1,6 @@
 jest.mock('../common/decorators/redisCache', () => {
-  const actual = jest.requireActual('../common/decorators/redisCache');
   return {
-    ...actual,
+    RedisCache: () => (_target: object, _key: string | symbol, descriptor: PropertyDescriptor) => descriptor,
     deleteRedisCache: jest.fn().mockResolvedValue(1),
   };
 });
@@ -20,7 +19,6 @@ import { ViewerToUser } from './entity/viewer-to-user.entity';
 import { VTagService } from './vtag.service';
 import { VTag } from './entity/vtag.entity';
 import { WhitelistService } from '../video-column/whitelist.service';
-import { CensorService } from '../censor/censor.service';
 import { OAuthProvider, ViewerOAuth } from './entity/viewer-oauth.entity';
 import { DeleteResult } from 'typeorm';
 import { ViewerLoginSource } from './viewer-login-source';
@@ -122,10 +120,6 @@ describe('ViewerService', () => {
         {
           provide: WhitelistService,
           useValue: mockWhitelistService,
-        },
-        {
-          provide: CensorService,
-          useValue: { checkDefaultBadword: jest.fn().mockResolvedValue({ ok: true }) },
         },
       ],
     }).compile();

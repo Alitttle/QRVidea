@@ -14,7 +14,7 @@
       coreExplore: 'Explorar plantillas',
       coreMediaAlt: 'Presentación multimedia con archivos de video, imágenes y PDF, un reproductor con paisaje costero y una tarjeta de preguntas ilustrativa.',
       coreDynamicAlt: 'Frasco de cuidado de la piel con una etiqueta QR, flores y hojas bajo luz natural.',
-      coreEditorAlt: 'Captura real de la biblioteca de QRveo con 35 plantillas de página y el editor visual al fondo.',
+      coreEditorAlt: 'Captura real de la biblioteca de QRVidea con 35 plantillas de página y el editor visual al fondo.',
     },
     en: {
       coreTitle: 'Much more than a QR code.', // taste-skill-ignore: direct translation of the headline in the supplied brief.
@@ -28,7 +28,7 @@
       coreExplore: 'Explore templates',
       coreMediaAlt: 'Multimedia presentation with video, image and PDF files, a coastal video player and an illustrative question card.',
       coreDynamicAlt: 'Skincare bottle with a QR label, flowers and leaves in natural light.',
-      coreEditorAlt: 'Real screenshot of the QRveo library with 35 page templates and the visual editor in the background.',
+      coreEditorAlt: 'Real screenshot of the QRVidea library with 35 page templates and the visual editor in the background.',
     },
     'zh-CN': {
       coreTitle: '不止是一个二维码。',
@@ -42,7 +42,7 @@
       coreExplore: '探索模板',
       coreMediaAlt: '多媒体展示图，包含视频、图片与 PDF 文件列表、海岸风景播放器和示意问答卡片。',
       coreDynamicAlt: '自然光下的护肤瓶，瓶身贴有二维码标签，周围摆放花朵与绿叶。',
-      coreEditorAlt: 'QRveo 模板库真实截图，展示 35 套整页模板及后方的可视化编辑器。',
+      coreEditorAlt: 'QRVidea 模板库真实截图，展示 35 套整页模板及后方的可视化编辑器。',
     },
   });
   const localizeImages = () => section.querySelectorAll('[data-core-alt]').forEach(image => {

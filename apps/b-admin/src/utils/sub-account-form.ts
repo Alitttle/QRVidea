@@ -35,4 +35,4 @@ export function isSubAccountFieldRequired(
 }
 
 /** 子账号登录密码上限，交给 `PwcInput` 的 `maxlength` / `show-word-limit` 展示。 */
-export const SUB_ACCOUNT_PASSWORD_MAX_LENGTH = 16;
+export const SUB_ACCOUNT_PASSWORD_MAX_LENGTH = 20;

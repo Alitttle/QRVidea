@@ -1,4 +1,13 @@
 import { BadRequestException, HttpException } from '@nestjs/common';
+jest.mock('../common/initRedis', () => ({
+  __esModule: true,
+  default: jest.fn().mockResolvedValue({
+    get: jest.fn().mockResolvedValue(null),
+    setex: jest.fn().mockResolvedValue('OK'),
+    del: jest.fn().mockResolvedValue(1),
+    status: 'ready',
+  }),
+}));
 import { Test, TestingModule } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { CustomDomainService } from './custom-domain.service';

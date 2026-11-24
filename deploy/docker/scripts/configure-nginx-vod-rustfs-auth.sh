@@ -34,7 +34,7 @@ ensure_buckets_private() {
   for b in "${BUCKETS[@]}"; do
     "${mc_bin}" mb -p "local/${b}" 2>/dev/null || true
     # 强制私有：禁止匿名 download（nginx-vod 用 AK/SK SigV4 拉流）
-    "${mc_bin}" anonymous set none "local/${b}" || true
+    "${mc_bin}" anonymous set none "local/${b}" || exit 1
   done
   log "buckets private: ${BUCKETS[*]}"
 }
@@ -72,10 +72,10 @@ spec:
               mc alias set local "\${S3_ENDPOINT}" "\${S3_ACCESS_KEY}" "\${S3_SECRET_KEY}"
               for b in vod-upload vod-mp4; do
                 mc mb -p "local/\$b" || true
-                mc anonymous set none "local/\$b" || true
+                mc anonymous set none "local/\$b" || exit 1
               done
               mc mb -p local/vod-material || true
-              mc anonymous set download local/vod-material || true
+              mc anonymous set none local/vod-material || exit 1
               echo ok
 EOF
   kubectl -n "${NS}" wait --for=condition=complete job/rustfs-nginx-vod-auth --timeout=120s \
@@ -104,10 +104,10 @@ if command -v docker >/dev/null 2>&1; then
       mc alias set local '${ENDPOINT}' \"\${S3_ACCESS_KEY}\" \"\${S3_SECRET_KEY}\" &&
       for b in vod-upload vod-mp4; do
         mc mb -p local/\$b || true
-        mc anonymous set none local/\$b || true
+        mc anonymous set none local/\$b || exit 1
       done
       mc mb -p local/vod-material || true
-      mc anonymous set download local/vod-material || true
+      mc anonymous set none local/vod-material || exit 1
     "
   exit 0
 fi

@@ -1,0 +1,152 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "browser": "26.0",
+  "checks": {
+    "noMediaFileOnLoad": {
+      "pass": true,
+      "detail": []
+    },
+    "layout": {
+      "pass": true,
+      "detail": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "ctaBottom": 452,
+        "ctaHit": true,
+        "totalHeight": 1144
+      }
+    },
+    "renderer": {
+      "pass": true,
+      "detail": "webgl"
+    },
+    "preview-photo": {
+      "pass": true,
+      "detail": [
+        600,
+        800
+      ]
+    },
+    "qrAndDirectExample": {
+      "pass": true,
+      "detail": "qr"
+    },
+    "textEntry": {
+      "pass": true,
+      "detail": "audio"
+    },
+    "consoleAndHttp": {
+      "pass": true,
+      "detail": {
+        "errors": [],
+        "httpErrors": []
+      }
+    }
+  },
+  "defaultSceneTimeline": [
+    {
+      "elapsedMs": 7003,
+      "renderer": "webgl",
+      "reason": "default",
+      "frames": 0,
+      "visible": true
+    },
+    {
+      "elapsedMs": 10169,
+      "renderer": "webgl",
+      "reason": "default",
+      "frames": 0,
+      "visible": true
+    },
+    {
+      "elapsedMs": 13871,
+      "renderer": "webgl",
+      "reason": "default",
+      "frames": 12,
+      "visible": true
+    },
+    {
+      "elapsedMs": 17089,
+      "renderer": "webgl",
+      "reason": "default",
+      "frames": 13,
+      "visible": true
+    },
+    {
+      "elapsedMs": 17856,
+      "renderer": "webgl",
+      "reason": "default",
+      "frames": 36,
+      "visible": true
+    },
+    {
+      "elapsedMs": 18626,
+      "renderer": "webgl",
+      "reason": "default",
+      "frames": 59,
+      "visible": true
+    }
+  ],
+  "autoFallbackMs": null,
+  "browserUA": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1",
+  "performance": {
+    "domContentLoadedMs": 133,
+    "loadMs": 135,
+    "fcpMs": 78,
+    "lcpMs": null,
+    "timeToWebglReadyMs": 3839,
+    "transferBytes": 431631,
+    "resourceCount": 14,
+    "startupRequests": [
+      "/hero-demo/assets/glass-wave.webp",
+      "/hero-demo/assets/manrope-latin.woff2",
+      "/hero-demo/hero.css",
+      "/hero-demo/assets/preview.css",
+      "/hero-demo/hero.js",
+      "/hero-demo/assets/qrvidea.webp",
+      "/hero-demo/assets/demo-qr.png",
+      "/hero-demo/media.js",
+      "/hero-demo/assets/flor-poster.webp",
+      "/hero-demo/assets/sendero.webp",
+      "/hero-demo/scene.js",
+      "/hero-demo/geometry.js",
+      "/hero-demo/vendor/three.module.min.js",
+      "/hero-demo/vendor/three.core.min.js"
+    ]
+  },
+  "gpu": "Apple GPU",
+  "renderSample": {
+    "elapsedSeconds": 3.02,
+    "renderedFrames": 91,
+    "fps": 30.2,
+    "scene": {
+      "frames": 174,
+      "dpr": 1.35,
+      "drawCalls": 52,
+      "triangles": 11583,
+      "progress": 0.42999999999956895,
+      "visible": true,
+      "reducedMotion": false,
+      "mobile": true,
+      "parallaxX": 0,
+      "parallaxY": 0,
+      "focus": null,
+      "hover": null,
+      "targetFps": 30
+    }
+  },
+  "emptyDocumentRAF": {
+    "frames": 90,
+    "milliseconds": 2213,
+    "fps": 40.7
+  },
+  "singleWebglClearRAF": {
+    "frames": 283,
+    "milliseconds": 2206,
+    "fps": 128.3
+  }
+}
