@@ -19,7 +19,7 @@ gtag('js', new Date());
   <link rel="stylesheet" href="/auth.css?v=20261029-2">
   <script src="/i18n.js?v=20261029-trial-benefits-v1" defer></script>
   <script src="/backend.js?v=20261029-trial-session-v2" defer></script>
-  <script src="/auth.js?v=20261029-trial-session-v2" defer></script>
+  <script src="/auth.js?v=20261125-login-captcha" defer></script>
   <script src="/password-controls.js" defer></script>
 </head>
 <body class="auth-page">
@@ -51,6 +51,16 @@ gtag('js', new Date());
           <button type="button" class="text-button" data-toggle-password="password" aria-controls="password" aria-pressed="false" data-i18n="showPassword">Mostrar</button>
         </div>
         <p id="auth-password-hint" class="library-note" data-i18n="passwordPolicy" hidden>Entre 8 y 20 caracteres.</p>
+        <div id="login-captcha" hidden>
+          <label for="login-captcha-answer" id="login-captcha-label">Código de verificación</label>
+          <div class="password-field">
+            <input id="login-captcha-answer" type="text" maxlength="4" pattern="[A-Za-z0-9]{4}" autocomplete="off" autocapitalize="characters">
+            <button type="button" class="text-button" id="login-captcha-refresh">
+              <img id="login-captcha-image" width="104" height="38" alt="" hidden>
+              <span id="login-captcha-refresh-text">Actualizar</span>
+            </button>
+          </div>
+        </div>
         <button class="primary" type="submit" id="auth-submit"></button>
       </form>
       <p id="auth-status" role="status" aria-live="polite"></p>

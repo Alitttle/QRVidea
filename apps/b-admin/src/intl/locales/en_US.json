@@ -2707,6 +2707,14 @@
     "load_failed": "Could not load review history"
   },
   "auth_modal": {
+    "captcha_label": "Verification code",
+    "captcha_placeholder": "Letters and numbers",
+    "captcha_refresh": "Refresh code",
+    "captcha_loading": "Loading…",
+    "captcha_retry": "Reload code",
+    "captcha_required": "Enter the 4 characters from the image.",
+    "captcha_invalid": "The code was incorrect or expired. Enter the new code.",
+    "captcha_unavailable": "The code did not load. Click to get a new one.",
     "eyebrow": "QRVidea · WORKSPACE",
     "login_title": "Sign in to the console",
     "login_description": "Use your existing account to keep managing content.",

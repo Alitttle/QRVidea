@@ -1,9 +1,6 @@
 (function () {
   'use strict';
 
-  const backendHost = window.location.hostname || '127.0.0.1';
-  const backendProtocol =
-    window.location.protocol === 'https:' ? 'https:' : 'http:';
   const runtime =
     window.__QRVEO_A_RUNTIME__ &&
     typeof window.__QRVEO_A_RUNTIME__ === 'object'
@@ -42,13 +39,11 @@
     return ['Lax', 'Strict', 'None'].includes(value) ? value : 'Lax';
   }
 
-  const localAdminOrigin = `${backendProtocol}//${backendHost}:8090`;
-  const localApiOrigin = `${backendProtocol}//${backendHost}:30015`;
   const authCookieDomain = runtimeCookieDomain(runtime.authCookieDomain);
   const authCookieSameSite = runtimeSameSite(runtime.authCookieSameSite);
   const config = Object.freeze({
-    adminOrigin: runtimeOrigin(runtime.adminOrigin, localAdminOrigin),
-    apiOrigin: runtimeOrigin(runtime.apiOrigin, localApiOrigin),
+    adminOrigin: runtimeOrigin(runtime.adminOrigin, `${window.location.origin}/app`),
+    apiOrigin: runtimeOrigin(runtime.apiOrigin, `${window.location.origin}/backend-api`),
     authCookieDomain,
     authCookieSameSite,
     dashboardHash: '#/secure/overview'

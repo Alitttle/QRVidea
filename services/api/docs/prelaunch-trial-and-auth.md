@@ -14,6 +14,10 @@
 | CAPTCHA_TOO_MANY_REQUESTS | 频率/次数超限 |
 | CAPTCHA_SEND_FAILED | 发送失败 |
 
+邮箱注册 `POST /auth/register/email` 与注册验证码 `POST /auth/send-email-code` 的邮箱必填、邮箱格式校验使用西语默认提示。注册的密码必填提示也使用西语。原有 HTTP 400 和 `message` 数组格式保持一致。
+
+邮箱登录先调用 `GET /auth/login-captcha`。响应带 `Cache-Control: no-store`，其中 `data.captchaId` 是挑战标识，`data.imgBase64` 是 SVG 文本。随后向 `POST /auth/login` 发送邮箱、密码、`captchaId` 和 `captchaAnswer`。挑战在 Redis 7 保留 180 秒，第一次校验后即消费。错误、过期或未提交验证码时需获取新图。发布时应一并更新 API 和所有邮箱登录页面。
+
 ## 云端 Stripe 配置
 
 仅非 private 部署读取以下环境变量，去除首尾空白；缺省时沿用对应环境配置，当前脱敏配置中的值为空。私有部署忽略这些变量并保持支付关闭。

@@ -30,7 +30,7 @@ const local = [],
 let offset = 0;
 for (const file of files) {
   const name = Buffer.from(file),
-    data = fs.readFileSync(path.join(root, file)),
+    data = Buffer.from(fs.readFileSync(path.join(root, file), 'utf8').replace(/\r\n/g, '\n')),
     compressed = deflateRawSync(data),
     crc = crc32(data);
   const header = Buffer.alloc(30);

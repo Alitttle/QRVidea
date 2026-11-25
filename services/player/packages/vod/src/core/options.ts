@@ -227,7 +227,7 @@ function convertPosterToWebp(thumbnailUrl: string): string {
 	return thumbnailUrl + separator + 'imageMogr2/format/webp'
 }
 
-export function transformRemoteConfigToOptions(remote: VideoDetail): VodPlayerOptions {
+export function transformRemoteConfigToOptions(remote: VideoDetail, preferLightStartup = false): VodPlayerOptions {
 	const { player } = remote
 	const forms = player.forms
 
@@ -235,7 +235,7 @@ export function transformRemoteConfigToOptions(remote: VideoDetail): VodPlayerOp
 		autoplay: !!player.isAutoPlay,
 		muted: !!player.isMute,
 		poster: convertPosterToWebp(player.thumbnailUrl),
-		source: selectPlaybackSource(remote),
+		source: selectPlaybackSource(remote, preferLightStartup),
 		forms
 	}
 }

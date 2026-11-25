@@ -1,4 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
+import request from 'supertest';
 import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
 import { CodeAuthGuard } from './guards/code.guard';
@@ -16,7 +17,7 @@ import {
   ChangePasswordDto,
   ValidateEmailDto,
 } from './dto/auth.dto';
-import { HttpException, HttpStatus } from '@nestjs/common';
+import { HttpException, HttpStatus, ValidationPipe } from '@nestjs/common';
 
 // Mock the guards
 jest.mock('./guards/code.guard');
@@ -34,6 +35,7 @@ jest.mock('../common/initRedis', () => ({
 }));
 
 describe('AuthController', () => {
+  let testModule: TestingModule;
   let controller: AuthController;
   let authService: jest.Mocked<AuthService>;
 
@@ -54,6 +56,8 @@ describe('AuthController', () => {
   // Create mock for AuthService
   const createMockAuthService = () => ({
     createCaptcha: jest.fn(),
+    createLoginCaptcha: jest.fn(),
+    consumeLoginCaptcha: jest.fn(),
     validateCaptcha: jest.fn(),
     sendPhoneCode: jest.fn(),
     sendEmailCode: jest.fn(),
@@ -83,6 +87,7 @@ describe('AuthController', () => {
       .compile();
 
     controller = module.get<AuthController>(AuthController);
+    testModule = module;
     authService = module.get(AuthService);
   });
 
@@ -92,6 +97,45 @@ describe('AuthController', () => {
 
   it('should be defined', () => {
     expect(controller).toBeDefined();
+  });
+
+  it('returns Spanish validation errors from the email registration endpoints', async () => {
+    const app = testModule.createNestApplication();
+    app.useGlobalPipes(new ValidationPipe({
+      whitelist: true,
+      transform: true,
+      forbidNonWhitelisted: true,
+      transformOptions: { enableImplicitConversion: true },
+    }));
+    try {
+      await app.init();
+      const server = request(app.getHttpServer());
+      const register = await server.post('/auth/register/email')
+        .set('Accept-Language', 'es-MX')
+        .send({})
+        .expect(400);
+      expect(register.body.message).toEqual(expect.arrayContaining([
+        'Introduce tu correo electrónico.',
+        'Introduce un correo electrónico válido.',
+        'Introduce tu contraseña.',
+      ]));
+      expect(register.body.message.join(' ')).not.toMatch(/\p{Script=Han}/u);
+
+      for (const [path, body] of [
+        ['/auth/register/email', { email: 'invalido', password: 'ExamplePass1' }],
+        ['/auth/send-email-code', { email: 'invalido' }],
+      ] as const) {
+        const invalid = await server.post(path)
+          .set('Accept-Language', 'es-MX')
+          .send(body)
+          .expect(400);
+        expect(invalid.body.message).toEqual(['Introduce un correo electrónico válido.']);
+      }
+      expect(authService.registerByEmail).not.toHaveBeenCalled();
+      expect(authService.sendEmailCode).not.toHaveBeenCalled();
+    } finally {
+      await app.close();
+    }
   });
 
   describe('getCaptcha', () => {
@@ -276,6 +320,8 @@ describe('AuthController', () => {
     const loginDto: LoginDto = {
       email: 'test@example.com',
       password: 'password123',
+      captchaId: '00000000-0000-0000-0000-000000000000',
+      captchaAnswer: 'AB23',
     };
 
     it('should login user successfully', async () => {
@@ -285,7 +331,14 @@ describe('AuthController', () => {
       const result = await controller.login(loginDto);
 
       expect(authService.login).toHaveBeenCalledWith(loginDto);
+      expect(authService.consumeLoginCaptcha).toHaveBeenCalledWith(loginDto.captchaId, loginDto.captchaAnswer);
       expect(result).toEqual(mockResult);
+    });
+
+    it('does not attempt credential login when the challenge is rejected', async () => {
+      authService.consumeLoginCaptcha.mockRejectedValue(new HttpException('Invalid challenge', HttpStatus.BAD_REQUEST));
+      await expect(controller.login(loginDto)).rejects.toThrow('Invalid challenge');
+      expect(authService.login).not.toHaveBeenCalled();
     });
 
     it('should handle login failure', async () => {

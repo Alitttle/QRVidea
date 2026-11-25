@@ -5,6 +5,7 @@ import {
   Post,
   UseGuards,
   Headers,
+  Header,
   Ip,
   Req,
 } from '@nestjs/common';
@@ -80,6 +81,14 @@ export class AuthController {
   @ApiPortResult(GetCaptchaResDto)
   getCaptcha() {
     return this.authService.createCaptcha();
+  }
+
+  @Get('login-captcha')
+  @Header('Cache-Control', 'no-store')
+  @ApiOperation({ summary: 'Generate an image challenge for email login' })
+  @ApiPortResult(GetCaptchaResDto)
+  getLoginCaptcha(@Ip() ip: string) {
+    return this.authService.createLoginCaptcha(ip);
   }
 
   @ApiOperation({ summary: '获取注册签名接口，用于手机获取短信验证码' })
@@ -198,7 +207,8 @@ export class AuthController {
     description: '登录',
   })
   @ApiPortResult(LoginResDto)
-  login(@Body() loginDto: LoginDto) {
+  async login(@Body() loginDto: LoginDto) {
+    await this.authService.consumeLoginCaptcha(loginDto.captchaId, loginDto.captchaAnswer);
     return this.authService.login(loginDto);
   }
 

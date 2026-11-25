@@ -20,6 +20,7 @@ import { isMobile } from '@packages/utils/js'
 import isNil from 'lodash-es/isNil'
 import { get } from 'svelte/store'
 import { formatLanguageTrack } from './utils/language-track'
+import { recordWatchStartup } from './utils/watch-startup-timing'
 import type VodPlayerCore from './vod-player-core'
 
 /** 只依赖验密入口，避免与 password-flow 循环引用。 */
@@ -163,7 +164,10 @@ export function applyVideoDetail(core: VodPlayerCore, videoDetail: VideoDetail, 
 	core.store.vipInfo.set(videoDetail.vipInfo)
 	core.remoteConfig = videoDetail
 
-	const remoteOptions = transformRemoteConfigToOptions(videoDetail)
+	const mobileWatch = options.isSeoPage && !options.isEmbed && (options.forceMobile ?? isMobile)
+	const watchQuery = mobileWatch ? new URLSearchParams(window.location.search) : undefined
+	const preferLightStartup = Boolean(mobileWatch && watchQuery?.get('startupBaseline') !== '1')
+	const remoteOptions = transformRemoteConfigToOptions(videoDetail, preferLightStartup)
 	core.playerOptions = mergeRemoteOptions(remoteOptions, options)
 
 	const { source, muted, volume, poster } = core.playerOptions
@@ -190,6 +194,10 @@ export function applyVideoDetail(core: VodPlayerCore, videoDetail: VideoDetail, 
 	}
 
 	if (source) {
+		if (watchQuery?.get('startupDiagnostics') === '1') {
+			const video = core.player!.getVideoElement()
+			if (video) recordWatchStartup(video, source)
+		}
 		core.player!.source = source
 	}
 	if (!isNil(muted)) {

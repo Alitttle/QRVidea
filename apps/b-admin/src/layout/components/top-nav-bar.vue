@@ -206,7 +206,7 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { storeToRefs } from 'pinia';
 import router from '@/router';
 import { switchAppLanguage, useI18n } from '@/intl/i18n';
-import { useSystemSettingStore, Language } from '@/store/system-setting';
+import { ADMIN_LANGUAGES, useSystemSettingStore, type Language } from '@/store/system-setting';
 import { resolveTrialAccess } from '@/utils/trial-access';
 import { getStoredAuthToken } from '@/utils/auth-session';
 import { HAS_SUPPORT_CHANNEL, SUPPORT_CHANNEL_URL } from '@/constants/brand';
@@ -232,15 +232,6 @@ const avatarText = computed(() => {
 
 // 试用入口只对专业版（或未开通更高档位）可见，其它档位不展示
 const trialAccess = computed(() => resolveTrialAccess(userInfo.value?.packageType));
-
-const LANGUAGE_ORDER: Language[] = [
-  Language.ES_ES,
-  Language.ZH_CN,
-  Language.ZH_TW,
-  Language.EN_US,
-  Language.KO_KR,
-  Language.JA_JP
-];
 
 type ToolMenuName = '' | 'designHelp' | 'language' | 'user';
 
@@ -342,7 +333,7 @@ const openHelp = (value: string) => {
 };
 
 const languageOptions = computed(() =>
-  LANGUAGE_ORDER.map((value) => ({
+  ADMIN_LANGUAGES.map((value) => ({
     value,
     label: t(`common_nav.lang_${value}`)
   }))

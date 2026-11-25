@@ -19,6 +19,10 @@ const { run } = require('./lib/process');
 const { pull } = require('./lib/pull');
 const { PresignedStorage } = require('./lib/presigned');
 
+const FRAME_RATE = 30;
+const HLS_SEGMENT_SECONDS = 2;
+const HLS_KEYFRAME_INTERVAL = String(FRAME_RATE * HLS_SEGMENT_SECONDS);
+
 function integer(value, fallback, min, max) {
   const n = value === undefined ? fallback : Number(value);
   if (!Number.isSafeInteger(n) || n < min || n > max)
@@ -296,7 +300,7 @@ function createHandler(overrides = {}) {
             '-threads',
             String(config.threads),
             '-r',
-            '30',
+            String(FRAME_RATE),
             '-b:v',
             `${v.bitrate}k`,
             '-maxrate',
@@ -304,13 +308,13 @@ function createHandler(overrides = {}) {
             '-bufsize',
             `${v.bitrate * 4}k`,
             '-g',
-            '180',
+            HLS_KEYFRAME_INTERVAL,
             '-keyint_min',
-            '180',
+            HLS_KEYFRAME_INTERVAL,
             '-sc_threshold',
             '0',
             '-force_key_frames',
-            'expr:gte(t,n_forced*4)',
+            `expr:gte(t,n_forced*${HLS_SEGMENT_SECONDS})`,
             '-c:a',
             'aac',
             '-b:a',
@@ -346,7 +350,9 @@ function createHandler(overrides = {}) {
             '-f',
             'hls',
             '-hls_time',
-            '4',
+            String(HLS_SEGMENT_SECONDS),
+            '-hls_flags',
+            'independent_segments',
             '-hls_playlist_type',
             'vod',
             '-hls_list_size',

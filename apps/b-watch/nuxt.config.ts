@@ -247,7 +247,8 @@ export default defineNuxtConfig({
       //   },
       // ],
     },
-    cdnURL: publicPath,
+    // 同源资源沿用 app.baseURL，避免 /watch 下从根路径重复加载入口模块。
+    cdnURL: publicPath === "/" ? "" : publicPath,
   },
 
   devtools: { enabled: false },
@@ -266,6 +267,8 @@ export default defineNuxtConfig({
       /** 构建时间 */
       buildTime,
       playerScriptUrl: process.env.NUXT_PUBLIC_PLAYER_SCRIPT_URL,
+      /** QRVidea 官网地址，用于独立观看页的品牌导航。 */
+      officialSiteUrl: process.env.NUXT_PUBLIC_OFFICIAL_SITE_URL || "https://videa.qrveo.com",
       /** 专栏 API 根地址（客户端默认同源；可显式覆盖） */
       apiBaseUrl: process.env.NUXT_PUBLIC_API_BASE_URL || "",
       /** 图文/PDF 素材 CDN 域名 */

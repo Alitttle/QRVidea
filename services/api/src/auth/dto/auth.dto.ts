@@ -53,13 +53,16 @@ export class SendCodeDto extends UserBaseInfo {
   h: string;
 }
 
+const REGISTRATION_EMAIL_REQUIRED = 'Introduce tu correo electrónico.';
+const REGISTRATION_EMAIL_INVALID = 'Introduce un correo electrónico válido.';
+
 export class SendEmailCodeDto {
   @ApiProperty({
     description: '邮箱',
     required: true,
   })
-  @IsEmail({}, { message: '请输入有效的邮箱地址' })
-  @IsNotEmpty({ message: '邮箱地址不能为空' })
+  @IsEmail({}, { message: REGISTRATION_EMAIL_INVALID })
+  @IsNotEmpty({ message: REGISTRATION_EMAIL_REQUIRED })
   email: string;
 
   @ApiProperty({
@@ -77,8 +80,8 @@ export class EmailRegisterDto {
     description: '邮箱',
     required: true,
   })
-  @IsEmail({}, { message: '请输入有效的邮箱地址' })
-  @IsNotEmpty({ message: '邮箱地址不能为空' })
+  @IsEmail({}, { message: REGISTRATION_EMAIL_INVALID })
+  @IsNotEmpty({ message: REGISTRATION_EMAIL_REQUIRED })
   email: string;
 
   @ApiProperty({
@@ -94,7 +97,7 @@ export class EmailRegisterDto {
     required: true,
   })
   @IsString()
-  @IsNotEmpty({ message: '密码不能为空' })
+  @IsNotEmpty({ message: 'Introduce tu contraseña.' })
   @Matches(NEW_PASSWORD_PATTERN, { message: NEW_PASSWORD_MESSAGE })
   password: string;
 
@@ -241,6 +244,18 @@ export class LoginDto {
   @IsString()
   @IsNotEmpty()
   password: string;
+
+  @ApiProperty({ required: true, description: 'Login image challenge ID' })
+  @IsOptional()
+  @IsString()
+  @MaxLength(36)
+  captchaId?: string;
+
+  @ApiProperty({ required: true, description: 'Four letters or digits from the login image' })
+  @IsOptional()
+  @IsString()
+  @MaxLength(4)
+  captchaAnswer?: string;
 }
 
 export class LoginResDto {

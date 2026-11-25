@@ -71,6 +71,11 @@ import ChannelFooter from "~/components/channel/channel-footer/index.vue";
 import VideoWatchStats from "~/components/video/video-watch-stats.vue";
 import DescriptionText from "~/components/common/description/index.vue";
 import { useCatalogPublicSiteQuery } from "~/hooks/business/use-catalog-public-site";
+import { PropUtils } from "~/utils/vue-utils/props-utils";
+
+const props = defineProps({
+  brandShell: PropUtils.bool.def(false),
+});
 
 const videoStore = useVideoStore();
 const { videoDetail, videoTitle, videoDescription, seoPage } =
@@ -86,6 +91,7 @@ const isCatalog = computed(
 );
 const showLegacyChrome = computed(
   () =>
+    !props.brandShell &&
     !isCatalog.value &&
     (catalogSite.value.resolved ||
       brandChannel.value?.catalogSchemaVersion === 0),

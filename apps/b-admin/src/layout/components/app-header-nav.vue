@@ -327,7 +327,7 @@ import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
 import { storeToRefs } from 'pinia';
 import { useRouter } from '@/hooks/use-router';
 import { switchAppLanguage, useI18n } from '@/intl/i18n';
-import { useSystemSettingStore, Language } from '@/store/system-setting';
+import { ADMIN_LANGUAGES, useSystemSettingStore, type Language } from '@/store/system-setting';
 import { useUserInfoStore } from '@/store/user-info';
 import {
   buildSidebarNavItems,
@@ -365,15 +365,6 @@ const mobileMenuOpen = ref(false);
 const mobileOpenGroups = ref<Record<string, boolean>>({});
 const mobileMenuButton = ref<HTMLButtonElement | null>(null);
 const mobileCloseButton = ref<HTMLButtonElement | null>(null);
-
-const LANGUAGE_ORDER: Language[] = [
-  Language.ZH_CN,
-  Language.ZH_TW,
-  Language.EN_US,
-  Language.ES_ES,
-  Language.JA_JP,
-  Language.KO_KR
-];
 
 const settingList = computed(() => [
   { label: t('common_nav.setting_video'), value: 'video' },
@@ -413,7 +404,7 @@ async function openHelpFromMobile(value: string) {
 }
 
 const languageOptions = computed(() =>
-  LANGUAGE_ORDER.map((value) => ({
+  ADMIN_LANGUAGES.map((value) => ({
     value,
     label: t(`common_nav.lang_${value}`)
   }))

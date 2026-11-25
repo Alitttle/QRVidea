@@ -246,6 +246,28 @@
                     </div>
                   </div>
                 </div>
+                <div class="el-form-item is-required qrvidea-login-captcha">
+                  <label for="input-login-captcha">{{ t('auth_modal.captcha_label') }}</label>
+                  <div class="el-form-item__content">
+                    <input
+                      id="input-login-captcha"
+                      v-model="loginCaptchaAnswer"
+                      autocomplete="off"
+                      maxlength="4"
+                      :placeholder="t('auth_modal.captcha_placeholder')"
+                      class="el-input__inner"
+                    />
+                    <button
+                      type="button"
+                      :aria-label="t('auth_modal.captcha_refresh')"
+                      :disabled="loginCaptchaLoading || isLoading"
+                      @click="refreshLoginCaptcha"
+                    >
+                      <img v-if="loginCaptchaImage" :src="loginCaptchaImage" :alt="t('auth_modal.captcha_label')" width="105" height="42" />
+                      <span v-else>{{ t(loginCaptchaLoading ? 'auth_modal.captcha_loading' : 'auth_modal.captcha_retry') }}</span>
+                    </button>
+                  </div>
+                </div>
               </form>
 
               <!-- 邮箱注册表单 -->
@@ -436,7 +458,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, onMounted, onUnmounted, computed } from 'vue';
+import { ref, reactive, onMounted, onUnmounted, computed, watch } from 'vue';
 import { storeToRefs } from 'pinia';
 import router from '@/router';
 import {
@@ -447,6 +469,7 @@ import {
   DropdownItem as PlvDropdownItem
 } from '@polyv/polyv-ui/lib-admin';
 import {
+  getLoginCaptcha,
   login,
   registerByEmail,
   sendEmailCode,
@@ -471,7 +494,7 @@ import { useUserInfoStore } from '@/store/user-info';
 import { BRAND_NAME, BRAND_LOGO_URL, BRAND_SITE_URL } from '@/constants/brand';
 import { switchAppLanguage, useI18n } from '@/intl/i18n';
 import { isValidNewPassword } from '@/utils/password-policy';
-import { useSystemSettingStore, Language } from '@/store/system-setting';
+import { ADMIN_LANGUAGES, useSystemSettingStore, type Language } from '@/store/system-setting';
 import { useDeployInfoStore } from '@/store/deploy-info';
 import { buildGoogleRedirectUrl } from '@/utils/oauth-callback';
 import { getVodPrivateRuntimeField } from '@/utils/vod-private-runtime';
@@ -492,17 +515,8 @@ const emailVerificationRequired = computed(
   () => deployInfoStore.emailVerificationRequired === true
 );
 
-const LANGUAGE_ORDER: Language[] = [
-  Language.ES_ES,
-  Language.ZH_CN,
-  Language.ZH_TW,
-  Language.EN_US,
-  Language.KO_KR,
-  Language.JA_JP
-];
-
 const languageOptions = computed(() =>
-  LANGUAGE_ORDER.map((value) => ({
+  ADMIN_LANGUAGES.map((value) => ({
     value,
     label: t(`common_nav.lang_${value}`)
   }))
@@ -737,6 +751,33 @@ const handleSendEmailCode = async () => {
   }
 };
 
+const loginCaptchaId = ref('');
+const loginCaptchaImage = ref('');
+const loginCaptchaAnswer = ref('');
+const loginCaptchaLoading = ref(false);
+let loginCaptchaRequest = 0;
+
+async function refreshLoginCaptcha() {
+  const requestId = ++loginCaptchaRequest;
+  loginCaptchaId.value = '';
+  loginCaptchaImage.value = '';
+  loginCaptchaAnswer.value = '';
+  loginCaptchaLoading.value = isLogin.value;
+  if (!isLogin.value) return;
+  try {
+    const challenge = await getLoginCaptcha();
+    if (requestId !== loginCaptchaRequest || !challenge.captchaId || !challenge.imgBase64) return;
+    loginCaptchaId.value = challenge.captchaId;
+    loginCaptchaImage.value = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(challenge.imgBase64);
+  } catch {
+    // Keep the refresh button available so a network failure can be retried.
+  } finally {
+    if (requestId === loginCaptchaRequest) loginCaptchaLoading.value = false;
+  }
+}
+
+watch(isLogin, () => { void refreshLoginCaptcha(); }, { immediate: true });
+
 // 处理密码登录
 const handlePasswordLogin = async () => {
   if (isLoading.value) {
@@ -748,10 +789,18 @@ const handlePasswordLogin = async () => {
     return;
   }
 
+  const answer = loginCaptchaAnswer.value.trim();
+  if (!loginCaptchaId.value || !/^[a-z0-9]{4}$/i.test(answer)) {
+    Toast.error(t(loginCaptchaId.value ? 'auth_modal.captcha_required' : 'auth_modal.captcha_unavailable'));
+    return;
+  }
+  isLoading.value = true;
   try {
     const token = await login({
       email,
-      password: loginData.password
+      password: loginData.password,
+      captchaId: loginCaptchaId.value,
+      captchaAnswer: answer
     });
     if (!token || !getStoredAuthToken()) {
       Toast.error(t('login_page.toast_login_session_missing'));
@@ -766,6 +815,7 @@ const handlePasswordLogin = async () => {
     }
     await redirectAfterLogin('/');
   } catch (e) {
+    void refreshLoginCaptcha();
     Toast.error(
       formatRequestErrorMessage(e, t('login_page.toast_login_fail'))
     );

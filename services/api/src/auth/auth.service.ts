@@ -1,10 +1,11 @@
 import {
+  BadRequestException,
   Injectable,
   UnauthorizedException,
   HttpException,
   HttpStatus,
 } from '@nestjs/common';
-import { createHash } from 'crypto';
+import { createHash, randomInt } from 'crypto';
 import svgCaptcha from 'svg-captcha';
 import {
   LoginDto,
@@ -80,6 +81,13 @@ const TRIAL_CREATE_WINDOW_SECONDS = 60 * 60;
 const TRIAL_SESSION_SECONDS = 14 * 24 * 60 * 60;
 const TRIAL_USER_KEY_PREFIX = 'qrveo:trial:user:';
 const TRIAL_CREATE_LOCK_PREFIX = 'qrveo:trial:lock:';
+const LOGIN_CAPTCHA_KEY = 'qrveo:auth:login-captcha:';
+const LOGIN_CAPTCHA_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+// The package implements this renderer but its types only declare the generators.
+const renderCaptcha = svgCaptcha as unknown as (
+  answer: string,
+  options: Parameters<typeof svgCaptcha.create>[0],
+) => string;
 
 @Injectable()
 export class AuthService {
@@ -106,6 +114,44 @@ export class AuthService {
       captchaId,
       imgBase64: captcha.data,
     });
+  }
+
+  async createLoginCaptcha(ip: string) {
+    const count = await this.redis.incrementWithExpiry(`${LOGIN_CAPTCHA_KEY}issue:${ip}`, 60);
+    if (count > 60) {
+      throw new HttpException(captchaError('CAPTCHA_TOO_MANY_REQUESTS', 429), HttpStatus.TOO_MANY_REQUESTS);
+    }
+    const answer = Array.from(
+      { length: 4 },
+      () => LOGIN_CAPTCHA_ALPHABET[randomInt(LOGIN_CAPTCHA_ALPHABET.length)],
+    ).join('');
+    const image = renderCaptcha(answer, {
+      width: 124,
+      height: 40,
+      fontSize: 34,
+      noise: 1,
+      color: false,
+    });
+    const captchaId = uuid();
+    await this.redis.set(LOGIN_CAPTCHA_KEY + captchaId, answer, 'EX', 180);
+    return portResult.success('Código de verificación generado.', {
+      captchaId,
+      imgBase64: image,
+    });
+  }
+
+  async consumeLoginCaptcha(id?: string, answer?: string): Promise<void> {
+    if (!id || !answer) throw new BadRequestException(captchaError('CAPTCHA_REQUIRED'));
+    if (!/^[0-9a-f-]{36}$/i.test(id) || !/^[A-Z0-9]{4}$/i.test(answer)) {
+      throw new BadRequestException(captchaError('CAPTCHA_INVALID'));
+    }
+
+    // Reading and deleting together prevents concurrent reuse across API replicas.
+    const expected = await this.redis.getdel(LOGIN_CAPTCHA_KEY + id);
+    if (!expected) throw new BadRequestException(captchaError('CAPTCHA_EXPIRED'));
+    if (expected.toUpperCase() !== answer.toUpperCase()) {
+      throw new BadRequestException(captchaError('CAPTCHA_INVALID'));
+    }
   }
 
   async getCaptchaId(captcha: string) {

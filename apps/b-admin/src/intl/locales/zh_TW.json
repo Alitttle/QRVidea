@@ -2694,6 +2694,14 @@
     "load_failed": "審核記錄載入失敗"
   },
   "auth_modal": {
+    "captcha_label": "圖片驗證碼",
+    "captcha_placeholder": "輸入圖中的字母和數字",
+    "captcha_refresh": "更換驗證碼",
+    "captcha_loading": "載入中…",
+    "captcha_retry": "重新載入",
+    "captcha_required": "請輸入圖片中的 4 位驗證碼。",
+    "captcha_invalid": "驗證碼錯誤或已過期，請輸入新的驗證碼。",
+    "captcha_unavailable": "驗證碼尚未載入，請點擊更換。",
     "eyebrow": "QRVidea · 工作區",
     "login_title": "登入後台",
     "login_description": "使用現有帳號繼續管理內容。",

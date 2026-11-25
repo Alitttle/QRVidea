@@ -2,12 +2,18 @@
   <page-container :error-data="errorData">
     <template v-if="layoutInited">
       <!-- preview=1 必须 SSR 就走 iframe 铺满：isIframe 仅客户端为真，否则会下发 PC 16:9 -->
-      <iframe-layout v-if="useIframeWatchLayout" />
-      <mobile-layout
-        v-else-if="useMobileWatchLayout"
-        @active-video-change="handleActiveVideoChange"
-      />
-      <pc-layout v-else />
+      <watch-brand-shell
+        :enabled="showWatchBrandShell"
+        :mobile="useMobileWatchLayout"
+        :language="lang"
+      >
+        <iframe-layout v-if="useIframeWatchLayout" />
+        <mobile-layout
+          v-else-if="useMobileWatchLayout"
+          @active-video-change="handleActiveVideoChange"
+        />
+        <pc-layout v-else :brand-shell="showWatchBrandShell" />
+      </watch-brand-shell>
     </template>
   </page-container>
 </template>
@@ -22,6 +28,9 @@ import {
 } from "./hooks/use-video-page-router";
 import { useLangSwitchProvide } from "~/components/common/lang-switch/use-lang-switch";
 import PageContainer from "~/components/common/page-container/index.vue";
+import WatchBrandShell from "./watch-brand-shell.vue";
+import { useLocation } from "~/hooks/use-location";
+import { parseChannelBoxId } from "./hooks/standalone-video-watch";
 import { useChannelNavigation } from "~/hooks/business/use-channel-navigation";
 import { useCatalogPublicSiteQuery } from "~/hooks/business/use-catalog-public-site";
 import { useHeadTag } from "~/hooks/use-head-tag";
@@ -87,6 +96,7 @@ const router = useRouter();
 const { getLinks, getMetas } = useHeadTag();
 
 const { lang, linkName, userId, paramsList } = useVideoPageRouter();
+const { getHostname } = useLocation();
 
 const { getProjectEnv } = useProjectEnv();
 
@@ -343,6 +353,21 @@ useHead(() => {
 });
 
 const channelStore = useChannelStore();
+const showWatchBrandShell = computed(() => {
+  const hostname = getHostname();
+  return (
+    (hostname === "videa.qrveo.com" ||
+      hostname === "localhost" ||
+      hostname === "127.0.0.1") &&
+    !isIframe.value &&
+    !useIframeWatchLayout.value &&
+    !userId.value &&
+    parseChannelBoxId(route.query.channelBoxId) === undefined &&
+    !catalogSite.value.isCatalog &&
+    channelStore.brandChannel?.catalogSchemaVersion !== 1 &&
+    Boolean(data.value)
+  );
+});
 if (
   !catalogSite.value.isCatalog &&
   channelStore.brandChannel?.catalogSchemaVersion !== 1

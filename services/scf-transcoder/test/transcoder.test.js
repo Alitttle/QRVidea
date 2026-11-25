@@ -183,9 +183,12 @@ test('uploads source-derived MP4, segments, cover and manifest before reporting 
   assert.equal(f.commands[0].binary, '/opt/bin/ffprobe');
   assert.equal(f.commands[1].binary, '/opt/bin/ffmpeg');
   assert.ok(f.commands[1].args.includes('-protocol_whitelist'));
-  assert.ok(f.commands[1].args.includes('expr:gte(t,n_forced*4)'));
+  const encodeArgs = f.commands[1].args;
+  assert.ok(encodeArgs.includes('expr:gte(t,n_forced*2)'));
+  assert.equal(encodeArgs[encodeArgs.indexOf('-g') + 1], '60');
   const hls = f.commands.find(c => c.args.includes('-hls_time'));
-  assert.equal(hls.args[hls.args.indexOf('-hls_time') + 1], '4');
+  assert.equal(hls.args[hls.args.indexOf('-hls_time') + 1], '2');
+  assert.equal(hls.args[hls.args.indexOf('-hls_flags') + 1], 'independent_segments');
 });
 for (const stage of ['ffmpeg', 'upload'])
   test(stage + ' failure reports failure and cleans temp files', async () => {

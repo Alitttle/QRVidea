@@ -2521,6 +2521,14 @@
     "load_failed": "No se pudo cargar el historial"
   },
   "auth_modal": {
+    "captcha_label": "Código de verificación",
+    "captcha_placeholder": "Letras y números",
+    "captcha_refresh": "Cambiar código",
+    "captcha_loading": "Cargando…",
+    "captcha_retry": "Cargar de nuevo",
+    "captcha_required": "Escribe los 4 caracteres de la imagen.",
+    "captcha_invalid": "El código es incorrecto o venció. Escribe el nuevo código.",
+    "captcha_unavailable": "No se cargó el código. Pulsa para generar otro.",
     "eyebrow": "QRVidea · ESPACIO DE TRABAJO",
     "login_title": "Iniciar sesión en la consola",
     "login_description": "Usa tu cuenta actual para seguir gestionando el contenido.",

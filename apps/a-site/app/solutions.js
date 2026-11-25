@@ -8,8 +8,6 @@
   };
   const route = routeByPath[window.location.pathname] || 'trial';
   const backend = window.QRVEOBackend;
-  const backendOrigin =
-    backend?.config?.adminOrigin || 'http://127.0.0.1:8090';
   const frame = document.querySelector('#solution-page-frame');
 
   document.querySelectorAll('[data-solution-route]').forEach((link) => {
@@ -34,7 +32,10 @@
       embed: 'site-a',
       lang: locale
     });
-    frame.src = `${backendOrigin}/?${params.toString()}#/solutions/${route}`;
+    const frameUrl = backend?.adminUrl() || new URL('/app/', window.location.origin);
+    frameUrl.search = params.toString();
+    frameUrl.hash = `/solutions/${route}`;
+    frame.src = frameUrl.toString();
   };
   renderFrame();
   if (window.I18n?.subscribe) {

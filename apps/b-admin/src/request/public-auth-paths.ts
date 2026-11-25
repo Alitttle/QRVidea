@@ -1,6 +1,7 @@
 /** Auth endpoints that must work without a logged-in session. */
 export const PUBLIC_AUTH_PATHS = [
   '/auth/login',
+  '/auth/login-captcha',
   '/auth/register',
   '/auth/register/email',
   '/auth/reg-sign',

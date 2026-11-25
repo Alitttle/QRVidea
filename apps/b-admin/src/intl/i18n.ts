@@ -3,7 +3,8 @@ import {
   useSystemSettingStore,
   Language,
   DEFAULT_LANGUAGE,
-  I18N_FALLBACK_LANGUAGES
+  I18N_FALLBACK_LANGUAGES,
+  normalizeAdminLanguage
 } from '@/store/system-setting';
 
 /** 语言包结构（运行时按需加载，勿静态 import 全部 JSON） */
@@ -30,15 +31,9 @@ function normalizeRequestedLanguage(value: unknown): Language | null {
   if (raw === 'zh' || raw === 'zh-cn' || raw === 'zh_cn') {
     return Language.ZH_CN;
   }
-  if (raw === 'zh-tw' || raw === 'zh_tw') return Language.ZH_TW;
+  if (raw === 'zh-tw' || raw === 'zh_tw') return Language.ZH_CN;
   if (raw === 'es' || raw === 'es-mx' || raw === 'es_es') {
     return Language.ES_ES;
-  }
-  if (raw === 'ja' || raw === 'ja-jp' || raw === 'ja_jp') {
-    return Language.JA_JP;
-  }
-  if (raw === 'ko' || raw === 'ko-kr' || raw === 'ko_kr') {
-    return Language.KO_KR;
   }
   if (raw === 'en' || raw === 'en-us' || raw === 'en_us') {
     return Language.EN_US;
@@ -393,7 +388,7 @@ function installSharedLanguageSync() {
 
 /** 切换语言：先加载再写入 store */
 export async function switchAppLanguage(lang: Language): Promise<void> {
-  lang = normalizeLanguageValue(lang);
+  lang = normalizeAdminLanguage(lang) ?? DEFAULT_LANGUAGE;
   await ensureLocalesLoaded(lang);
   useSystemSettingStore().changeLanguage(lang);
   writeSharedLanguageCookie(lang);

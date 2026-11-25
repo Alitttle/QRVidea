@@ -35,7 +35,20 @@ export function startTrialSession() {
     });
 }
 
-export function login(data: { email: string; password: string }) {
+export function getLoginCaptcha() {
+  return request.get<{ captchaId: string; imgBase64: string }>(
+    '/auth/login-captcha',
+    {},
+    publicAuthRequestOptions
+  );
+}
+
+export function login(data: {
+  email: string;
+  password: string;
+  captchaId: string;
+  captchaAnswer: string;
+}) {
   return request
     .post(`/auth/login`, data, publicAuthRequestOptions)
     .then((res: unknown) => {

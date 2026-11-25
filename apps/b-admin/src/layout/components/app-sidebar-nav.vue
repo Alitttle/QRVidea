@@ -9,11 +9,13 @@
         to="/secure/dashboard"
         :aria-label="t('nav_sidebar.dashboard')"
       >
-        <img class="app-sidebar-nav__brand-mark" src="/images/qrvidea.svg#mark" alt="" />
-        <span class="app-sidebar-nav__brand-copy">
-          <strong>QRVidea</strong>
-          <small>{{ t('common_nav.main_navigation') }}</small>
-        </span>
+        <img
+          class="app-sidebar-nav__brand-logo"
+          src="/images/qrvidea.svg"
+          width="1038"
+          height="320"
+          alt="QRVidea"
+        />
       </router-link>
       <button
         type="button"
@@ -330,50 +332,16 @@ onBeforeUnmount(() => {
 .app-sidebar-nav__brand {
   display: flex;
   align-items: center;
+  flex: 1;
   min-width: 0;
-  gap: 10px;
-  color: #172554;
   text-decoration: none;
 }
 
-.app-sidebar-nav__brand-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 auto;
-  width: 32px;
-  height: 32px;
-  border-radius: 10px;
-  background: #fff;
+.app-sidebar-nav__brand-logo {
+  display: block;
+  width: min(100%, 140px);
+  height: auto;
   object-fit: contain;
-  color: #ffffff;
-  font-size: 15px;
-  font-weight: 800;
-}
-
-.app-sidebar-nav__brand-copy {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  line-height: 1.25;
-}
-
-.app-sidebar-nav__brand-copy strong {
-  font-size: 14px;
-  font-weight: 760;
-  letter-spacing: 0.04em;
-}
-
-.app-sidebar-nav__brand-copy small {
-  overflow: hidden;
-  margin-top: 3px;
-  color: #64748b;
-  font-size: 9px;
-  font-weight: 650;
-  letter-spacing: 0.1em;
-  text-overflow: ellipsis;
-  text-transform: uppercase;
-  white-space: nowrap;
 }
 
 .app-sidebar-nav__collapse {

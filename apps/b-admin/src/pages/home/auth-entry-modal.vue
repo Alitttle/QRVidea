@@ -189,6 +189,34 @@
               </span>
             </label>
 
+            <div v-if="loginCaptchaVisible" class="auth-entry-modal__field">
+              <span id="auth-entry-login-captcha-label">{{ t('auth_modal.captcha_label') }}</span>
+              <span class="auth-entry-modal__captcha-row">
+                <input
+                  v-model="captchaAnswer"
+                  type="text"
+                  maxlength="4"
+                  autocomplete="off"
+                  autocapitalize="characters"
+                  spellcheck="false"
+                  aria-labelledby="auth-entry-login-captcha-label"
+                  :placeholder="t('auth_modal.captcha_placeholder')"
+                  @input="clearError"
+                />
+                <button
+                  type="button"
+                  :disabled="captchaLoading || submitting"
+                  :title="t('auth_modal.captcha_refresh')"
+                  :aria-label="t('auth_modal.captcha_refresh')"
+                  @click="refreshLoginCaptcha"
+                >
+                  <img v-if="captchaImage" :src="captchaImage" :alt="t('auth_modal.captcha_label')" />
+                  <span v-else>{{ t(captchaLoading ? 'auth_modal.captcha_loading' : 'auth_modal.captcha_retry') }}</span>
+                  <span aria-hidden="true">↻</span>
+                </button>
+              </span>
+            </div>
+
             <label
               v-if="mode === 'register'"
               class="auth-entry-modal__field"
@@ -299,6 +327,7 @@ import {
 } from 'vue';
 import { storeToRefs } from 'pinia';
 import {
+  getLoginCaptcha,
   login,
   registerByEmail,
   sendEmailCode,
@@ -347,6 +376,12 @@ const errorText = ref('');
 const eventReturnTo = ref('');
 const codeSending = ref(false);
 const codeCountdown = ref(0);
+const loginCaptchaVisible = computed(() => mode.value === 'login');
+const captchaId = ref('');
+const captchaImage = ref('');
+const captchaAnswer = ref('');
+const captchaLoading = ref(false);
+let captchaRequest = 0;
 let countdownTimer: ReturnType<typeof setInterval> | null = null;
 
 const form = reactive({
@@ -512,6 +547,28 @@ async function enterWorkspace() {
   await router.push(returnTo.value || '/secure/dashboard');
 }
 
+async function refreshLoginCaptcha() {
+  const requestId = ++captchaRequest;
+  captchaId.value = '';
+  captchaImage.value = '';
+  captchaAnswer.value = '';
+  if (!open.value || !loginCaptchaVisible.value) {
+    captchaLoading.value = false;
+    return;
+  }
+  captchaLoading.value = true;
+  try {
+    const challenge = await getLoginCaptcha();
+    if (requestId !== captchaRequest || !challenge.captchaId || !challenge.imgBase64) return;
+    captchaId.value = challenge.captchaId;
+    captchaImage.value = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(challenge.imgBase64);
+  } catch {
+    // The button remains available to retry when loading fails.
+  } finally {
+    if (requestId === captchaRequest) captchaLoading.value = false;
+  }
+}
+
 async function submitLogin() {
   const email = form.email.trim();
   if (!email || !form.password) {
@@ -522,7 +579,21 @@ async function submitLogin() {
     errorText.value = t('login_page.toast_email_invalid');
     return;
   }
-  await login({ email, password: form.password });
+  const answer = captchaAnswer.value.trim();
+  if (!captchaId.value) {
+    errorText.value = t('auth_modal.captcha_unavailable');
+    return;
+  }
+  if (!/^[a-z0-9]{4}$/i.test(answer)) {
+    errorText.value = t('auth_modal.captcha_required');
+    return;
+  }
+  try {
+    await login({ email, password: form.password, captchaId: captchaId.value, captchaAnswer: answer });
+  } catch (error) {
+    void refreshLoginCaptcha();
+    throw error;
+  }
   if (!getStoredAuthToken()) {
     throw new Error(t('login_page.toast_login_session_missing'));
   }
@@ -593,6 +664,8 @@ async function submit() {
     submitting.value = false;
   }
 }
+
+watch([open, loginCaptchaVisible], () => { void refreshLoginCaptcha(); });
 
 watch(open, async (isOpen) => {
   if (!isOpen) return;
@@ -907,6 +980,52 @@ onBeforeUnmount(() => {
   gap: 7px;
 }
 
+.auth-entry-modal__captcha-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(94px, 35%);
+  gap: 7px;
+}
+
+.auth-entry-modal__captcha-row input {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.auth-entry-modal__captcha-row button {
+  min-width: 0;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 6px;
+  border: 1px solid #DCEBE7;
+  border-radius: 11px;
+  background: #F8FCFB;
+  color: #0F766E;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.auth-entry-modal__captcha-row button:hover:not(:disabled) {
+  background: #ECF8F4;
+  border-color: #99D2C8;
+}
+
+.auth-entry-modal__captcha-row button:disabled { cursor: wait; }
+
+.auth-entry-modal__captcha-row img {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  object-fit: contain;
+}
+
+.auth-entry-modal__captcha-row button > span[aria-hidden] {
+  font-size: 17px;
+}
+
 .auth-entry-modal__code-row button {
   flex: 0 0 104px;
   border: 1px solid #99F6E4;
@@ -1051,6 +1170,7 @@ onBeforeUnmount(() => {
 .auth-entry-modal__google:focus-visible,
 .auth-entry-modal__field input:focus-visible,
 .auth-entry-modal__code-row button:focus-visible,
+.auth-entry-modal__captcha-row button:focus-visible,
 .auth-entry-modal__password button:focus-visible,
 .auth-entry-modal__submit:focus-visible,
 .auth-entry-modal__mode-switch:focus-visible,

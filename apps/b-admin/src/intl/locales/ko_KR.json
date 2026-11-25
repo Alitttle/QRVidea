@@ -2694,6 +2694,14 @@
     "load_failed": "검토 기록을 불러오지 못했습니다"
   },
   "auth_modal": {
+    "captcha_label": "이미지 인증 코드",
+    "captcha_placeholder": "이미지의 영문과 숫자 입력",
+    "captcha_refresh": "코드 새로고침",
+    "captcha_loading": "불러오는 중…",
+    "captcha_retry": "다시 불러오기",
+    "captcha_required": "이미지에 표시된 4자를 입력해 주세요.",
+    "captcha_invalid": "코드가 틀렸거나 만료되었습니다. 새 코드를 입력해 주세요.",
+    "captcha_unavailable": "코드를 불러오지 못했습니다. 새로고침해 주세요.",
     "eyebrow": "QRVidea · 워크스페이스",
     "login_title": "콘솔에 로그인",
     "login_description": "기존 계정으로 콘텐츠 관리를 계속하세요.",

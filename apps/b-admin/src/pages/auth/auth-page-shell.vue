@@ -75,23 +75,14 @@ import {
 } from '@polyv/polyv-ui/lib-admin';
 import { BRAND_NAME, BRAND_SITE_URL } from '@/constants/brand';
 import { switchAppLanguage, useI18n } from '@/intl/i18n';
-import { useSystemSettingStore, Language } from '@/store/system-setting';
+import { ADMIN_LANGUAGES, useSystemSettingStore, type Language } from '@/store/system-setting';
 
 const { t } = useI18n();
 const systemSettingStore = useSystemSettingStore();
 const { language: currentLanguage } = storeToRefs(systemSettingStore);
 
-const LANGUAGE_ORDER: Language[] = [
-  Language.ES_ES,
-  Language.ZH_CN,
-  Language.ZH_TW,
-  Language.EN_US,
-  Language.KO_KR,
-  Language.JA_JP
-];
-
 const languageOptions = computed(() =>
-  LANGUAGE_ORDER.map((value) => ({
+  ADMIN_LANGUAGES.map((value) => ({
     value,
     label: t(`common_nav.lang_${value}`)
   }))

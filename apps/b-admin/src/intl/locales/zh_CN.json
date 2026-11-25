@@ -2707,6 +2707,14 @@
     "load_failed": "审核记录加载失败"
   },
   "auth_modal": {
+    "captcha_label": "图片验证码",
+    "captcha_placeholder": "输入图中的字母和数字",
+    "captcha_refresh": "更换验证码",
+    "captcha_loading": "加载中…",
+    "captcha_retry": "重新加载",
+    "captcha_required": "请输入图中的 4 位验证码。",
+    "captcha_invalid": "验证码错误或已过期，请输入新的验证码。",
+    "captcha_unavailable": "验证码未加载，请点击更换。",
     "eyebrow": "QRVidea · 工作区",
     "login_title": "登录后台",
     "login_description": "使用现有账号继续管理内容。",

@@ -76,6 +76,7 @@ describe('AuthService', () => {
       ttl: jest.fn(),
       zscore: jest.fn(),
       del: jest.fn(),
+      getdel: jest.fn(),
     } as any;
 
     aliyunSmsServiceMock = {
@@ -134,6 +135,32 @@ describe('AuthService', () => {
     redisMock = module.get('default_IORedisModuleConnectionToken');
     aliyunSmsServiceMock = module.get(AliyunSmsService);
     userServiceMock = module.get(UserService);
+  });
+
+  it('issues a short-lived login image and consumes its answer only once', async () => {
+    redisMock.incrementWithExpiry.mockResolvedValue(1);
+    const challenge = await service.createLoginCaptcha('127.0.0.1');
+    const { captchaId, imgBase64 } = challenge.data;
+    expect(imgBase64).toContain('<svg');
+    const [key, answer, expiry, ttl] = redisMock.set.mock.calls[0];
+    expect(key).toBe(`qrveo:auth:login-captcha:${captchaId}`);
+    expect(expiry).toBe('EX');
+    expect(ttl).toBe(180);
+    redisMock.getdel.mockResolvedValueOnce(String(answer)).mockResolvedValueOnce(null);
+    await expect(service.consumeLoginCaptcha(captchaId, String(answer).toLowerCase())).resolves.toBeUndefined();
+    await expect(service.consumeLoginCaptcha(captchaId, String(answer))).rejects.toMatchObject({
+      response: { code: 'CAPTCHA_EXPIRED' },
+    });
+  });
+
+  it('rejects absent and incorrect login answers', async () => {
+    await expect(service.consumeLoginCaptcha()).rejects.toMatchObject({
+      response: { code: 'CAPTCHA_REQUIRED' },
+    });
+    redisMock.getdel.mockResolvedValueOnce('AB23');
+    await expect(service.consumeLoginCaptcha('00000000-0000-0000-0000-000000000000', 'XY89')).rejects.toMatchObject({
+      response: { code: 'CAPTCHA_INVALID' },
+    });
   });
 
   beforeEach(() => {

@@ -33,16 +33,39 @@ function preferM3u8(url?: string): string {
 	return toM3u8Url(url) || url
 }
 
-export function selectPlaybackSource(remote: VideoDetail): string {
+export function selectPlaybackSource(remote: VideoDetail, preferLightStartup = false): string {
 	const { masterM3u8Url, m3u8Url, sourceVideoUrl, resolutions } = remote
+	const defaultSource = preferM3u8(m3u8Url) || preferM3u8(sourceVideoUrl)
+	const lightweight = preferLightStartup && !isAbrMasterM3u8(defaultSource)
+		&& !remote.player.srtUrls?.some(track => track.isHaveAudio)
+		? selectLightweightRendition(resolutions, m3u8Url)
+		: ''
 	return (
 		preferM3u8(masterM3u8Url) ||
-		preferM3u8(m3u8Url) ||
-		preferM3u8(sourceVideoUrl) ||
+		lightweight ||
+		defaultSource ||
 		preferM3u8(autoSelectVideoQuality(resolutions))
 	)
 }
 
+/** Single-rendition VOD has no ABR. Prefer an existing 360p-class HLS rendition. */
+function selectLightweightRendition(
+	resolutions?: VideoResolution[],
+	defaultM3u8Url?: string,
+): string {
+	if (!resolutions || resolutions.length < 2) return ''
+	const original = resolutions.find(item => item.m3u8Url === defaultM3u8Url)
+	if (original && original.height > 0 && original.height <= 480) return ''
+	let selected: VideoResolution | undefined
+	for (const item of resolutions) {
+		if (!item.m3u8Url || !/\.m3u8(?:[?#]|$)/i.test(item.m3u8Url)
+			|| !(item.width > 0 && item.height > 0 && item.height <= 480)) continue
+		if (!selected || Math.abs(item.height - 360) < Math.abs(selected.height - 360)) {
+			selected = item
+		}
+	}
+	return selected?.m3u8Url || ''
+}
 function autoSelectVideoQuality(resolutions?: VideoResolution[]): string {
 	if (!resolutions || resolutions.length === 0) {
 		return ''

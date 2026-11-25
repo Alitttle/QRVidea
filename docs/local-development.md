@@ -56,6 +56,8 @@ powershell -ExecutionPolicy Bypass -File tools/start-b-admin.ps1
 - 用户后台：`http://127.0.0.1:8090/#/`
 - 超管后台：`http://127.0.0.1:8090/#/platform-admin/login`
 
+邮箱登录弹窗与单独登录页均使用 `QRVEO_B_API_URL` 指向的 API 生成并校验图片验证码。运行本地预览前先更新 API，验证码保存在 Redis 7，生成后 180 秒失效，每次校验最多消费一次。
+
 ## 4. B 服务
 
 ```powershell

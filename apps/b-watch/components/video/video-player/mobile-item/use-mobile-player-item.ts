@@ -112,6 +112,12 @@ export const useMobilePlayerItem = (options: {
 
   const { loadPlayer } = usePlayerLoader();
 
+  function markStartup(name: string) {
+    if (new URLSearchParams(window.location.search).get("startupDiagnostics") === "1") {
+      performance.mark(`qrveo:watch-${name}`);
+    }
+  }
+
   function isPasswordProtectedVideo(detail?: VideoDetail | null) {
     return !!(detail?.passwordRequired || detail?.player?.passwordRequired);
   }
@@ -163,6 +169,7 @@ export const useMobilePlayerItem = (options: {
       initPromise = new Promise<any>((resolve) => {
         (async () => {
           const VodPlayer = await loadPlayer();
+          if (props.isActive && props.videoId) markStartup("player-loaded");
 
           const options: Record<string, unknown> = {
             vid: props.videoId,
@@ -289,6 +296,7 @@ export const useMobilePlayerItem = (options: {
     if (playLoading.value) {
       return;
     }
+    markStartup("play-click");
     showPlayLoading();
     await nextTick();
 
