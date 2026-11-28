@@ -7,6 +7,7 @@ import { UserConfigItemEntity } from '../user/entity/user-config-item.entity';
 import { UserStatus } from '../common/enums/user-status.enum';
 import { AvailableTraffic } from '../user/entity/available-traffic.entity';
 import { getEntitlementByPackagetypeId } from '../user/config/package-entitlements.config';
+import config from '../config';
 import { emptyTrial, TrialState, TRIAL_LIMITS, trialDeadline, trialExpired } from './trial-policy';
 
 const STATE_KEY = 'qrveo.trial.v1';
@@ -18,6 +19,10 @@ export class TrialService {
     @InjectRepository(UserConfigItemEntity, 'polyv') private readonly configs: Repository<UserConfigItemEntity>,
     @InjectRepository(AvailableTraffic, 'polyv') private readonly traffic: Repository<AvailableTraffic>,
   ) {}
+
+  private get usesTrialDeadline(): boolean {
+    return config.deployMode !== 'private' && config.billingEnabled !== false;
+  }
 
   async isTrial(userId: string): Promise<boolean> {
     const user = await this.users.findOne({ where: { userId } });
@@ -69,7 +74,8 @@ export class TrialService {
     await this.ensureState(userId);
     const row = await this.configs.findOneOrFail({ where: { userId, configKey: STATE_KEY } });
     const state = JSON.parse(row.configValue) as TrialState;
-    return { ...state, expiresAt: trialDeadline(state), expired: trialExpired(state), limits: TRIAL_LIMITS };
+    const expiresAt = this.usesTrialDeadline ? trialDeadline(state) : null;
+    return { ...state, expiresAt, expired: expiresAt !== null && Date.now() >= expiresAt, limits: TRIAL_LIMITS };
   }
 
   private reject(code: string, message: string): never {
@@ -89,7 +95,7 @@ export class TrialService {
         where: { userId, configKey: STATE_KEY }, lock: { mode: 'pessimistic_write' },
       });
       const state = JSON.parse(row.configValue) as TrialState;
-      if (trialExpired(state)) this.reject('TRIAL_EXPIRED', 'Tu prueba ha terminado. Actualiza tu plan para continuar. Tus archivos se conservan.');
+      if (this.usesTrialDeadline && trialExpired(state)) this.reject('TRIAL_EXPIRED', 'Tu prueba ha terminado. Actualiza tu plan para continuar. Tus archivos se conservan.');
       await action(state, manager);
       row.configValue = JSON.stringify(state);
       await manager.save(UserConfigItemEntity, row);
@@ -105,7 +111,7 @@ export class TrialService {
     await this.mutate(userId, async (state, manager) => {
       const configKey = this.receiptKey('qr', resource);
       if (await manager.exists(UserConfigItemEntity, { where: { userId, configKey } })) return;
-      if (state.qrCodes >= TRIAL_LIMITS.qrCodes) this.reject('TRIAL_QR_LIMIT', 'Tu prueba incluye hasta 3 códigos QR.');
+      if (state.qrCodes >= TRIAL_LIMITS.qrCodes) this.reject('TRIAL_QR_LIMIT', 'Este espacio de invitado admite hasta 3 códigos QR.');
       await manager.insert(UserConfigItemEntity, { userId, configKey, configValue: resource.slice(0, 256), enabled: 'Y' });
       state.qrCodes++;
       state.startedAt ??= Date.now();
@@ -125,7 +131,7 @@ export class TrialService {
         const configKey = this.receiptKey('file', id);
         const receipt = await manager.findOne(UserConfigItemEntity, { where: { userId, configKey } });
         const previous = receipt ? Number(receipt.configValue) : 0;
-        if (state.bytes - previous + bytes > TRIAL_LIMITS.storageBytes) this.reject('TRIAL_STORAGE_LIMIT', 'Tu prueba incluye 500 MB de espacio total.');
+        if (state.bytes - previous + bytes > TRIAL_LIMITS.storageBytes) this.reject('TRIAL_STORAGE_LIMIT', 'Este espacio de invitado admite hasta 500 MB de almacenamiento.');
         state.bytes += bytes - previous;
         await manager.save(UserConfigItemEntity, { ...receipt, userId, configKey, configValue: String(bytes), enabled: 'Y' });
       }
@@ -155,12 +161,12 @@ export class TrialService {
 
   async reserveTranscode(userId: string, id: string, duration: number, size: number): Promise<void> {
     if (!await this.isTrial(userId)) return;
-    if (!Number.isFinite(duration) || duration <= 0 || duration > TRIAL_LIMITS.videoSeconds) this.reject('TRIAL_DURATION_LIMIT', 'La prueba permite videos de hasta 3 minutos.');
+    if (!Number.isFinite(duration) || duration <= 0 || duration > TRIAL_LIMITS.videoSeconds) this.reject('TRIAL_DURATION_LIMIT', 'Este espacio de invitado admite videos de hasta 3 minutos.');
     await this.reserveUpload(userId, id, size);
     await this.mutate(userId, async (state, manager) => {
       const configKey = this.receiptKey('encode', id);
       if (await manager.exists(UserConfigItemEntity, { where: { userId, configKey } })) return;
-      if (state.transcodes >= TRIAL_LIMITS.transcodes) this.reject('TRIAL_TRANSCODE_LIMIT', 'Tu prueba incluye 6 conversiones de video.');
+      if (state.transcodes >= TRIAL_LIMITS.transcodes) this.reject('TRIAL_TRANSCODE_LIMIT', 'Este espacio de invitado admite hasta 6 conversiones de video.');
       await manager.insert(UserConfigItemEntity, { userId, configKey, configValue: '1', enabled: 'Y' });
       state.transcodes++;
     });
@@ -168,8 +174,8 @@ export class TrialService {
 
   async assertPublic(userId: string, countScan = false): Promise<void> {
     await this.mutate(userId, async state => {
-      if (state.startedAt === null) this.reject('TRIAL_NOT_STARTED', 'Crea tu primer código QR para iniciar la prueba.');
-      if (countScan && state.scans >= TRIAL_LIMITS.scans) this.reject('TRIAL_SCAN_LIMIT', 'Se alcanzó el límite de 1,000 escaneos de la prueba.');
+      if (this.usesTrialDeadline && state.startedAt === null) this.reject('TRIAL_NOT_STARTED', 'Crea tu primer código QR para activar el acceso público.');
+      if (countScan && state.scans >= TRIAL_LIMITS.scans) this.reject('TRIAL_SCAN_LIMIT', 'Este espacio de invitado alcanzó el límite de 1,000 escaneos.');
       if (countScan) state.scans++;
     });
   }

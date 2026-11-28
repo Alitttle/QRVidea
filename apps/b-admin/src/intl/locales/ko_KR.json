@@ -154,7 +154,7 @@
     "recent_empty_desc": "동영상이 업로드되고 재생되면 최근 성과가 표시됩니다.",
     "resource_kicker": "계정",
     "resource_title": "리소스 및 서비스",
-    "resource_description": "용량, 트래픽, 요금제 기간을 확인해 비즈니스 위험을 미리 관리하세요.",
+    "resource_description": "동영상 저장 공간과 시청 트래픽 사용량을 확인하세요.",
     "resource_package": "현재 요금제",
     "resource_days": "서비스 {days}일 남음",
     "free_plan": "무료",
@@ -339,7 +339,7 @@
     "space_remaining": "남음: {value}",
     "flow_series": "트래픽 사용",
     "flow_used": "사용: {value}",
-    "flow_plan": "요금제 잔여 트래픽: {value}",
+    "flow_plan": "남은 트래픽: {value}",
     "flow_temp": "임시 잔여 트래픽: {value}",
     "flow_pack": "트래픽 팩 잔여: {value}"
   },
@@ -1062,6 +1062,7 @@
     "upload_err_auth": "세션이 만료되었거나 서비스를 이용할 수 없습니다. 다시 로그인하거나 나중에 시도하세요."
   },
   "common_nav": {
+    "open_workspace": "작업 공간 열기",
     "switch_old": "기존 콘솔로 전환",
     "official_home": "공식 홈페이지",
     "upgrade_vip": "VIP 업그레이드",
@@ -1881,8 +1882,8 @@
     "progress_error": "업로드 실패",
     "progress_paused": "일시 중지",
     "progress_cancelled": "취소됨",
-    "trial_limit": "체험: 파일당 {fileMB} MB, 동영상당 {minutes}분, 총 {totalMB} MB까지.",
-    "limit_loading": "업로드 시 요금제 제한을 확인합니다.",
+    "trial_limit": "게스트 작업 공간: 파일당 {fileMB} MB, 동영상당 {minutes}분, 총 {totalMB} MB까지.",
+    "limit_loading": "업로드 제한 확인 중…",
     "tip1_before_link": "1. 파일당 최대 2GB입니다. 대용량·대량 업로드는",
     "tip1_link": "쿠보 클라우드 데스크톱 업로더",
     "tip1_after": "를 이용하세요.",
@@ -2228,7 +2229,7 @@
     "host_toast_domain_exists": "이미 목록에 있는 도메인입니다",
     "host_toast_max_domains": "도메인은 최대 {n}개까지 추가할 수 있습니다",
     "footer_page_title": "바닥글 설정",
-    "footer_free_tip": "(무료 플랜에서는 변경할 수 없습니다. 요금제를 업그레이드하세요)",
+    "footer_free_tip": "이 계정은 바닥글을 변경할 수 없습니다.",
     "footer_label_enable": "바닥글 사용",
     "footer_label_content": "바닥글 내용",
     "footer_label_link": "바닥글 링크",
@@ -2719,10 +2720,10 @@
     "submitting": "처리 중…",
     "switch_to_register": "계정이 없으신가요? 지금 가입",
     "switch_to_login": "이미 계정이 있으신가요? 로그인",
-    "trial_title": "먼저 체험할 수도 있습니다",
-    "trial_note": "계정 정보 없이 작업 공간을 만드세요. 14일 기간은 첫 QR 코드 생성부터 시작됩니다.",
+    "trial_title": "게스트 모드",
+    "trial_note": "가입 없이 게스트 작업 공간을 만들 수 있습니다. 계정을 만들면 다른 기기에서 콘텐츠를 관리할 수 있습니다.",
     "close": "로그인 창 닫기",
-    "close_start_trial": "무가입 체험 시작"
+    "close_start_trial": "게스트로 계속하기"
   },
   "forget_password_page": {
     "title_request": "비밀번호 찾기",

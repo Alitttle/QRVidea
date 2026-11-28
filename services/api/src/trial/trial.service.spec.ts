@@ -1,5 +1,11 @@
 import { TrialService } from './trial.service';
 import { TRIAL_LIMITS, emptyTrial, trialDeadline, trialExpired } from './trial-policy';
+import config from '../config';
+
+jest.mock('../config', () => ({
+  __esModule: true,
+  default: { deployMode: 'cloud', billingEnabled: true },
+}));
 
 function fixture() {
   const rows = new Map<string, any>();
@@ -44,7 +50,28 @@ function fixture() {
 }
 
 describe('persistent first-QR trial', () => {
-  afterEach(() => jest.restoreAllMocks());
+  afterEach(() => {
+    jest.restoreAllMocks();
+    config.deployMode = 'cloud';
+    config.billingEnabled = true;
+  });
+
+  it('keeps writes and public QR access available after 14 days when billing is disabled', async () => {
+    config.deployMode = 'private';
+    config.billingEnabled = false;
+    const f = fixture();
+    await f.service.initialize('owner');
+    const startedAt = Date.now() - 30 * 86400000;
+    f.set({ startedAt });
+    await expect(f.service.status('owner')).resolves.toMatchObject({
+      startedAt, expiresAt: null, expired: false,
+    });
+    await expect(f.service.assertWritable('owner')).resolves.toBeUndefined();
+    await expect(f.service.registerQr('owner', 'video:1')).resolves.toBeUndefined();
+    await expect(f.service.assertPublic('owner', true)).resolves.toBeUndefined();
+    expect((await f.service.status('owner'))?.scans).toBe(1);
+    await expect(f.service.reserveUpload('owner', 'large', TRIAL_LIMITS.fileBytes + 1)).rejects.toThrow();
+  });
 
   it('starts only at the first QR, survives restart, and never extends the deadline', async () => {
     const f = fixture();

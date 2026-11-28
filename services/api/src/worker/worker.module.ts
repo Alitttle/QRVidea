@@ -56,6 +56,7 @@ import { NotificationLog } from '../notification/entity/notification-log.entity'
 import { WangsuModule } from '../wangsu/wangsu.module';
 import { EncoderModule } from '../encoder/encoder.module';
 import { EncodeDispatcherService } from '../encoder/encode-dispatcher.service';
+import { OverviewVideoShareModule } from '../media/overview-video-share.module';
 
 /** 为 worker polyv 连接补充视频分表实体（与 AppModule 保持一致） */
 export function withWorkerPolyvVideoEntities(
@@ -102,6 +103,7 @@ export const WORKER_DEFAULT_ENTITIES = [
     ConfigModule.forRoot({ isGlobal: true }),
     TrialModule,
     ScheduleModule.forRoot(),
+    OverviewVideoShareModule,
     RedisScriptsModule,
     TypeOrmModule.forRootAsync({
       name: 'default',

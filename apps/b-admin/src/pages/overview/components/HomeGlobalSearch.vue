@@ -212,15 +212,6 @@ const shortcuts = computed<SearchResult[]>(() => [
     description: t('home_page.quick_data_desc'),
     route: '/secure/overview',
     keywords: `${t('nav_sidebar.overview')} ${t('home_page.quick_data_title')} data`
-  },
-  {
-    id: 'plans',
-    kind: 'shortcut',
-    title: t('account_upgrade.compare_link'),
-    description: t('home_page.readiness_plan_desc'),
-    route: '/solutions/plans',
-    keywords:
-      '套餐 价格 额度 权益 支付 购买 plan plans pricing price quota billing subscription payment pago planes precio'
   }
 ]);
 

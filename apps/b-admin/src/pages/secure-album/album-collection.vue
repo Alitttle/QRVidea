@@ -103,17 +103,7 @@
             >
               {{ t('album_collection.demo_link_text') }}
             </a>
-            <br />
-            {{ t('album_collection.tips_line2') }}
           </p>
-          <div v-if="billingEnabled" class="footer-buttons">
-            <cuplayer-button type="buy" @click="router.push('/solutions/plans')">
-              {{ t('album_collection.upgrade_plan') }}
-            </cuplayer-button>
-            <cuplayer-button type="buy" @click="router.push('/solutions/plans')">
-              {{ t('album_collection.buy_more_albums') }}
-            </cuplayer-button>
-          </div>
         </div>
       </div>
     </secure-page-panel>
@@ -164,8 +154,6 @@ import PageSectionHeader from '@/components/page-section-header.vue';
 import SecurePagePanel from '@/components/secure-page-panel.vue';
 import router from '@/router';
 import { useI18n } from '@/intl/i18n';
-import { storeToRefs } from 'pinia';
-import { useDeployInfoStore } from '@/store/deploy-info';
 import { buildAlbumShareUrl } from '@/utils/resolveWatchShareBaseUrl';
 
 /** 专辑帮助文档：仅在配置了自有文档站（VITE_DOCS_URL）时展示 */
@@ -181,7 +169,6 @@ interface Album {
 
 const { proxy } = getCurrentInstance()!;
 const { t, currentLang } = useI18n();
-const { billingEnabled } = storeToRefs(useDeployInfoStore());
 
 const tableData = ref<Album[]>([]);
 const loading = ref(false);

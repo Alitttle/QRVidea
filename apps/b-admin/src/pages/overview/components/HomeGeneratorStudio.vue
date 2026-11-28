@@ -236,6 +236,7 @@ import QRCodeStyling from 'qr-code-styling';
 import { Toast } from '@polyv/polyv-ui/lib-admin';
 import { useHomeGenCopy } from '../home-gen-copy';
 import { rememberShareRecord } from '@/utils/local-share-store';
+import { uploadSharedVideo } from '@/utils/overview-video-share';
 
 type GenType = 'link' | 'image' | 'video' | 'audio' | 'file';
 type QrStyleId =
@@ -338,6 +339,7 @@ const QR_STYLES: QrStyle[] = [
 const qrHostRef = ref<HTMLElement | null>(null);
 const fileInputRef = ref<HTMLInputElement | null>(null);
 const result = ref<GenResult | null>(null);
+let videoShare: { file: File; upload: Promise<string>; request: AbortController } | undefined;
 
 /* 超过这个体积直接拒绝：浏览器与本地存储都不适合塞下它 */
 const HARD_LIMIT = 512 * 1024 * 1024;
@@ -367,7 +369,7 @@ const acceptAttr = computed(() => ACCEPT[activeType.value]);
 const appBase = () => window.location.origin + window.location.pathname;
 const linkSamples = computed(() => [
   appBase() + '#/solutions/cases',
-  appBase() + '#/solutions/plans'
+  appBase() + '#/solutions/qr-guide'
 ]);
 
 const kindLabel = computed(
@@ -567,15 +569,37 @@ async function generate(): Promise<void> {
   } else {
     if (!picked.value || !previewUrl.value) return;
     const file = picked.value;
+    const type = activeType.value;
+    const preview = previewUrl.value;
     const embeddable = file.size <= EMBED_LIMIT;
     /* 只有需要打包独立网页（或小到能塞进二维码）时才转 base64 */
     const dataUrl = embeddable ? await readFile(file) : '';
+    if (activeType.value !== type || picked.value !== file || previewUrl.value !== preview) return;
     const inline = Boolean(dataUrl) && dataUrl.length <= QR_INLINE_LIMIT;
     let payload = inline ? dataUrl : '';
     let localOnly = false;
-    if (!inline) {
+    if (type === 'video') {
+      busy.value = true;
+      try {
+        if (!videoShare || videoShare.file !== file) {
+          const request = new AbortController();
+          videoShare = { file, request, upload: uploadSharedVideo(file, request.signal) };
+        }
+        const share = videoShare;
+        const id = await share.upload;
+        if (videoShare !== share || activeType.value !== type || picked.value !== file) return;
+        payload = appBase() + '#/tools/share/' + id;
+      } catch {
+        if (activeType.value === type && picked.value === file) {
+          videoShare = undefined;
+          busy.value = false;
+          fileError.value = copy.value.videoShareFailed;
+        }
+        return;
+      }
+    } else if (!inline) {
       const id = await rememberShareRecord({
-        type: activeType.value,
+        type,
         name: file.name,
         mime: file.type,
         blob: file
@@ -583,13 +607,14 @@ async function generate(): Promise<void> {
       payload = appBase() + '#/tools/share/' + id;
       localOnly = true;
     }
+    if (activeType.value !== type || picked.value !== file) return;
     result.value = {
       payload,
-      payloadPreview: inline ? file.name : payload,
+      payloadPreview: inline && type !== 'video' ? file.name : payload,
       localOnly,
       embeddable,
       pageHtml: embeddable
-        ? buildMediaPage(activeType.value, file.name, file.type, dataUrl)
+        ? buildMediaPage(type, file.name, file.type, dataUrl)
         : ''
     };
   }
@@ -609,6 +634,11 @@ function readFile(file: File): Promise<string> {
 }
 
 function releasePreview(): void {
+  if (videoShare) {
+    videoShare.request.abort();
+    videoShare = undefined;
+    busy.value = false;
+  }
   if (objectUrl) {
     URL.revokeObjectURL(objectUrl);
     objectUrl = '';
@@ -652,6 +682,7 @@ function openPicker(): void {
 }
 
 function clearFile(): void {
+  busy.value = false;
   picked.value = null;
   releasePreview();
   fileError.value = '';
@@ -661,6 +692,7 @@ function clearFile(): void {
 
 function selectType(type: GenType): void {
   if (activeType.value === type) return;
+  busy.value = false;
   activeType.value = type;
   linkError.value = '';
   fileError.value = '';

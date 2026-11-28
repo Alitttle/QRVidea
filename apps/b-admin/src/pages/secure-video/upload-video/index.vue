@@ -138,18 +138,7 @@
         />
         <div class="upload-tips">
           <p>{{ uploadLimitTip }}</p>
-          <p v-if="transcodeRuleDocUrl">
-            {{ t('video_upload.tip2_before_link') }}
-            <a
-              :href="transcodeRuleDocUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {{ t('video_upload.tip2_link') }}
-            </a>
-            {{ t('video_upload.tip2_after') }}
-          </p>
-          <p v-else>{{ t('video_upload.tip2_no_doc') }}</p>
+          <p>{{ t('video_upload.tip2_no_doc') }}</p>
           <p>{{ t('video_upload.tip3') }}</p>
         </div>
       </div>
@@ -291,7 +280,6 @@ const uploadLimitTip = computed(() => {
 });
 
 /** 帮助文档外链：仅在配置了自有文档站（VITE_DOCS_URL）时展示，否则隐藏 */
-const transcodeRuleDocUrl = docsUrl('price/use.html?tid=info5');
 const lupingDocUrl = docsUrl('effect/base/05273510.html');
 
 const displayCategoryLabel = computed(() =>

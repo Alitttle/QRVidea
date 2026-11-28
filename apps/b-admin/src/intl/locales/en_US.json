@@ -326,7 +326,7 @@
     "recent_empty_desc": "Once videos are uploaded and viewed, recent performance will be ranked here.",
     "resource_kicker": "ACCOUNT",
     "resource_title": "Resources and service",
-    "resource_description": "Keep capacity, traffic, and service periods visible so business risks can be handled early.",
+    "resource_description": "See your video storage and viewing traffic usage.",
     "resource_package": "Current plan",
     "resource_days": "{days} service days remaining",
     "free_plan": "Free",
@@ -511,7 +511,7 @@
     "space_remaining": "Remaining: {value}",
     "flow_series": "Traffic usage",
     "flow_used": "Used: {value}",
-    "flow_plan": "Plan data remaining: {value}",
+    "flow_plan": "Remaining traffic: {value}",
     "flow_temp": "Bonus data remaining: {value}",
     "flow_pack": "Data packs remaining: {value}"
   },
@@ -1032,7 +1032,7 @@
     "host_toast_domain_exists": "This domain is already in the list",
     "host_toast_max_domains": "You can add at most {n} domain(s)",
     "footer_page_title": "Footer settings",
-    "footer_free_tip": "(Free plan: footer cannot be changed. Upgrade your plan.)",
+    "footer_free_tip": "This account cannot change the footer.",
     "footer_label_enable": "Enable footer",
     "footer_label_content": "Footer text",
     "footer_label_link": "Footer link",
@@ -1725,6 +1725,7 @@
     "selector_pdf_replace_hint": "After replacing the PDF, the page link and QR code stay the same."
   },
   "common_nav": {
+    "open_workspace": "Open workspace",
     "switch_old": "Switch to Old Console",
     "official_home": "Official Home",
     "upgrade_vip": "Upgrade to VIP",
@@ -2554,8 +2555,8 @@
     "progress_error": "Upload failed",
     "progress_paused": "Paused",
     "progress_cancelled": "Cancelled",
-    "trial_limit": "Trial: up to {fileMB} MB per file, {minutes} minutes per video and {totalMB} MB in total.",
-    "limit_loading": "Upload limits depend on your plan and are checked when uploading.",
+    "trial_limit": "Guest workspace: up to {fileMB} MB per file, {minutes} minutes per video, and {totalMB} MB in total.",
+    "limit_loading": "Checking upload limits…",
     "tip1_before_link": "1. Each file must be 2GB or smaller. For large files or bulk uploads, use the",
     "tip1_link": "QRVidea desktop uploader",
     "tip1_after": ".",
@@ -2732,10 +2733,10 @@
     "submitting": "Processing…",
     "switch_to_register": "No account yet? Register now",
     "switch_to_login": "Already have an account? Sign in",
-    "trial_title": "You can also try it first",
-    "trial_note": "Create a workspace without account details. The 14 days start with your first QR.",
+    "trial_title": "Guest mode",
+    "trial_note": "Create a guest workspace without signing up. Create an account to manage your content across devices.",
     "close": "Close sign-in window",
-    "close_start_trial": "Start no-registration trial"
+    "close_start_trial": "Continue as a guest"
   },
   "forget_password_page": {
     "title_request": "Forgot password",

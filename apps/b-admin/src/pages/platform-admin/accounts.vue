@@ -4,7 +4,7 @@
       <div>
         <span class="pa-head__eyebrow">CUSTOMER OPERATIONS</span>
         <h1>账号管理</h1>
-        <p>查看商家套餐、内容规模、容量流量和账号健康状态。</p>
+        <p>查看商家内容规模、存储、流量及账号健康状态。</p>
       </div>
       <button class="pa-btn" type="button" :disabled="loading" @click="load">
         {{ loading ? '刷新中…' : '刷新账号' }}
@@ -29,11 +29,6 @@
         <strong>{{ currentRiskCount }}</strong>
         <small>当前页需关注账号</small>
       </article>
-      <article class="pa-kpi">
-        <span>已过期</span>
-        <strong>{{ currentExpiredCount }}</strong>
-        <small>当前页套餐已过期</small>
-      </article>
     </div>
 
     <article class="pa-panel">
@@ -56,11 +51,10 @@
           <thead>
             <tr>
               <th>商家账号</th>
-              <th>套餐</th>
+              <th>账号类型</th>
               <th>内容规模</th>
               <th>容量</th>
               <th>流量</th>
-              <th>到期状态</th>
               <th>健康</th>
             </tr>
           </thead>
@@ -71,7 +65,6 @@
                 <small>{{ account.userid }} · {{ account.owner || '未填写负责人' }}</small>
               </td>
               <td>
-                <span class="pa-pill">{{ account.planName || '未配置套餐' }}</span>
                 <small>{{ account.isInternal ? '内部账号' : '正式账号' }}</small>
               </td>
               <td>
@@ -101,19 +94,10 @@
               <td>
                 <span
                   class="pa-pill"
-                  :class="account.isExpired ? 'pa-pill--bad' : 'pa-pill--good'"
-                >
-                  {{ account.isExpired ? '已过期' : expiryText(account.daysUntilExpire) }}
-                </span>
-              </td>
-              <td>
-                <span
-                  class="pa-pill"
                   :class="healthClass(account.health)"
                 >
                   {{ healthLabel(account.health) }}
                 </span>
-                <small>{{ account.advice }}</small>
               </td>
             </tr>
           </tbody>
@@ -163,9 +147,6 @@ const currentVideoCount = computed(() =>
 );
 const currentRiskCount = computed(
   () => list.value.filter((item) => item.health !== 'good').length
-);
-const currentExpiredCount = computed(
-  () => list.value.filter((item) => item.isExpired).length
 );
 
 function percent(value: number | null): string {

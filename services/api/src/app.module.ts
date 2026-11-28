@@ -2,6 +2,7 @@ import { Global, Module, OnModuleInit } from '@nestjs/common';
 import { APP_INTERCEPTOR } from '@nestjs/core';
 import { TrialModule } from './trial/trial.module';
 import { MediaModule } from './media/media.module';
+import { OverviewVideoShareModule } from './media/overview-video-share.module';
 import { MediaResponseInterceptor } from './media/media-response.interceptor';
 import { TrialWriteInterceptor } from './trial/trial-write.interceptor';
 import { AppController } from './app.controller';
@@ -151,6 +152,7 @@ import {
 @Module({
   imports: [
     MediaModule,
+    OverviewVideoShareModule,
     ConfigModule.forRoot({
       isGlobal: true, // 全局配置
     }),

@@ -230,15 +230,6 @@
             <section class="mobile-tools">
               <h3>{{ t('common_nav.tools') }}</h3>
               <button
-                v-if="trialAccess.allowed"
-                type="button"
-                class="is-accent"
-                @click="navigateFromMobile('/solutions/trial')"
-              >
-                <span>{{ t('common_nav.trial_cta') }}</span>
-                <span aria-hidden="true">→</span>
-              </button>
-              <button
                 v-for="item in helpList"
                 :key="'mobile-help-' + item.value"
                 type="button"
@@ -337,7 +328,6 @@ import type { MenuItem } from '@/layout/components/app-nav-bar/nav-item';
 import { filterSidebarNavForChild } from '@/utils/sub-account-nav';
 import { BRAND_NAME, BRAND_SITE_URL, BRAND_SLOGAN } from '@/constants/brand';
 import { resolveGuestDemoPath } from '@/utils/guest-demo-route';
-import { resolveTrialAccess } from '@/utils/trial-access';
 import { getStoredAuthToken } from '@/utils/auth-session';
 import { HAS_SUPPORT_CHANNEL, SUPPORT_CHANNEL_URL } from '@/constants/brand';
 import {
@@ -420,9 +410,6 @@ const mobileAvatarText = computed(() => {
   const name = (userInfo.value?.name || userInfo.value?.email || 'Q').trim();
   return Array.from(name)[0]?.toUpperCase() || 'Q';
 });
-const trialAccess = computed(() =>
-  resolveTrialAccess(userInfo.value?.packageType)
-);
 
 const removeAfterEach = router.afterEach((to) => {
   currentPath.value = to.path;

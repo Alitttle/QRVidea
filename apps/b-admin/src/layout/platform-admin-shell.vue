@@ -123,7 +123,6 @@ const navGroups = [
     title: '客户运营',
     items: [
       { code: '02', label: '账号管理', path: '/platform-admin/accounts' },
-      { code: '03', label: '套餐与用量', path: '/platform-admin/plan-usage' }
     ]
   },
   {

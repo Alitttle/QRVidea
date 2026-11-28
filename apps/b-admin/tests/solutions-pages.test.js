@@ -52,46 +52,14 @@ test('solution routes expose every requested page and trial flow', () => {
   );
 });
 
-test('primary navigation includes the solution menu and mobile trial action', () => {
+test('desktop and mobile navigation keep the help pages and omit payment and trial links', () => {
   const header = read('src/layout/components/app-header-nav.vue');
   const topNav = read('src/layout/components/top-nav-bar.vue');
-  // 方案只保留方案专属项；教程 / 验收 / 资源统一收进「帮助」，不再两处重复
-  for (const key of ['solutions_plans', 'solutions_cases']) {
-    assert.match(header, new RegExp('common_nav\\.' + key));
-  }
-  const solutionStart = header.indexOf("path: '/solutions/plans'");
-  const solutionBlock = header.slice(
-    solutionStart,
-    header.indexOf('const items = buildSidebarNavItems', solutionStart),
-  );
-  assert.ok(solutionBlock.length > 60, 'solution menu block not found');
-  for (const key of [
-    'solutions_guide',
-    'solutions_acceptance',
-    'solutions_resources'
-  ]) {
-    assert.ok(
-      !solutionBlock.includes('common_nav.' + key),
-      '方案 must not duplicate ' + key
-    );
-    assert.ok(
-      topNav.includes('common_nav.' + key),
-      '帮助 must expose ' + key
-    );
-  }
-  assert.match(header, /path:\s*\'\/solutions\/plans\'/);
-  assert.match(header, /path:\s*\'\/solutions\/cases\'/);
-  // 「方案」分组已取消，不应再作为一级菜单标题出现
-  assert.doesNotMatch(header, /title: t\'common_nav\.solutions\'/);
-  assert.match(header, /navigateFromMobile\('\/solutions\/trial'\)/);
-  assert.match(topNav, /to="\/solutions\/trial"/);
-  assert.doesNotMatch(
-    topNav,
-    /v-if="!hasUser"[\s\S]{0,120}class="tool-link tool-link--trial"/
-  );
   assert.match(header, /resolveGuestDemoPath/);
-  assert.doesNotMatch(header, /navigateFromMobile\('\/solutions\/demo'\)/);
-  assert.doesNotMatch(topNav, /to="\/solutions\/demo"/);
+  assert.doesNotMatch(header + topNav, /\/solutions\/(?:plans|trial)/);
+  for (const key of ['solutions_guide', 'solutions_acceptance', 'solutions_resources']) {
+    assert.ok(topNav.includes('common_nav.' + key), 'help should expose ' + key);
+  }
 });
 
 test('right-side hover menus share one panel and close on leave', () => {
@@ -100,81 +68,35 @@ test('right-side hover menus share one panel and close on leave', () => {
   assert.match(topNav, /const openMenu = ref<ToolMenuName>/);
   assert.equal(
     (topNav.match(/@mouseenter=/g) || []).length,
-    2,
-    'design-help / language 都应有悬停展开',
+    3,
+    '设计帮助、语言和账户菜单均可悬停展开',
   );
   assert.equal(
     (topNav.match(/@mouseleave=/g) || []).length,
-    2,
+    3,
     '每个菜单都必须在鼠标移出后关闭',
   );
   assert.equal(
     (topNav.match(/role="menu"/g) || []).length,
-    2,
-    '两个面板应使用统一样式',
+    3,
+    '三个面板使用统一样式',
   );
   assert.match(topNav, /\.tool-dropdown \{[\s\S]*?border-radius: 16px/);
   assert.doesNotMatch(topNav, /trigger=\.hover\./);
 });
 
-test('trial remains available after login on desktop and mobile', () => {
-  const header = read('src/layout/components/app-header-nav.vue');
-  const topNav = read('src/layout/components/top-nav-bar.vue');
+test('old commercial URLs redirect and account widgets expose no commercial entry', () => {
+  const router = read('src/router/index.ts');
+  assert.match(router, /path: 'plans',\s*redirect: '\/solutions\/resources'/);
+  assert.match(router, /path: 'trial',\s*redirect: '\/secure\/overview'/);
+  assert.match(router, /path: 'upgrade',\s*redirect: '\/secure\/account-info'/);
+  assert.match(router, /path: 'plan-usage',\s*redirect: '\/platform-admin\/accounts'/);
+  const sidebar = read('src/layout/components/account-summary-card.vue');
   const overview = read('src/pages/overview/index.vue');
-  assert.match(
-    topNav,
-    /class="tool-link tool-link--trial"\s+to="\/solutions\/trial"/
-  );
-  assert.match(header, /@click="navigateFromMobile\('\/solutions\/trial'\)"/);
-  assert.match(topNav, /\.tool-link:not\(\.tool-link--trial\)/);
-  assert.match(
-    overview,
-    /:class="\s*hasUser \? 'home-button--ghost' : 'home-button--primary'\s*"\s+to="\/solutions\/trial"/
-  );
-});
-
-function onlyCode(src) {
-  return src
-    .split('\n')
-    .filter((line) => !/^\s*\/\/|^\s*\*|^\s*\/\*/.test(line))
-    .join('\n');
-}
-test('home plan cards open details while payment lives on the detail page', () => {
-  const homePlans = read(
-    'src/pages/overview/components/MerchantReadinessSection.vue'
-  );
-  const detailPage = read('src/pages/solutions/plans.vue');
-  assert.match(homePlans, /detailRoute:\s*`\/solutions\/plans\?plan=/);
-  assert.match(homePlans, /:to="plan\.detailRoute"/);
-  assert.doesNotMatch(homePlans, /paymentUrl/);
-  assert.match(detailPage, /selected-plan-detail/);
-  // 详情页的支付入口改为应用内收银台，未登录先登录并携带档位意图
-  assert.doesNotMatch(
-    onlyCode(detailPage),
-    /externalPayment|buildPaymentDocumentUrl|paymentUrl|EXTERNAL_PACKAGE_IDS/
-  );
-  assert.match(detailPage, /async function handlePay\(\) \{/);
-  assert.match(detailPage, /startStripePackageCheckout\(productId\)/);
-  assert.doesNotMatch(onlyCode(detailPage), /payTarget/);
-  assert.doesNotMatch(detailPage, /target=\"_blank\"/);
-});
-
-test('trial page validates, detects duplicates, persists and confirms submission', () => {
-  const trial = read('src/pages/solutions/trial.vue');
-  for (const pattern of [
-    /validateAll/,
-    /emailError/,
-    /videosError/,
-    /agreeError/,
-    /duplicate/,
-    /localStorage\.setItem/,
-    /submitting/,
-    /solution-success/,
-    /requestRef/,
-    /to="\/register"/
-  ]) {
-    assert.match(trial, pattern);
-  }
+  const integration = read('public/trial-integration.js');
+  assert.match(sidebar, /account-summary__identity/);
+  assert.doesNotMatch(sidebar + overview, /\/solutions\/(?:plans|trial)|readiness_buyout_plan/);
+  assert.doesNotMatch(integration, /ensureUserMenuPlans|14天免费试用|free trial/i);
 });
 
 test('QR guide, acceptance and resources provide real client-side interactions', () => {
@@ -211,19 +133,19 @@ test('guest demo is public, isolated and supports real client-side interactions'
     /addLead/,
     /addMaterial/,
     /previewContent/,
-    /to="\/solutions\/trial"/
+    /to="\/secure\/overview"/
   ]) {
     assert.match(demo, pattern);
   }
   assert.match(router, /path:\s*'demo'/);
   assert.match(router, /resolveGuestDemoPath\(to\.path,\s*to\.query\)/);
-  assert.doesNotMatch(demo, /\/secure\//);
+  assert.doesNotMatch(demo, /\/secure\/(?!overview)/);
 });
 
 test('guest protected routes resolve to local feature pages instead of login', () => {
   assert.equal(
     resolveGuestDemoPath('/secure/overview'),
-    '/solutions/demo/overview'
+    '/'
   );
   assert.equal(
     resolveGuestDemoPath('/secure/video/edit/abc'),

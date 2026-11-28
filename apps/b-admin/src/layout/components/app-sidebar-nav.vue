@@ -104,7 +104,6 @@
     <account-summary-card
       v-if="hasUser"
       :collapsed="collapsed"
-      @request-expand="emit('toggle')"
     />
   </aside>
 </template>

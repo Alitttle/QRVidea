@@ -91,8 +91,7 @@ const returnPath = computed(() => {
     materials: '/secure/material',
     account: '/secure/account-info',
     team: '/secure/team-collaboration',
-    editor: '/secure/custom-page/create',
-    trial: '/secure/dashboard'
+    editor: '/secure/custom-page/create'
   };
   return paths[props.context];
 });

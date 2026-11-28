@@ -6,11 +6,10 @@
       <p class="solution-hero__lead">{{ copy.guide.lead }}</p>
       <div class="solution-actions">
         <router-link
-          v-if="trialAccess.allowed"
           class="solution-button solution-button--primary"
-          to="/solutions/trial"
+          to="/secure/overview"
         >
-          {{ copy.common.startTrial }}
+          {{ t('common_nav.open_workspace') }}
         </router-link>
         <router-link class="solution-button" to="/solutions/cases">
           {{ t('common_nav.solutions_cases') }}
@@ -108,14 +107,8 @@ import { computed, nextTick, onMounted, ref } from 'vue';
 import QRCodeStyling from 'qr-code-styling';
 import { useI18n } from '@/intl/i18n';
 import { useSolutionsCopy } from './solutions-copy';
-import { useUserInfoStore } from '@/store/user-info';
-import { resolveTrialAccess } from '@/utils/trial-access';
 
 const { t } = useI18n();
-const userInfoStore = useUserInfoStore();
-const trialAccess = computed(() =>
-  resolveTrialAccess(userInfoStore.userInfo?.packageType)
-);
 const copy = useSolutionsCopy();
 const qrHost = ref<HTMLElement | null>(null);
 const qrUrl = ref('');

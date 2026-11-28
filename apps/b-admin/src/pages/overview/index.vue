@@ -31,15 +31,6 @@
         </template>
         <div v-if="!dashboardOnly" class="home-hero__actions">
           <router-link
-            v-if="trialAccess.allowed"
-            class="home-button"
-            :class="hasUser ? 'home-button--ghost' : 'home-button--primary'"
-            to="/solutions/trial"
-          >
-            <span>{{ t('common_nav.trial_cta') }}</span>
-            <span aria-hidden="true">↗</span>
-          </router-link>
-          <router-link
             class="home-button"
             :class="hasUser ? 'home-button--primary' : 'home-button--ghost'"
             to="/secure/custom-page/create"
@@ -585,18 +576,6 @@
             <p>{{ t('home_page.resource_description') }}</p>
           </header>
 
-          <div class="resource-panel__package">
-            <span>{{ t('home_page.resource_package') }}</span>
-            <strong>{{ resourcePackage }}</strong>
-            <small v-if="mainInfoData">
-              {{
-                t('home_page.resource_days', {
-                  days: Math.max(0, mainInfoData.remainingDays || 0)
-                })
-              }}
-            </small>
-          </div>
-
           <div class="resource-bars">
             <div v-for="resource in resourceBars" :key="resource.label">
               <div class="resource-bars__head">
@@ -613,13 +592,6 @@
           <div class="resource-panel__actions">
             <router-link to="/secure/account-info">
               {{ t('home_page.resource_account') }}
-            </router-link>
-            <router-link
-              v-if="billingEnabled"
-              to="/solutions/plans"
-              class="is-accent"
-            >
-              {{ t('home_page.resource_upgrade') }}
             </router-link>
           </div>
         </aside>
@@ -728,9 +700,7 @@ import {
 import { storeToRefs } from 'pinia';
 import { useI18n } from '@/intl/i18n';
 import { useUserInfoStore } from '@/store/user-info';
-import { useDeployInfoStore } from '@/store/deploy-info';
 import { getCookieApi, getUserMainInfoApi } from '@/apis/user';
-import { resolveTrialAccess } from '@/utils/trial-access';
 import { getCustomPageListApi } from '@/apis/custom-page';
 import { getViewerListApi } from '@/apis/viewer';
 import { getMaterialListApi } from '@/apis/material';
@@ -743,15 +713,12 @@ import {
 } from '@/pages/overview/utils/watch-stats';
 import { formatPlaybackDeltaPercent } from '@/pages/overview/utils/playback-stats';
 import {
-  isPrivateUnlimitedCapacity,
-  normalizePlanDisplayName
+  isPrivateUnlimitedCapacity
 } from '@/pages/overview/utils/legacy-plan-display';
-import { translatePackageDisplayName } from '@/utils/package-name-i18n';
 import { useOverviewWatchStats } from '@/pages/overview/composables/useOverviewWatchStats';
 import { useOverviewPlaybackStats } from '@/pages/overview/composables/useOverviewPlaybackStats';
 import HomeGeneratorStudio from '@/pages/overview/components/HomeGeneratorStudio.vue';
 import HomeGlobalSearch from '@/pages/overview/components/HomeGlobalSearch.vue';
-import MerchantReadinessSection from '@/pages/overview/components/MerchantReadinessSection.vue';
 import MerchantTutorialDialog from '@/pages/overview/components/MerchantTutorialDialog.vue';
 import { BRAND_NAME, BRAND_SLOGAN } from '@/constants/brand';
 import { useRouter } from '@/hooks/use-router';
@@ -771,15 +738,8 @@ type ModuleKey = 'video' | 'page' | 'user' | 'media';
 const { t } = useI18n();
 const router = useRouter();
 const userInfoStore = useUserInfoStore();
-const deployInfoStore = useDeployInfoStore();
 const { userInfo } = storeToRefs(userInfoStore);
-const { billingEnabled } = storeToRefs(deployInfoStore);
 
-const trialAccess = computed(() =>
-  resolveTrialAccess(
-    mainInfoData.value?.packageType ?? userInfo.value?.packageType
-  )
-);
 
 const hasUser = computed(() =>
   Boolean(userInfo.value?.name || userInfo.value?.email)
@@ -1116,25 +1076,6 @@ const helpItems = computed(() => [
     answer: t('home_page.help_a4')
   }
 ]);
-
-const resourcePackage = computed(() => {
-  if (!hasUser.value) return t('home_page.login_required_title');
-  if (mainInfoLoading.value) return t('home_page.loading');
-  if (mainInfoError.value) return t('home_page.unavailable');
-  const packageType = mainInfoData.value?.packageType;
-  const safePackageName = normalizePlanDisplayName(packageType?.name, '');
-  const displayName = translatePackageDisplayName(
-    t,
-    safePackageName,
-    packageType?.id == null ? null : Number(packageType.id)
-  );
-  return (
-    displayName ||
-    (billingEnabled.value
-      ? t('home_page.free_plan')
-      : t('home_page.readiness_buyout_plan'))
-  );
-});
 
 function usagePercent(used?: number, total?: number) {
   if (!used || !total || total <= 0) return 0;

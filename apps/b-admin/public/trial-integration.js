@@ -182,47 +182,47 @@
   };
   const AUTH_COPY = {
     zh_CN: {
-      trial: '14天免费试用',
-      trialNote: '无需填写注册信息，先在后台体验；之后可在后台内补登正式账号。',
-      upgrade: '补登正式账号',
+      trial: '以访客身份继续',
+      trialNote: '无需填写注册信息，先在后台体验；之后可在后台内创建账号。',
+      upgrade: '创建账号',
       officialBack: '← 回到官网',
       officialBackLabel: '回到官网',
       copyright: '版权所有 ©',
-      creatingTrial: '正在创建试用空间…', trialUnavailable: '暂时无法创建试用空间。',
+      creatingTrial: '正在创建访客工作区…', trialUnavailable: '暂时无法创建访客工作区。',
       sessionMissing: '服务端没有返回有效的登录凭证。', requestFailed: '请求失败',
-      upgradeNote: '当前试用空间会保留。设置邮箱和密码后，即可登录正式账号。',
+      upgradeNote: '当前访客工作区会保留。设置邮箱和密码后，即可登录正式账号。',
       email: '登录邮箱', name: '联系人姓名', company: '公司/组织（选填）',
       password: '登录密码', confirmPassword: '确认密码', later: '稍后再说',
-      upgradeSubmit: '升级为正式账号', passwordMismatch: '两次输入的密码不一致。',
-      upgrading: '正在升级…', upgraded: '正式账号已创建，可以使用这个邮箱登录。',
-      upgradeFailed: '升级失败，请稍后重试。'
+      upgradeSubmit: '创建账号', passwordMismatch: '两次输入的密码不一致。',
+      upgrading: '正在创建账号…', upgraded: '正式账号已创建，可以使用这个邮箱登录。',
+      upgradeFailed: '账号创建失败，请稍后重试。'
     },
     zh_TW: {
-      trial: '14 天免費試用',
-      trialNote: '無需填寫註冊資訊，先在後台體驗；之後可在後台內補登正式帳號。',
-      upgrade: '補登正式帳號',
+      trial: '以訪客身分繼續',
+      trialNote: '無需填寫註冊資訊，先在後台體驗；之後可在後台內建立帳號。',
+      upgrade: '建立帳號',
       officialBack: '← 回到官網',
       officialBackLabel: '回到官網',
       copyright: '版權所有 ©',
-      creatingTrial: '正在建立試用空間…', trialUnavailable: '暫時無法建立試用空間。',
+      creatingTrial: '正在建立訪客工作區…', trialUnavailable: '暫時無法建立訪客工作區。',
       sessionMissing: '服務端未傳回有效的登入憑證。', requestFailed: '請求失敗',
-      upgradeNote: '目前的試用空間會保留。設定電子郵件和密碼後，即可登入正式帳號。',
+      upgradeNote: '目前的訪客工作區會保留。設定電子郵件和密碼後，即可登入正式帳號。',
       email: '登入電子郵件', name: '聯絡人姓名', company: '公司/組織（選填）',
       password: '登入密碼', confirmPassword: '確認密碼', later: '稍後再說',
-      upgradeSubmit: '升級為正式帳號', passwordMismatch: '兩次輸入的密碼不一致。',
-      upgrading: '正在升級…', upgraded: '正式帳號已建立，可以使用這個電子郵件登入。',
-      upgradeFailed: '升級失敗，請稍後再試。'
+      upgradeSubmit: '建立帳號', passwordMismatch: '兩次輸入的密碼不一致。',
+      upgrading: '正在建立帳號…', upgraded: '正式帳號已建立，可以使用這個電子郵件登入。',
+      upgradeFailed: '帳號建立失敗，請稍後再試。'
     },
     en_US: {
-      trial: '14-day free trial',
+      trial: 'Continue as a guest',
       trialNote: 'No registration required. Explore the workspace first and add a formal account later.',
-      upgrade: 'Add formal account',
+      upgrade: 'Create an account',
       officialBack: '← Back to website',
       officialBackLabel: 'Back to website',
       copyright: 'Copyright ©',
-      creatingTrial: 'Creating your trial workspace…', trialUnavailable: 'Could not create your trial workspace.',
+      creatingTrial: 'Creating your guest workspace…', trialUnavailable: 'Could not create your guest workspace.',
       sessionMissing: 'The service did not return a valid session.', requestFailed: 'Request failed',
-      upgradeNote: 'Your trial workspace will be kept. Set an email and password to sign in to your account.',
+      upgradeNote: 'Your guest workspace will be kept. Set an email and password to sign in to your account.',
       email: 'Email', name: 'Contact name', company: 'Company or organization (optional)',
       password: 'Password', confirmPassword: 'Confirm password', later: 'Later',
       upgradeSubmit: 'Create account', passwordMismatch: 'The passwords do not match.',
@@ -230,15 +230,15 @@
       upgradeFailed: 'Could not create the account. Please try again.'
     },
     es_ES: {
-      trial: 'Prueba gratis de 14 días',
+      trial: 'Continuar como invitado',
       trialNote: 'No necesitas registrarte. Explora primero el espacio de trabajo y añade una cuenta formal más tarde.',
-      upgrade: 'Añadir cuenta formal',
+      upgrade: 'Crear una cuenta',
       officialBack: '← Volver al sitio web',
       officialBackLabel: 'Volver al sitio web',
       copyright: 'Derechos de autor ©',
-      creatingTrial: 'Creando tu espacio de prueba…', trialUnavailable: 'No se pudo crear tu espacio de prueba.',
+      creatingTrial: 'Creando tu espacio de invitado…', trialUnavailable: 'No se pudo crear tu espacio de invitado.',
       sessionMissing: 'El servicio no devolvió una sesión válida.', requestFailed: 'No se pudo completar la solicitud',
-      upgradeNote: 'Tu espacio de prueba se conservará. Define un correo y una contraseña para iniciar sesión en tu cuenta.',
+      upgradeNote: 'Tu espacio de invitado se conservará. Define un correo y una contraseña para iniciar sesión en tu cuenta.',
       email: 'Correo electrónico', name: 'Nombre de contacto', company: 'Empresa u organización (opcional)',
       password: 'Contraseña', confirmPassword: 'Confirma la contraseña', later: 'Más tarde',
       upgradeSubmit: 'Crear cuenta', passwordMismatch: 'Las contraseñas no coinciden.',
@@ -246,15 +246,15 @@
       upgradeFailed: 'No se pudo crear la cuenta. Inténtalo de nuevo.'
     },
     ja_JP: {
-      trial: '14日間無料トライアル',
+      trial: 'ゲストとして続ける',
       trialNote: '登録情報の入力は不要です。まず管理画面をお試しいただき、後から正式アカウントへ登録できます。',
       upgrade: '正式アカウントを追加',
       officialBack: '← 公式サイトに戻る',
       officialBackLabel: '公式サイトに戻る',
       copyright: '著作権 ©',
-      creatingTrial: '試用スペースを作成中…', trialUnavailable: '試用スペースを作成できませんでした。',
+      creatingTrial: 'ゲスト用ワークスペースを作成中…', trialUnavailable: 'ゲスト用ワークスペースを作成できませんでした。',
       sessionMissing: '有効なセッションが返されませんでした。', requestFailed: 'リクエストに失敗しました',
-      upgradeNote: '試用スペースは保持されます。メールアドレスとパスワードを設定してログインできます。',
+      upgradeNote: 'ゲスト用ワークスペースは保持されます。メールアドレスとパスワードを設定してログインできます。',
       email: 'メールアドレス', name: '担当者名', company: '会社・団体（任意）',
       password: 'パスワード', confirmPassword: 'パスワードの確認', later: '後で',
       upgradeSubmit: 'アカウントを作成', passwordMismatch: 'パスワードが一致しません。',
@@ -262,15 +262,15 @@
       upgradeFailed: 'アカウントを作成できませんでした。もう一度お試しください。'
     },
     ko_KR: {
-      trial: '14일 무료 체험',
+      trial: '게스트로 계속하기',
       trialNote: '회원가입 없이 먼저 관리자 화면을 체험하고 나중에 정식 계정으로 전환할 수 있습니다.',
       upgrade: '정식 계정으로 전환',
       officialBack: '← 공식 사이트로 돌아가기',
       officialBackLabel: '공식 사이트로 돌아가기',
       copyright: '저작권 ©',
-      creatingTrial: '체험 공간을 만드는 중…', trialUnavailable: '체험 공간을 만들지 못했습니다.',
+      creatingTrial: '게스트 작업 공간을 만드는 중…', trialUnavailable: '게스트 작업 공간을 만들지 못했습니다.',
       sessionMissing: '유효한 세션이 반환되지 않았습니다.', requestFailed: '요청에 실패했습니다',
-      upgradeNote: '체험 공간은 유지됩니다. 이메일과 비밀번호를 설정하면 계정에 로그인할 수 있습니다.',
+      upgradeNote: '게스트 작업 공간은 유지됩니다. 이메일과 비밀번호를 설정하면 계정에 로그인할 수 있습니다.',
       email: '이메일', name: '담당자 이름', company: '회사 또는 조직 (선택)',
       password: '비밀번호', confirmPassword: '비밀번호 확인', later: '나중에',
       upgradeSubmit: '계정 만들기', passwordMismatch: '비밀번호가 일치하지 않습니다.',
@@ -1458,23 +1458,6 @@
     return '套餐';
   }
 
-  function ensureUserMenuPlans() {
-    const menu = Array.from(
-      document.querySelectorAll(
-        '.dropdown-box--user .plv-dropdown-menu, .plv-dropdown-menu'
-      )
-    ).find((node) => getComputedStyle(node).display !== 'none');
-    if (!menu || menu.querySelector('.qrveo-user-plan-item')) return;
-    const item = document.createElement('button');
-    item.type = 'button';
-    item.className = 'qrveo-user-plan-item';
-    item.innerHTML = `<span>${labelPlansText()}</span><span aria-hidden="true">→</span>`;
-    item.addEventListener('click', () => {
-      window.location.hash = '#/solutions/plans';
-    });
-    menu.prepend(item);
-  }
-
   function ensureUserMenuHover() {
     const group = document.querySelector('.dropdown-box--user');
     const trigger = group?.querySelector('.user-trigger');
@@ -1490,7 +1473,6 @@
     group.addEventListener('mouseenter', () => {
       window.clearTimeout(closeTimer);
       if (!isMenuOpen()) trigger.click();
-      window.setTimeout(ensureUserMenuPlans, 30);
     });
     group.addEventListener('mouseleave', () => {
       closeTimer = window.setTimeout(() => {
@@ -1915,58 +1897,6 @@
     hero.style.setProperty('min-height', mobile ? '0' : '340px', 'important');
   }
 
-  function ensurePlansHeroBackground() {
-    if (currentPath() !== '/solutions/plans') return;
-    const hero =
-      document.querySelector('.solution-page .solution-hero') ||
-      document.querySelector('.solution-hero');
-    if (!hero) return;
-    hero.classList.add('qrveo-plans-hero');
-    const mobile = window.innerWidth <= 720;
-    const overlay = mobile
-      ? 'linear-gradient(90deg, rgba(255,255,255,.96), rgba(255,255,255,.84))'
-      : 'linear-gradient(90deg, rgba(255,255,255,.97) 0%, rgba(255,255,255,.93) 42%, rgba(255,255,255,.62) 68%, rgba(255,255,255,.18) 100%)';
-    hero.style.setProperty(
-      'background-image',
-      `${overlay}, url("/images/plans-pricing-bg.jpg")`,
-      'important'
-    );
-    hero.style.setProperty('background-size', 'cover', 'important');
-    hero.style.setProperty(
-      'background-position',
-      mobile ? '72% center' : '76% center',
-      'important'
-    );
-    hero.style.setProperty('background-repeat', 'no-repeat', 'important');
-    hero.style.setProperty('min-height', mobile ? '0' : '340px', 'important');
-  }
-
-  function ensureTrialHeroBackground() {
-    if (currentPath() !== '/solutions/trial') return;
-    const hero =
-      document.querySelector('.solution-page .solution-hero') ||
-      document.querySelector('.solution-hero');
-    if (!hero) return;
-    hero.classList.add('qrveo-trial-hero');
-    const mobile = window.innerWidth <= 720;
-    const overlay = mobile
-      ? 'linear-gradient(90deg, rgba(255,255,255,.96), rgba(255,255,255,.84))'
-      : 'linear-gradient(90deg, rgba(255,255,255,.97) 0%, rgba(255,255,255,.93) 42%, rgba(255,255,255,.62) 68%, rgba(255,255,255,.18) 100%)';
-    hero.style.setProperty(
-      'background-image',
-      `${overlay}, url("/images/trial-14-days-bg.jpg")`,
-      'important'
-    );
-    hero.style.setProperty('background-size', 'cover', 'important');
-    hero.style.setProperty(
-      'background-position',
-      mobile ? '72% center' : '74% center',
-      'important'
-    );
-    hero.style.setProperty('background-repeat', 'no-repeat', 'important');
-    hero.style.setProperty('min-height', mobile ? '0' : '340px', 'important');
-  }
-
   function currentTokenEmail() {
     const token = window.localStorage.getItem(TOKEN_KEY) || '';
     const encodedPayload = token.split('.')[1];
@@ -2139,14 +2069,11 @@
     ensureOfficialBack();
     ensureNavigationMigration();
     ensureOverviewNavigation();
-    ensureUserMenuPlans();
     ensureUserMenuHover();
     ensureQrSizeOptions();
     ensureQrStylePicker();
     recolorGeneratedQr();
     ensureCasesHeroBackground();
-    ensurePlansHeroBackground();
-    ensureTrialHeroBackground();
     ensureCustomPageListRefresh();
     ensureCustomPageEmptyAccountHint();
     ensureCustomPageFallbackList();

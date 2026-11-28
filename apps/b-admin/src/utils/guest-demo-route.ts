@@ -75,9 +75,6 @@ export function resolveGuestDemoPath(
   if (path.startsWith('/secure/change-password')) {
     return `${DEMO_PREFIX}/account/password`;
   }
-  if (path.startsWith('/secure/upgrade')) {
-    return '/solutions/plans';
-  }
   if (
     path.startsWith('/secure/global-setting') ||
     path.startsWith('/secure/account') ||

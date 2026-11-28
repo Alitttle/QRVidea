@@ -7,9 +7,9 @@
       <div class="solution-actions">
         <router-link
           class="solution-button solution-button--primary"
-          to="/solutions/trial"
+          to="/secure/overview"
         >
-          {{ copy.common.startTrial }}
+          {{ t('common_nav.open_workspace') }}
         </router-link>
         <button type="button" class="solution-button" @click="resetDemo">
           {{ copy.demo.reset }}
@@ -653,9 +653,9 @@
           </div>
           <router-link
             class="solution-button solution-button--primary"
-            to="/solutions/trial"
+            to="/secure/overview"
           >
-            {{ copy.common.startTrial }}
+            {{ t('common_nav.open_workspace') }}
           </router-link>
         </article>
       </div>

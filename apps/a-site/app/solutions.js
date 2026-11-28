@@ -1,40 +1,27 @@
 (function () {
   'use strict';
 
-  const routeByPath = {
-    '/trial': 'trial',
-    '/plans': 'plans',
-    '/cases': 'cases'
-  };
-  const route = routeByPath[window.location.pathname] || 'trial';
   const backend = window.QRVEOBackend;
   const frame = document.querySelector('#solution-page-frame');
-
-  document.querySelectorAll('[data-solution-route]').forEach((link) => {
-    if (link.getAttribute('data-solution-route') === route) {
-      link.setAttribute('aria-current', 'page');
-    }
+  const labels = { 'zh-CN': '行业案例', en: 'Industry cases', 'es-MX': 'Casos por sector' };
+  document.querySelectorAll('[data-solution-route="cases"]').forEach((link) => {
+    link.setAttribute('aria-current', 'page');
   });
 
-  const labels = {
-    trial: 'Prueba de QRVidea',
-    plans: '套餐与额度',
-    cases: '行业案例'
-  };
   let renderedLanguage = '';
   const renderFrame = (language) => {
     if (!frame) return;
     const locale = language || window.I18n?.locale || 'es-MX';
     if (locale === renderedLanguage) return;
     renderedLanguage = locale;
-    frame.title = labels[route];
+    frame.title = labels[locale] || labels['es-MX'];
     const params = new URLSearchParams({
       embed: 'site-a',
       lang: locale
     });
     const frameUrl = backend?.adminUrl() || new URL('/app/', window.location.origin);
     frameUrl.search = params.toString();
-    frameUrl.hash = `/solutions/${route}`;
+    frameUrl.hash = '/solutions/cases';
     frame.src = frameUrl.toString();
   };
   renderFrame();

@@ -95,7 +95,7 @@ export class EncoderService implements OnModuleInit {
       ffmpeg.ffprobe(url, (error, data) => error ? reject(error) : resolve(data));
     });
     const duration = Number(info.format?.duration);
-    if (!Number.isFinite(duration) || duration <= 0 || duration > TRIAL_LIMITS.videoSeconds) throw new ForbiddenException({ code: 'TRIAL_DURATION_LIMIT', message: 'La prueba permite videos de hasta 3 minutos.' });
+    if (!Number.isFinite(duration) || duration <= 0 || duration > TRIAL_LIMITS.videoSeconds) throw new ForbiddenException({ code: 'TRIAL_DURATION_LIMIT', message: 'Este espacio de invitado admite videos de hasta 3 minutos.' });
     await this.trialService.reserveUpload(userId, id, Number(info.format?.size));
   }
 

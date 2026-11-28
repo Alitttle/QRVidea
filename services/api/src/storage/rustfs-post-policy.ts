@@ -13,13 +13,20 @@ export function createRustfsPostPolicy(options: {
   accessKey: string;
   secretKey: string;
   dir: string;
+  exactKey?: string;
+  contentType?: string;
   expiresIn: number;
+  minBytes?: number;
   maxBytes: number;
   now?: Date;
 }): RustfsPostPolicy {
+  const minBytes = options.minBytes ?? 1;
   if (!options.dir || options.dir.startsWith('/') || !options.dir.endsWith('/') ||
       options.dir.split('/').some(part => part === '.' || part === '..') ||
-      !Number.isSafeInteger(options.maxBytes) || options.maxBytes < 1 ||
+      (options.exactKey !== undefined &&
+        (!options.exactKey.startsWith(options.dir) || options.exactKey.length <= options.dir.length)) ||
+      !Number.isSafeInteger(minBytes) || minBytes < 1 ||
+      !Number.isSafeInteger(options.maxBytes) || options.maxBytes < minBytes ||
       options.expiresIn < 1 || options.expiresIn > 3600) {
     throw new Error('Invalid upload policy scope');
   }
@@ -33,15 +40,17 @@ export function createRustfsPostPolicy(options: {
     'x-amz-credential': credential,
     'x-amz-date': amzDate,
     success_action_status: '204',
+    ...(options.exactKey ? { key: options.exactKey } : {}),
+    ...(options.contentType ? { 'Content-Type': options.contentType } : {}),
   };
   const policy = Buffer.from(JSON.stringify({
     expiration: new Date(now.getTime() + options.expiresIn * 1000).toISOString(),
     conditions: [
       { bucket: options.bucket },
       ...Object.entries(fields).map(([key, value]) => ({ [key]: value })),
-      ['starts-with', '$key', options.dir],
-      ['starts-with', '$Content-Type', ''],
-      ['content-length-range', 1, options.maxBytes],
+      ...(!options.exactKey ? [['starts-with', '$key', options.dir]] : []),
+      ...(!options.contentType ? [['starts-with', '$Content-Type', '']] : []),
+      ['content-length-range', minBytes, options.maxBytes],
     ],
   })).toString('base64');
   const hmac = (key: string | Buffer, value: string) =>

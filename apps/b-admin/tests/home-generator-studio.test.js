@@ -14,7 +14,8 @@ test('studio exposes the five content types with real handlers', () => {
     assert.ok(vue.includes("id: '" + id + "'"), 'missing tab ' + id);
   }
   assert.match(vue, /import QRCodeStyling from 'qr-code-styling'/);
-  assert.match(vue, /getRawData\(kind\)/);
+  assert.match(vue, /getRawData\('png'\)/);
+  assert.match(vue, /getRawData\('svg'\)/);
   assert.match(vue, /buildMediaPage\(/);
   assert.match(vue, /buildLinkPage\(/);
   assert.match(vue, /rememberShareRecord\(/);
@@ -32,6 +33,7 @@ test('copy covers every locale with the same keys', () => {
   }
   for (const key of [
     'generate',
+    'videoShareFailed',
     'downloadPng',
     'downloadPage',
     'downloadOriginal',
@@ -48,7 +50,7 @@ test('home keeps the studio plus every pre-existing section', () => {
   assert.match(home, /<home-generator-studio \/>/);
   assert.match(home, /<home-global-search \/>/);
   assert.match(home, /home-hero__actions/);
-  assert.match(home, /merchant-readiness-section/);
+  assert.match(home, /<merchant-tutorial-dialog/);
   assert.match(home, /home-section home-growth/);
   assert.match(home, /home-section home-help/);
 });
@@ -63,4 +65,15 @@ test('local share route is registered and resolves payloads', () => {
   const view = read('src/pages/tools/share-view.vue');
   assert.match(view, /readShareRecord\(id\)/);
   assert.match(view, /share-view__card--empty/);
+});
+
+test('the original video generator uses the existing share page with a remote video ID', () => {
+  const studio = read('src/pages/overview/components/HomeGeneratorStudio.vue');
+  const viewer = read('src/pages/tools/share-view.vue');
+  const remote = read('src/utils/overview-video-share.ts');
+  assert.match(studio, /uploadSharedVideo\(file, request\.signal\)/);
+  assert.match(studio, /appBase\(\) \+ '#\/tools\/share\/' \+ id/);
+  assert.doesNotMatch(studio, /openAuthEntry|canShareVideo/);
+  assert.match(viewer, /readSharedVideo\(id, remoteRequest\.signal\)/);
+  assert.match(remote, /credentials: 'omit'/);
 });

@@ -326,7 +326,7 @@
     "recent_empty_desc": "上传并播放视频后，近期表现会按照播放量展示在这里。",
     "resource_kicker": "ACCOUNT",
     "resource_title": "资源与服务",
-    "resource_description": "清楚知道容量、流量与套餐周期，提前处理可能影响业务的风险。",
+    "resource_description": "查看视频存储和观看流量的使用情况。",
     "resource_package": "当前套餐",
     "resource_days": "服务剩余 {days} 天",
     "free_plan": "免费版",
@@ -511,7 +511,7 @@
     "space_remaining": "剩余：{value}",
     "flow_series": "流量使用情况",
     "flow_used": "已用: {value}",
-    "flow_plan": "剩余套餐流量: {value}",
+    "flow_plan": "剩余流量: {value}",
     "flow_temp": "剩余临时流量: {value}",
     "flow_pack": "剩余流量包: {value}"
   },
@@ -1033,7 +1033,7 @@
     "host_toast_domain_exists": "该域名已存在",
     "host_toast_max_domains": "最多只能添加 {n} 个域名",
     "footer_page_title": "页脚设置",
-    "footer_free_tip": "（当前为免费版，暂不支持更改，请升级套餐）",
+    "footer_free_tip": "当前账号无法更改页脚。",
     "footer_label_enable": "启用页脚",
     "footer_label_content": "页脚内容",
     "footer_label_link": "页脚链接",
@@ -1725,6 +1725,7 @@
     "selector_pdf_replace_hint": "替换 PDF 后，页面链接与二维码不变。"
   },
   "common_nav": {
+    "open_workspace": "进入工作台",
     "switch_old": "切换旧版后台",
     "official_home": "官网首页",
     "upgrade_vip": "升级VIP会员",
@@ -2554,8 +2555,8 @@
     "progress_error": "上传失败",
     "progress_paused": "已暂停",
     "progress_cancelled": "已取消",
-    "trial_limit": "试用：单文件不超过 {fileMB} MB，视频不超过 {minutes} 分钟，总空间 {totalMB} MB。",
-    "limit_loading": "上传限制取决于套餐，上传时会校验。",
+    "trial_limit": "访客工作区：单文件不超过 {fileMB} MB，视频不超过 {minutes} 分钟，总空间 {totalMB} MB。",
+    "limit_loading": "正在读取上传限制…",
     "tip1_before_link": "1. 视频文件的大小不能超过2GB，如果上传大视频文件或大批量视频，请使用",
     "tip1_link": "QRVidea上传客户端",
     "tip1_after": "。",
@@ -2732,10 +2733,10 @@
     "submitting": "正在处理…",
     "switch_to_register": "还没有账号？立即注册",
     "switch_to_login": "已有账号？直接登录",
-    "trial_title": "也可以先体验",
-    "trial_note": "无需填写账号信息即可创建空间；从创建首个二维码起算 14 天。",
+    "trial_title": "访客模式",
+    "trial_note": "免注册即可创建访客工作区。注册账号后，可在其他设备登录管理内容。",
     "close": "关闭登录注册窗口",
-    "close_start_trial": "开始免注册试用"
+    "close_start_trial": "以访客身份继续"
   },
   "forget_password_page": {
     "title_request": "找回密码",

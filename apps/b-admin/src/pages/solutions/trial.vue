@@ -20,7 +20,7 @@
           <router-link class="solution-button" to="/solutions/plans">{{ copy.common.viewPlans }}</router-link>
         </div>
       </article>
-      <guest-access-panel v-if="isGuest" context="trial" compact />
+      <guest-access-panel v-if="isGuest" context="overview" compact />
       <article v-else class="solution-card">
         <h2>{{ t('common_nav.workspace') }}</h2>
         <p>{{ t('plan_mx.trial_next_step') }}</p>

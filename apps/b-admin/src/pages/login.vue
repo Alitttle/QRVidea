@@ -592,27 +592,12 @@ const accountList = ref(false);
 const form = ref('');
 const email = ref('');
 const onlyCard = ref(false);
-const productId = ref<string | null>(null);
 const sessionExpiredNotice = ref(false);
 
 const getOnlyCardMode = () => {
   const hash = window.location.hash || '';
   const query = hash.includes('?') ? hash.slice(hash.indexOf('?') + 1) : '';
   return new URLSearchParams(query).get('onlyCard') === 'true';
-};
-
-const getProductIdMode = () => {
-  const fromSearch = new URLSearchParams(window.location.search).get(
-    'productId'
-  );
-  if (fromSearch) {
-    return fromSearch;
-  }
-  // hash 路由下 query 挂在 #/login?productId= 之后，需要一并解析，
-  // 否则未登录点支付会丢掉档位意图并被引导到站外支付页。
-  const hash = window.location.hash || '';
-  const hashQuery = hash.includes('?') ? hash.slice(hash.indexOf('?') + 1) : '';
-  return new URLSearchParams(hashQuery).get('productId');
 };
 
 const ADMIN_LANGUAGE_STORAGE_KEY = 'cuplayer-admin-language';
@@ -654,13 +639,6 @@ const redirectAfterLogin = async (defaultPath: string) => {
     return;
   }
   window.sessionStorage.removeItem(OFFICIAL_LOGIN_STORAGE_KEY);
-  if (productId.value) {
-    router.push({
-      path: '/solutions/plans',
-      query: { buyProductId: productId.value }
-    });
-    return;
-  }
   router.push(defaultPath);
 };
 
@@ -934,7 +912,6 @@ onMounted(async () => {
   });
   syncAuthPageMode();
   onlyCard.value = getOnlyCardMode();
-  productId.value = getProductIdMode();
   window.addEventListener('popstate', handlePopState);
   const urlParams = resolveOfficialLoginParams({
     hash: window.location.hash,

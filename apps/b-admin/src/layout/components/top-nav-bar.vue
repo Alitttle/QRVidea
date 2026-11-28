@@ -1,13 +1,6 @@
 <template>
   <div class="top-nav-bar">
     <div class="tools">
-      <router-link
-        v-if="trialAccess.allowed"
-        class="tool-link tool-link--trial"
-        to="/solutions/trial"
-      >
-        {{ t('common_nav.trial_cta') }}
-      </router-link>
 
       <div
         class="dropdown-box tool-group"
@@ -184,9 +177,6 @@
               :key="item.value"
               type="button"
               class="tool-dropdown__item"
-              :class="{
-                'tool-dropdown__item--plan': item.value === '/solutions/plans'
-              }"
               role="menuitem"
               @click="switchUser(item.value)"
             >
@@ -207,7 +197,6 @@ import { storeToRefs } from 'pinia';
 import router from '@/router';
 import { switchAppLanguage, useI18n } from '@/intl/i18n';
 import { ADMIN_LANGUAGES, useSystemSettingStore, type Language } from '@/store/system-setting';
-import { resolveTrialAccess } from '@/utils/trial-access';
 import { getStoredAuthToken } from '@/utils/auth-session';
 import { HAS_SUPPORT_CHANNEL, SUPPORT_CHANNEL_URL } from '@/constants/brand';
 import { buildSidebarNavItems } from './app-nav-bar/sidebar-nav';
@@ -229,9 +218,6 @@ const avatarText = computed(() => {
   const name = (userInfo.value?.name || showUser.value || 'Q').trim();
   return Array.from(name)[0]?.toUpperCase() || 'Q';
 });
-
-// 试用入口只对专业版（或未开通更高档位）可见，其它档位不展示
-const trialAccess = computed(() => resolveTrialAccess(userInfo.value?.packageType));
 
 type ToolMenuName = '' | 'designHelp' | 'language' | 'user';
 

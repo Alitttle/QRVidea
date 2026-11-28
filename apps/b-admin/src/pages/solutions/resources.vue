@@ -127,11 +127,6 @@ const statusMessage = ref('');
 
 const entries = computed(() => [
   {
-    title: t('common_nav.solutions_plans'),
-    description: t('account_upgrade.intro_1b'),
-    route: '/solutions/plans'
-  },
-  {
     title: t('common_nav.solutions_guide'),
     description: t('home_page.readiness_qr_desc'),
     route: '/solutions/qr-guide'
@@ -161,11 +156,6 @@ const entries = computed(() => [
     description: t('home_page.module_user_desc'),
     route: '/secure/sub-accounts'
   },
-  {
-    title: t('common_nav.solutions_acceptance'),
-    description: t('plan_compare.section_subtitle'),
-    route: '/solutions/acceptance'
-  }
 ]);
 
 const commands = computed(() => [
@@ -216,12 +206,10 @@ function downloadManifest() {
       route: entry.route
     })),
     deliveryPages: [
-      '/solutions/plans',
       '/solutions/cases',
       '/solutions/qr-guide',
       '/solutions/acceptance',
-      '/solutions/resources',
-      '/solutions/trial'
+      '/solutions/resources'
     ],
     commands: commands.value
   };

@@ -154,7 +154,7 @@
     "recent_empty_desc": "動画がアップロードされ再生されると、最近の成果が表示されます。",
     "resource_kicker": "アカウント",
     "resource_title": "リソースとサービス",
-    "resource_description": "容量、通信量、契約期間を把握し、ビジネスへの影響を早めに防ぎます。",
+    "resource_description": "動画の保存容量と視聴トラフィックを確認できます。",
     "resource_package": "現在のプラン",
     "resource_days": "残り {days} 日",
     "free_plan": "無料版",
@@ -339,7 +339,7 @@
     "space_remaining": "残り: {value}",
     "flow_series": "トラフィック使用状況",
     "flow_used": "使用: {value}",
-    "flow_plan": "プラン残トラフィック: {value}",
+    "flow_plan": "残りの通信量: {value}",
     "flow_temp": "臨時残トラフィック: {value}",
     "flow_pack": "トラフィックパック残り: {value}"
   },
@@ -1062,6 +1062,7 @@
     "upload_err_auth": "セッションが切れたか、サービスを利用できません。再度ログインするか、後でもう一度お試しください。"
   },
   "common_nav": {
+    "open_workspace": "ワークスペースを開く",
     "switch_old": "旧管理画面へ切り替え",
     "official_home": "公式サイト",
     "upgrade_vip": "VIP会員をアップグレード",
@@ -1881,8 +1882,8 @@
     "progress_error": "アップロード失敗",
     "progress_paused": "一時停止中",
     "progress_cancelled": "キャンセル済み",
-    "trial_limit": "試用：1ファイル {fileMB} MB、動画 {minutes} 分、合計 {totalMB} MB まで。",
-    "limit_loading": "アップロード時にプランの制限を確認します。",
+    "trial_limit": "ゲスト用ワークスペース：1ファイル {fileMB} MB、動画 {minutes} 分、合計 {totalMB} MB まで。",
+    "limit_loading": "アップロード上限を確認中…",
     "tip1_before_link": "1. 1ファイルあたり最大2GBです。大容量・大量アップロードは",
     "tip1_link": "クーボクラウドデスクトップアップローダー",
     "tip1_after": "をご利用ください。",
@@ -2228,7 +2229,7 @@
     "host_toast_domain_exists": "このドメインはすでに追加されています",
     "host_toast_max_domains": "ドメインは最大 {n} 件まで追加できます",
     "footer_page_title": "フッター設定",
-    "footer_free_tip": "（無料プランでは変更できません。プランをアップグレードしてください）",
+    "footer_free_tip": "このアカウントではフッターを変更できません。",
     "footer_label_enable": "フッターを有効にする",
     "footer_label_content": "フッターテキスト",
     "footer_label_link": "フッターリンク",
@@ -2719,10 +2720,10 @@
     "submitting": "処理中…",
     "switch_to_register": "アカウントをお持ちでない方は新規登録",
     "switch_to_login": "アカウントをお持ちの方はログイン",
-    "trial_title": "まず試すこともできます",
-    "trial_note": "アカウント情報なしでワークスペースを作成できます。14日間は最初の QR コードから始まります。",
+    "trial_title": "ゲストモード",
+    "trial_note": "登録せずにゲスト用ワークスペースを作成できます。アカウントを作成すると別の端末で管理できます。",
     "close": "ログイン画面を閉じる",
-    "close_start_trial": "無登録体験を開始"
+    "close_start_trial": "ゲストとして続ける"
   },
   "forget_password_page": {
     "title_request": "パスワードを忘れた",

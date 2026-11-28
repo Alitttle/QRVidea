@@ -325,7 +325,7 @@
     "recent_empty_desc": "Cuando los videos se reproduzcan, el rendimiento reciente aparecerá ordenado aquí.",
     "resource_kicker": "CUENTA",
     "resource_title": "Recursos y servicio",
-    "resource_description": "Mantén visibles capacidad, tráfico y vigencia para anticipar riesgos del negocio.",
+    "resource_description": "Consulta el uso de almacenamiento de video y el tráfico de reproducción.",
     "resource_package": "Plan actual",
     "resource_days": "Quedan {days} días de servicio",
     "free_plan": "Gratis",
@@ -439,7 +439,7 @@
     "space_remaining": "Valor restante",
     "flow_series": "Uso del tráfico",
     "flow_used": "Usado: {value}",
-    "flow_plan": "Plan restante: {value}",
+    "flow_plan": "Tráfico disponible: {value}",
     "flow_temp": "Bonus restante: {value}",
     "flow_pack": "Paquetes restantes: {value}"
   },
@@ -960,7 +960,7 @@
     "host_toast_domain_exists": "El dominio ya está en la lista",
     "host_toast_max_domains": "Puedes agregar hasta {n} dominios",
     "footer_page_title": "Pie de página",
-    "footer_free_tip": "El plan gratuito no permite cambiar el pie de página. Revisa las opciones de plan.",
+    "footer_free_tip": "Esta cuenta no puede cambiar el pie de página.",
     "footer_label_enable": "Mostrar pie de página",
     "footer_label_content": "Texto del pie de página",
     "footer_label_link": "Enlace del pie de página",
@@ -1634,6 +1634,7 @@
     "selector_pdf_replace_hint": "Al reemplazar el PDF, el enlace de la página y el código QR se conservan."
   },
   "common_nav": {
+    "open_workspace": "Abrir espacio de trabajo",
     "switch_old": "Cambiar a la consola antigua",
     "official_home": "Sitio oficial",
     "upgrade_vip": "Mejorar plan",
@@ -2371,8 +2372,8 @@
     "progress_error": "Error de carga",
     "progress_paused": "En pausa",
     "progress_cancelled": "Cancelado",
-    "trial_limit": "Prueba: hasta {fileMB} MB por archivo, {minutes} minutos por video y {totalMB} MB en total.",
-    "limit_loading": "El límite de carga depende de tu plan y se verifica al subir.",
+    "trial_limit": "Espacio de invitado: hasta {fileMB} MB por archivo, {minutes} minutos por video y {totalMB} MB en total.",
+    "limit_loading": "Consultando los límites de carga…",
     "anti_record_enqueue_tip": "Configura las opciones antes de elegir archivos. Después puedes cambiarlas en la lista de videos.",
     "anti_record_save_ok": "Ajustes guardados",
     "anti_record_off": "Desactivada",
@@ -2546,10 +2547,10 @@
     "submitting": "Procesando…",
     "switch_to_register": "¿Aún no tienes cuenta? Regístrate",
     "switch_to_login": "¿Ya tienes cuenta? Inicia sesión",
-    "trial_title": "También puedes probarlo primero",
-    "trial_note": "Crea tu espacio sin datos de cuenta. Los 14 días empiezan al crear tu primer QR.",
+    "trial_title": "Modo invitado",
+    "trial_note": "Crea un espacio de invitado sin registrarte. Crea una cuenta para gestionar tu contenido desde otros dispositivos.",
     "close": "Cerrar ventana de acceso",
-    "close_start_trial": "Iniciar prueba sin registro"
+    "close_start_trial": "Continuar como invitado"
   },
   "forget_password_page": {
     "title_request": "¿Olvidaste tu contraseña?",

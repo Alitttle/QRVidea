@@ -1,5 +1,9 @@
 # 试用计量与认证调整（2026-11-11）
 
+## 暂停收费阶段（2026-11-28）
+
+私有化部署和禁用计费的环境不再执行访客工作区的 14 天到期限制。`GET /watch-resolver/trial-status` 在该模式下返回 `expiresAt: null` 和 `expired: false`。访客可继续读写工作区和分享已发布的内容，容量和频率限制照常执行。
+
 ## 密码与验证码
 
 新建/修改/重置密码使用 `auth/password-policy.ts`：8–20字符，包含数字、大写和小写字母。登录DTO不提高复杂度门槛，观看密码保持原契约。
@@ -204,3 +208,9 @@ HTTP(S) 地址逐段解码一次后交给 S3 SDK；`bucket/key` 原始引用不�
 - 隔离真实MySQL专项使用两个新建schema和两条连接、实际BillingService/PackageFulfillmentService/UserPackageService/TrialService；Stripe Session为测试替身，不联系Stripe或扣款。验证重复并发、跨库回滚、重试、同用户两笔订单、未付款及过期试用恢复，保留试用用量。仅为本地事务验证，不代表真实支付沙盒或生产恢复验收完成。
 
 实现依据：[Stripe Checkout履约文档](https://docs.stripe.com/checkout/fulfillment.md?ui=full-page)要求核对payment_status并处理重复及并发调用。
+
+## 概览视频二维码
+
+概览的免登录二维码通过 `POST /media/overview-video-share` 创建只允许写入单个视频对象的 RustFS 上传凭证。请求包含 `name`、`mime` 和 `size`，成功响应包含 `id` 和 `upload`（`url`、`fields`）。单个文件可达 512 MiB，上传凭证有效期为 15 分钟。
+
+`GET /media/overview-video-share/:id` 在视频上传完成后返回名称、类型和大小。`GET` 和 `HEAD /media/overview-video-share/:id/source` 读取视频并支持 HTTP Range。持有链接即可在 7 天内观看。对象保存在私有桶，过期文件由 worker 清理。此接口用于概览二维码，视频管理继续使用原有的发布权限。

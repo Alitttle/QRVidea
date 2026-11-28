@@ -56,17 +56,19 @@
 <script lang="ts" setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useRoute } from '@/hooks/use-router';
-import { readShareRecord, type ShareRecord } from '@/utils/local-share-store';
+import { readShareRecord, type ShareType } from '@/utils/local-share-store';
+import { isSharedVideoId, readSharedVideo } from '@/utils/overview-video-share';
 import { useHomeGenCopy } from '@/pages/overview/home-gen-copy';
 
 const route = useRoute();
 const copy = useHomeGenCopy();
-const record = ref<ShareRecord | null>(null);
+const record = ref<{ type: ShareType; name: string; size: number } | null>(null);
 const objectUrl = ref('');
 const loading = ref(true);
+const remoteRequest = new AbortController();
 
 const sizeLabel = computed(() => {
-  const bytes = record.value ? record.value.blob.size : 0;
+  const bytes = record.value?.size || 0;
   if (!bytes) return '';
   const units = ['B', 'KB', 'MB', 'GB'];
   const step = Math.min(
@@ -79,15 +81,30 @@ const sizeLabel = computed(() => {
 
 onMounted(async () => {
   const id = String(route.params.id || '');
-  const found = await readShareRecord(id);
-  loading.value = false;
-  if (!found) return;
-  record.value = found;
-  objectUrl.value = URL.createObjectURL(found.blob);
+  try {
+    if (isSharedVideoId(id)) {
+      const found = await readSharedVideo(id, remoteRequest.signal);
+      if (found && !remoteRequest.signal.aborted) {
+        record.value = found;
+        objectUrl.value = found.url;
+      }
+    } else {
+      const found = await readShareRecord(id);
+      if (found && !remoteRequest.signal.aborted) {
+        record.value = { type: found.type, name: found.name, size: found.blob.size };
+        objectUrl.value = URL.createObjectURL(found.blob);
+      }
+    }
+  } catch {
+    // The existing unavailable state also covers a failed remote lookup.
+  } finally {
+    loading.value = false;
+  }
 });
 
 onBeforeUnmount(() => {
-  if (objectUrl.value) URL.revokeObjectURL(objectUrl.value);
+  remoteRequest.abort();
+  if (objectUrl.value.startsWith('blob:')) URL.revokeObjectURL(objectUrl.value);
 });
 </script>
 

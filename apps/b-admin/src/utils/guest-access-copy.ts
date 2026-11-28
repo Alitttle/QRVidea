@@ -6,8 +6,7 @@ export type GuestAccessContext =
   | 'materials'
   | 'account'
   | 'team'
-  | 'editor'
-  | 'trial';
+  | 'editor';
 
 type ContextCopy = {
   available: string;
@@ -30,17 +29,17 @@ type GuestAccessCopy = {
 
 const COPY: Record<string, GuestAccessCopy> = {
   zh_CN: {
-    badge: '访客试用模式',
+    badge: '访客模式',
     title: '当前页面可以直接体验',
     description:
-      '以下操作只会保存在当前浏览器。登录或创建试用空间后，才会保存到账号、允许公网分享并进入真实业务数据。',
+      '以下操作只会保存在当前浏览器。登录或创建访客工作区后，才会保存到账号、允许公网分享并进入真实业务数据。',
     availableLabel: '现在可以使用',
     restrictedLabel: '登录后正式使用',
     login: '登录',
     register: '注册账号',
-    trial: '开始免注册试用',
-    starting: '正在创建试用空间…',
-    error: '试用创建失败，请稍后重试或使用登录/注册。',
+    trial: '以访客身份继续',
+    starting: '正在创建访客工作区…',
+    error: '创建访客工作区失败，请稍后重试或使用登录/注册。',
     contexts: {
       overview: {
         available: '浏览演示数据、切换统计范围和预览二维码。',
@@ -74,24 +73,20 @@ const COPY: Record<string, GuestAccessCopy> = {
         available: '编辑模板、调整内容、保存本地草稿并预览。',
         restricted: '保存到账号、发布公开页面和生成可分享二维码需要登录。'
       },
-      trial: {
-        available: '查看专业版试用权益、额度和适用条件。',
-        restricted: '创建试用空间后即可上传、保存、发布和管理真实内容。'
-      }
     }
   },
   zh_TW: {
-    badge: '訪客試用模式',
+    badge: '訪客模式',
     title: '目前頁面可以直接體驗',
     description:
-      '以下操作只會儲存在目前瀏覽器。登入或建立試用空間後，才會同步到帳號、允許公開分享並使用真實業務資料。',
+      '以下操作只會儲存在目前瀏覽器。登入或建立訪客工作區後，才會同步到帳號、允許公開分享並使用真實業務資料。',
     availableLabel: '現在可以使用',
     restrictedLabel: '登入後正式使用',
     login: '登入',
     register: '註冊帳號',
-    trial: '開始免註冊試用',
-    starting: '正在建立試用空間…',
-    error: '試用建立失敗，請稍後重試或使用登入/註冊。',
+    trial: '以訪客身分繼續',
+    starting: '正在建立訪客工作區…',
+    error: '建立訪客工作區失敗，請稍後重試或使用登入/註冊。',
     contexts: {
       overview: {
         available: '瀏覽示範資料、切換統計範圍和預覽二維碼。',
@@ -125,24 +120,20 @@ const COPY: Record<string, GuestAccessCopy> = {
         available: '編輯範本、調整內容、儲存本地草稿並預覽。',
         restricted: '儲存至帳號、公開發佈和分享二維碼需要登入。'
       },
-      trial: {
-        available: '查看專業版試用權益、額度與適用條件。',
-        restricted: '建立試用空間後即可上傳、儲存、發佈和管理真實內容。'
-      }
     }
   },
   en_US: {
-    badge: 'Guest trial mode',
+    badge: 'Guest mode',
     title: 'You can explore this page now',
     description:
-      'Changes below stay in this browser. Sign in or create a trial workspace to save to an account, share publicly, and use real business data.',
+      'Changes below stay in this browser. Sign in or create a guest workspace to save to an account, share publicly, and use real business data.',
     availableLabel: 'Available now',
     restrictedLabel: 'Requires sign-in',
     login: 'Sign in',
     register: 'Create account',
-    trial: 'Start free trial',
-    starting: 'Creating trial workspace…',
-    error: 'Could not create the trial. Retry or use sign-in/register.',
+    trial: 'Continue as a guest',
+    starting: 'Creating guest workspace…',
+    error: 'Could not create the guest workspace. Retry or use sign-in/register.',
     contexts: {
       overview: {
         available: 'Browse sample data, switch date ranges, and preview QR codes.',
@@ -176,24 +167,20 @@ const COPY: Record<string, GuestAccessCopy> = {
         available: 'Edit templates, save a local draft, and preview the page.',
         restricted: 'Saving to an account, publishing, and sharing QR codes require sign-in.'
       },
-      trial: {
-        available: 'Review Professional trial benefits, quotas, and conditions.',
-        restricted: 'Create the trial workspace to upload, save, publish, and manage real content.'
-      }
     }
   },
   es_ES: {
-    badge: 'Modo de prueba como invitado',
+    badge: 'Modo invitado como invitado',
     title: 'Puedes explorar esta página ahora',
     description:
-      'Los cambios se guardan solo en este navegador. Inicia sesión o crea un espacio de prueba para guardar en una cuenta, compartir públicamente y usar datos reales.',
+      'Los cambios se guardan solo en este navegador. Inicia sesión o crea un espacio de invitado para guardar en una cuenta, compartir públicamente y usar datos reales.',
     availableLabel: 'Disponible ahora',
     restrictedLabel: 'Requiere iniciar sesión',
     login: 'Iniciar sesión',
     register: 'Crear cuenta',
-    trial: 'Iniciar prueba gratuita',
-    starting: 'Creando espacio de prueba…',
-    error: 'No se pudo crear la prueba. Reintenta o usa acceso/registro.',
+    trial: 'Continuar como invitado',
+    starting: 'Creando espacio de invitado…',
+    error: 'No se pudo crear el espacio de invitado. Inténtalo de nuevo.',
     contexts: {
       overview: {
         available: 'Explora datos de ejemplo, cambia el periodo y previsualiza códigos QR.',
@@ -227,10 +214,6 @@ const COPY: Record<string, GuestAccessCopy> = {
         available: 'Edita plantillas, guarda un borrador local y previsualiza la página.',
         restricted: 'Guardar en una cuenta, publicar y compartir códigos QR requiere acceso.'
       },
-      trial: {
-        available: 'Consulta beneficios, cuotas y condiciones de la prueba Profesional.',
-        restricted: 'Crea el espacio de prueba para cargar, guardar, publicar y gestionar contenido real.'
-      }
     }
   },
   ja_JP: {
@@ -278,10 +261,6 @@ const COPY: Record<string, GuestAccessCopy> = {
         available: 'テンプレート編集、ローカル下書き保存、プレビューを試せます。',
         restricted: 'アカウント保存、公開、QR共有にはログインが必要です。'
       },
-      trial: {
-        available: 'Professional 体験の特典、容量、条件を確認できます。',
-        restricted: '体験ワークスペースを作成すると、実データのアップロードと管理が可能です。'
-      }
     }
   },
   ko_KR: {
@@ -329,10 +308,6 @@ const COPY: Record<string, GuestAccessCopy> = {
         available: '템플릿 편집, 로컬 초안 저장, 페이지 미리보기를 체험하세요.',
         restricted: '계정 저장, 공개 게시, QR 공유는 로그인이 필요합니다.'
       },
-      trial: {
-        available: 'Professional 체험 혜택, 용량, 조건을 확인할 수 있습니다.',
-        restricted: '체험 워크스페이스를 만들면 실제 콘텐츠를 업로드하고 관리할 수 있습니다.'
-      }
     }
   }
 };

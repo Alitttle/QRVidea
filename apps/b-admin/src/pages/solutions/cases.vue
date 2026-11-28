@@ -7,9 +7,9 @@
       <div class="solution-actions">
         <router-link
           class="solution-button solution-button--primary"
-          to="/solutions/trial"
+          to="/secure/overview"
         >
-          {{ copy.cases.cta }}
+          {{ t('common_nav.open_workspace') }}
         </router-link>
         <router-link class="solution-button" to="/solutions/demo/overview">
           {{ ui.experience }}

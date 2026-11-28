@@ -1,6 +1,5 @@
 import VueRouter, { RouteConfig } from 'vue-router';
 import Vue from 'vue';
-import { useDeployInfoStore } from '@/store/deploy-info';
 import { getStoredAuthToken } from '@/utils/auth-session';
 import { resolveGuestDemoPath } from '@/utils/guest-demo-route';
 import { getSuperAdminToken } from '@/utils/super-admin-auth';
@@ -59,8 +58,7 @@ export const routes: RouteConfig[] = [
       },
       {
         path: 'plan-usage',
-        component: () => import('@/pages/platform-admin/plan-usage.vue'),
-        meta: { titleKey: '套餐与用量' }
+        redirect: '/platform-admin/accounts'
       },
       {
         path: 'assets',
@@ -120,12 +118,11 @@ export const routes: RouteConfig[] = [
   {
     path: '/solutions',
     component: () => import('@/layout/solution-view.vue'),
-    redirect: '/solutions/plans',
+    redirect: '/solutions/resources',
     children: [
       {
         path: 'plans',
-        component: () => import('@/pages/solutions/plans.vue'),
-        meta: { titleKey: 'common_nav.solutions_plans' }
+        redirect: '/solutions/resources'
       },
       {
         path: 'cases',
@@ -149,8 +146,7 @@ export const routes: RouteConfig[] = [
       },
       {
         path: 'trial',
-        component: () => import('@/pages/solutions/trial.vue'),
-        meta: { titleKey: 'common_nav.trial_cta' }
+        redirect: '/secure/overview'
       },
       {
         path: 'demo',
@@ -422,13 +418,8 @@ export const routes: RouteConfig[] = [
         meta: { titleKey: 'custom_domain.page_title' }
       },
       {
-        // 套餐升级页已下线：保留地址做重定向，历史链接与支付回跳不报错
         path: 'upgrade',
-        redirect: (to) => ({
-          path: '/solutions/plans',
-          query: to.query,
-        }),
-        meta: { titleKey: 'common_nav.solutions_plans' },
+        redirect: '/secure/account-info'
       },
       {
         path: 'statistics',
@@ -594,7 +585,6 @@ const router = new VueRouter({
   routes
 });
 
-/** 私有化关闭计费时拦截升级页直链，统一转到套餐与额度页 */
 router.beforeEach((to, _from, next) => {
   if (to.path.startsWith('/platform-admin')) {
     if (to.path === '/platform-admin/login') {
@@ -618,17 +608,6 @@ router.beforeEach((to, _from, next) => {
   if (to.path === '/' && getStoredAuthToken()) {
     next({ path: '/secure/overview', query: to.query, replace: true });
     return;
-  }
-  if (to.path === '/secure/upgrade') {
-    try {
-      const deployInfo = useDeployInfoStore();
-      if (deployInfo.loaded && !deployInfo.billingEnabled) {
-        next({ path: '/solutions/plans', replace: true });
-        return;
-      }
-    } catch {
-      // pinia 尚未挂载时放行，由导航/页面侧再隐藏
-    }
   }
   next();
 });

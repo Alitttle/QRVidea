@@ -40,12 +40,6 @@
                   {{ t('video_column_page.empty_tips_demo_link') }}
                 </a>
               </div>
-              <div class="tips-item">
-                2. {{ t('video_column_page.tips_desc_2') }}
-                <a href="#/solutions/plans" class="link">
-                  {{ t('video_column_page.empty_tips_price_more_link') }}
-                </a>
-              </div>
             </div>
           </div>
           <div

@@ -326,7 +326,7 @@
     "recent_empty_desc": "上傳並播放影片後，近期表現會依播放量顯示在這裡。",
     "resource_kicker": "ACCOUNT",
     "resource_title": "資源與服務",
-    "resource_description": "清楚掌握容量、流量與套餐週期，提前處理可能影響業務的風險。",
+    "resource_description": "查看影片儲存和觀看流量的使用情況。",
     "resource_package": "目前套餐",
     "resource_days": "服務剩餘 {days} 天",
     "free_plan": "免費版",
@@ -511,7 +511,7 @@
     "space_remaining": "剩餘：{value}",
     "flow_series": "流量使用情況",
     "flow_used": "已用: {value}",
-    "flow_plan": "剩餘套餐流量: {value}",
+    "flow_plan": "剩餘流量: {value}",
     "flow_temp": "剩餘臨時流量: {value}",
     "flow_pack": "剩餘流量包: {value}"
   },
@@ -1234,6 +1234,7 @@
     "upload_err_auth": "登入已失效或服務暫時無法使用，請重新登入或稍後重試。"
   },
   "common_nav": {
+    "open_workspace": "進入工作區",
     "switch_old": "切換舊版後臺",
     "official_home": "官網首頁",
     "upgrade_vip": "升級VIP會員",
@@ -2053,8 +2054,8 @@
     "progress_error": "上傳失敗",
     "progress_paused": "已暫停",
     "progress_cancelled": "已取消",
-    "trial_limit": "試用：單檔不超過 {fileMB} MB，影片不超過 {minutes} 分鐘，總空間 {totalMB} MB。",
-    "limit_loading": "上傳限制取決於方案，上傳時會檢查。",
+    "trial_limit": "訪客工作區：單檔不超過 {fileMB} MB，影片不超過 {minutes} 分鐘，總空間 {totalMB} MB。",
+    "limit_loading": "正在讀取上傳限制…",
     "tip1_before_link": "1. 影片檔案的大小不能超過2GB，如果上傳大影片檔案或大批次影片，請使用",
     "tip1_link": "QRVidea上傳客戶端",
     "tip1_after": "。",
@@ -2400,7 +2401,7 @@
     "host_toast_domain_exists": "此網域已存在",
     "host_toast_max_domains": "最多只能新增 {n} 個網域",
     "footer_page_title": "頁尾設定",
-    "footer_free_tip": "（目前為免費版，暫不支援變更，請升級方案）",
+    "footer_free_tip": "目前帳號無法變更頁尾。",
     "footer_label_enable": "啟用頁尾",
     "footer_label_content": "頁尾內容",
     "footer_label_link": "頁尾連結",
@@ -2719,10 +2720,10 @@
     "submitting": "正在處理…",
     "switch_to_register": "還沒有帳號？立即註冊",
     "switch_to_login": "已有帳號？直接登入",
-    "trial_title": "也可以先體驗",
-    "trial_note": "無需填寫帳號資訊即可建立空間；從建立首個 QR 碼起算 14 天。",
+    "trial_title": "訪客模式",
+    "trial_note": "免註冊即可建立訪客工作區。註冊帳號後，可在其他裝置登入管理內容。",
     "close": "關閉登入註冊視窗",
-    "close_start_trial": "開始免註冊試用"
+    "close_start_trial": "以訪客身分繼續"
   },
   "forget_password_page": {
     "title_request": "忘記密碼",

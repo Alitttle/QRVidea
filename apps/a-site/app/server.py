@@ -590,6 +590,9 @@ class Handler(BaseHTTPRequestHandler):
             )
         if path == "/backend":
             return self.send_redirect(f"{BACKEND_ADMIN_URL}/#/")
+        if path.rstrip('/') in ("/trial", "/plans", "/pricing"):
+            language = query.get('lang', [''])[0]
+            return self.send_redirect(f"/?lang={language}" if language in ('es-MX', 'en', 'zh-CN') else "/")
         if path == "/recover":
             return self.send_redirect(f"{BACKEND_ADMIN_URL}/#/forget")
         if path in {
@@ -660,8 +663,6 @@ class Handler(BaseHTTPRequestHandler):
             "/marketing-v3.css": (ROOT / "marketing-v3.css", "text/css; charset=utf-8"),
             "/login": (ROOT / "auth.html", "text/html; charset=utf-8"),
             "/register": (ROOT / "auth.html", "text/html; charset=utf-8"),
-            "/trial": (ROOT / "solutions.html", "text/html; charset=utf-8"),
-            "/plans": (ROOT / "solutions.html", "text/html; charset=utf-8"),
             "/cases": (ROOT / "solutions.html", "text/html; charset=utf-8"),
             "/recover": (ROOT / "recover.html", "text/html; charset=utf-8"),
             "/security.js": (ROOT / "security.js", "text/javascript; charset=utf-8"),
