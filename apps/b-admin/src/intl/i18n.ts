@@ -297,12 +297,32 @@ export async function ensureLocalesLoaded(
   );
 }
 
+/**
+ * 新设备（例如扫码打开分享页的手机）既没有本地选择也没有共享 cookie，
+ * 按浏览器语言兜底，避免中文手机看到一串西语报错。
+ */
+function detectBrowserLanguage(): Language | null {
+  if (typeof navigator === 'undefined') return null;
+  const candidates = navigator.languages?.length
+    ? navigator.languages
+    : [navigator.language];
+  for (const candidate of candidates) {
+    const exact = normalizeRequestedLanguage(candidate);
+    if (exact) return exact;
+    const prefix = String(candidate || '').toLowerCase();
+    if (prefix.startsWith('zh')) return Language.ZH_CN;
+    if (prefix.startsWith('es')) return Language.ES_ES;
+    if (prefix.startsWith('en')) return Language.EN_US;
+  }
+  return null;
+}
+
 /** 启动时：按系统设置/默认语言加载 */
 export async function ensureAppLocalesReady(): Promise<void> {
   const systemSettingStore = useSystemSettingStore();
   const requestedLanguage = resolveRequestedLanguage();
   const initialLanguage =
-    requestedLanguage || readSharedLanguageCookie();
+    requestedLanguage || readSharedLanguageCookie() || detectBrowserLanguage();
   if (initialLanguage) {
     systemSettingStore.changeLanguage(initialLanguage);
     writeSharedLanguageCookie(initialLanguage);

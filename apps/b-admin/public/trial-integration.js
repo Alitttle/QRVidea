@@ -293,10 +293,15 @@
 
   function apiBase() {
     const runtime = window.__VOD_PRIVATE__ || {};
-    return String(runtime.apiHost || 'http://127.0.0.1:30015').replace(
-      /\/+$/,
-      ''
-    );
+    const configured = String(runtime.apiHost || '').replace(/\/+$/, '');
+    if (configured) return configured;
+    // 手机扫码时页面可能没有注入运行时地址；回落同源 /backend-api，
+    // 绝不能回落到 127.0.0.1（那会请求手机自己的回环地址）。
+    const host = window.location.hostname;
+    if (host === 'localhost' || host === '127.0.0.1' || host === '::1') {
+      return 'http://127.0.0.1:30015';
+    }
+    return window.location.origin + '/backend-api';
   }
 
   function currentPath() {

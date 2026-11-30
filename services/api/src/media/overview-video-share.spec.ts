@@ -54,6 +54,17 @@ describe('OverviewVideoShareService', () => {
     await expect(service.prepare(example)).rejects.toMatchObject({ status: 429 });
   });
 
+  it('accepts images so a scanned code can show the picture on another phone', async () => {
+    const image = { name: 'qridea.png', mime: 'image/png', size: 2_048 };
+    const grant = await service.prepare(image);
+    const policy = JSON.parse(Buffer.from(grant.upload.fields.policy, 'base64').toString());
+    expect(policy.conditions).toEqual(expect.arrayContaining([
+      { key: 'overview-video-share/' + grant.id }, { 'Content-Type': 'image/png' },
+    ]));
+    // SVG 可以内嵌脚本，不能因为开了图片就一起放进来。
+    await expect(service.prepare({ ...image, mime: 'image/svg+xml' })).rejects.toBeInstanceOf(BadRequestException);
+  });
+
   it('reads only completed, unexpired remote shares', async () => {
     await expect(service.describe(id)).resolves.toEqual(example);
     head.mockResolvedValueOnce(null);

@@ -67,13 +67,14 @@ test('local share route is registered and resolves payloads', () => {
   assert.match(view, /share-view__card--empty/);
 });
 
-test('the original video generator uses the existing share page with a remote video ID', () => {
+test('the generator uploads video and image files to the remote share page', () => {
   const studio = read('src/pages/overview/components/HomeGeneratorStudio.vue');
   const viewer = read('src/pages/tools/share-view.vue');
   const remote = read('src/utils/overview-video-share.ts');
-  assert.match(studio, /uploadSharedVideo\(file, request\.signal\)/);
+  assert.match(studio, /uploadSharedMedia\(file, request\.signal\)/);
+  assert.match(studio, /type === 'video' \|\| type === 'image'/);
   assert.match(studio, /appBase\(\) \+ '#\/tools\/share\/' \+ id/);
   assert.doesNotMatch(studio, /openAuthEntry|canShareVideo/);
-  assert.match(viewer, /readSharedVideo\(id, remoteRequest\.signal\)/);
+  assert.match(viewer, /readSharedMedia\(id, remoteRequest\.signal\)/);
   assert.match(remote, /credentials: 'omit'/);
 });

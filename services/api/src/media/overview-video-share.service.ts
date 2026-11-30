@@ -24,6 +24,11 @@ const VIDEO_TYPES = new Set([
   'video/mp4', 'video/webm', 'video/ogg', 'video/quicktime', 'video/x-m4v',
   'video/mpeg', 'video/3gpp', 'video/3gpp2', 'video/x-msvideo', 'video/x-matroska',
 ]);
+/** Images share the same short-lived, server-side path: the phone only ever sees /source. */
+const IMAGE_TYPES = new Set([
+  'image/png', 'image/jpeg', 'image/webp', 'image/gif', 'image/avif',
+]);
+const SHARE_TYPES = new Set([...VIDEO_TYPES, ...IMAGE_TYPES]);
 const RESERVE_SHARE = [
   "local bytes = tonumber(redis.call('HGET', KEYS[1], 'bytes') or '0')",
   "local count = tonumber(redis.call('HGET', KEYS[1], 'count') or '0')",
@@ -36,7 +41,7 @@ const RESERVE_SHARE = [
   'return 1',
 ].join('\n');
 
-type SharedVideo = { name: string; mime: string; size: number };
+type SharedMedia = { name: string; mime: string; size: number };
 
 @Injectable()
 export class OverviewVideoShareService {
@@ -57,11 +62,11 @@ export class OverviewVideoShareService {
     return 'overview-video-share/' + id;
   }
 
-  async prepare(input: Partial<SharedVideo> | undefined) {
+  async prepare(input: Partial<SharedMedia> | undefined) {
     const { name, mime, size } = input || {};
     if (
       typeof name !== 'string' || !name.trim() || name.length > 255 ||
-      typeof mime !== 'string' || !VIDEO_TYPES.has(mime) ||
+      typeof mime !== 'string' || !SHARE_TYPES.has(mime) ||
       typeof size !== 'number' || !Number.isSafeInteger(size) || size < 1 || size > MAX_BYTES
     ) throw new BadRequestException();
     this.getStorage();
@@ -91,7 +96,7 @@ export class OverviewVideoShareService {
     return { id, upload };
   }
 
-  async describe(id: string): Promise<SharedVideo> {
+  async describe(id: string): Promise<SharedMedia> {
     const record = await this.find(id);
     const size = await this.getStorage().headObjectSize('video', this.objectKey(id));
     if (size !== record.size) throw new NotFoundException();
@@ -106,11 +111,11 @@ export class OverviewVideoShareService {
     return { mime: record.mime, url };
   }
 
-  private async find(id: string): Promise<SharedVideo> {
+  private async find(id: string): Promise<SharedMedia> {
     if (!/^v-[a-f0-9]{32}$/.test(id)) throw new NotFoundException();
     const value = await this.redis.get(PREFIX + id);
     if (!value) throw new NotFoundException();
-    return JSON.parse(value) as SharedVideo;
+    return JSON.parse(value) as SharedMedia;
   }
 
   @Cron(CronExpression.EVERY_10_MINUTES)

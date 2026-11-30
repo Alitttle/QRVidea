@@ -57,7 +57,7 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useRoute } from '@/hooks/use-router';
 import { readShareRecord, type ShareType } from '@/utils/local-share-store';
-import { isSharedVideoId, readSharedVideo } from '@/utils/overview-video-share';
+import { isSharedVideoId, readSharedMedia } from '@/utils/overview-video-share';
 import { useHomeGenCopy } from '@/pages/overview/home-gen-copy';
 
 const route = useRoute();
@@ -83,7 +83,7 @@ onMounted(async () => {
   const id = String(route.params.id || '');
   try {
     if (isSharedVideoId(id)) {
-      const found = await readSharedVideo(id, remoteRequest.signal);
+      const found = await readSharedMedia(id, remoteRequest.signal);
       if (found && !remoteRequest.signal.aborted) {
         record.value = found;
         objectUrl.value = found.url;

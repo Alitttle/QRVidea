@@ -46,7 +46,7 @@ export interface HomeGenCopy {
 }
 
 const ZH_CN: HomeGenCopy = {
-  videoShareFailed: '视频上传失败，请点击生成二维码重试。',
+  videoShareFailed: '文件上传失败，请点击生成二维码重试。',
   title: '二维码生成工作台',
   tabsLabel: '选择要生成二维码的内容类型',
   eyebrow: 'QRVidea · QR 创作台',
@@ -87,7 +87,7 @@ const ZH_CN: HomeGenCopy = {
 };
 
 const EN_US: HomeGenCopy = {
-  videoShareFailed: 'The video upload failed. Select Generate QR to retry.',
+  videoShareFailed: 'The file upload failed. Select Generate QR to retry.',
   title: 'QR generator studio',
   tabsLabel: 'Pick what the QR code should carry',
   eyebrow: 'QRVidea · QR STUDIO',
@@ -131,7 +131,7 @@ const EN_US: HomeGenCopy = {
 };
 
 const ZH_TW: HomeGenCopy = {
-  videoShareFailed: '影片上傳失敗，請點選產生 QR 碼重試。',
+  videoShareFailed: '檔案上傳失敗，請點選產生 QR 碼重試。',
   title: '二維碼生成工作台',
   tabsLabel: '選擇要生成二維碼的內容類型',
   eyebrow: 'QRVidea · QR 創作台',
@@ -172,7 +172,7 @@ const ZH_TW: HomeGenCopy = {
 };
 
 const ES_ES: HomeGenCopy = {
-  videoShareFailed: 'No se pudo subir el video. Selecciona Generar QR para reintentar.',
+  videoShareFailed: 'No se pudo subir el archivo. Selecciona Generar QR para reintentar.',
   title: 'Estudio de códigos QR',
   tabsLabel: 'Elige qué llevará el código QR',
   eyebrow: 'QRVidea · CREADOR DE QR',
@@ -216,7 +216,7 @@ const ES_ES: HomeGenCopy = {
 };
 
 const JA_JP: HomeGenCopy = {
-  videoShareFailed: '動画をアップロードできませんでした。QR コードの生成をもう一度お試しください。',
+  videoShareFailed: 'ファイルをアップロードできませんでした。QR コードの生成をもう一度お試しください。',
   title: 'QRコード生成スタジオ',
   tabsLabel: 'QRに載せる内容を選んでください',
   eyebrow: 'QRVidea · QR コード作成',
@@ -260,7 +260,7 @@ const JA_JP: HomeGenCopy = {
 };
 
 const KO_KR: HomeGenCopy = {
-  videoShareFailed: '동영상을 업로드할 수 없습니다. QR 코드 생성을 다시 시도하세요.',
+  videoShareFailed: '파일을 업로드할 수 없습니다. QR 코드 생성을 다시 시도하세요.',
   title: 'QR 코드 생성 스튜디오',
   tabsLabel: 'QR에 담을 내용을 선택하세요',
   eyebrow: 'QRVidea · QR 코드 만들기',

@@ -313,7 +313,19 @@
   let saved = null;
   try { saved = localStorage.getItem('qrveo-language'); } catch (_) { /* Storage may be disabled. */ }
   const query = new URLSearchParams(location.search).get('lang');
-  let locale = normalize(query) || normalize(readSharedLanguage()) || normalize(saved) || 'es-MX';
+  const detectBrowserLanguage = () => {
+    // A phone that scans a QR code has no saved choice yet; without this fallback
+    // every new device shows Spanish, even when the visitor's phone is Chinese.
+    const candidates = Array.isArray(navigator.languages) && navigator.languages.length
+      ? navigator.languages
+      : [navigator.language];
+    for (const candidate of candidates) {
+      const detected = normalize(candidate);
+      if (detected) return detected;
+    }
+    return null;
+  };
+  let locale = normalize(query) || normalize(readSharedLanguage()) || normalize(saved) || detectBrowserLanguage() || 'es-MX';
   if (normalize(query)) {
     try { localStorage.setItem('qrveo-language', locale); } catch (_) { /* Switching works without storage. */ }
   }

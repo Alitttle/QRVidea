@@ -236,7 +236,7 @@ import QRCodeStyling from 'qr-code-styling';
 import { Toast } from '@polyv/polyv-ui/lib-admin';
 import { useHomeGenCopy } from '../home-gen-copy';
 import { rememberShareRecord } from '@/utils/local-share-store';
-import { uploadSharedVideo } from '@/utils/overview-video-share';
+import { uploadSharedMedia } from '@/utils/overview-video-share';
 
 type GenType = 'link' | 'image' | 'video' | 'audio' | 'file';
 type QrStyleId =
@@ -519,7 +519,7 @@ function buildMediaPage(type: GenType, name: string, mime: string, source: strin
   let media = '';
   if (type === 'image') {
     media = '<img src="' + source + '" alt="' + safeName + '" />';
-  } else if (type === 'video') {
+  } else if (type === 'video' || type === 'image') {
     media = '<video src="' + source + '" controls playsinline></video>';
   } else if (type === 'audio') {
     media = '<audio src="' + source + '" controls></audio>';
@@ -578,12 +578,12 @@ async function generate(): Promise<void> {
     const inline = Boolean(dataUrl) && dataUrl.length <= QR_INLINE_LIMIT;
     let payload = inline ? dataUrl : '';
     let localOnly = false;
-    if (type === 'video') {
+    if (type === 'video' || type === 'image') {
       busy.value = true;
       try {
         if (!videoShare || videoShare.file !== file) {
           const request = new AbortController();
-          videoShare = { file, request, upload: uploadSharedVideo(file, request.signal) };
+          videoShare = { file, request, upload: uploadSharedMedia(file, request.signal) };
         }
         const share = videoShare;
         const id = await share.upload;
@@ -610,7 +610,7 @@ async function generate(): Promise<void> {
     if (activeType.value !== type || picked.value !== file) return;
     result.value = {
       payload,
-      payloadPreview: inline && type !== 'video' ? file.name : payload,
+      payloadPreview: inline && type !== 'video' && type !== 'image' ? file.name : payload,
       localOnly,
       embeddable,
       pageHtml: embeddable

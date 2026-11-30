@@ -2,7 +2,8 @@ import { resolveApiHost } from '@/utils/vod-private-runtime';
 
 const base = () => resolveApiHost('/backend-api').replace(/\/$/, '') + '/media/overview-video-share';
 
-const videoMimeByExtension: Record<string, string> = {
+/** 浏览器没有给出 MIME 时按扩展名补全（部分安卓相册、微信内置浏览器会留空）。 */
+const mimeByExtension: Record<string, string> = {
   mp4: 'video/mp4',
   m4v: 'video/x-m4v',
   webm: 'video/webm',
@@ -10,16 +11,35 @@ const videoMimeByExtension: Record<string, string> = {
   ogv: 'video/ogg',
   avi: 'video/x-msvideo',
   mkv: 'video/x-matroska',
-  '3gp': 'video/3gpp'
+  '3gp': 'video/3gpp',
+  png: 'image/png',
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  webp: 'image/webp',
+  gif: 'image/gif',
+  avif: 'image/avif'
 };
 
+const supported = (mime: string) => mime.startsWith('video/') || mime.startsWith('image/');
+
+/** 服务端短链 ID；视频和图片共用同一套（v- 前缀）。 */
 export function isSharedVideoId(id: string): boolean {
   return /^v-[a-f0-9]{32}$/.test(id);
 }
 
-export async function uploadSharedVideo(file: File, signal: AbortSignal): Promise<string> {
+function resolveMime(file: File): string {
+  if (supported(file.type)) return file.type;
   const extension = file.name.split('.').at(-1)?.toLowerCase() || '';
-  const mime = file.type.startsWith('video/') ? file.type : videoMimeByExtension[extension];
+  return mimeByExtension[extension] || '';
+}
+
+/**
+ * 上传到服务端分享空间（RustFS 私有桶 + 短期直传授权）。
+ * 二维码只带这个短链 ID，手机通过 /source 由 API 代理取流，不再依赖生成端浏览器。
+ */
+export async function uploadSharedMedia(file: File, signal: AbortSignal): Promise<string> {
+  const mime = resolveMime(file);
+  if (!mime) throw new Error('Unsupported share type');
   const response = await fetch(base(), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -27,24 +47,26 @@ export async function uploadSharedVideo(file: File, signal: AbortSignal): Promis
     credentials: 'omit',
     signal
   });
-  if (!response.ok) throw new Error('Unable to prepare the video share');
+  if (!response.ok) throw new Error('Unable to prepare the share');
   const { id, upload } = await response.json() as {
     id: string;
     upload: { url: string; fields: Record<string, string> };
   };
-  if (!isSharedVideoId(id)) throw new Error('Invalid video share ID');
+  if (!isSharedVideoId(id)) throw new Error('Invalid share ID');
   const body = new FormData();
   for (const [key, value] of Object.entries(upload.fields)) body.append(key, value);
   body.append('file', file);
   const uploaded = await fetch(upload.url, { method: 'POST', body, signal, credentials: 'omit' });
-  if (!uploaded.ok) throw new Error('Unable to upload the video share');
+  if (!uploaded.ok) throw new Error('Unable to upload the share');
   return id;
 }
 
-export async function readSharedVideo(id: string, signal: AbortSignal) {
+/** 读取服务端分享的元数据；type 由服务端存的 MIME 决定，图片才能渲染成 <img>。 */
+export async function readSharedMedia(id: string, signal: AbortSignal) {
   const url = base() + '/' + id;
   const response = await fetch(url, { credentials: 'omit', signal });
   if (!response.ok) return null;
-  const metadata = await response.json() as { name: string; size: number };
-  return { ...metadata, type: 'video' as const, url: url + '/source' };
+  const metadata = await response.json() as { name: string; size: number; mime?: string };
+  const type = (metadata.mime || '').startsWith('image/') ? 'image' as const : 'video' as const;
+  return { name: metadata.name, size: metadata.size, type, url: url + '/source' };
 }
