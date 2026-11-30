@@ -310,7 +310,13 @@ def apply(mapping):
             raise RuntimeError("containers did not return to running state")
         print("STEP verify", flush=True)
         env_report(mapping)
+        # The api container was just restarted; retry so a cold upstream is not reported as a defect.
         smoke = share_smoke()
+        for _ in range(4):
+            if smoke["ok"]:
+                break
+            time.sleep(6)
+            smoke = share_smoke()
         print("CHECK     %-12s %s %s" % ("share_grant", "OK" if smoke["ok"] else "FAIL", smoke["detail"]), flush=True)
         if smoke["ok"] and not smoke["public"]:
             print("STORAGE_LOCAL_WARNING: the upload URL points at a loopback host;", flush=True)
