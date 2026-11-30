@@ -89,9 +89,9 @@ ssh -t videa 'cd /home/videaadmin/apps/qrvidea/incoming/hotfix-20261130 && \
 ## 已知限制
 
 1. 热更不是镜像发布，下次重建镜像会覆盖；这批改动需要合进镜像构建。
-2. `overview-video-share` 的过期清理用的是 `@Cron`，但 `ScheduleModule.forRoot()` 只在
-   `worker.module` 注册，API 进程里不会执行清理。Redis 记录 7 天自然过期，
-   对象存储里的过期文件需要 worker 起来后才会被删除。
+2. 过期清理不依赖 `@nestjs/schedule`：改成在生成分享授权时按需触发（最多 10 分钟一次），
+   避免给 API 进程多引一个运行时依赖。长期无人生成分享时，过期对象会等到下一次生成才清理；
+   Redis 记录本身 7 天过期。
 3. 本机构建产物：`apps/b-admin/dist` 用
    `MSYS_NO_PATHCONV=1 VITE_ADMIN_BASE_PATH=/app/ npm run build:private`；
    `pack.py` 会把 `index.html` 的根路径引用改写成 `/app/`（源码里是根路径写法）。

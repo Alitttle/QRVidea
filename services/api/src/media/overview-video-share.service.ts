@@ -6,7 +6,6 @@ import {
   NotFoundException,
   ServiceUnavailableException,
 } from '@nestjs/common';
-import { Cron, CronExpression } from '@nestjs/schedule';
 import { randomUUID } from 'node:crypto';
 import Redis from 'ioredis';
 import config from '../config';
@@ -93,6 +92,7 @@ export class OverviewVideoShareService {
       JSON.stringify({ name, mime, size }), SHARE_SECONDS, now + SHARE_SECONDS * 1000, id,
     );
     if (reserved !== 1) throw new HttpException('Video share capacity reached', 429);
+    this.scheduleCleanup();
     return { id, upload };
   }
 
@@ -118,7 +118,19 @@ export class OverviewVideoShareService {
     return JSON.parse(value) as SharedMedia;
   }
 
-  @Cron(CronExpression.EVERY_10_MINUTES)
+  private lastCleanup = Date.now();
+
+  /**
+   * 清理按需触发而不是用 @Cron：API 进程没有注册 ScheduleModule，
+   * 定时装饰器在这里既不会执行，又会给 api 进程引入额外的运行时依赖。
+   */
+  private scheduleCleanup() {
+    const now = Date.now();
+    if (now - this.lastCleanup < 10 * 60 * 1000) return;
+    this.lastCleanup = now;
+    void this.cleanupExpired().catch(() => undefined);
+  }
+
   async cleanupExpired() {
     if (!config.rustfsConfig) return;
     const ids = await this.redis.zrangebyscore(CLEANUP, 0, Date.now(), 'LIMIT', 0, 100);
