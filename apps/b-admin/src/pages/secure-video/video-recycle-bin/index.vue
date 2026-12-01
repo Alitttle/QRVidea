@@ -93,4 +93,19 @@ const { videoListRef, handleRestoreVideo, handleDeleteVideo } =
   flex-direction: column;
   overflow: hidden;
 }
+
+@media (max-width: 900px) {
+  .video-recycle-bin-page,
+  .video-recycle-bin-page :deep(.secure-page-panel) {
+    height: auto;
+  }
+
+  .recycle-main {
+    overflow: visible;
+  }
+
+  .video-recycle-bin-page :deep(.page-section-header__actions) {
+    flex-wrap: wrap;
+  }
+}
 </style>

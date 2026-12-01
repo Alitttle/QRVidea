@@ -2,6 +2,20 @@
   padding-left: 16px !important;
 }
 
+@media (max-width: 900px) {
+  .plv-dialog {
+    min-width: 0;
+
+    .plv-dialog__container {
+      max-width: calc(100% - 24px);
+    }
+
+    .plv-dialog__container__body {
+      padding-inline: 16px;
+    }
+  }
+}
+
 .plv-dialog__container__header {
   height: 66px !important;
   min-height: 66px !important; // Be more insistent

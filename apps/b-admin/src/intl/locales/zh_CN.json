@@ -598,6 +598,7 @@
   },
   "video_list": {
     "list_title": "视频列表",
+    "select_all": "全选视频",
     "col_thumb": "视频缩略图",
     "col_title": "视频标题/时长/VID",
     "col_uploader": "上传者",

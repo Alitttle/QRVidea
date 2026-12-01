@@ -526,6 +526,7 @@
   },
   "video_list": {
     "list_title": "Lista de videos",
+    "select_all": "Seleccionar todos los videos",
     "col_thumb": "Miniatura",
     "col_title": "Título / duración / VID",
     "col_uploader": "Cargar",

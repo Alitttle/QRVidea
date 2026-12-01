@@ -367,4 +367,59 @@ onMounted(async () => {
   display: flex;
   justify-content: end;
 }
+
+@media (max-width: 900px) {
+  .secure-category-page {
+    height: auto;
+
+    .category-operate {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .category-list {
+      height: auto;
+      padding: 8px;
+    }
+
+    :deep(.plv-tree__node__content) {
+      height: auto;
+      min-height: 40px;
+      padding-block: 6px;
+    }
+
+    .category-item {
+      flex: 1;
+      min-width: 0;
+      flex-wrap: wrap;
+      gap: 6px;
+
+      .category-item-data {
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+        gap: 6px;
+      }
+
+      .category-item-info {
+        min-width: 0;
+
+        .category-item-name {
+          width: auto;
+          min-width: 0;
+        }
+      }
+
+      .category-item-btn {
+        margin: 0;
+      }
+    }
+  }
+
+  .category-props .category-props-header,
+  .category-dialog-footer {
+    flex-wrap: wrap;
+  }
+}
 </style>

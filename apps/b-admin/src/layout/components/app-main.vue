@@ -178,7 +178,7 @@ const currentPageTitle = computed(() => {
 
 @media (width <= 720px) {
   .app-main__home-nav {
-    top: -8px;
+    position: static;
     min-height: 48px;
     margin-top: -4px;
   }

@@ -819,4 +819,59 @@ onUnmounted(async () => {
     }
   }
 }
+
+@media (max-width: 720px) {
+  .main-container {
+    padding: 12px;
+  }
+
+  .upload-options .option-item .label {
+    width: auto;
+  }
+
+  .upload-list-container {
+    .upload-list-header {
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-left: 0;
+
+      .progress-info {
+        flex-basis: 100%;
+        margin-right: 0;
+      }
+    }
+
+    .upload-list-table {
+      overflow-x: visible;
+
+      .table-header {
+        display: none;
+      }
+
+      .table-row {
+        display: grid;
+        grid-template-columns: auto auto minmax(0, 1fr);
+        min-width: 0;
+        gap: 8px;
+        padding: 12px 8px;
+        overflow-wrap: anywhere;
+      }
+
+      .col {
+        min-width: 0;
+        padding: 0;
+      }
+
+      .col-name,
+      .col-progress,
+      .col-actions {
+        grid-column: 1 / -1;
+      }
+
+      .col-name {
+        font-weight: 600;
+      }
+    }
+  }
+}
 </style>

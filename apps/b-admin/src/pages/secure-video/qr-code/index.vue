@@ -772,4 +772,76 @@ onMounted(() => {
     font-size: 12px;
   }
 }
+
+@media (max-width: 900px) {
+  .qr-code-page {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .preview-panel {
+    order: -1;
+    position: static;
+    margin-top: 0;
+  }
+
+  .qr-preview {
+    max-width: 100%;
+
+    .qr-code-container,
+    .qr-code-img {
+      max-width: 100%;
+    }
+
+    .qr-code-img {
+      height: auto;
+      aspect-ratio: 1;
+
+      :deep(canvas),
+      :deep(svg),
+      :deep(img) {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+    }
+
+    .qr-link-card__head {
+      flex-wrap: wrap;
+    }
+
+    .qr-description {
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .config-panel {
+    overflow: visible;
+
+    .config-section {
+      .style-grid {
+        height: auto;
+        grid-template-columns: repeat(auto-fit, minmax(min(100px, 100%), 1fr));
+        gap: 8px;
+      }
+
+      .style-item :deep(svg),
+      .style-item :deep(canvas) {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
+
+      .color-content,
+      .text-input-content {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .color-content .color-item {
+        flex-wrap: wrap;
+      }
+    }
+  }
+}
 </style>

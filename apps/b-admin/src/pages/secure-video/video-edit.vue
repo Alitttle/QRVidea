@@ -397,4 +397,48 @@ function handlePdfSelect(material: MaterialItem | MaterialItem[]) {
 :deep(p) {
   word-break: break-all;
 }
+
+@media (max-width: 900px) {
+  .video-edit-page,
+  .video-edit-page :deep(.secure-page-panel) {
+    height: auto;
+  }
+
+  .content {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .form-container {
+    width: 100%;
+
+    :deep(.plv-form-item) {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
+    }
+
+    :deep(.plv-form-item__label) {
+      width: auto !important;
+      flex: none;
+    }
+
+    :deep(.plv-form-item__content) {
+      min-width: 0;
+      margin-left: 0 !important;
+    }
+  }
+
+  .action-buttons {
+    margin-left: 0;
+  }
+
+  .preview-container {
+    width: min(278px, 100%);
+    height: auto;
+    aspect-ratio: 278 / 575;
+    margin: 0 auto;
+  }
+}
 </style>

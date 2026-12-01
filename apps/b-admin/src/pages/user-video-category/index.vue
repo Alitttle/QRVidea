@@ -1169,4 +1169,72 @@ onMounted(async () => {
   justify-content: flex-end;
   gap: 12px;
 }
+
+@media (max-width: 900px) {
+  .user-video-category-page,
+  .user-video-category-page :deep(.secure-page-panel) {
+    height: auto;
+  }
+
+  .user-video-category-page .page-content {
+    flex-direction: column;
+    overflow: visible;
+  }
+
+  .category-sidebar {
+    width: 100%;
+    border-right: 0;
+    border-bottom: 1px solid #F1F5F9;
+  }
+
+  .group-list {
+    max-height: min(30vh, 200px);
+
+    .group-item {
+      padding-inline: 4px;
+    }
+
+    .group-item .group-action-btn {
+      opacity: 1;
+    }
+  }
+
+  .detail-panel {
+    overflow: visible;
+    padding: 12px 0 0;
+  }
+
+  .detail-title-row,
+  .item-row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .detail-title {
+    flex-basis: 100%;
+  }
+
+  .items-list-heading {
+    display: none;
+  }
+
+  .item-thumb {
+    width: 64px;
+    height: 36px;
+  }
+
+  .item-body {
+    flex-basis: calc(100% - 72px);
+  }
+
+  .item-actions {
+    width: auto;
+    flex: 1 1 auto;
+  }
+
+  .pagination-wrapper :deep(.plv-pagination) {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+}
 </style>

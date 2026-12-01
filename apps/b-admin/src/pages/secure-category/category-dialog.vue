@@ -105,4 +105,15 @@ function showSource(data: VideoCategoryTree) {
     margin-right: 10px;
   }
 }
+
+@media (max-width: 900px) {
+  .category-list {
+    max-height: 55vh;
+  }
+
+  .category-item {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
 </style>

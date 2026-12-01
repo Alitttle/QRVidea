@@ -15,11 +15,15 @@
     </div>
 
     <!-- 视频列表表格 -->
-    <div class="video-table">
+    <div
+      class="video-table"
+      :class="{ 'video-table--hide-header': !showSelectAll || !state.videoList.length }"
+    >
       <plv-table
         :data="state.videoList"
         :collapse-color="false"
         :show-header="true"
+        :empty-text="t('video_select_dialog.empty')"
         :row-key="(rowData) => rowData.video_pool_id"
         align="left"
       >
@@ -29,7 +33,9 @@
               <plv-checkbox
                 v-model="state.selectAll"
                 @change="handleSelectAll"
-              />
+              >
+                <span class="mobile-select-all">{{ t('video_list.select_all') }}</span>
+              </plv-checkbox>
             </div>
           </template>
           <template #default="{ rowData }">
@@ -212,10 +218,7 @@
 
     <!-- 底部操作栏和分页器 -->
     <div class="bottom-controls">
-      <div
-        class="bottom-action-bar"
-        style="display: flex; align-items: center; gap: 12px"
-      >
+      <div class="bottom-action-bar">
         <!-- 左下角操作按钮 - 替换为slot -->
         <slot name="bottomActions"></slot>
 
@@ -226,17 +229,18 @@
             :placeholder="t('video_list.search_placeholder')"
             class="search-input"
             style="width: 200px"
-            @keyup.enter="handleSearch"
+            @enter="handleSearch"
           />
           <cuplayer-button
             class="search-btn"
             type="operate"
+            :aria-label="t('video_list.search_placeholder')"
             @click="handleSearch"
           >
             <plv-icon icon="zoom-out" />
           </cuplayer-button>
         </div>
-        <div style="flex: 1"></div>
+        <div class="bottom-controls-spacer"></div>
         <div class="pagination-wrapper" style="margin-top: 0">
           <plv-config-provider :locale="polyvPaginationLocale">
             <plv-pagination
@@ -870,8 +874,163 @@ onMounted(async () => {
   }
 
   .bottom-action-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
     margin-bottom: 0;
     width: 100%;
+  }
+
+  .bottom-controls-spacer {
+    flex: 1;
+  }
+
+  .mobile-select-all {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .video-list-container.video-list-container--embedded {
+    height: auto;
+    padding: 0;
+    overflow: visible;
+
+    .video-table {
+      height: auto;
+      overflow: visible;
+
+      :deep(.plv-table__body__wrap) {
+        overflow: visible;
+      }
+
+      :deep(.plv-table-header),
+      :deep(.plv-table-body) {
+        display: block;
+        width: 100% !important;
+        overflow: visible;
+      }
+
+      :deep(colgroup),
+      :deep(.plv-table-header th:not(:first-child)) {
+        display: none;
+      }
+
+      :deep(.plv-table-body tbody) {
+        display: block;
+      }
+
+      :deep(.plv-table-body tr[row-type]) {
+        display: grid;
+        grid-template-columns: 24px 56px minmax(0, 1fr);
+        align-items: center;
+        gap: 8px 10px;
+        padding: 12px 8px;
+        border-bottom: 1px solid #E2E8F0;
+      }
+
+      :deep(.plv-table-body__td) {
+        display: block;
+        min-width: 0;
+        padding: 0;
+        text-align: left !important;
+      }
+
+      :deep(.plv-table-body__td:last-child:nth-child(8)) {
+        grid-column: 1 / -1;
+      }
+
+      :deep(.plv-table-body__td:nth-child(4)),
+      :deep(.plv-table-body__td:nth-child(6)) {
+        grid-column: span 2;
+      }
+
+      .col-checkbox {
+        width: auto;
+      }
+
+      .mobile-select-all {
+        display: inline;
+        white-space: nowrap;
+      }
+
+      .video-review-state__link {
+        min-height: 28px;
+        font-size: 12px;
+        text-align: left;
+      }
+
+      .video-thumbnail {
+        width: 56px;
+        height: 40px;
+      }
+
+      .video-info {
+        overflow-wrap: anywhere;
+
+        .title {
+          font-size: 14px;
+        }
+      }
+
+      .col-actions {
+        flex-wrap: wrap;
+        gap: 4px 12px;
+
+        :deep(.cuplayer-button) {
+          min-height: 40px;
+          white-space: normal;
+          text-align: left;
+        }
+
+        .more-btn {
+          width: auto !important;
+        }
+      }
+    }
+
+    .video-table--hide-header :deep(.plv-table__header__wrap) {
+      display: none;
+    }
+
+    .bottom-controls {
+      min-height: 0;
+
+      .search-wrapper {
+        width: 100%;
+        margin-left: 0;
+
+        .search-input {
+          flex: 1;
+          min-width: 0;
+        }
+      }
+
+      .pagination-wrapper {
+        width: 100%;
+
+        :deep(.plv-pagination) {
+          flex-wrap: wrap;
+          justify-content: flex-start;
+          row-gap: 8px;
+        }
+      }
+    }
+
+    .bottom-action-bar {
+      flex-wrap: wrap;
+      gap: 8px;
+
+      .action-btn {
+        min-height: 40px;
+        max-width: 100%;
+        white-space: normal;
+      }
+    }
+
+    .bottom-controls-spacer {
+      display: none;
+    }
   }
 }
 
