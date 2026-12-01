@@ -37,7 +37,7 @@
 | 旧存储与回调 | `services/encoder-worker/src/cos.ts`、`config/index.ts` | RustFS 私有 S3 上传；Compose `CALLBACK_BASE_URL=http://api:3000` 覆盖旧域名，进度/成功/失败使用 Bearer 回调；SCF 改用独立 HMAC 回调 |
 | 原视频存储 | `services/api/src/storage/rustfs.provider.ts` | S3 path-style；逻辑 video 桶对应 `vod-upload`，mp4 对应 `vod-mp4`，material 对应 `vod-material`；函数输出清单/封面与 MP4 同属 `vod-mp4` |
 | 上传记录 | `services/api/src/video/entity/video_pool.entity.ts` 的 `UploadVideoQueue` | 表 `upload_video_queue`，主键 `videoPoolId`，记录 userid、文件信息和上传/处理状态 |
-| 视频与分档结果 | 同文件 `VideoPoolEntityFactory`；`video_log.entity.ts` | 按用户 ID 首字符定位 `video_pool_0…9/a…z`；`video_log` 以 video_pool_id + br 为联合主键。SCF 完成后更新 ext 中 MP4/HLS/封面和 scf_job_id，等待审核；不修改 MySQL schema |
+| 视频与分档结果 | 同文件 `VideoPoolEntityFactory`；`video_log.entity.ts` | 按用户 ID 首字符定位 `video_pool_0…9/a…z`；`video_log` 以 video_pool_id + br 为联合主键。SCF 完成后更新 ext 中 MP4/HLS/封面和 scf_job_id，按发布策略进入已发布或待审核；不修改 MySQL schema |
 | 新持久任务 | `services/api/src/encoder/scf-transcode.service.ts` | `qrvidea:scf:job:*`、ready/due/slots、active 去重；保存结果后再落库，保留重试和跨副本并发限制 |
 | 旧播放器 | nginx-vod 与媒体权限代理 | 旧视频继续动态 HLS；新视频使用静态 HLS，保留原发布、密码、试用校验 |
 
@@ -63,7 +63,7 @@ sequenceDiagram
     SCF->>S3: 签名上传分片，最后上传清单
     SCF->>API: HMAC成功/失败回调
     API->>R: 先保存结果
-    API->>API: 核对对象、幂等落库，等待审核
+    API->>API: 核对对象、幂等落库，按策略发布或送审
     Web->>API: 发布后游客持播放票据请求HLS
     API->>S3: 私有签名读取静态HLS
 ```
@@ -157,7 +157,7 @@ Redis 使用当前 API 配置，不给 SCF 开放 Redis/MySQL 网络。任务可
 4. 无领取回调 5 分钟后重试；领取后保留 7320 秒执行租期，覆盖当前 7200 秒平台超时。心跳不无限延长租期。失败或超时最多 3 个编码尝试，每次重试等待 10 秒，重试不再次扣试用转码次数。
 5. 成功先存 Redis `applying` 状态，再核对 MP4 大小、清单和封面存在。全部档位元数据用一次数据库 compare-and-set 写入，记录 `scf_job_id`；重放保留已编辑的元数据及已审核/发布状态。没有旧回调重复 `DECR` 问题。
 6. 数据库临时故障保留结果，每分钟重试，最长 24 小时后标记失败；最终失败状态落库本身也可重试。完成任务保留 7 天便于排障，活动任务更新保留期。
-7. 完成后为“等待审核”，不会自动公开。所有输入只从固定私有 S3 端点拉取，FFmpeg 禁用网络协议、限制容器格式、不经 shell 拼命令。日志只记录任务标识和安全错误码。
+7. 私有部署关闭内容检测时直接发布，启用检测时先进入“等待审核”。所有输入只从固定私有 S3 端点拉取，FFmpeg 禁用网络协议、限制容器格式、不经 shell 拼命令。日志只记录任务标识和安全错误码。
 
 执行崩溃/平台强杀可能留下未引用的尝试目录，本实现不会自动删除存储对象。后续清理应先核对数据库引用再删除，不能对整个 `scf/` 前缀设置短期自动过期，否则会删除仍在使用的视频。
 
@@ -198,7 +198,7 @@ Nginx 需要允许 `/vod-upload` 和 `/vod-mp4` 的带签名 S3 GET/PUT，并保
 | 网站提交 | 测试账号上传实际视频后出现 `scf-job-submitted` 日志与持久任务；原 Docker 编码进程未运行 |
 | 云端编码 | SCF 日志同一 jobId/executionId 下载→编码→completed；平台事件成功 |
 | 存储 | 各档 MP4、至少一个 TS、含 ENDLIST 的清单和 JPEG；未签名请求仍 403 |
-| 回调落库 | 任务 `succeeded`，数据库等待审核，所有档位静态 URL 和封面正确 |
+| 回调落库 | 任务 `succeeded`，数据库状态符合发布策略，所有档位静态 URL 和封面正确 |
 | 游客扫码 | 审核发布→真实业务 QR→手机无登录播放，跨分片拖动到后半段、封面和声音正常 |
 | 安全与试用 | 未发布/密码错误/试用到期不能公开读取；升级后按原策略恢复 |
 | 故障 | 重复提交/重复回调不重复扣次数；函数失败、缺凭证、API/Redis 临时故障能留痕恢复 |

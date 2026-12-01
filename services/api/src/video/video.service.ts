@@ -2721,7 +2721,7 @@ export class VideoService {
 
   // 状态校验
   private allowStatus(status?: VideoPoolStatus): boolean {
-    if (!status) {
+    if (!status || status === VideoPoolStatus.FORBIDDEN) {
       return false;
     }
     // 上传失败允许

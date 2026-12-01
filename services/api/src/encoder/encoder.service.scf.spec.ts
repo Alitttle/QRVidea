@@ -1,7 +1,7 @@
 import { EncoderService } from './encoder.service';
 import { ScfJob } from './scf.protocol';
 import { RustfsProvider } from '../storage/rustfs.provider';
-import { VideoPoolEntityFactory } from '../video/entity/video_pool.entity';
+import { VideoPoolAll, VideoPoolEntityFactory } from '../video/entity/video_pool.entity';
 import { VideoPoolStatus } from '../common/type';
 import ffmpeg from 'fluent-ffmpeg';
 import config from '../config';
@@ -32,8 +32,17 @@ describe('SCF result application', () => {
   let service: EncoderService,
     provider: RustfsProvider,
     repo: any,
-    getRepo: jest.SpyInstance;
+    getRepo: jest.SpyInstance,
+    storedStatus: VideoPoolStatus,
+    updateAggregate: jest.Mock,
+    cleanVideoCache: jest.Mock,
+    deployMode: typeof config.deployMode,
+    moderationEnabled: string | undefined;
   beforeEach(() => {
+    deployMode = config.deployMode;
+    moderationEnabled = process.env.QRVIDEA_MODERATION_ENABLED;
+    config.deployMode = 'private';
+    process.env.QRVIDEA_MODERATION_ENABLED = 'false';
     service = Object.create(EncoderService.prototype);
     provider = Object.create(RustfsProvider.prototype);
     provider.headObjectSize = jest.fn().mockResolvedValue(10);
@@ -41,16 +50,33 @@ describe('SCF result application', () => {
       .fn()
       .mockImplementation(({ key }) => 'https://storage.test/vod-mp4/' + key);
     let storedExt = '{}';
+    storedStatus = VideoPoolStatus.PROCESSING;
+    updateAggregate = jest.fn().mockResolvedValue({ affected: 1 });
+    cleanVideoCache = jest.fn().mockResolvedValue(undefined);
     repo = {
+      target: 'VideoPoolPartition',
       findOne: jest.fn().mockImplementation(async () => ({
         userid: 'owner',
-        status: VideoPoolStatus.PROCESSING,
+        status: storedStatus,
         ext: storedExt,
       })),
-      update: jest.fn().mockImplementation(async (_where, patch) => {
+      update: jest.fn().mockImplementation(async (where, patch) => {
         if (patch.ext) storedExt = patch.ext;
+        if (patch.status !== undefined) {
+          if (!where.status.value.includes(storedStatus)) return { affected: 0 };
+          storedStatus = patch.status;
+        }
         return { affected: 1 };
       }),
+      manager: {
+        transaction: (run: (manager: unknown) => Promise<void>) => run({
+          getRepository: (target: unknown) => {
+            if (target === VideoPoolAll) return { update: updateAggregate };
+            expect(target).toBe(repo.target);
+            return repo;
+          },
+        }),
+      },
     };
     getRepo = jest
       .spyOn(VideoPoolEntityFactory, 'getRepository')
@@ -59,12 +85,20 @@ describe('SCF result application', () => {
       storageFactory: { getProvider: () => provider },
       videoLogRepository: { update: jest.fn().mockResolvedValue({}) },
       uploadVideoQueueRepository: { update: jest.fn().mockResolvedValue({}) },
+      cache: { cleanVideoCache },
       mergeEncodedExt: jest.fn().mockResolvedValue(undefined),
       saveVideoCoverToExt: jest.fn().mockResolvedValue(undefined),
     });
   });
-  afterEach(() => getRepo.mockRestore());
-  it('checks stored objects, assigns static HLS/cover links and preserves reviewed state on replay', async () => {
+  afterEach(() => {
+    getRepo.mockRestore();
+    config.deployMode = deployMode;
+    if (moderationEnabled === undefined) delete process.env.QRVIDEA_MODERATION_ENABLED;
+    else process.env.QRVIDEA_MODERATION_ENABLED = moderationEnabled;
+  });
+  it('automatically publishes verified MP4/HLS/cover output and refreshes playback cache on replay', async () => {
+    const enqueue = jest.fn();
+    Object.assign(service, { moderation: { enqueue } });
     await service.completeScfJob(job);
     const metadata = JSON.parse(repo.update.mock.calls[0][1].ext);
     expect(metadata.default_hls_videolink).toBe(
@@ -77,11 +111,39 @@ describe('SCF result application', () => {
         userid: 'owner',
         status: In([VideoPoolStatus.PROCESSING, VideoPoolStatus.FAIL]),
       },
-      expect.objectContaining({ status: VideoPoolStatus.WAITING_REVIEW }),
+      expect.objectContaining({ status: VideoPoolStatus.PUBLISHED }),
     );
+    expect(storedStatus).toBe(VideoPoolStatus.PUBLISHED);
+    expect(updateAggregate).toHaveBeenCalledWith(
+      { video_pool_id: 'video', userid: 'owner' },
+      expect.objectContaining({ status: VideoPoolStatus.PUBLISHED }),
+    );
+    expect(enqueue).not.toHaveBeenCalled();
     await service.completeScfJob(job);
-    // Replay repeats assignments; no Redis decrement, quota reservation or K8s job termination is involved.
-    expect(repo.update).toHaveBeenCalledTimes(3); // metadata once, processing -> review assignment twice
+    expect(updateAggregate).toHaveBeenCalledTimes(1);
+    expect(cleanVideoCache.mock.calls).toEqual([['video'], ['video']]);
+  });
+  it.each([VideoPoolStatus.REVIEW_FAIL, VideoPoolStatus.FORBIDDEN])(
+    'keeps status %s when completion arrives after the video was restricted',
+    async (status) => {
+      storedStatus = status;
+      await service.completeScfJob(job);
+      expect(storedStatus).toBe(status);
+      expect(updateAggregate).not.toHaveBeenCalled();
+    },
+  );
+  it('does not publish a deleted video on late completion', async () => {
+    storedStatus = VideoPoolStatus.USER_DELETED;
+    await expect(service.completeScfJob(job)).rejects.toThrow('no longer exists');
+    expect(updateAggregate).not.toHaveBeenCalled();
+  });
+  it('keeps the published status and retries cache invalidation if it fails after commit', async () => {
+    cleanVideoCache.mockRejectedValueOnce(Error('temporary Redis error'));
+    await expect(service.completeScfJob(job)).rejects.toThrow('temporary Redis error');
+    expect(storedStatus).toBe(VideoPoolStatus.PUBLISHED);
+    await service.completeScfJob(job);
+    expect(updateAggregate).toHaveBeenCalledTimes(1);
+    expect(cleanVideoCache).toHaveBeenCalledTimes(2);
   });
   it('never marks success for missing manifests or a source-size mismatch', async () => {
     jest.mocked(provider.headObjectSize).mockResolvedValueOnce(9);
@@ -96,6 +158,7 @@ describe('SCF result application', () => {
     await expect(service.completeScfJob(job)).rejects.toThrow('Incomplete SCF');
   });
   it('queues content detection only after a verified transcode is saved as pending review', async () => {
+    process.env.QRVIDEA_MODERATION_ENABLED = 'true';
     const enqueue = jest.fn(async () => {
       expect(repo.update).toHaveBeenLastCalledWith(
         expect.objectContaining({ video_pool_id: 'video', userid: 'owner' }),

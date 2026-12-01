@@ -1,38 +1,97 @@
 import { EncoderService } from './encoder.service';
 import { UploadVideoQueueStatus, VideoPoolStatus } from '../common/type';
-import { VideoPoolEntityFactory } from '../video/entity/video_pool.entity';
+import { VideoPoolAll, VideoPoolEntityFactory } from '../video/entity/video_pool.entity';
+import config from '../config';
+import { In } from 'typeorm';
 
 describe('EncoderService.finishEncode', () => {
-  it('should send encoded video to review before publishing', async () => {
+  it.each([
+    ['private', undefined, VideoPoolStatus.PUBLISHED],
+    ['private', 'false', VideoPoolStatus.PUBLISHED],
+    ['private', 'true', VideoPoolStatus.WAITING_REVIEW],
+    ['cloud', 'false', VideoPoolStatus.WAITING_REVIEW],
+  ] as const)('finalizes encoded video in %s mode with moderation=%s', async (mode, moderation, status) => {
     const service = Object.create(EncoderService.prototype) as EncoderService;
     const uploadVideoQueueRepository = { update: jest.fn().mockResolvedValue({}) };
     const redis = { del: jest.fn().mockResolvedValue(1) };
-    const updateVideoPoolStatus = jest.fn().mockResolvedValue(undefined);
     const updateVideoCover = jest.fn().mockResolvedValue(undefined);
+    const cleanVideoCache = jest.fn().mockResolvedValue(undefined);
+    const update = jest.fn().mockResolvedValue({ affected: 1 });
+    const updateAggregate = jest.fn().mockResolvedValue({ affected: 1 });
+    const repo = {
+      target: 'VideoPoolPartition',
+      manager: {
+        transaction: (run: (manager: unknown) => Promise<void>) => run({
+          getRepository: (target: unknown) =>
+            target === VideoPoolAll ? { update: updateAggregate } : { update },
+        }),
+      },
+    };
+    const spy = jest.spyOn(VideoPoolEntityFactory, 'getRepository').mockReturnValue(repo as never);
 
     (service as any).uploadVideoQueueRepository = uploadVideoQueueRepository;
     (service as any).redis = redis;
-    (service as any).updateVideoPoolStatus = updateVideoPoolStatus;
     (service as any).updateVideoCover = updateVideoCover;
+    (service as any).cache = { cleanVideoCache };
 
-    await (service as any).finishEncode('pool-1', 'user-1');
+    const previousMode = config.deployMode;
+    const previousModeration = process.env.QRVIDEA_MODERATION_ENABLED;
+    try {
+      config.deployMode = mode;
+      if (moderation === undefined) delete process.env.QRVIDEA_MODERATION_ENABLED;
+      else process.env.QRVIDEA_MODERATION_ENABLED = moderation;
+      await (service as any).finishEncode('pool-1', 'user-1');
+    } finally {
+      spy.mockRestore();
+      config.deployMode = previousMode;
+      if (previousModeration === undefined) delete process.env.QRVIDEA_MODERATION_ENABLED;
+      else process.env.QRVIDEA_MODERATION_ENABLED = previousModeration;
+    }
 
     expect(updateVideoCover).toHaveBeenCalledWith('user-1', 'pool-1');
 
     expect(uploadVideoQueueRepository.update).toHaveBeenCalledWith(
-      { videoPoolId: 'pool-1' },
+      { videoPoolId: 'pool-1', userid: 'user-1' },
       { status: UploadVideoQueueStatus.SUCCESS },
     );
-    expect(updateVideoPoolStatus).toHaveBeenCalledWith(
-      'user-1',
-      'pool-1',
-      VideoPoolStatus.WAITING_REVIEW,
+    expect(update).toHaveBeenCalledWith(
+      {
+        video_pool_id: 'pool-1',
+        userid: 'user-1',
+        status: In([VideoPoolStatus.PROCESSING, VideoPoolStatus.FAIL]),
+      },
+      expect.objectContaining({ status }),
+    );
+    expect(updateAggregate).toHaveBeenCalledWith(
+      { video_pool_id: 'pool-1', userid: 'user-1' },
+      expect.objectContaining({ status }),
+    );
+    expect(cleanVideoCache.mock.calls).toEqual(
+      status === VideoPoolStatus.PUBLISHED ? [['pool-1']] : [],
     );
     expect(redis.del).toHaveBeenCalledWith(
       expect.stringContaining(':pool-1'),
       expect.stringContaining(':pool-1'),
     );
   });
+
+  it.each([VideoPoolStatus.USER_DELETED, VideoPoolStatus.FORBIDDEN])(
+    'does not start replacement encoding when the saved video has status %s',
+    async (status) => {
+      const service = Object.create(EncoderService.prototype) as EncoderService;
+      const repo = { findOne: jest.fn().mockResolvedValue({ status }), update: jest.fn() };
+      const spy = jest.spyOn(VideoPoolEntityFactory, 'getRepository').mockReturnValue(repo as never);
+      try {
+        await expect((service as any).ensureVideoPoolProcessing({
+          userid: 'user-1',
+          videoPoolId: 'pool-1',
+        })).rejects.toThrow('Cannot encode a deleted or blocked video');
+        expect(repo.update).not.toHaveBeenCalled();
+      } finally {
+        spy.mockRestore();
+      }
+    },
+  );
 
   it('stores each bitrate on its own link and keeps the highest as default', async () => {
     const service = Object.create(EncoderService.prototype) as EncoderService;

@@ -5,7 +5,7 @@ import { JwtService } from '@nestjs/jwt';
 import { InjectRedis } from '@nestjs-modules/ioredis';
 import { InjectRepository } from '@nestjs/typeorm';
 import Redis from 'ioredis';
-import { In, Repository } from 'typeorm';
+import { In, IsNull, Repository } from 'typeorm';
 import axios from 'axios';
 import { Readable } from 'node:stream';
 import ffmpeg from 'fluent-ffmpeg';
@@ -30,6 +30,7 @@ import {
 import { EncoderBw } from './encoder.interface';
 import {
   UploadVideoQueue,
+  VideoPoolAll,
   Video_Pool,
   VideoPoolEntityFactory,
 } from '../video/entity/video_pool.entity';
@@ -50,6 +51,7 @@ import { resolveCatatreeForCataid } from '../cata/resolve-catatree';
 import { ScfTranscodeService } from './scf-transcode.service';
 import { isScfEncoder, ScfJob, scfMp4Key } from './scf.protocol';
 import { VideoModerationService } from '../moderation/video-moderation.service';
+import { CacheManagerService } from '../cache-manager/cache-manager.service';
 const ONE_DAY = 24 * 60 * 60;
 const encoderConfig = config.encoder;
 
@@ -69,6 +71,7 @@ export class EncoderService implements OnModuleInit {
     @InjectRepository(VideoLog, 'polyv')
     private readonly videoLogRepository: Repository<VideoLog>,
     private readonly trialService: TrialService,
+    private readonly cache: CacheManagerService,
     @Optional() private readonly scf?: ScfTranscodeService,
     @Optional() private readonly moderation?: VideoModerationService,
   ) {}
@@ -314,9 +317,10 @@ export class EncoderService implements OnModuleInit {
       if (result.affected !== 1) throw Error('Concurrent SCF metadata update; retry');
     }
     await this.uploadVideoQueueRepository.update({ videoPoolId: job.videoId, userid: job.owner }, { status: UploadVideoQueueStatus.SUCCESS });
-    // A replay after a process crash must preserve a video already reviewed/published by its owner.
-    await repo.update({ video_pool_id: job.videoId, userid: job.owner, status: In([VideoPoolStatus.PROCESSING, VideoPoolStatus.FAIL]) }, { status: VideoPoolStatus.WAITING_REVIEW, lmodify: String(Date.now()) });
-    await this.moderation?.enqueue(job);
+    const status = await this.setVideoReadyAfterEncode(job.owner, job.videoId);
+    if (status === VideoPoolStatus.WAITING_REVIEW) {
+      await this.moderation?.enqueue(job);
+    }
   }
 
   async failScfJob(job: ScfJob): Promise<void> {
@@ -580,18 +584,43 @@ export class EncoderService implements OnModuleInit {
   private async finishEncode(videoPoolId: string, userId: string) {
     await this.updateVideoCover(userId, videoPoolId);
     await this.uploadVideoQueueRepository.update(
-      { videoPoolId },
+      { videoPoolId, userid: userId },
       { status: UploadVideoQueueStatus.SUCCESS },
     );
-    await this.updateVideoPoolStatus(
-      userId,
-      videoPoolId,
-      VideoPoolStatus.WAITING_REVIEW,
-    );
+    await this.setVideoReadyAfterEncode(userId, videoPoolId);
     await this.redis.del(
       `${VIDEO_ENCODE_PROGRESS}:${videoPoolId}`,
       `${ENCODE_TASK_COUNT}:${videoPoolId}`,
     );
+  }
+
+  private async setVideoReadyAfterEncode(userId: string, videoPoolId: string) {
+    const status =
+      config.deployMode === 'private' &&
+      process.env.QRVIDEA_MODERATION_ENABLED !== 'true'
+        ? VideoPoolStatus.PUBLISHED
+        : VideoPoolStatus.WAITING_REVIEW;
+    const repo = VideoPoolEntityFactory.getRepository(userId);
+    const identity = { video_pool_id: videoPoolId, userid: userId };
+    const update = { status, lmodify: String(Date.now()) };
+    await repo.manager.transaction(async (manager) => {
+      // A late or retried completion cannot revive a deleted, rejected or blocked video.
+      const result = await manager.getRepository(repo.target).update(
+        {
+          ...identity,
+          status: In([VideoPoolStatus.PROCESSING, VideoPoolStatus.FAIL]),
+        },
+        update,
+      );
+      if (result.affected === 1) {
+        await manager.getRepository(VideoPoolAll).update(identity, update);
+      }
+    });
+    if (status === VideoPoolStatus.PUBLISHED) {
+      // Repeat invalidation on a SCF replay in case the prior attempt failed here.
+      await this.cache.cleanVideoCache(videoPoolId);
+    }
+    return status;
   }
 
   /** 编码完成后截取首帧并写入 ext（云端上传静态桶；私有化写 nginx-vod thumb URL） */
@@ -760,17 +789,26 @@ export class EncoderService implements OnModuleInit {
 
   private async ensureVideoPoolProcessing(queue: UploadVideoQueue) {
     const repo = VideoPoolEntityFactory.getRepository(queue.userid);
-    const exists = await repo.exists({
-      where: { video_pool_id: queue.videoPoolId },
+    const identity = { video_pool_id: queue.videoPoolId, userid: queue.userid };
+    const existing = await repo.findOne({
+      where: identity,
+      select: { status: true },
     });
-    if (exists) {
-      await repo.update(
-        { video_pool_id: queue.videoPoolId },
+    if (existing) {
+      const status = Number(existing.status);
+      if (status < 0 || status === VideoPoolStatus.FORBIDDEN) {
+        throw Error('Cannot encode a deleted or blocked video');
+      }
+      const result = await repo.update(
+        { ...identity, status: existing.status ?? IsNull() },
         {
           status: VideoPoolStatus.PROCESSING,
           lmodify: String(Date.now()),
         },
       );
+      if (result.affected !== 1) {
+        throw Error('Video status changed before encoding');
+      }
       return;
     }
     const now = Date.now();
@@ -962,7 +1000,11 @@ export class EncoderService implements OnModuleInit {
   ) {
     const repo = VideoPoolEntityFactory.getRepository(userId);
     await repo.update(
-      { video_pool_id: videoPoolId },
+      {
+        video_pool_id: videoPoolId,
+        userid: userId,
+        status: VideoPoolStatus.PROCESSING,
+      },
       { status, lmodify: String(Date.now()) },
     );
   }

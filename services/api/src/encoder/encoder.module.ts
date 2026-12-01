@@ -14,10 +14,12 @@ import { CosCoreModule } from '../cos/cos-core.module';
 import { ScfController } from './scf.controller';
 import { ScfTranscodeService } from './scf-transcode.service';
 import { VideoModerationModule } from '../moderation/video-moderation.module';
+import { CacheManagerModule } from '../cache-manager/cache-manager.module';
 
 @Module({
   imports: [
     VideoModerationModule,
+    CacheManagerModule,
     JwtModule.register({
       secret: config.jwtConfig.secret,
       signOptions: { expiresIn: config.jwtConfig.expireTime },
