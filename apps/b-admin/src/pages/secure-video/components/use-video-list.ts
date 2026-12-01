@@ -1,6 +1,10 @@
 import { getVideoListApi } from '@/apis/secure-video';
-import type { GetVideoListItem } from '@/types/secure-video';
-import { reactive, watch } from 'vue';
+import type { GetVideoListDto, GetVideoListItem } from '@/types/secure-video';
+import { onMounted, onUnmounted, reactive, watch } from 'vue';
+
+const VIDEO_STATUS_REFRESH_MS = 2000;
+// The queue and encoding statuses returned by the video list API.
+const PROCESSING_STATUSES = new Set([5, 6, 10, 20, 21, 22, 23, 24, 25, 26, 70, 72, 75]);
 
 // 新增 useVideoCategoryList hook
 export function useVideoList(props: {
@@ -22,19 +26,68 @@ export function useVideoList(props: {
     selectionVersion: 0
   });
 
-  // 获取视频列表
-  async function fetchVideoList() {
-    const params = {
+  let activeQuery: GetVideoListDto | undefined;
+  let refreshTimer: ReturnType<typeof setTimeout> | undefined;
+  let requestVersion = 0;
+  let fetching = false;
+
+  function scheduleStatusRefresh(delay = VIDEO_STATUS_REFRESH_MS) {
+    clearTimeout(refreshTimer);
+    const query = activeQuery;
+    if (
+      !query ||
+      fetching ||
+      document.hidden ||
+      !state.videoList.some((video) => PROCESSING_STATUSES.has(Number(video.status)))
+    ) {
+      return;
+    }
+    refreshTimer = setTimeout(() => {
+      // Keep the last list visible after a transient error and retry on the next tick.
+      void loadVideoList(query, true).catch(() => undefined);
+    }, delay);
+  }
+
+  async function loadVideoList(query: GetVideoListDto, background: boolean) {
+    const version = ++requestVersion;
+    fetching = true;
+    clearTimeout(refreshTimer);
+    try {
+      const result = await getVideoListApi(query, { suppressErrorToast: background });
+      if (version === requestVersion) {
+        state.videoList = result.list || [];
+        state.total = result.total || 0;
+      }
+    } finally {
+      // A late poll must not replace a newer category, search or page.
+      if (version === requestVersion) {
+        fetching = false;
+        scheduleStatusRefresh();
+      }
+    }
+  }
+
+  function fetchVideoList() {
+    activeQuery = {
       page: state.currentPage,
       size: state.pageSize,
       keyword: state.searchKeyword,
       cataid: props.cataid,
       ...props.requestParams
     };
-    const result = await getVideoListApi(params);
-    state.videoList = result.list || [];
-    state.total = result.total || 0;
+    return loadVideoList(activeQuery, false);
   }
+
+  function refreshWhenVisible() {
+    scheduleStatusRefresh(0);
+  }
+
+  onMounted(() => document.addEventListener('visibilitychange', refreshWhenVisible));
+  onUnmounted(() => {
+    ++requestVersion;
+    clearTimeout(refreshTimer);
+    document.removeEventListener('visibilitychange', refreshWhenVisible);
+  });
 
   // 全选/取消全选
   function handleSelectAll(checked: boolean) {

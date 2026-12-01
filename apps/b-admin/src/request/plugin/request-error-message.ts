@@ -12,6 +12,10 @@ import { formatRequestErrorMessage } from './format-request-error-message';
 import { isPublicAuthPath } from '../public-auth-paths';
 import { handleAuthSessionFailure } from './auth-session-redirect';
 
+export type RequestFeedbackOptions = RequestOptions & {
+  suppressErrorToast?: boolean;
+};
+
 const TOAST_DEDUPE_WINDOW = 1200;
 let lastToastMessage = '';
 let lastToastAt = 0;
@@ -44,7 +48,7 @@ export class RequestErrorMessagePlugin implements RequestPlugin {
    */
   interceptResponse(
     result: RequestResult,
-    options?: RequestOptions
+    options?: RequestFeedbackOptions
   ): RequestResult {
     if (!result) {
       // result 为空一般代表请求被拦截或者发生错误，这里交给 catch 处理
@@ -72,6 +76,7 @@ export class RequestErrorMessagePlugin implements RequestPlugin {
       // 登录、注册等认证入口由页面展示具体业务错误，避免重复 Toast。
       if (
         !isPublicAuth &&
+        !options?.suppressErrorToast &&
         !isAuthFailureCode(authFailureCode) &&
         !forbiddenSession &&
         code !== undefined &&
@@ -90,7 +95,7 @@ export class RequestErrorMessagePlugin implements RequestPlugin {
    */
   interceptCatch(
     error: any,
-    options?: RequestOptions
+    options?: RequestFeedbackOptions
   ): Promise<never> {
     const requestUrl =
       options?.requestUrl ||
@@ -110,8 +115,9 @@ export class RequestErrorMessagePlugin implements RequestPlugin {
       return Promise.reject(error);
     }
 
-    const msg = formatRequestErrorMessage(error);
-    showErrorToast(msg);
+    if (!options?.suppressErrorToast) {
+      showErrorToast(formatRequestErrorMessage(error));
+    }
     return Promise.reject(error);
   }
 }

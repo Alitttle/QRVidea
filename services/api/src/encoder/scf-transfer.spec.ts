@@ -98,4 +98,28 @@ describe('SCF authenticated transfer authorization', () => {
     );
     expect(sign).not.toHaveBeenCalled();
   });
+
+  it('wakes the result scheduler after storing a verified callback, without waiting for it', async () => {
+    const persist = jest.spyOn(service as any, 'change').mockResolvedValue(true);
+    const wake = jest.spyOn(service, 'tick').mockImplementation(
+      () => new Promise<void>(() => undefined),
+    );
+    const outputs = [{ br: 1, size: 25, totalBytes: 40 }];
+    try {
+      await expect(call({ type: 'complete', outputs })).resolves.toEqual({
+        status: 'accepted',
+      });
+      expect(persist).toHaveBeenCalledWith(
+        job,
+        expect.objectContaining({ status: 'applying', outputs }),
+      );
+      expect(wake).toHaveBeenCalledTimes(1);
+      expect(persist.mock.invocationCallOrder[0]).toBeLessThan(
+        wake.mock.invocationCallOrder[0],
+      );
+    } finally {
+      persist.mockRestore();
+      wake.mockRestore();
+    }
+  });
 });

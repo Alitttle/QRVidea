@@ -470,8 +470,13 @@ redis.call('ZADD',KEYS[2],ARGV[5],ARGV[2]) return ARGV[3]`,
             applyUntil: Date.now() + 86400000,
             due: Date.now(),
           })
-        )
+        ) {
+          // The result is durable. Start applying it without delaying the callback response.
+          void this.tick().catch(() =>
+            this.logger.error('SCF result scheduler unavailable; durable job retained'),
+          );
           return { status: 'accepted' };
+        }
       } else if (type === 'fail') {
         const code =
           typeof body.code === 'string' && /^[A-Z_0-9]{1,80}$/.test(body.code)

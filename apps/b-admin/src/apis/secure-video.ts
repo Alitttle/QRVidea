@@ -118,10 +118,14 @@ export const uploadHeartBeatApi = async (data: UploadHeartBeatDto) => {
 /**
  * 获取视频列表
  */
-export const getVideoListApi = async (params: GetVideoListDto) => {
+export const getVideoListApi = async (
+  params: GetVideoListDto,
+  options?: { suppressErrorToast?: boolean }
+) => {
   return await request.get<GetVideoListRes, GetVideoListDto>(
     '/video/get-video-list',
-    params
+    params,
+    options
   );
 };
 
