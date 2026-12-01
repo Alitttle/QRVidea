@@ -17,9 +17,47 @@ const CAPTCHA_COPY: Record<string, string[]> = {
 };
 const CAPTCHA_CODES = ['CAPTCHA_REQUIRED', 'CAPTCHA_INVALID', 'CAPTCHA_EXPIRED', 'CAPTCHA_TOO_MANY_REQUESTS', 'CAPTCHA_SEND_FAILED'];
 
+const GUEST_WORKSPACE_COPY: Record<string, Record<string, string>> = {
+  zh_CN: {
+    TRIAL_EXPIRED: '访客工作区已到期，已上传的文件仍保留。',
+    TRIAL_NOT_STARTED: '请先生成第一个二维码，以启用公开访问。',
+    TRIAL_QR_LIMIT: '访客工作区最多可生成 3 个二维码。',
+    TRIAL_FILE_LIMIT: '文件大小须在 1 字节至 100 MB 之间。',
+    TRIAL_STORAGE_LIMIT: '访客工作区的存储上限为 500 MB。',
+    TRIAL_DURATION_LIMIT: '访客工作区支持时长不超过 3 分钟的视频。',
+    TRIAL_TRANSCODE_LIMIT: '访客工作区最多可转码 6 个视频。',
+    TRIAL_SCAN_LIMIT: '访客工作区已达到 1,000 次扫码上限。'
+  },
+  en_US: {
+    TRIAL_EXPIRED: 'The guest workspace has expired. Uploaded files are still stored.',
+    TRIAL_NOT_STARTED: 'Create your first QR code to enable public access.',
+    TRIAL_QR_LIMIT: 'A guest workspace can have up to 3 QR codes.',
+    TRIAL_FILE_LIMIT: 'The file must be between 1 byte and 100 MB.',
+    TRIAL_STORAGE_LIMIT: 'A guest workspace has a storage limit of 500 MB.',
+    TRIAL_DURATION_LIMIT: 'A guest workspace supports videos up to 3 minutes long.',
+    TRIAL_TRANSCODE_LIMIT: 'A guest workspace can transcode up to 6 videos.',
+    TRIAL_SCAN_LIMIT: 'The guest workspace has reached its limit of 1,000 scans.'
+  },
+  es_ES: {
+    TRIAL_EXPIRED: 'El espacio de invitado ha caducado. Tus archivos se conservan.',
+    TRIAL_NOT_STARTED: 'Crea tu primer código QR para activar el acceso público.',
+    TRIAL_QR_LIMIT: 'Este espacio de invitado admite hasta 3 códigos QR.',
+    TRIAL_FILE_LIMIT: 'El archivo debe tener entre 1 byte y 100 MB.',
+    TRIAL_STORAGE_LIMIT: 'Este espacio de invitado admite hasta 500 MB de almacenamiento.',
+    TRIAL_DURATION_LIMIT: 'Este espacio de invitado admite videos de hasta 3 minutos.',
+    TRIAL_TRANSCODE_LIMIT: 'Este espacio de invitado admite hasta 6 conversiones de video.',
+    TRIAL_SCAN_LIMIT: 'Este espacio de invitado alcanzó el límite de 1,000 escaneos.'
+  }
+};
+
 function currentLocale(): string {
-  try { return globalThis.localStorage?.getItem('cuplayer-admin-language') || 'es_ES'; }
-  catch { return 'es_ES'; }
+  try {
+    const stored = globalThis.localStorage?.getItem('cuplayer-admin-language');
+    if (stored) return stored;
+  } catch {
+    // The document language still works when browser storage is unavailable.
+  }
+  return globalThis.document?.documentElement.lang || 'en_US';
 }
 
 function stringifyMessage(raw: unknown): string | undefined {
@@ -57,7 +95,8 @@ export function formatRequestErrorMessage(
   fallback?: string,
   locale = currentLocale()
 ): string {
-  const language = Object.prototype.hasOwnProperty.call(FALLBACK_COPY, locale) ? locale : 'es_ES';
+  const normalized = locale.replace('-', '_').replace(/^es_MX$/i, 'es_ES');
+  const language = Object.prototype.hasOwnProperty.call(FALLBACK_COPY, normalized) ? normalized : 'en_US';
   fallback ??= FALLBACK_COPY[language];
   if (error == null) {
     return fallback;
@@ -80,8 +119,12 @@ export function formatRequestErrorMessage(
 
   for (const body of [source, responseData, nestedData]) {
     if (!body || typeof body !== 'object') continue;
-    const index = CAPTCHA_CODES.indexOf(String((body as Record<string, unknown>).code || ''));
+    const code = String((body as Record<string, unknown>).code || '');
+    const index = CAPTCHA_CODES.indexOf(code);
     if (index >= 0) return CAPTCHA_COPY[language][index];
+    if (code.startsWith('TRIAL_')) {
+      return GUEST_WORKSPACE_COPY[language]?.[code] ?? GUEST_WORKSPACE_COPY.en_US[code] ?? fallback;
+    }
   }
 
   const message =

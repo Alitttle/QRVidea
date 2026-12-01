@@ -314,5 +314,5 @@ const COPY: Record<string, HomeGenCopy> = {
 
 export function useHomeGenCopy() {
   const { currentLang } = useI18n();
-  return computed(() => COPY[currentLang.value] || COPY[Language.ES_ES]);
+  return computed(() => COPY[currentLang.value] || EN_US);
 }

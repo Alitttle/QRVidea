@@ -736,7 +736,7 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: flex-start;
   justify-content: flex-end;
-  padding: 84px 24px 24px;
+  padding: clamp(16px, 5vh, 48px) 24px 24px;
   box-sizing: border-box;
 }
 
@@ -756,8 +756,7 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   width: min(410px, calc(100vw - 48px));
-  max-height: calc(100vh - 108px);
-  max-height: calc(100dvh - 108px);
+  max-height: 100%;
   overflow: hidden;
   border: 1px solid rgb(153 246 228 / 72%);
   border-radius: 24px;
@@ -775,7 +774,7 @@ onBeforeUnmount(() => {
   align-items: flex-start;
   justify-content: space-between;
   gap: 20px;
-  padding: 24px 24px 18px;
+  padding: 16px 24px 12px;
   border-bottom: 1px solid #E7F5F3;
 }
 
@@ -785,7 +784,7 @@ onBeforeUnmount(() => {
 
 .auth-entry-modal__eyebrow {
   display: block;
-  margin-bottom: 8px;
+  margin-bottom: 5px;
   color: #0F766E;
   font-size: 9px;
   font-weight: 760;
@@ -802,7 +801,7 @@ onBeforeUnmount(() => {
 }
 
 .auth-entry-modal__header p {
-  margin: 7px 0 0;
+  margin: 5px 0 0;
   color: #64748B;
   font-size: 12px;
   line-height: 1.65;
@@ -836,14 +835,14 @@ onBeforeUnmount(() => {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 4px;
-  margin: 14px 24px 0;
+  margin: 10px 24px 0;
   padding: 4px;
   border-radius: 12px;
   background: #F1F7F5;
 }
 
 .auth-entry-modal__tabs button {
-  min-height: 38px;
+  min-height: 34px;
   padding: 0 12px;
   border: 0;
   border-radius: 9px;
@@ -864,7 +863,7 @@ onBeforeUnmount(() => {
 .auth-entry-modal__body {
   flex: 1 1 auto;
   min-height: 0;
-  padding: 16px 24px 18px;
+  padding: 12px 24px 14px;
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: rgb(15 118 110 / 20%) transparent;
@@ -915,7 +914,7 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin: 13px 0;
+  margin: 8px 0;
   color: #94a3b8;
   font-size: 10.5px;
   line-height: 1;
@@ -932,13 +931,13 @@ onBeforeUnmount(() => {
 .auth-entry-modal__form {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
 }
 
 .auth-entry-modal__field {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 5px;
 }
 
 .auth-entry-modal__field > span:first-child {
@@ -1117,8 +1116,8 @@ onBeforeUnmount(() => {
 .auth-entry-modal__trial {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  gap: 10px;
-  padding: 16px 24px 18px;
+  gap: 6px 10px;
+  padding: 10px 24px 12px;
   border-top: 1px solid #DCEBE7;
   background: #F0FDFA;
 }
@@ -1201,14 +1200,12 @@ onBeforeUnmount(() => {
 
 @media (width <= 900px) {
   .auth-entry-modal-root {
-    padding-top: 76px;
     padding-right: 16px;
     padding-left: 16px;
   }
 
   .auth-entry-modal__panel {
     width: min(390px, calc(100vw - 32px));
-    max-height: calc(100dvh - 88px);
   }
 }
 
@@ -1226,7 +1223,7 @@ onBeforeUnmount(() => {
   }
 
   .auth-entry-modal__header {
-    padding: 20px 18px 15px;
+    padding: 12px 18px 10px;
   }
 
   .auth-entry-modal__header h2 {
@@ -1239,16 +1236,35 @@ onBeforeUnmount(() => {
   }
 
   .auth-entry-modal__body {
-    padding: 14px 18px 16px;
+    padding: 10px 18px 12px;
   }
 
   .auth-entry-modal__trial {
-    padding: 14px 18px 16px;
+    padding: 8px 18px 10px;
   }
 
   .auth-entry-modal-enter .auth-entry-modal__panel,
   .auth-entry-modal-leave-to .auth-entry-modal__panel {
     transform: translateY(24px);
+  }
+}
+
+@media (height <= 700px) {
+  .auth-entry-modal-root {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .auth-entry-modal__header {
+    padding-block: 12px 8px;
+  }
+
+  .auth-entry-modal__body {
+    padding-block: 8px 12px;
+  }
+
+  .auth-entry-modal__trial {
+    padding-block: 6px 8px;
   }
 }
 

@@ -19,7 +19,7 @@ gtag('js', new Date());
   <link rel="stylesheet" href="/solutions.css">
   <link rel="stylesheet" href="/veo-support.css">
   <script src="/i18n.js?v=20261201-retired-routes" defer></script>
-  <script src="/backend.js?v=20261124-same-origin" defer></script>
+  <script src="/backend.js?v=20261201-auth-modal-links" defer></script>
   <script src="/solutions.js?v=20261201-retired-routes" defer></script>
   <script src="/veo-assistant-boot.js" defer></script>
 </head>
@@ -43,8 +43,8 @@ gtag('js', new Date());
             <option value="zh-CN">简体中文</option>
           </select>
         </label>
-        <a class="marketing-login" href="/login" data-auth-entry="login" data-i18n="signIn">Iniciar sesión</a>
-        <a class="marketing-cta" href="/register" data-auth-entry="register" data-i18n="createQr">Crear QR</a>
+        <a class="marketing-login" href="/app/?from=site-a&amp;auth=login#/" data-auth-entry="login" data-i18n="signIn">Iniciar sesión</a>
+        <a class="marketing-cta" href="/app/?from=site-a&amp;auth=register#/" data-auth-entry="register" data-i18n="createQr">Crear QR</a>
       </div>
       <details class="mobile-menu">
         <summary data-i18n="menu">Menú</summary>
@@ -52,8 +52,8 @@ gtag('js', new Date());
           <a href="/" data-i18n="home">Inicio</a>
           <a href="/cases" data-solution-route="cases" data-i18n="casesNav">Casos por sector</a>
           <a href="/faq" data-i18n="faqNav">Preguntas frecuentes</a>
-          <a href="/login" data-auth-entry="login" data-i18n="signIn">Iniciar sesión</a>
-          <a href="/register" data-auth-entry="register" data-i18n="createQr">Crear QR</a>
+          <a href="/app/?from=site-a&amp;auth=login#/" data-auth-entry="login" data-i18n="signIn">Iniciar sesión</a>
+          <a href="/app/?from=site-a&amp;auth=register#/" data-auth-entry="register" data-i18n="createQr">Crear QR</a>
         </nav>
       </details>
     </header>

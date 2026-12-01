@@ -1980,6 +1980,12 @@
   }
 }
 
+@media (width <= 960px) {
+  .home-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (width <= 820px) {
   .home-hero {
     min-height: auto;
@@ -2070,7 +2076,7 @@
 
   .home-hero__title {
     font-size: clamp(30px, 9vw, 40px);
-    white-space: nowrap;
+    white-space: normal;
   }
 
   .home-hero__actions {

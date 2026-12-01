@@ -1,15 +1,6 @@
 document.querySelectorAll('.mobile-menu a').forEach(link => link.addEventListener('click', () => {
   document.querySelector('.mobile-menu').open = false;
 }));
-document.querySelectorAll('[data-auth-entry]').forEach(entry => {
-  if (entry.dataset.authEntryBound === '1') return;
-  entry.dataset.authEntryBound = '1';
-  entry.addEventListener('click', event => {
-    event.preventDefault();
-    window.QRVEOBackend.enterAuthModal(entry.dataset.authEntry || 'login');
-  });
-});
-
 // Keep content visible until an in-view animation actually starts.
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');

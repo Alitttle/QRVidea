@@ -197,12 +197,16 @@
     );
   }
 
-  function enterAuthModal(intent = 'login') {
+  function authModalUrl(intent) {
     const url = adminUrl();
     url.searchParams.set('from', 'site-a');
     url.searchParams.set('auth', intent);
     url.hash = '/';
-    window.location.assign(url.toString());
+    return url.toString();
+  }
+
+  function enterAuthModal(intent = 'login') {
+    window.location.assign(authModalUrl(intent));
   }
 
   function hasSession() {
@@ -242,6 +246,9 @@
         link.href = adminUrl(route).toString();
       }
     });
+    document.querySelectorAll('a[data-auth-entry]').forEach((link) => {
+      link.href = authModalUrl(link.dataset.authEntry || 'login');
+    });
   }
 
   function bindAuthEntryLinks() {
@@ -249,6 +256,7 @@
       if (entry.dataset.authEntryBound === '1') return;
       entry.dataset.authEntryBound = '1';
       entry.addEventListener('click', (event) => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         enterAuthModal(entry.dataset.authEntry || 'login');
       });

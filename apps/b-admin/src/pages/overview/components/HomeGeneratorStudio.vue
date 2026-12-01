@@ -235,6 +235,8 @@ import {
 import QRCodeStyling from 'qr-code-styling';
 import { Toast } from '@polyv/polyv-ui/lib-admin';
 import { useHomeGenCopy } from '../home-gen-copy';
+import { useI18n } from '@/intl/i18n';
+import { formatRequestErrorMessage } from '@/request/plugin/format-request-error-message';
 import { rememberShareRecord } from '@/utils/local-share-store';
 import { uploadSharedMedia } from '@/utils/overview-video-share';
 
@@ -266,11 +268,13 @@ interface GenResult {
 }
 
 const copy = useHomeGenCopy();
+const { currentLang } = useI18n();
 
 const activeType = ref<GenType>('link');
 const linkUrl = ref('');
 const linkError = ref('');
-const fileError = ref('');
+const fileErrorKey = ref<'fileTooLarge' | 'videoShareFailed' | null>(null);
+const fileError = computed(() => fileErrorKey.value ? copy.value[fileErrorKey.value] : '');
 const picked = ref<File | null>(null);
 const previewUrl = ref('');
 let objectUrl = '';
@@ -458,11 +462,9 @@ async function renderQr(): Promise<void> {
     qrImageUrl = imageUrl;
     qrPngBlob = png;
     qrSvgBlob = svg;
-  } catch (error) {
+  } catch {
     if (sequence === renderSequence) {
-      Toast.error(
-        String((error && (error as Error).message) || error)
-      );
+      Toast.error(formatRequestErrorMessage(null, undefined, currentLang.value));
     }
   }
 }
@@ -545,7 +547,7 @@ function scheduleGenerate(): void {
 
 async function generate(): Promise<void> {
   linkError.value = '';
-  fileError.value = '';
+  fileErrorKey.value = null;
   if (activeType.value === 'link') {
     const url = linkUrl.value.trim();
     if (!url) {
@@ -573,7 +575,15 @@ async function generate(): Promise<void> {
     const preview = previewUrl.value;
     const embeddable = file.size <= EMBED_LIMIT;
     /* 只有需要打包独立网页（或小到能塞进二维码）时才转 base64 */
-    const dataUrl = embeddable ? await readFile(file) : '';
+    let dataUrl = '';
+    try {
+      if (embeddable) dataUrl = await readFile(file);
+    } catch {
+      if (picked.value === file && previewUrl.value === preview) {
+        fileErrorKey.value = 'videoShareFailed';
+      }
+      return;
+    }
     if (activeType.value !== type || picked.value !== file || previewUrl.value !== preview) return;
     const inline = Boolean(dataUrl) && dataUrl.length <= QR_INLINE_LIMIT;
     let payload = inline ? dataUrl : '';
@@ -593,7 +603,7 @@ async function generate(): Promise<void> {
         if (activeType.value === type && picked.value === file) {
           videoShare = undefined;
           busy.value = false;
-          fileError.value = copy.value.videoShareFailed;
+          fileErrorKey.value = 'videoShareFailed';
         }
         return;
       }
@@ -648,9 +658,9 @@ function releasePreview(): void {
 
 async function acceptFile(file: File | undefined | null): Promise<void> {
   if (!file) return;
-  fileError.value = '';
+  fileErrorKey.value = null;
   if (file.size > HARD_LIMIT) {
-    fileError.value = copy.value.fileTooLarge;
+    fileErrorKey.value = 'fileTooLarge';
     Toast.error(copy.value.fileTooLarge);
     return;
   }
@@ -685,7 +695,7 @@ function clearFile(): void {
   busy.value = false;
   picked.value = null;
   releasePreview();
-  fileError.value = '';
+  fileErrorKey.value = null;
   result.value = null;
   void renderQr();
 }
@@ -695,7 +705,7 @@ function selectType(type: GenType): void {
   busy.value = false;
   activeType.value = type;
   linkError.value = '';
-  fileError.value = '';
+  fileErrorKey.value = null;
   picked.value = null;
   releasePreview();
   result.value = null;
@@ -732,8 +742,8 @@ async function downloadQr(kind: 'png' | 'svg'): Promise<void> {
   if (!blob || !result.value) return;
   try {
     triggerDownload(blob, 'qrvidea-' + activeType.value + '.' + kind);
-  } catch (error) {
-    Toast.error(String((error && (error as Error).message) || error));
+  } catch {
+    Toast.error(formatRequestErrorMessage(null, undefined, currentLang.value));
   }
 }
 
@@ -1378,12 +1388,43 @@ onBeforeUnmount(() => {
 }
 
 @media (width <= 960px) {
-  .gen-studio__body {
-    grid-template-columns: 1fr;
+  .gen-studio__body,
+  .gen-studio__output,
+  .gen-qr,
+  .gen-qr__host,
+  .gen-result,
+  .gen-result__payload {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .gen-studio {
+    min-width: 0;
     padding: 14px;
+  }
+
+  .gen-qr__host {
+    width: 100%;
+  }
+
+  .gen-style-list {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  }
+
+  .gen-actions {
+    flex-wrap: wrap;
+  }
+
+  .gen-chip {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (width <= 560px) {
+  .gen-qr {
+    min-height: 0;
+    padding: 12px;
   }
 }
 </style>

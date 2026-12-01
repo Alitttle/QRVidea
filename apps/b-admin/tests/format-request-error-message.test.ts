@@ -4,7 +4,7 @@ import { formatRequestErrorMessage } from '../src/request/plugin/format-request-
 
 test('captcha codes override backend copy in every locale and nested HTTP errors', () => {
   const error = { response: { data: { code: 'CAPTCHA_EXPIRED', message: '验证码已过期' } } };
-  assert.equal(formatRequestErrorMessage(error), 'El código de verificación ha caducado.');
+  assert.equal(formatRequestErrorMessage(error, undefined, 'es_ES'), 'El código de verificación ha caducado.');
   assert.equal(formatRequestErrorMessage(error, undefined, 'en_US'), 'The verification code has expired.');
   for (const locale of ['es_ES', 'en_US', 'zh_CN', 'zh_TW', 'ja_JP', 'ko_KR']) {
     assert.ok(formatRequestErrorMessage(error, undefined, locale).length > 0);
@@ -47,10 +47,10 @@ test('uses string message from business fail body', { timeout: 5000 }, () => {
 });
 
 test('falls back when message is empty array', { timeout: 5000 }, () => {
-  assert.equal(formatRequestErrorMessage({ message: [] }), 'No se pudo completar la solicitud.');
+  assert.equal(formatRequestErrorMessage({ message: [] }), 'Could not complete the request.');
 });
 
-test('generic failures follow the selected language, with Spanish for unknown locales', () => {
+test('generic failures follow the selected language, with English for unknown locales', () => {
   const expected = {
     es_ES: 'No se pudo completar la solicitud.',
     en_US: 'Could not complete the request.',
@@ -65,9 +65,21 @@ test('generic failures follow the selected language, with Spanish for unknown lo
     assert.equal(formatRequestErrorMessage({ message: [] }, undefined, locale), message);
   }
   for (const locale of ['unknown', 'constructor', '__proto__']) {
-    assert.equal(formatRequestErrorMessage(null, undefined, locale), expected.es_ES);
-    assert.equal(formatRequestErrorMessage({ code: 'CAPTCHA_INVALID' }, undefined, locale), 'Código de verificación incorrecto.');
+    assert.equal(formatRequestErrorMessage(null, undefined, locale), expected.en_US);
+    assert.equal(formatRequestErrorMessage({ code: 'CAPTCHA_INVALID' }, undefined, locale), 'Incorrect verification code.');
   }
+});
+
+test('upload and QR limits display in the selected language instead of the Spanish API text', () => {
+  const error = { response: { data: {
+    code: 'TRIAL_DURATION_LIMIT',
+    message: 'Este espacio de invitado admite videos de hasta 3 minutos.'
+  } } };
+  assert.equal(formatRequestErrorMessage(error, undefined, 'zh_CN'), '访客工作区支持时长不超过 3 分钟的视频。');
+  assert.equal(formatRequestErrorMessage(error, undefined, 'es-MX'), error.response.data.message);
+  assert.equal(formatRequestErrorMessage(error, undefined, 'en_US'), 'A guest workspace supports videos up to 3 minutes long.');
+  assert.equal(formatRequestErrorMessage({ data: { code: 'TRIAL_QR_LIMIT' } }, undefined, 'zh-CN'), '访客工作区最多可生成 3 个二维码。');
+  assert.equal(formatRequestErrorMessage({ code: 'TRIAL_UNKNOWN', message: 'Texto del servidor.' }, undefined, 'zh_CN'), '请求未能完成，请重试。');
 });
 
 test('shows server business details ahead of the HTTP error wrapper', () => {

@@ -37,7 +37,7 @@ gtag('js', new Date());
 <link rel="icon" href="/qrvidea.svg#mark" type="image/svg+xml"><link rel="stylesheet" href="/app.css"><link rel="stylesheet" href="/marketing.css"><link rel="stylesheet" href="/marketing-v3.css"><link rel="stylesheet" href="/faq.css">
 <link rel="preload" as="image" href="/faq-hero.png">
 <link rel="stylesheet" href="/veo-support.css">
-<script src="/i18n.js?v=20261201-retired-routes" defer></script><script src="/backend.js?v=20261102-auth-entry-v1" defer></script><script src="/ui-v3-i18n.js?v=20261128-free-access" defer></script><script src="/faq.js" defer></script>
+<script src="/i18n.js?v=20261201-retired-routes" defer></script><script src="/backend.js?v=20261201-auth-modal-links" defer></script><script src="/ui-v3-i18n.js?v=20261128-free-access" defer></script><script src="/faq.js" defer></script>
 </head><body class="welcome faq-document"><a class="faq-skip" href="#faq-page-root" data-i18n="faqSkip">Ir al contenido</a>
 ${nav}
 <main id="faq-page-root" class="faq-page">${renderPage()}</main>
