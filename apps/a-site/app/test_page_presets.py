@@ -52,7 +52,7 @@ class PagePresetsTest(PageEditorFlow):
         self.assertEqual(self.call('/preset-placeholder.svg')[0], 200)
 
     def test_tag_manager_container_snippet_is_on_every_marketing_page(self):
-        for route in ('/', '/login', '/register', '/trial', '/privacy', '/terms', '/faq', '/viewer/login'):
+        for route in ('/', '/login', '/register', '/cases', '/privacy', '/terms', '/faq', '/viewer/login'):
             with self.subTest(route=route):
                 status, body = self.call(route)
                 self.assertEqual(status, 200)

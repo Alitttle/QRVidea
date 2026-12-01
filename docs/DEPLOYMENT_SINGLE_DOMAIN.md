@@ -1,5 +1,13 @@
 # QR Videa：仅使用 videa.qrveo.com 的部署评估
 
+## 官网旧入口回归检查（2026-12-01）
+
+上线免费版本时，应从同一提交构建和更新 A 站镜像（`apps/a-site`）与 `/app/` 工作台。A 站镜像包含官网 HTML、前站脚本和处理旧链接的 Python 路由。工作台构建使用 `VITE_ADMIN_BASE_PATH=/app/`。仅更新工作台会让线上旧官网继续嵌入已改造的后台页面。
+
+单域名网关可在官网的 `server` 块中包含 `deploy/nginx/retired-commercial-routes.conf`，在官网服务之前拦截旧 `/trial`、`/plans` 和 `/pricing` 地址。如已有同路径规则，替换旧规则。配置通过 `nginx -t` 后再随站点发布生效。
+
+部署验收时直接请求 `/trial?lang=zh-CN` 和 `/plans?lang=zh-CN`，确认收到 `302` 且 `Location` 指向同域首页并保留语言。检查首页、行业案例和 FAQ 的响应 HTML 是否还有 `trialNav` 或 `plansNav`，确认行业案例仍可打开，并从 `/app/` 验证工作台左上角 Logo 能加载。
+
 > 2026-11-11续修：前文包含早期只读部署评估，服务状态和风险项属于当时快照，不是当前生产核验。代码已补有界上传、受控媒体与沙盒；本地结果和最新发布步骤以第9节及PRELAUNCH_REMEDIATION_20261110.md为准。本轮没有生产部署。
 
 

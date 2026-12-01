@@ -11,7 +11,7 @@
       >
         <img
           class="app-sidebar-nav__brand-logo"
-          src="/images/qrvidea.svg"
+          :src="sidebarLogo"
           width="1038"
           height="320"
           alt="QRVidea"
@@ -133,6 +133,7 @@ import { filterSidebarNavForChild } from '@/utils/sub-account-nav';
 import { buildSidebarNavItems } from '@/layout/components/app-nav-bar/sidebar-nav';
 import type { MenuItem } from '@/layout/components/app-nav-bar/nav-item';
 import AccountSummaryCard from './account-summary-card.vue';
+import sidebarLogo from '../../../public/images/qrvidea.svg';
 
 const props = defineProps<{
   collapsed: boolean;

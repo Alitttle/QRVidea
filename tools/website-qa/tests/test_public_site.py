@@ -1,6 +1,7 @@
 """Anonymous browser checks for QRVidea's public website."""
 
 import re
+from urllib.parse import urljoin
 
 import pytest
 from playwright.sync_api import Page, expect
@@ -16,7 +17,7 @@ def test_homepage_explains_how_to_create_a_qr(page: Page, base_url: str) -> None
     expect(page.locator("html")).to_have_attribute("lang", "es-MX")
     expect(page.get_by_role("heading", level=1)).to_contain_text("en un código QR")
 
-    page.get_by_role("link", name="Cómo funciona", exact=True).click()
+    page.locator("main").get_by_role("link", name="Cómo funciona", exact=True).click()
 
     expect(page).to_have_url(re.compile(r"#como-funciona$"))
     expect(page.locator("#como-funciona").get_by_role("heading", level=2)).to_be_in_viewport()
@@ -100,12 +101,51 @@ def test_faq_search_shows_results_and_empty_state(page: Page, base_url: str) -> 
     expect(page.get_by_text("No encontramos respuestas con esos filtros.")).to_be_visible()
 
 
-@pytest.mark.parametrize(
-    "path", ["/plans", "/trial", "/cases"], ids=["plans", "trial", "industry-cases"]
-)
-def test_solution_page_renders_its_main_content(
-    page: Page, base_url: str, path: str
-) -> None:
+@pytest.mark.parametrize("path", ["/", "/cases", "/faq"])
+def test_public_pages_have_no_retired_navigation(page: Page, base_url: str, path: str) -> None:
+    response = page.request.get(f"{base_url}{path}")
+    assert response.ok
+    assert not re.search(r'\b(?:trialNav|plansNav)\b', response.text())
+    open_public_page(page, base_url, path)
+    expect(page.locator('.marketing-header a[href="/trial"], .marketing-header a[href="/plans"]')).to_have_count(0)
+
+
+@pytest.mark.parametrize("path", ["/plans", "/trial", "/pricing", "/trial/"])
+def test_retired_commercial_urls_redirect_at_the_server(page: Page, base_url: str, path: str) -> None:
+    url = f"{base_url}{path}?lang=zh-CN"
+    response = page.request.get(url, max_redirects=0)
+    assert response.status in (301, 302, 307, 308)
+    assert urljoin(url, response.headers["location"]) == f"{base_url}/?lang=zh-CN"
+
+
+def test_new_translations_remove_links_left_in_old_markup(page: Page, base_url: str) -> None:
+    path = "/qrveo-legacy-nav-check"
+    page.route(
+        f"{base_url}{path}",
+        lambda route: route.fulfill(content_type="text/html", body="""
+            <nav><a href="/" data-i18n="home">Inicio</a>
+            <a href="/trial" data-i18n="trialNav">Prueba</a>
+            <a href="/plans" data-i18n="plansNav">Planes</a></nav>
+            <script src="/i18n.js" defer></script>
+        """),
+    )
+    open_public_page(page, base_url, path)
+    expect(page.locator("nav a")).to_have_count(1)
+
+
+def test_new_translations_redirect_a_retired_page_from_an_old_server(page: Page, base_url: str) -> None:
+    url = f"{base_url}/plans?lang=zh-CN"
+    page.route(url, lambda route: route.fulfill(content_type="text/html", body="""
+        <iframe id="solution-page-frame"></iframe>
+        <script src="/i18n.js" defer></script>
+        <script src="/solutions.js" defer></script>
+    """))
+    page.goto(url, wait_until="commit")
+    expect(page).to_have_url(f"{base_url}/?lang=zh-CN")
+    expect(page.locator("#solution-page-frame")).to_have_count(0)
+
+
+def test_cases_page_renders_its_main_content(page: Page, base_url: str) -> None:
     frame_errors = []
 
     def collect_frame_error(message):
@@ -113,7 +153,7 @@ def test_solution_page_renders_its_main_content(
             frame_errors.append(message.text)
 
     page.on("console", collect_frame_error)
-    open_public_page(page, base_url, path)
+    open_public_page(page, base_url, "/cases")
     content = page.frame_locator("#solution-page-frame").get_by_role("main")
     heading = content.get_by_role("heading", level=1)
 
@@ -125,3 +165,16 @@ def test_solution_page_renders_its_main_content(
             pytest.fail("Main content did not render. Browser console: " + frame_errors[-1])
         raise
     expect(heading).to_have_text(re.compile(r"\S"))
+
+
+def test_same_domain_workspace_loads_sidebar_logo(page: Page, base_url: str) -> None:
+    open_public_page(page, base_url, "/app/")
+    logo = page.locator(".app-sidebar-nav__brand-logo")
+    expect(logo).to_be_visible()
+    page.wait_for_function("""
+        () => {
+            const logo = document.querySelector('.app-sidebar-nav__brand-logo');
+            return logo?.naturalWidth > 0;
+        }
+    """)
+    assert (logo.get_attribute("src") or "").startswith("/app/")

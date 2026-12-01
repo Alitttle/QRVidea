@@ -1,6 +1,8 @@
 (function () {
   'use strict';
 
+  if (!/^\/cases\/?$/.test(window.location.pathname)) return;
+
   const backend = window.QRVEOBackend;
   const frame = document.querySelector('#solution-page-frame');
   const labels = { 'zh-CN': '行业案例', en: 'Industry cases', 'es-MX': 'Casos por sector' };

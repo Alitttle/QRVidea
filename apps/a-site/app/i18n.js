@@ -326,6 +326,11 @@
     return null;
   };
   let locale = normalize(query) || normalize(readSharedLanguage()) || normalize(saved) || detectBrowserLanguage() || 'es-MX';
+  // An older marketing server may still serve the retired page shell.
+  if (/^\/(?:trial|plans|pricing)\/?$/.test(window.location.pathname)) {
+    window.location.replace('/?lang=' + encodeURIComponent(locale));
+    return;
+  }
   if (normalize(query)) {
     try { localStorage.setItem('qrveo-language', locale); } catch (_) { /* Switching works without storage. */ }
   }
@@ -888,6 +893,8 @@
   }
   function apply() {
     document.documentElement.lang = locale;
+    document.querySelectorAll('a[data-i18n="trialNav"], a[data-i18n="plansNav"]')
+      .forEach(link => link.remove());
     document.querySelectorAll('[data-i18n]').forEach(element => {
       const args = {};
       for (const [name, value] of Object.entries(element.dataset)) if (name.startsWith('i18nArg')) args[name.slice(7).toLowerCase()] = value;
