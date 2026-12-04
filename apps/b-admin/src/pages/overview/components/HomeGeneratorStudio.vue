@@ -270,7 +270,7 @@ interface GenResult {
 const copy = useHomeGenCopy();
 const { currentLang } = useI18n();
 
-const activeType = ref<GenType>('link');
+const activeType = ref<GenType>('video');
 const linkUrl = ref('');
 const linkError = ref('');
 const fileErrorKey = ref<'fileTooLarge' | 'videoShareFailed' | null>(null);
@@ -354,9 +354,9 @@ const QR_INLINE_LIMIT = 1500;
 const SIZE_PX: Record<'S' | 'M', number> = { S: 240, M: 360 };
 
 const tabs = computed<Array<{ id: GenType; label: string }>>(() => [
-  { id: 'link', label: copy.value.tabLink },
-  { id: 'image', label: copy.value.tabImage },
   { id: 'video', label: copy.value.tabVideo },
+  { id: 'image', label: copy.value.tabImage },
+  { id: 'link', label: copy.value.tabLink },
   { id: 'audio', label: copy.value.tabAudio },
   { id: 'file', label: copy.value.tabFile }
 ]);

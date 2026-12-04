@@ -374,6 +374,8 @@ const googleRedirecting = ref(false);
 const showPassword = ref(false);
 const errorText = ref('');
 const eventReturnTo = ref('');
+// 区分弹窗由用户点击登录/注册打开，还是由 URL 入口参数自动打开。
+const openedByUser = ref(false);
 const codeSending = ref(false);
 const codeCountdown = ref(0);
 const loginCaptchaVisible = computed(() => mode.value === 'login');
@@ -398,6 +400,26 @@ function readEntryParam(name: string): string {
       new URLSearchParams(window.location.search).get(name) ||
       ''
   );
+}
+
+// 手机端（<=760px，与弹窗样式断点一致）禁止自动弹出登录弹窗。
+const MOBILE_VIEWPORT_QUERY = '(max-width: 760px)';
+let mobileMediaQuery: MediaQueryList | null = null;
+
+function isMobileViewport(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia(MOBILE_VIEWPORT_QUERY).matches
+  );
+}
+
+// 桌面自动弹出的弹窗在缩到手机宽度时收起；用户主动点击打开的弹窗不受影响。
+function handleViewportChange(event: MediaQueryListEvent) {
+  if (event.matches && open.value && !openedByUser.value) {
+    open.value = false;
+    if (hasQueryEntry.value) cleanEntryQuery();
+  }
 }
 
 const isSiteAEntry = computed(() => readEntryParam('from') === 'site-a');
@@ -473,6 +495,7 @@ function closeModal() {
   const wasSiteAEntry = isSiteAEntry.value;
   open.value = false;
   eventReturnTo.value = '';
+  openedByUser.value = false;
   if (hasQueryEntry.value) {
     cleanEntryQuery();
   }
@@ -684,6 +707,8 @@ async function openAuthFromEvent(event: Event) {
   errorText.value = '';
   eventReturnTo.value = normalizeReturnTo(detail?.returnTo || '');
   mode.value = detail?.mode === 'register' ? 'register' : 'login';
+  // 用户主动点击登录/注册入口：手机端同样允许弹出。
+  openedByUser.value = true;
   open.value = true;
   await ensureDeployInfo();
 }
@@ -694,10 +719,18 @@ async function handleAuthEntry() {
     Boolean(getStoredAuthToken()) && !hasAuthSessionExpired();
   if (hasActiveSession) {
     open.value = false;
+    openedByUser.value = false;
     cleanEntryQuery();
     if (router.currentRoute.path !== '/secure/dashboard') {
       await router.replace('/secure/dashboard');
     }
+    return;
+  }
+  // 手机端禁止因 URL 入口参数（网站跳转等）自动弹出登录弹窗；
+  // 桌面端保持原有自动弹出行为不变。用户点击登录/注册按钮不受此限制。
+  if (isMobileViewport() && !openedByUser.value) {
+    open.value = false;
+    cleanEntryQuery();
     return;
   }
   mode.value = readEntryMode();
@@ -719,11 +752,16 @@ watch(
 
 onMounted(() => {
   window.addEventListener(AUTH_ENTRY_EVENT, openAuthFromEvent);
+  if (typeof window.matchMedia === 'function') {
+    mobileMediaQuery = window.matchMedia(MOBILE_VIEWPORT_QUERY);
+    mobileMediaQuery.addEventListener('change', handleViewportChange);
+  }
   void handleAuthEntry();
 });
 
 onBeforeUnmount(() => {
   window.removeEventListener(AUTH_ENTRY_EVENT, openAuthFromEvent);
+  mobileMediaQuery?.removeEventListener('change', handleViewportChange);
   if (countdownTimer) clearInterval(countdownTimer);
 });
 </script>
