@@ -73,6 +73,39 @@ describe('persistent first-QR trial', () => {
     await expect(f.service.reserveUpload('owner', 'large', TRIAL_LIMITS.fileBytes + 1)).rejects.toThrow();
   });
 
+  it('lets a registered account with a full legacy trial create more content when billing is disabled', async () => {
+    config.deployMode = 'private';
+    config.billingEnabled = false;
+    const f = fixture();
+    await f.service.initialize('owner');
+    f.set({ qrCodes: TRIAL_LIMITS.qrCodes, bytes: TRIAL_LIMITS.storageBytes });
+    f.user.status = 'NORMAL';
+    f.user.note = '';
+
+    await expect(f.service.status('owner')).resolves.toBeNull();
+    await expect(f.service.reserveUpload('owner', 'new-image', 1024)).resolves.toBeUndefined();
+    await expect(f.service.registerQr('owner', 'content:new-image')).resolves.toBeUndefined();
+    await expect(f.service.assertPublic('owner')).resolves.toBeUndefined();
+    expect(JSON.parse(f.rows.get('owner:qrveo.trial.v1').configValue).qrCodes).toBe(TRIAL_LIMITS.qrCodes);
+
+    const registered = fixture();
+    registered.user.status = 'NORMAL';
+    registered.user.note = '';
+    await registered.service.initialize('owner');
+    expect(registered.rows.size).toBe(0);
+  });
+
+  it('still enforces the three-code limit on guest workspaces with billing disabled', async () => {
+    config.deployMode = 'private';
+    config.billingEnabled = false;
+    const f = fixture();
+    await f.service.initialize('owner');
+    f.set({ qrCodes: TRIAL_LIMITS.qrCodes });
+    await expect(f.service.registerQr('owner', 'content:fourth')).rejects.toMatchObject({
+      response: expect.objectContaining({ code: 'TRIAL_QR_LIMIT' }),
+    });
+  });
+
   it('starts only at the first QR, survives restart, and never extends the deadline', async () => {
     const f = fixture();
     await f.service.initialize('owner');

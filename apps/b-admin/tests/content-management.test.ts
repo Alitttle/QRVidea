@@ -9,6 +9,8 @@ import {
 } from '../src/pages/content/content-rows.ts';
 
 test('all five generator types appear with persistent share URLs and bigint timestamps', () => {
+  const mediaSource =
+    'https://example.com/backend-api/media/content/c-test/source';
   for (const type of ['video', 'image', 'audio', 'file', 'link'] as const) {
     const row = contentRow(
       {
@@ -21,11 +23,20 @@ test('all five generator types appear with persistent share URLs and bigint time
         url: 'https://example.com',
         status: 'active'
       },
-      'https://example.com/app/'
+      'https://example.com/app/',
+      mediaSource
     );
     assert.equal(row.type, type);
     assert.equal(row.size, 100);
     assert.equal(row.createdAt, 123);
+    assert.deepEqual(
+      row.thumbnail,
+      type === 'image'
+        ? { image: mediaSource }
+        : type === 'video'
+          ? { video: mediaSource }
+          : undefined
+    );
     assert.equal(
       row.url,
       type === 'link'
@@ -42,7 +53,8 @@ test('merging old and new uploads preserves identity, publication rules and uplo
       status: 50,
       ptime: '300'
     } as any,
-    'https://example.com/video'
+    'https://example.com/video',
+    { image: '/legacy-poster.png' }
   );
   const photo = materialRow({
     materialId: 'same',
@@ -56,6 +68,8 @@ test('merging old and new uploads preserves identity, publication rules and uplo
   const rows = mergeContentRows([pending, photo, pending]);
   assert.equal(rows.length, 2);
   assert.equal(rows[0].source, 'material');
+  assert.deepEqual(rows[0].thumbnail, { image: '/preview' });
+  assert.deepEqual(rows[1].thumbnail, { image: '/legacy-poster.png' });
   assert.equal(rows[1].shareable, false);
   assert.equal(
     videoRow({ ...{ video_pool_id: 'p', status: 61 } } as any, '/published')
@@ -83,12 +97,19 @@ test('Chinese, Spanish and English name the same content destinations and all lo
       'saved_link'
     ])
       assert.ok(pack.content_page[key], `${locale}:${key}`);
+    assert.ok(pack.nav_sidebar.quick_create, locale);
     assert.doesNotMatch(pack.nav_sidebar.video_group, /视频|Video QR|影片/);
   }
   const router = fs.readFileSync('src/router/index.ts', 'utf8');
   const secureRoutes = router.slice(router.indexOf("path: '/secure'"));
   assert.match(secureRoutes, /path: 'video',[\s\S]*?pages\/content\/index.vue/);
   assert.match(secureRoutes, /path: 'video-recycle-bin',[\s\S]*?trash: true/);
-  assert.match(secureRoutes, /path: 'video-library',[\s\S]*?pages\/secure-video\/index.vue/);
-  assert.match(secureRoutes, /path: 'video-trash-library',[\s\S]*?pages\/secure-video\/video-recycle-bin\/index.vue/);
+  assert.match(
+    secureRoutes,
+    /path: 'video-library',[\s\S]*?pages\/secure-video\/index.vue/
+  );
+  assert.match(
+    secureRoutes,
+    /path: 'video-trash-library',[\s\S]*?pages\/secure-video\/video-recycle-bin\/index.vue/
+  );
 });

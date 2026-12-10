@@ -208,10 +208,10 @@ const shortcuts = computed<SearchResult[]>(() => [
   {
     id: 'overview',
     kind: 'shortcut',
-    title: t('nav_sidebar.overview'),
-    description: t('home_page.quick_data_desc'),
+    title: t('nav_sidebar.quick_create'),
+    description: t('home_page.module_video_desc'),
     route: '/secure/overview',
-    keywords: `${t('nav_sidebar.overview')} ${t('home_page.quick_data_title')} data`
+    keywords: `${t('nav_sidebar.quick_create')} ${t('nav_sidebar.video')} upload`
   }
 ]);
 

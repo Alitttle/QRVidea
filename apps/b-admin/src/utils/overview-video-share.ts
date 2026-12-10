@@ -2,6 +2,10 @@ import { resolveApiHost } from '@/utils/vod-private-runtime';
 
 const base = () => resolveApiHost('/backend-api').replace(/\/$/, '') + '/media/overview-video-share';
 
+export function getContentMediaUrl(id: string): string {
+  return resolveApiHost('/backend-api') + '/media/content/' + encodeURIComponent(id);
+}
+
 /** 浏览器没有给出 MIME 时按扩展名补全（部分安卓相册、微信内置浏览器会留空）。 */
 const mimeByExtension: Record<string, string> = {
   mp4: 'video/mp4',
@@ -63,7 +67,7 @@ export async function uploadSharedMedia(file: File, signal: AbortSignal): Promis
 
 /** 读取服务端分享的元数据；type 由服务端存的 MIME 决定，图片才能渲染成 <img>。 */
 export async function readSharedMedia(id: string, signal: AbortSignal) {
-  const url = (id.startsWith('c-') ? resolveApiHost('/backend-api').replace(/\/$/, '') + '/media/content' : base()) + '/' + id;
+  const url = id.startsWith('c-') ? getContentMediaUrl(id) : base() + '/' + id;
   const response = await fetch(url, { credentials: 'omit', signal });
   if (!response.ok) return null;
   const metadata = await response.json() as { name: string; size: number; mime?: string };

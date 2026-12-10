@@ -174,6 +174,7 @@
   "nav_sidebar": {
     "dashboard": "仪表盘",
     "overview": "概览",
+    "quick_create": "快速创建",
     "custom_page": "聚合页",
     "video_group": "内容二维码",
     "video": "内容管理",
@@ -3327,7 +3328,7 @@
     "confirm_purge": "确定彻底删除该内容吗？此操作无法撤销。",
     "load_error": "部分内容加载或操作失败，请重试。",
     "retry": "重试",
-    "empty": "暂无内容。从首页添加内容后，即可在这里查看。",
+    "empty": "暂无内容。在「快速创建」添加内容后，即可在这里查看。",
     "trash_empty": "内容回收站为空。",
     "loading": "加载中…",
     "more": "加载更多",

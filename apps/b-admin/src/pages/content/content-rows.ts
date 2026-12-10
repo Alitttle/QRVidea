@@ -2,6 +2,11 @@ import type { ContentItem, ContentType } from '@/apis/content';
 import type { MaterialItem } from '@/types/material';
 import type { GetVideoListItem } from '@/types/secure-video';
 
+export interface ContentThumbnailSources {
+  image?: string;
+  video?: string;
+}
+
 export interface ContentRow {
   id: string;
   source: 'content' | 'video' | 'material';
@@ -10,10 +15,19 @@ export interface ContentRow {
   size: number;
   createdAt: number;
   url: string;
-  preview: string;
+  thumbnail?: ContentThumbnailSources;
   shareable: boolean;
 }
-export function contentRow(item: ContentItem, base: string): ContentRow {
+export function contentRow(
+  item: ContentItem,
+  base: string,
+  sourceUrl: string
+): ContentRow {
+  let thumbnail: ContentThumbnailSources | undefined;
+  if (item.status === 'active') {
+    if (item.type === 'image') thumbnail = { image: sourceUrl };
+    if (item.type === 'video') thumbnail = { video: sourceUrl };
+  }
   return {
     ...item,
     source: 'content',
@@ -21,11 +35,15 @@ export function contentRow(item: ContentItem, base: string): ContentRow {
     createdAt: Number(item.createdAt),
     url:
       item.type === 'link' ? item.url || '' : base + '#/tools/share/' + item.id,
-    preview: '',
+    thumbnail,
     shareable: true
   };
 }
-export function videoRow(item: GetVideoListItem, url: string): ContentRow {
+export function videoRow(
+  item: GetVideoListItem,
+  url: string,
+  thumbnail?: ContentThumbnailSources
+): ContentRow {
   return {
     id: item.video_pool_id,
     source: 'video',
@@ -34,7 +52,7 @@ export function videoRow(item: GetVideoListItem, url: string): ContentRow {
     size: Number(item.size) || 0,
     createdAt: Number(item.ptime) || 0,
     url,
-    preview: item.ext?.first_image || '',
+    thumbnail,
     shareable: [60, 61].includes(Number(item.status))
   };
 }
@@ -47,7 +65,7 @@ export function materialRow(item: MaterialItem): ContentRow {
     size: Number(item.fileSize) || 0,
     createdAt: new Date(item.ptime || '').getTime() || 0,
     url: item.shareUrl || '',
-    preview: item.fileUrl,
+    thumbnail: item.type === 'image' ? { image: item.fileUrl } : undefined,
     shareable: Boolean(item.shareUrl)
   };
 }

@@ -90,7 +90,7 @@
           </div>
         </div>
         <div class="preview-container">
-          <video-preview-placeholder :video-id="videoId" />
+          <video-preview-placeholder :video-id="videoId" owner-preview />
         </div>
       </div>
       <material-selector-dialog

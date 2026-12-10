@@ -12,6 +12,10 @@ import { emptyTrial, TrialState, TRIAL_LIMITS, trialDeadline, trialExpired } fro
 
 const STATE_KEY = 'qrveo.trial.v1';
 
+function isGuestWorkspace(user: User): boolean {
+  return user.status === UserStatus.TRIAL && user.note === 'QRVEO_FREE_TRIAL';
+}
+
 @Injectable()
 export class TrialService {
   constructor(
@@ -27,8 +31,12 @@ export class TrialService {
   async isTrial(userId: string): Promise<boolean> {
     const user = await this.users.findOne({ where: { userId } });
     if (!user) return false;
+    const guest = isGuestWorkspace(user);
+    // Earlier releases initialized trial state for registered accounts too.
+    if (!guest && !this.usesTrialDeadline) return false;
+
     const row = await this.configs.findOne({ where: { userId, configKey: STATE_KEY } });
-    if (!row) return user.status === UserStatus.TRIAL && user.note === 'QRVEO_FREE_TRIAL';
+    if (!row) return guest;
     const state = JSON.parse(row.configValue) as TrialState;
     const planId = Number(user.packagetypeId);
     if (Number.isFinite(planId) && planId !== Number(state.basePackageId) && !getEntitlementByPackagetypeId(planId).isFreeTier) {
@@ -38,9 +46,11 @@ export class TrialService {
     return true;
   }
 
-  /** Called only for a newly created trial. Existing records are never reset. */
+  /** Initialize trial state once for an eligible account. */
   async initialize(userId: string): Promise<void> {
     const user = await this.users.findOneOrFail({ where: { userId } });
+    if (!this.usesTrialDeadline && !isGuestWorkspace(user)) return;
+
     await this.configs.createQueryBuilder().insert().values({
       userId, configKey: STATE_KEY, configValue: JSON.stringify({ ...emptyTrial(), basePackageId: user.packagetypeId == null ? null : Number(user.packagetypeId) }), enabled: 'Y',
     }).orIgnore().execute();

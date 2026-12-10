@@ -130,6 +130,28 @@ describe('account content', () => {
     });
   });
 
+  it('lists a completed quick-create upload for its owner', async () => {
+    records.findAndCount.mockImplementation(async ({ where }) => {
+      const entries =
+        where.userid === row.userid && where.status === row.status ? [row] : [];
+      return [entries, entries.length];
+    });
+
+    const grant = await service.prepare('owner', 'account', {
+      name: 'catalog.png',
+      mime: 'image/png',
+      size: 100,
+    });
+    await expect(service.list('owner', {})).resolves.toEqual({ list: [], total: 0 });
+
+    await service.complete('owner', grant.id);
+    await expect(service.list('owner', {})).resolves.toMatchObject({
+      total: 1,
+      list: [{ id: grant.id, name: 'catalog.png', status: 'active' }],
+    });
+    await expect(service.list('other', {})).resolves.toEqual({ list: [], total: 0 });
+  });
+
   it('never lets another account complete, delete, restore or purge a record', async () => {
     for (const action of ['delete', 'restore', 'purge'])
       await expect(service.change('other', id, action)).rejects.toBeInstanceOf(

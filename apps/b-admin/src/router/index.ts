@@ -305,12 +305,13 @@ export const routes: RouteConfig[] = [
       {
         path: 'overview',
         component: () => import('@/pages/overview/index.vue'),
-        props: { dashboardOnly: false }
+        props: { dashboardOnly: false },
+        meta: { titleKey: 'nav_sidebar.quick_create' }
       },
       {
         path: 'video',
         component: () => import('@/pages/content/index.vue'),
-        meta: { titleKey: 'nav_sidebar.video' }
+        meta: { titleKey: 'nav_sidebar.video', hideHomeLink: true }
       },
       {
         path: 'video-library',

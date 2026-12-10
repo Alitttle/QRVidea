@@ -76,13 +76,13 @@
           <tbody>
             <tr v-for="row in visibleRows" :key="row.source + ':' + row.id">
               <td class="content-name">
-                <img
-                  v-if="row.type === 'image' && row.preview && !trash"
-                  :src="row.preview"
-                  alt=""
-                  loading="lazy"
-                />
-                <span>{{ row.name }}</span>
+                <div class="content-name__body">
+                  <content-thumbnail
+                    :type="row.type"
+                    :sources="trash ? undefined : row.thumbnail"
+                  />
+                  <span>{{ row.name }}</span>
+                </div>
               </td>
               <td>{{ t('content_page.' + row.type) }}</td>
               <td>{{ formatDate(row.createdAt) }}</td>
@@ -195,9 +195,12 @@ import {
   restoreVideoApi,
   deleteVideosPermanentApi
 } from '@/apis/secure-video';
-import { getViewLink } from '@/tools/common';
+import { getVideoCover, getViewLink } from '@/tools/common';
 import { plvConfirm } from '@/tools/components';
 import { appendQrcodeEntryParam } from '@/utils/qrcode-entry';
+import { getContentMediaUrl } from '@/utils/overview-video-share';
+import { getOwnerPreviewMp4 } from '@/pages/secure-video/utils/video-preview-access';
+import ContentThumbnail from './content-thumbnail.vue';
 import {
   contentRow,
   videoRow,
@@ -239,7 +242,9 @@ async function load(reset = true) {
       trash: props.trash ? '1' : '0'
     }).then((data) => ({
       ...data,
-      list: data.list.map((item) => contentRow(item, base))
+      list: data.list.map((item) =>
+        contentRow(item, base, getContentMediaUrl(item.id) + '/source')
+      )
     })),
     getVideoListApi({
       page: nextPage,
@@ -249,7 +254,10 @@ async function load(reset = true) {
     }).then((data) => ({
       ...data,
       list: data.list.map((item) =>
-        videoRow(item, getViewLink(item.video_pool_id))
+        videoRow(item, getViewLink(item.video_pool_id), {
+          image: getVideoCover(item),
+          video: getOwnerPreviewMp4([item], item.video_pool_id)
+        })
       )
     }))
   ];
@@ -454,12 +462,10 @@ td {
   max-width: 360px;
   overflow-wrap: anywhere;
 }
-.content-name img {
-  width: 48px;
-  height: 36px;
-  object-fit: cover;
-  vertical-align: middle;
-  margin-right: 10px;
+.content-name__body {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 .content-size {
   white-space: nowrap;

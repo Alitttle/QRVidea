@@ -2,6 +2,7 @@
   "nav_sidebar": {
     "dashboard": "대시보드",
     "overview": "개요",
+    "quick_create": "빠른 만들기",
     "custom_page": "집계 페이지",
     "video_group": "콘텐츠 QR",
     "video": "콘텐츠 관리",
@@ -3313,7 +3314,7 @@
     "confirm_purge": "Permanently delete this content? This cannot be undone.",
     "load_error": "Some content could not be loaded or updated. Please retry.",
     "retry": "Retry",
-    "empty": "No content yet. Add content from the homepage to see it here.",
+    "empty": "아직 콘텐츠가 없습니다. 빠른 만들기에서 추가한 콘텐츠가 여기에 표시됩니다.",
     "trash_empty": "The content trash is empty.",
     "loading": "Loading…",
     "more": "Load more",

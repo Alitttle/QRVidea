@@ -16,7 +16,7 @@ export function buildSidebarNavItems(t: SidebarTranslate): MenuItem[] {
       icon: 'home',
       activeIcon: '',
       path: '/secure/overview',
-      title: t('nav_sidebar.overview')
+      title: t('nav_sidebar.quick_create')
     },
     {
       icon: 'statistics',

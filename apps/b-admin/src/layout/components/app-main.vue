@@ -1,6 +1,9 @@
 <template>
   <section class="app-main" :class="{ 'app-main--home': isHomePage }">
-    <div v-if="showBackLink && !isHomePage" class="app-main__home-nav">
+    <div
+      v-if="showBackLink && !isHomePage && !currentMeta.hideHomeLink"
+      class="app-main__home-nav"
+    >
       <router-link
         class="app-main__home-link"
         to="/"
