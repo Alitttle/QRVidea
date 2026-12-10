@@ -3286,6 +3286,16 @@
     "trial_next_step": "進入工作區建立首個 QR 碼，並查看試用狀態。註冊帳戶不會重新獲得 14 天試用。"
   },
   "content_page": {
+    "legacy_import": "匯入舊版分享",
+    "legacy_hint": "貼上舊 QR 碼開啟的網址。仍可存取的分享可以複製到目前的工作區。儲存在瀏覽器內的檔案須在原瀏覽器匯入。",
+    "legacy_url": "舊 QR 碼網址",
+    "legacy_submit": "儲存至內容管理",
+    "legacy_importing": "匯入中…",
+    "legacy_invalid": "請輸入 QRVidea 的舊分享網址。",
+    "legacy_unavailable": "找不到舊分享。連結可能已過期，或檔案只儲存在原瀏覽器。",
+    "legacy_save_error": "匯入失敗，請重試。",
+    "legacy_saved": "已儲存至目前的工作區。",
+    "legacy_invalid_size": "檔案大小超出支援範圍。",
     "add": "新增內容",
     "back": "返回內容管理",
     "description": "在這裡統一查看和管理你上傳的影片、圖片、連結、音訊和檔案。",

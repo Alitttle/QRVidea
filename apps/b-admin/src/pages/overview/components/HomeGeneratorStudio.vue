@@ -33,7 +33,7 @@
             type="url"
             autocomplete="off"
             :placeholder="copy.linkPlaceholder"
-            @input="result = null; linkError = ''; renderQr()"
+            @input="resumeAfterSignIn = false; result = null; linkError = ''; renderQr()"
             @keydown.enter.prevent="generate"
           />
           <p v-if="linkError" class="gen-field__error" role="alert">
@@ -232,15 +232,20 @@ import {
   nextTick,
   onBeforeUnmount,
   onMounted,
-  ref
+  ref,
+  watch
 } from 'vue';
 import QRCodeStyling from 'qr-code-styling';
 import { Toast } from '@polyv/polyv-ui/lib-admin';
 import { useHomeGenCopy } from '../home-gen-copy';
 import { useI18n } from '@/intl/i18n';
 import { formatRequestErrorMessage } from '@/request/plugin/format-request-error-message';
-import { saveContentLink, uploadContent } from '@/apis/content';
+import { ContentUploadError, saveContentLink, uploadContent } from '@/apis/content';
 import { getContentLinkQrUrl } from '@/utils/overview-video-share';
+import { getStoredAuthToken, hasAuthSessionExpired } from '@/utils/auth-session';
+import { openAuthEntry } from '@/utils/auth-entry';
+import { useRouter } from '@/hooks/use-router';
+import { useStoredAuthToken } from '@/hooks/use-stored-auth-token';
 
 type GenType = 'link' | 'image' | 'video' | 'audio' | 'file';
 type QrStyleId =
@@ -271,12 +276,14 @@ interface GenResult {
 
 const copy = useHomeGenCopy();
 const { currentLang, t } = useI18n();
+const router = useRouter();
+const authToken = useStoredAuthToken();
+const resumeAfterSignIn = ref(false);
 
 const activeType = ref<GenType>('video');
 const linkUrl = ref('');
 const linkError = ref('');
-const fileErrorKey = ref<'fileTooLarge' | 'videoShareFailed' | null>(null);
-const fileError = computed(() => fileErrorKey.value ? copy.value[fileErrorKey.value] : '');
+const fileError = ref('');
 const picked = ref<File | null>(null);
 const previewUrl = ref('');
 let objectUrl = '';
@@ -345,8 +352,8 @@ const QR_STYLES: QrStyle[] = [
 const qrHostRef = ref<HTMLElement | null>(null);
 const fileInputRef = ref<HTMLInputElement | null>(null);
 const result = ref<GenResult | null>(null);
-let videoShare: { file: File; upload: Promise<string>; request: AbortController } | undefined;
-let linkSave: { url: string; promise: ReturnType<typeof saveContentLink> } | undefined;
+let videoShare: { file: File; token: string; upload: Promise<string>; request: AbortController } | undefined;
+let linkSave: { url: string; token: string; promise: ReturnType<typeof saveContentLink> } | undefined;
 
 /* 与服务端分享上传大小上限保持一致。 */
 const HARD_LIMIT = 512 * 1024 * 1024;
@@ -539,9 +546,40 @@ function buildMediaPage(type: GenType, name: string, mime: string, source: strin
   );
 }
 
+function requireSession(): string {
+  const token = getStoredAuthToken();
+  if (!token) {
+    resumeAfterSignIn.value = true;
+    openAuthEntry('login', router.currentRoute.fullPath);
+  }
+  return token;
+}
+
+function sessionMessage(): string {
+  return hasAuthSessionExpired()
+    ? t('login_page.toast_session_expired')
+    : copy.value.sessionRequired;
+}
+
+function uploadMessage(error: unknown): string {
+  if (!(error instanceof ContentUploadError)) return copy.value.videoShareFailed;
+  if (error.phase === 'storage') {
+    return error.status
+      ? `${copy.value.storageFailed} (HTTP ${error.status})`
+      : copy.value.storageNetworkFailed;
+  }
+  const fallback = error.phase === 'prepare' ? copy.value.prepareFailed : copy.value.completeFailed;
+  const message = formatRequestErrorMessage(error.cause, fallback, currentLang.value);
+  return /^(?:Bad Request|Not Found|Service Unavailable|Internal server error)$/i.test(message)
+    ? fallback
+    : message;
+}
+
 async function generate(): Promise<void> {
+  if (busy.value) return;
+  resumeAfterSignIn.value = false;
   linkError.value = '';
-  fileErrorKey.value = null;
+  fileError.value = '';
   if (activeType.value === 'link') {
     const url = linkUrl.value.trim();
     if (!url) {
@@ -555,11 +593,18 @@ async function generate(): Promise<void> {
       void renderQr();
       return;
     }
+    const token = requireSession();
+    if (!token) {
+      linkError.value = sessionMessage();
+      return;
+    }
     busy.value = true;
     try {
-      if (!linkSave || linkSave.url !== url) linkSave = { url, promise: saveContentLink(url) };
+      if (!linkSave || linkSave.url !== url || linkSave.token !== token) {
+        linkSave = { url, token, promise: saveContentLink(url) };
+      }
       const saved = await linkSave.promise;
-      if (activeType.value !== 'link' || linkUrl.value.trim() !== url) return;
+      if (activeType.value !== 'link' || linkUrl.value.trim() !== url || getStoredAuthToken() !== token) return;
       const payload = getContentLinkQrUrl(saved.id);
       result.value = {
         payload,
@@ -568,61 +613,54 @@ async function generate(): Promise<void> {
         pageHtml: buildLinkPage(saved.url || url),
         embeddable: true
       };
-    } catch {
-      linkSave = undefined;
-      linkError.value = copy.value.videoShareFailed;
+    } catch (error) {
+      if (linkSave?.token === token) linkSave = undefined;
+      if (activeType.value === 'link' && linkUrl.value.trim() === url) {
+        linkError.value = requireSession()
+          ? formatRequestErrorMessage(error, copy.value.prepareFailed, currentLang.value)
+          : sessionMessage();
+      }
       return;
     } finally {
-      busy.value = false;
+      if (activeType.value === 'link') busy.value = false;
     }
   } else {
     if (!picked.value || !previewUrl.value) return;
-    const file = picked.value;
-    const type = activeType.value;
-    const preview = previewUrl.value;
-    const embeddable = file.size <= EMBED_LIMIT;
-    /* 只有需要打包独立网页（或小到能塞进二维码）时才转 base64 */
-    let dataUrl = '';
-    try {
-      if (embeddable) dataUrl = await readFile(file);
-    } catch {
-      if (picked.value === file && previewUrl.value === preview) {
-        fileErrorKey.value = 'videoShareFailed';
-      }
+    const token = requireSession();
+    if (!token) {
+      fileError.value = sessionMessage();
       return;
     }
-    if (activeType.value !== type || picked.value !== file || previewUrl.value !== preview) return;
-    let payload = '';
-    {
-      busy.value = true;
-      try {
-        if (!videoShare || videoShare.file !== file) {
-          const request = new AbortController();
-          videoShare = { file, request, upload: uploadContent(file, request.signal) };
-        }
-        const share = videoShare;
-        const id = await share.upload;
-        if (videoShare !== share || activeType.value !== type || picked.value !== file) return;
-        payload = appBase() + '#/tools/share/' + id;
-      } catch {
-        if (activeType.value === type && picked.value === file) {
-          videoShare = undefined;
-          busy.value = false;
-          fileErrorKey.value = 'videoShareFailed';
-        }
-        return;
+    const file = picked.value;
+    const type = activeType.value;
+    let share = videoShare;
+    busy.value = true;
+    try {
+      if (!share || share.file !== file || share.token !== token) {
+        const request = new AbortController();
+        share = { file, token, request, upload: uploadContent(file, request.signal) };
+        videoShare = share;
       }
+      const id = await share.upload;
+      const dataUrl = file.size <= EMBED_LIMIT ? await readFile(file).catch(() => '') : '';
+      if (videoShare !== share || getStoredAuthToken() !== token) return;
+      const payload = appBase() + '#/tools/share/' + id;
+      result.value = {
+        payload,
+        payloadPreview: payload,
+        localOnly: false,
+        embeddable: Boolean(dataUrl),
+        pageHtml: dataUrl ? buildMediaPage(type, file.name, file.type, dataUrl) : ''
+      };
+    } catch (error) {
+      if (videoShare === share) {
+        videoShare = undefined;
+        fileError.value = requireSession() ? uploadMessage(error) : sessionMessage();
+      }
+      return;
+    } finally {
+      if (picked.value === file) busy.value = false;
     }
-    if (activeType.value !== type || picked.value !== file) return;
-    result.value = {
-      payload,
-      payloadPreview: payload,
-      localOnly: false,
-      embeddable,
-      pageHtml: embeddable
-        ? buildMediaPage(type, file.name, file.type, dataUrl)
-        : ''
-    };
   }
   busy.value = true;
   await nextTick();
@@ -654,13 +692,11 @@ function releasePreview(): void {
 
 async function acceptFile(file: File | undefined | null): Promise<void> {
   if (!file) return;
-  fileErrorKey.value = null;
+  fileError.value = '';
   if (file.size > HARD_LIMIT) {
-    fileErrorKey.value = 'fileTooLarge';
-    Toast.error(copy.value.fileTooLarge);
+    fileError.value = copy.value.fileTooLarge;
     return;
   }
-  busy.value = true;
   releasePreview();
   picked.value = file;
   result.value = null;
@@ -668,7 +704,6 @@ async function acceptFile(file: File | undefined | null): Promise<void> {
   objectUrl = URL.createObjectURL(file);
   previewUrl.value = objectUrl;
   await generate();
-  busy.value = false;
 }
 
 function onPick(event: Event): void {
@@ -688,20 +723,22 @@ function openPicker(): void {
 }
 
 function clearFile(): void {
+  resumeAfterSignIn.value = false;
   busy.value = false;
   picked.value = null;
   releasePreview();
-  fileErrorKey.value = null;
+  fileError.value = '';
   result.value = null;
   void renderQr();
 }
 
 function selectType(type: GenType): void {
   if (activeType.value === type) return;
+  resumeAfterSignIn.value = false;
   busy.value = false;
   activeType.value = type;
   linkError.value = '';
-  fileErrorKey.value = null;
+  fileError.value = '';
   picked.value = null;
   releasePreview();
   result.value = null;
@@ -721,6 +758,10 @@ function reset(): void {
   linkUrl.value = '';
   clearFile();
 }
+
+watch([authToken, busy], ([token, generating]) => {
+  if (token && !generating && resumeAfterSignIn.value) void generate();
+});
 
 function triggerDownload(blob: Blob, filename: string): void {
   const url = URL.createObjectURL(blob);
@@ -1417,6 +1458,20 @@ onBeforeUnmount(() => {
 }
 
 @media (width <= 560px) {
+  .gen-input {
+    font-size: 16px;
+  }
+
+  .gen-button {
+    min-height: 44px;
+  }
+
+  .gen-style-list {
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: minmax(64px, 1fr);
+  }
+
   .gen-qr {
     min-height: 0;
     padding: 12px;

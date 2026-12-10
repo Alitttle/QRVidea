@@ -27,15 +27,16 @@ import AppHeaderNav from './components/app-header-nav.vue';
 import TopNavSidebar from './components/top-nav-bar.vue';
 import AppSidebarNav from './components/app-sidebar-nav.vue';
 import AuthEntryModal from '@/pages/home/auth-entry-modal.vue';
-import { onBeforeUnmount, onMounted } from 'vue';
+import { onBeforeUnmount, onMounted, watch } from 'vue';
 import { storeToRefs } from 'pinia';
 import { useUserInfoStore } from '@/store/user-info';
 import { useCustomDomainStore } from '@/store/custom-domain';
 import { useSystemSettingStore } from '@/store/system-setting';
 import { ynToBool } from '@/utils/yn-to-bool';
-import { getStoredAuthToken } from '@/utils/auth-session';
+import { useStoredAuthToken } from '@/hooks/use-stored-auth-token';
 
 const userInfoStore = useUserInfoStore();
+const authToken = useStoredAuthToken();
 const systemSettingStore = useSystemSettingStore();
 const { mainSidebar } = storeToRefs(systemSettingStore);
 const narrowScreen = window.matchMedia(
@@ -50,26 +51,33 @@ function syncSidebarForViewport() {
   mainSidebar.value = narrowScreen.matches;
 }
 
-onMounted(async () => {
+onMounted(() => {
   syncSidebarForViewport();
   narrowScreen.addEventListener('change', syncSidebarForViewport);
-  if (getStoredAuthToken()) {
+});
+
+watch(
+  authToken,
+  async (token, previousToken) => {
+    if (previousToken !== undefined) userInfoStore.clearUserInfo();
+    if (!token) return;
     try {
       await userInfoStore.getUserInfo();
     } catch {
       // 访客状态保留登录/注册入口，由登录入口承接身份恢复。
     }
-  }
-  if (
-    getStoredAuthToken() &&
-    userInfoStore.userInfo &&
-    !ynToBool(userInfoStore.userInfo.isChild)
-  ) {
-    void useCustomDomainStore().ensureLoaded().catch(() => {
-      // 自定义域名信息失败不影响主界面与导航。
-    });
-  }
-});
+    if (
+      authToken.value === token &&
+      userInfoStore.userInfo &&
+      !ynToBool(userInfoStore.userInfo.isChild)
+    ) {
+      void useCustomDomainStore().ensureLoaded().catch(() => {
+        // 自定义域名信息失败不影响主界面与导航。
+      });
+    }
+  },
+  { immediate: true }
+);
 
 onBeforeUnmount(() => {
   narrowScreen.removeEventListener('change', syncSidebarForViewport);
@@ -154,6 +162,10 @@ onBeforeUnmount(() => {
 }
 
 @media (width <= 760px) {
+  .app-container {
+    height: 100dvh;
+  }
+
   .app-sidebar-shell {
     display: none;
   }

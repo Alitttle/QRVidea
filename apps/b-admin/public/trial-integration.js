@@ -529,8 +529,15 @@
     return !info.expiresAt || info.expiresAt > Date.now() + 5000;
   }
 
+  function updateBrowserAuthToken(token) {
+    if (token === (window.localStorage.getItem(TOKEN_KEY) || '')) return;
+    if (token) window.localStorage.setItem(TOKEN_KEY, token);
+    else window.localStorage.removeItem(TOKEN_KEY);
+    window.dispatchEvent(new Event('qrveo:auth-token-change'));
+  }
+
   function clearBrowserSession() {
-    window.localStorage.removeItem(TOKEN_KEY);
+    updateBrowserAuthToken('');
     window.localStorage.removeItem(TRIAL_KEY);
     writeSessionCookie('');
     try {
@@ -559,7 +566,7 @@
     let localInfo = tokenInfo(token);
     let sharedInfo = tokenInfo(sharedToken);
     if (token && !tokenIsUsable(token)) {
-      window.localStorage.removeItem(TOKEN_KEY);
+      updateBrowserAuthToken('');
       token = '';
       localInfo = tokenInfo('');
     }
@@ -583,7 +590,7 @@
       // their existing pages.
       const tokenChanged = token !== sharedToken;
       if (tokenChanged) {
-        window.localStorage.setItem(TOKEN_KEY, sharedToken);
+        updateBrowserAuthToken(sharedToken);
       }
       allowCookieRestore = false;
       applyTrialMarker(sharedInfo.isTrial);
@@ -593,7 +600,7 @@
       return;
     }
     if (!token && allowCookieRestore && sharedToken) {
-      window.localStorage.setItem(TOKEN_KEY, sharedToken);
+      updateBrowserAuthToken(sharedToken);
       allowCookieRestore = false;
       applyTrialMarker(sharedInfo.isTrial);
       return;
@@ -704,7 +711,7 @@
       if (!data.token) {
         throw new Error(authCopy().sessionMissing);
       }
-      window.localStorage.setItem(TOKEN_KEY, data.token);
+      updateBrowserAuthToken(data.token);
       writeSessionCookie(data.token);
       allowCookieRestore = false;
       window.localStorage.setItem(
@@ -1693,7 +1700,7 @@
         if (!data.token) {
           throw new Error(authCopy().sessionMissing);
         }
-        window.localStorage.setItem(TOKEN_KEY, data.token);
+        updateBrowserAuthToken(data.token);
         window.localStorage.removeItem(TRIAL_KEY);
         dialog.close();
         setNotice(authCopy().upgraded);

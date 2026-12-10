@@ -5011,12 +5011,19 @@
 }
 
 @media (width <= 860px) {
+  .custom-page-editor .editor-main > .editor-presets-sidebar,
+  .custom-page-editor .editor-main > .editor-content {
+    min-width: 0;
+    max-width: 100%;
+  }
+
   .custom-page-editor .editor-main .editor-content .editor-container.gjs-editor-cont {
     height: 620px !important;
 
     /* 窄屏下 600px 画布宽于可视区：允许横向平移，并把居中改为左对齐，
        否则居中偏移会让画布左侧被裁掉且无法滚回去。 */
-    overflow-x: auto;
+    overflow-x: auto !important;
+    overscroll-behavior-inline: contain;
   }
 
   .custom-page-editor .editor-main .editor-content .editor-container :deep(.gjs-cv-canvas) {

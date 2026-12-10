@@ -253,7 +253,14 @@
     background: #fffefa;
     box-shadow: 0 10px 24px rgb(14 54 42 / 12%);
   }
-  .mobile-menu nav a { padding: 8px 12px; border-radius: 10px; }
+  .mobile-menu nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+  }
   .mobile-menu nav a[data-auth-entry='register'] { background: var(--green); color: #fff; }
   .workflow-grid { gap: 16px; }
   .workflow-reveal:not(:last-child)::after { width: 16px; }

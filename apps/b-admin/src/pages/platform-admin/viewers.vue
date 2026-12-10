@@ -49,7 +49,7 @@
       <div v-if="loading" class="pa-empty">正在加载观众数据…</div>
       <div v-else-if="!list.length" class="pa-empty">暂无匹配的观众</div>
       <div v-else class="pa-table-wrap">
-        <table class="pa-table">
+        <table class="pa-table" role="table">
           <thead>
             <tr>
               <th>观众</th>
@@ -72,11 +72,11 @@
                   </div>
                 </div>
               </td>
-              <td>
+              <td data-label="联系方式">
                 <strong>{{ viewer.email || '--' }}</strong>
                 <small>{{ viewer.phone || '--' }}</small>
               </td>
-              <td>
+              <td data-label="标签">
                 <span
                   v-for="tag in viewer.tags.slice(0, 3)"
                   :key="tag.id"
@@ -86,7 +86,7 @@
                 </span>
                 <small v-if="!viewer.tags.length">暂无标签</small>
               </td>
-              <td>
+              <td data-label="激活状态">
                 <span
                   class="pa-pill"
                   :class="viewer.isActivated ? 'pa-pill--good' : 'pa-pill--pending'"
@@ -94,7 +94,7 @@
                   {{ viewer.isActivated ? '已激活' : '未激活' }}
                 </span>
               </td>
-              <td>
+              <td data-label="账号状态">
                 <span
                   class="pa-pill"
                   :class="viewer.isBlocked ? 'pa-pill--bad' : 'pa-pill--active'"
@@ -102,7 +102,7 @@
                   {{ viewer.isBlocked ? '已拉黑' : '正常' }}
                 </span>
               </td>
-              <td>{{ formatDate(viewer.created_at) }}</td>
+              <td data-label="加入时间">{{ formatDate(viewer.created_at) }}</td>
             </tr>
           </tbody>
         </table>

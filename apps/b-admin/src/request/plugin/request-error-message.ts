@@ -11,6 +11,7 @@ import {
 import { formatRequestErrorMessage } from './format-request-error-message';
 import { isPublicAuthPath } from '../public-auth-paths';
 import { handleAuthSessionFailure } from './auth-session-redirect';
+import { TOKEN_KEY } from '@/utils/const';
 
 export type RequestFeedbackOptions = RequestOptions & {
   suppressErrorToast?: boolean;
@@ -71,7 +72,7 @@ export class RequestErrorMessagePlugin implements RequestPlugin {
         !isPublicAuth &&
         (isAuthFailureCode(authFailureCode) || forbiddenSession)
       ) {
-        handleAuthSessionFailure();
+        handleAuthSessionFailure(options?.headers?.[TOKEN_KEY]);
       }
       // 登录、注册等认证入口由页面展示具体业务错误，避免重复 Toast。
       if (
@@ -111,7 +112,7 @@ export class RequestErrorMessagePlugin implements RequestPlugin {
       isAuthFailureCode(authFailureCode) ||
       isForbiddenManageSession(error)
     ) {
-      handleAuthSessionFailure();
+      handleAuthSessionFailure(options?.headers?.[TOKEN_KEY]);
       return Promise.reject(error);
     }
 

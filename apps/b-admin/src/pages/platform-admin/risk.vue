@@ -67,7 +67,7 @@
         当前没有审计告警
       </div>
       <div v-else class="pa-table-wrap">
-        <table v-if="activeTab === 'signals'" class="pa-table">
+        <table v-if="activeTab === 'signals'" class="pa-table" role="table">
           <thead>
             <tr>
               <th>账号</th>
@@ -83,13 +83,13 @@
                 <strong>{{ signal.company || signal.userid }}</strong>
                 <small>{{ signal.userid }}</small>
               </td>
-              <td>
+              <td data-label="风险等级">
                 <span class="pa-pill" :class="riskClass(signal.health)">
                   {{ riskLabel(signal.health) }}
                 </span>
               </td>
-              <td>{{ signal.storageUsagePercent ?? '--' }}%</td>
-              <td>
+              <td data-label="容量使用">{{ signal.storageUsagePercent ?? '--' }}%</td>
+              <td data-label="到期情况">
                 {{
                   signal.isExpired
                     ? '已过期'
@@ -98,12 +98,12 @@
                       : `${signal.daysUntilExpire} 天`
                 }}
               </td>
-              <td>{{ signal.advice || '建议联系客户核查' }}</td>
+              <td data-label="处理建议">{{ signal.advice || '建议联系客户核查' }}</td>
             </tr>
           </tbody>
         </table>
 
-        <table v-else class="pa-table">
+        <table v-else class="pa-table" role="table">
           <thead>
             <tr>
               <th>告警</th>
@@ -120,15 +120,15 @@
                 <strong>{{ alert.title }}</strong>
                 <small>{{ formatDate(alert.updatedAt) }}</small>
               </td>
-              <td>{{ alert.userid }}</td>
-              <td>
+              <td data-label="账号">{{ alert.userid }}</td>
+              <td data-label="级别">
                 <span class="pa-pill" :class="alertLevelClass(alert.level)">
                   {{ alertLevelLabel(alert.level) }}
                 </span>
               </td>
-              <td>{{ alert.reason || '--' }}</td>
-              <td>{{ alert.action || '--' }}</td>
-              <td>
+              <td data-label="触发原因">{{ alert.reason || '--' }}</td>
+              <td data-label="建议动作">{{ alert.action || '--' }}</td>
+              <td data-label="处理状态">
                 <select
                   class="pa-filter"
                   :value="alert.status"

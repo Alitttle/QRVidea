@@ -88,7 +88,7 @@
         暂无匹配的聚合页
       </div>
       <div v-else class="pa-table-wrap">
-        <table v-if="activeTab === 'columns'" class="pa-table">
+        <table v-if="activeTab === 'columns'" class="pa-table" role="table">
           <thead>
             <tr>
               <th>专栏</th>
@@ -105,7 +105,7 @@
                 <strong>{{ column.columnName || '未命名专栏' }}</strong>
                 <small>{{ column.rid || column.columnId }}</small>
               </td>
-              <td>
+              <td data-label="发布状态">
                 <span
                   class="pa-pill"
                   :class="column.shelfStatus ? 'pa-pill--published' : ''"
@@ -113,21 +113,21 @@
                   {{ column.shelfStatus ? '已上架' : '未上架' }}
                 </span>
               </td>
-              <td>
+              <td data-label="内容规模">
                 <strong>{{ column.videoCount || 0 }} 视频</strong>
                 <small>{{ column.accessType || '默认访问权限' }}</small>
               </td>
-              <td>
+              <td data-label="观看数据">
                 <strong>{{ column.viewCount || 0 }} 播放</strong>
                 <small>{{ column.viewerCount || 0 }} 观众</small>
               </td>
-              <td>{{ column.subscriptionCount || 0 }}</td>
-              <td>{{ formatDate(column.updated_at || column.created_at) }}</td>
+              <td data-label="订阅">{{ column.subscriptionCount || 0 }}</td>
+              <td data-label="更新时间">{{ formatDate(column.updated_at || column.created_at) }}</td>
             </tr>
           </tbody>
         </table>
 
-        <table v-else class="pa-table">
+        <table v-else class="pa-table" role="table">
           <thead>
             <tr>
               <th>聚合页</th>
@@ -143,8 +143,8 @@
                 <strong>{{ page.pageName || '未命名页面' }}</strong>
                 <small>{{ page.description || '暂无描述' }}</small>
               </td>
-              <td>{{ page.company || '未命名账号' }}</td>
-              <td>
+              <td data-label="所属账号">{{ page.company || '未命名账号' }}</td>
+              <td data-label="发布状态">
                 <span
                   class="pa-pill"
                   :class="page.status === 'published' ? 'pa-pill--published' : ''"
@@ -152,8 +152,8 @@
                   {{ page.status === 'published' ? '已发布' : '草稿' }}
                 </span>
               </td>
-              <td>{{ page.id }}</td>
-              <td>{{ formatDate(page.updatedAt) }}</td>
+              <td data-label="页面ID">{{ page.id }}</td>
+              <td data-label="更新时间">{{ formatDate(page.updatedAt) }}</td>
             </tr>
           </tbody>
         </table>

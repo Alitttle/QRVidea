@@ -215,11 +215,11 @@
               key="operation"
               :title="t('user_list.col_actions')"
               fixed="right"
-              width="260px"
+              :width="compactViewport ? '126px' : '260px'"
               type="operation"
             >
               <template #default="{ rowData }">
-                <div class="action-buttons">
+                <div class="action-buttons mobile-table-actions">
                   <cuplayer-button
                     link-btn
                     type="operate"
@@ -321,6 +321,7 @@
 </template>
 
 <script lang="ts" setup>
+import { useCompactViewport } from '@/hooks/use-compact-viewport';
 import {
   Table as PlvTable,
   TableColumn as PlvTableColumn,
@@ -387,6 +388,7 @@ const savingRealName = ref(false);
 
 const { polyvPaginationLocale } = usePolyvPaginationLocaleFromVideoSelectKeys();
 const tableData = ref<Viewer[]>([]);
+const compactViewport = useCompactViewport();
 const total = ref(0);
 const currentPage = ref(1);
 const pageSize = ref(10);
@@ -1228,7 +1230,11 @@ onMounted(() => {
   }
 
   .content .user-table {
-    min-width: 760px;
+    min-width: 0;
+  }
+
+  .action-buttons {
+    flex-wrap: wrap;
   }
 
   .footer {

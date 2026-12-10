@@ -2989,6 +2989,16 @@
     "msg_deleted": "Subcuenta eliminada"
   },
   "content_page": {
+    "legacy_import": "Importar contenido compartido anterior",
+    "legacy_hint": "Pega la URL que abría el código QR anterior para copiar el contenido disponible a este espacio de trabajo. Recupera los archivos locales en el navegador donde se crearon.",
+    "legacy_url": "URL del código QR anterior",
+    "legacy_submit": "Guardar en Gestión de contenido",
+    "legacy_importing": "Importando…",
+    "legacy_invalid": "Introduce una URL antigua de contenido compartido de QRVidea.",
+    "legacy_unavailable": "No se encontró el contenido compartido. Es posible que el enlace haya caducado o que el archivo esté en el navegador original.",
+    "legacy_save_error": "No se pudo importar. Vuelve a intentarlo.",
+    "legacy_saved": "Guardado en este espacio de trabajo.",
+    "legacy_invalid_size": "El tamaño del archivo está fuera del rango admitido.",
     "add": "Añadir contenido",
     "back": "Volver al contenido",
     "description": "Todos tus videos, imágenes, enlaces, audios y archivos en un solo lugar.",

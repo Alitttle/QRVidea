@@ -80,7 +80,7 @@
         <p>{{ copy.resources.licenseLead }}</p>
       </header>
       <div class="solution-table-wrap">
-        <table class="solution-table">
+        <table class="solution-table" role="table">
           <thead>
             <tr>
               <th>{{ t('nav_sidebar.material') }}</th>
@@ -91,23 +91,23 @@
           <tbody>
             <tr>
               <td>System UI fonts</td>
-              <td>Interface</td>
-              <td>OS license</td>
+              <td data-label="Usage">Interface</td>
+              <td data-label="License">OS license</td>
             </tr>
             <tr>
               <td>QRVidea brand and SVG icons</td>
-              <td>Navigation and actions</td>
-              <td>Project-owned</td>
+              <td data-label="Usage">Navigation and actions</td>
+              <td data-label="License">Project-owned</td>
             </tr>
             <tr>
               <td>qr-code-styling</td>
-              <td>Live QR rendering</td>
-              <td>MIT</td>
+              <td data-label="Usage">Live QR rendering</td>
+              <td data-label="License">MIT</td>
             </tr>
             <tr>
               <td>Demo metrics and editorial copy</td>
-              <td>Product presentation</td>
-              <td>Project-owned</td>
+              <td data-label="Usage">Product presentation</td>
+              <td data-label="License">Project-owned</td>
             </tr>
           </tbody>
         </table>

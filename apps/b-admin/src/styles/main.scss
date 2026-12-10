@@ -14,3 +14,17 @@ html ::-webkit-scrollbar-thumb {
   border: 8px solid #E2E8F0;
   border-radius: 10px;
 }
+
+@media (width <= 760px) {
+  .mobile-table-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .mobile-table-actions > * {
+    max-width: 100%;
+    min-height: 44px;
+    white-space: normal;
+  }
+}

@@ -111,6 +111,7 @@ onBeforeUnmount(() => {
 <style scoped lang="scss">
 .share-view {
   min-height: 100vh;
+  min-height: 100dvh;
   padding: 22px 18px 48px;
   background: #f8fafc;
 }
@@ -152,6 +153,7 @@ onBeforeUnmount(() => {
   max-width: 860px;
   margin: 0 auto;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
   justify-items: start;
   padding: 22px;
@@ -165,6 +167,7 @@ onBeforeUnmount(() => {
   color: #172554;
   font-size: 20px;
   letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
 }
 
 .share-view__meta {
@@ -192,6 +195,7 @@ onBeforeUnmount(() => {
   font-size: 13px;
   font-weight: 650;
   text-decoration: none;
+  overflow-wrap: anywhere;
 }
 
 .share-view__card--empty p {
@@ -209,5 +213,25 @@ onBeforeUnmount(() => {
   font-size: 13px;
   font-weight: 650;
   text-decoration: none;
+}
+
+@media (width <= 640px) {
+  .share-view__bar {
+    flex-wrap: wrap;
+  }
+
+  .share-view__card {
+    padding: 16px;
+  }
+
+  .share-view__home,
+  .share-view__cta,
+  .share-view__download {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    max-width: 100%;
+    line-height: 1.4;
+  }
 }
 </style>

@@ -2,6 +2,7 @@ import { TOKEN_KEY } from './const.ts';
 import { getVodPrivateRuntimeField } from './vod-private-runtime.ts';
 
 export const AUTH_SESSION_EXPIRED_KEY = 'cuplayer-auth-session-expired';
+export const AUTH_TOKEN_CHANGE_EVENT = 'qrveo:auth-token-change';
 
 type StringStorage = {
   getItem(key: string): string | null;
@@ -41,6 +42,8 @@ export function persistAuthToken(token: string): void {
   }
   window.localStorage.setItem(TOKEN_KEY, token);
   writeSharedAuthCookie(token, 4 * 60 * 60);
+  clearAuthSessionExpired();
+  window.dispatchEvent(new Event(AUTH_TOKEN_CHANGE_EVENT));
 }
 
 export function clearStoredAuthToken(): void {
@@ -49,6 +52,7 @@ export function clearStoredAuthToken(): void {
   }
   window.localStorage.removeItem(TOKEN_KEY);
   writeSharedAuthCookie('', 0);
+  window.dispatchEvent(new Event(AUTH_TOKEN_CHANGE_EVENT));
 }
 
 function normalizeCookieDomain(value: string | undefined): string {

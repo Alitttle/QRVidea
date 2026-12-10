@@ -1,5 +1,9 @@
 const DEMO_PREFIX = '/solutions/demo';
 
+export function isContentManagementPath(path: string): boolean {
+  return path === '/secure/video' || path === '/secure/video-recycle-bin';
+}
+
 /**
  * Maps a protected workspace route to its public, local-only demo equivalent.
  * This keeps guest navigation useful without exposing real account APIs.
@@ -14,6 +18,8 @@ export function resolveGuestDemoPath(
   // Keep review and team collaboration on their own routes so the pages can
   // show an in-page login gate. This must run before the generic video prefix.
   if (
+    isContentManagementPath(path) ||
+    path === '/secure/overview' ||
     path.startsWith('/secure/team-collaboration') ||
     path.startsWith('/secure/video-review')
   ) {
@@ -22,7 +28,7 @@ export function resolveGuestDemoPath(
   if (path === '/secure/dashboard') {
     return `${DEMO_PREFIX}/dashboard`;
   }
-  if (path === '/secure/overview' || path === '/secure/statistics') {
+  if (path === '/secure/statistics') {
     return '/';
   }
   if (path.startsWith('/secure/video-column')) {
@@ -39,9 +45,6 @@ export function resolveGuestDemoPath(
     path.startsWith('/secure/category')
   ) {
     return `${DEMO_PREFIX}/videos/categories`;
-  }
-  if (path.startsWith('/secure/video-recycle-bin')) {
-    return `${DEMO_PREFIX}/videos/recycle-bin`;
   }
   if (
     path === '/secure' ||

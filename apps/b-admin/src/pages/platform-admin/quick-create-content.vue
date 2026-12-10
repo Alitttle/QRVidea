@@ -47,7 +47,7 @@
       暂无符合条件的快速创建内容
     </div>
     <div v-else class="pa-table-wrap">
-      <table class="pa-table quick-create-table">
+      <table class="pa-table quick-create-table" role="table">
         <thead>
           <tr>
             <th scope="col">内容</th>
@@ -71,19 +71,19 @@
                 </div>
               </div>
             </td>
-            <td>{{ typeLabels[item.type] }}</td>
-            <td>
+            <td data-label="类型">{{ typeLabels[item.type] }}</td>
+            <td data-label="所属工作区">
               <strong>{{ item.accountName || item.accountId }}</strong>
               <small v-if="item.accountType">
                 {{ item.accountType === 'trial' ? '免注册试用' : '正式账号' }}
               </small>
               <small v-if="item.accountName">{{ item.accountId }}</small>
             </td>
-            <td>
+            <td data-label="保存时间">
               <strong>{{ formatTime(item.createdAt) }}</strong>
               <small v-if="item.size">{{ formatBytes(item.size) }}</small>
             </td>
-            <td>
+            <td data-mobile-wide>
               <a
                 v-if="previewHref(item)"
                 class="pa-btn"
@@ -248,5 +248,11 @@ onMounted(() => load(1));
   align-items: center;
   gap: 10px;
   overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+  .quick-create-table {
+    min-width: 0;
+  }
 }
 </style>

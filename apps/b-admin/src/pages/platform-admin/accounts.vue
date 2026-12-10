@@ -47,7 +47,7 @@
       <div v-if="loading" class="pa-empty">正在加载账号数据…</div>
       <div v-else-if="!list.length" class="pa-empty">没有匹配的账号</div>
       <div v-else class="pa-table-wrap">
-        <table class="pa-table">
+        <table class="pa-table" role="table">
           <thead>
             <tr>
               <th>商家账号</th>
@@ -64,14 +64,14 @@
                 <strong>{{ account.company || account.owner || account.userid }}</strong>
                 <small>{{ account.userid }} · {{ account.owner || '未填写负责人' }}</small>
               </td>
-              <td>
+              <td data-label="账号类型">
                 <small>{{ account.isInternal ? '内部账号' : '正式账号' }}</small>
               </td>
-              <td>
+              <td data-label="内容规模">
                 <strong>{{ account.videoCount }} 视频</strong>
                 <small>{{ account.columnCount }} 专栏 · {{ account.customPageCount }} 聚合页</small>
               </td>
-              <td>
+              <td data-label="容量">
                 <strong>{{ formatBytes(account.storageUsed) }}</strong>
                 <div class="pa-progress">
                   <i
@@ -81,7 +81,7 @@
                 </div>
                 <small>上限 {{ formatLimit(account.storageLimit) }}</small>
               </td>
-              <td>
+              <td data-label="流量">
                 <strong>{{ formatBytes(account.trafficUsed) }}</strong>
                 <div class="pa-progress">
                   <i
@@ -91,7 +91,7 @@
                 </div>
                 <small>上限 {{ formatLimit(account.trafficLimit) }}</small>
               </td>
-              <td>
+              <td data-label="健康">
                 <span
                   class="pa-pill"
                   :class="healthClass(account.health)"

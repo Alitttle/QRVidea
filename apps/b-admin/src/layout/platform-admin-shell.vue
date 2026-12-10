@@ -1,6 +1,6 @@
 <template>
-  <div class="platform-shell">
-    <aside class="platform-sidebar" :class="{ 'is-open': mobileOpen }">
+  <div class="platform-shell" @keydown.esc="closeMobile">
+    <aside id="platform-sidebar" class="platform-sidebar" :class="{ 'is-open': mobileOpen }">
       <header class="platform-sidebar__brand">
         <span class="platform-sidebar__mark">Q</span>
         <div>
@@ -20,7 +20,7 @@
             v-for="item in group.items"
             :key="item.path"
             :to="item.path"
-            @click="closeMobile"
+            @click.native="closeMobile"
           >
             <span class="platform-nav-icon">{{ item.code }}</span>
             <span>{{ item.label }}</span>
@@ -71,6 +71,8 @@
           type="button"
           class="platform-topbar__menu"
           aria-label="打开菜单"
+          aria-controls="platform-sidebar"
+          :aria-expanded="String(mobileOpen)"
           @click="mobileOpen = true"
         >
           <span></span><span></span>
@@ -523,6 +525,9 @@ async function logout() {
     top: 0;
     bottom: 0;
     left: 0;
+    height: 100dvh;
+    min-height: 100dvh;
+    max-height: 100dvh;
     transform: translateX(-100%);
     transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -543,6 +548,8 @@ async function logout() {
 
   .platform-topbar__menu {
     display: block;
+    width: 44px;
+    height: 44px;
   }
 
   .platform-topbar {

@@ -1318,7 +1318,7 @@ async function logoutFromMobile() {
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  min-height: 42px;
+  min-height: 44px;
   padding: 0 10px;
   border: 0;
   border-radius: 9px;
@@ -1353,7 +1353,7 @@ async function logoutFromMobile() {
 }
 
 .mobile-language__grid button {
-  min-height: 38px;
+  min-height: 44px;
   padding: 0 10px;
   border: 1px solid #f1f5f9;
   border-radius: 9px;

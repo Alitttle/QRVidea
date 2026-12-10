@@ -32,7 +32,7 @@
       <div v-if="loading" class="pa-empty">正在统计平台内容资产…</div>
       <div v-else-if="!topAccounts.length" class="pa-empty">暂无内容资产数据</div>
       <div v-else class="pa-table-wrap">
-        <table class="pa-table">
+        <table class="pa-table" role="table">
           <thead>
             <tr>
               <th>账号</th>
@@ -49,11 +49,11 @@
                 <strong>{{ account.company || account.userid }}</strong>
                 <small>{{ account.userid }}</small>
               </td>
-              <td>{{ account.videoCount }}</td>
-              <td>{{ account.columnCount }}</td>
-              <td>{{ account.customPageCount }}</td>
-              <td><strong>{{ account.totalAssets }}</strong></td>
-              <td>
+              <td data-label="视频">{{ account.videoCount }}</td>
+              <td data-label="专栏">{{ account.columnCount }}</td>
+              <td data-label="聚合页">{{ account.customPageCount }}</td>
+              <td data-label="内容总量"><strong>{{ account.totalAssets }}</strong></td>
+              <td data-label="占比">
                 <div class="pa-progress">
                   <i :style="{ width: share(account.totalAssets) }"></i>
                 </div>

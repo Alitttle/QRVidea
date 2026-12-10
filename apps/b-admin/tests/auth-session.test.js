@@ -113,7 +113,9 @@ test('detects auth entry routes without matching protected pages', () => {
 
 test('persists and clears a shared cookie on the configured parent domain', () => {
   const cookies = [];
+  const events = [];
   globalThis.window = {
+    dispatchEvent(event) { events.push(event.type); },
     location: {
       protocol: 'https:',
       hostname: 'app.example.com'
@@ -146,6 +148,7 @@ test('persists and clears a shared cookie on the configured parent domain', () =
     assert.match(cookies.at(-1), /Domain=example\.com/);
     assert.match(cookies.at(-1), /Secure/);
     clearStoredAuthToken();
+    assert.deepEqual(events, ['qrveo:auth-token-change', 'qrveo:auth-token-change']);
     assert.ok(
       cookies.some(
         (value) =>

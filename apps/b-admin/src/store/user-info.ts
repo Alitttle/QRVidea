@@ -4,7 +4,7 @@ import { getUserApi } from '@/apis/user';
 import { UserInfo } from '@/types/user';
 import { logoutApi } from '@/apis/auth';
 import router from '@/router';
-import { clearStoredAuthToken } from '@/utils/auth-session';
+import { clearStoredAuthToken, getStoredAuthToken } from '@/utils/auth-session';
 
 export const useUserInfoStore = defineStore('user-info', () => {
   const userInfo = ref<UserInfo>();
@@ -13,7 +13,9 @@ export const useUserInfoStore = defineStore('user-info', () => {
     if (userInfo.value && !force) {
       return userInfo.value;
     }
+    const token = getStoredAuthToken();
     const result = await getUserApi();
+    if (getStoredAuthToken() !== token) return userInfo.value;
     userInfo.value =
       result &&
       typeof result === 'object' &&

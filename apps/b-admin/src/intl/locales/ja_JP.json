@@ -3286,6 +3286,16 @@
     "trial_next_step": "ワークスペースで最初の QR コードを作成し、体験状況を確認できます。アカウント登録で14日間はリセットされません。"
   },
   "content_page": {
+    "legacy_import": "以前の共有を読み込む",
+    "legacy_hint": "以前の QR コードで開いた URL を貼り付けて、利用可能な共有をこのワークスペースにコピーします。ブラウザー内のファイルは、作成に使ったブラウザーで読み込んでください。",
+    "legacy_url": "以前の QR コードの URL",
+    "legacy_submit": "コンテンツ管理に保存",
+    "legacy_importing": "読み込み中…",
+    "legacy_invalid": "以前の QRVidea の共有 URL を入力してください。",
+    "legacy_unavailable": "以前の共有が見つかりません。有効期限が切れているか、作成に使ったブラウザーに保存されている可能性があります。",
+    "legacy_save_error": "読み込めませんでした。もう一度お試しください。",
+    "legacy_saved": "このワークスペースに保存しました。",
+    "legacy_invalid_size": "ファイルサイズが対応範囲外です。",
     "add": "Add content",
     "back": "Back to content",
     "description": "All your videos, images, links, audio and files in one place.",

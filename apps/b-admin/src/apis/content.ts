@@ -1,4 +1,6 @@
 import { request } from '@/request';
+import { getStoredAuthToken } from '@/utils/auth-session';
+import { TOKEN_KEY } from '@/utils/const';
 
 export type ContentType = 'video' | 'image' | 'audio' | 'file' | 'link';
 export interface ContentItem {
@@ -21,7 +23,7 @@ export const getContentList = (params: {
     params
   );
 export const saveContentLink = (url: string) =>
-  request.post<ContentItem, { url: string }>('/content/link', { url });
+  request.post<ContentItem, { url: string }>('/content/link', { url }, { suppressErrorToast: true });
 export const changeContent = (
   id: string,
   action: 'delete' | 'restore' | 'purge'
@@ -51,20 +53,41 @@ const fallbackMime: Record<string, string> = {
   csv: 'text/csv',
   zip: 'application/zip'
 };
+
+export class ContentUploadError extends Error {
+  constructor(
+    readonly phase: 'prepare' | 'storage' | 'complete',
+    readonly cause: unknown,
+    readonly status?: number
+  ) {
+    super(`Content upload failed during ${phase}`);
+  }
+}
+
 export async function uploadContent(
   file: File,
   signal: AbortSignal
 ): Promise<string> {
-  const mime =
-    file.type ||
-    fallbackMime[file.name.split('.').at(-1)?.toLowerCase() || ''] ||
-    'application/octet-stream';
+  const extension = file.name.split('.').at(-1)?.toLowerCase() || '';
+  const mime = file.type && file.type !== 'application/octet-stream'
+    ? file.type
+    : fallbackMime[extension] || 'application/octet-stream';
+  const token = getStoredAuthToken();
+  const options = {
+    suppressErrorToast: true,
+    useToken: false,
+    headers: { [TOKEN_KEY]: token }
+  };
   const grant = await request.post<
     { id: string; upload: { url: string; fields: Record<string, string> } },
     { name: string; size: number; mime: string }
-  >('/content/upload', { name: file.name, size: file.size, mime });
+  >('/content/upload', { name: file.name, size: file.size, mime }, options)
+    .catch((error) => { throw new ContentUploadError('prepare', error); });
+  if (!grant?.id || typeof grant.upload?.url !== 'string' || !grant.upload.fields) {
+    throw new ContentUploadError('prepare', undefined);
+  }
   try {
-    if (signal.aborted) throw new DOMException('Aborted', 'AbortError');
+    if (signal.aborted || getStoredAuthToken() !== token) throw new DOMException('Aborted', 'AbortError');
     const body = new FormData();
     for (const [key, value] of Object.entries(grant.upload.fields))
       body.append(key, value);
@@ -74,20 +97,20 @@ export async function uploadContent(
       body,
       signal,
       credentials: 'omit'
-    });
-    if (!uploaded.ok) throw new Error('Upload failed');
+    }).catch((error) => { throw new ContentUploadError('storage', error); });
+    if (!uploaded.ok) throw new ContentUploadError('storage', undefined, uploaded.status);
+    if (signal.aborted || getStoredAuthToken() !== token) throw new DOMException('Aborted', 'AbortError');
     await request.post<ContentItem, undefined>(
       `/content/${grant.id}/complete`,
-      undefined
-    );
+      undefined,
+      options
+    ).catch((error) => { throw new ContentUploadError('complete', error); });
     return grant.id;
   } catch (error) {
-    await request
-      .post<
-        null,
-        undefined
-      >(`/content/${grant.id}/cancel`, undefined, { suppressErrorToast: true })
-      .catch(() => undefined);
+    if (getStoredAuthToken() === token) {
+      void request.post<null, undefined>(`/content/${grant.id}/cancel`, undefined, options)
+        .catch(() => undefined);
+    }
     throw error;
   }
 }

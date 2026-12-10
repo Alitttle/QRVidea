@@ -1,7 +1,10 @@
 import VueRouter, { RouteConfig } from 'vue-router';
 import Vue from 'vue';
 import { getStoredAuthToken } from '@/utils/auth-session';
-import { resolveGuestDemoPath } from '@/utils/guest-demo-route';
+import {
+  isContentManagementPath,
+  resolveGuestDemoPath
+} from '@/utils/guest-demo-route';
 import { getSuperAdminToken } from '@/utils/super-admin-auth';
 
 Vue.use(VueRouter);
@@ -616,10 +619,8 @@ router.beforeEach((to, _from, next) => {
     next();
     return;
   }
-  // The former root home gateway duplicated the overview route. Keep `/`
-  // as a compatibility entry, but make signed-in users land on the canonical
-  // overview URL so the top navigation and browser history agree.
-  if (to.path === '/' && getStoredAuthToken()) {
+  // Keep the generator mounted on the same route when a guest starts a session.
+  if (to.path === '/') {
     next({ path: '/secure/overview', query: to.query, replace: true });
     return;
   }
@@ -632,7 +633,11 @@ router.beforeEach(async (to, _from, next) => {
     return;
   }
   if (!getStoredAuthToken()) {
-    if (to.path.startsWith('/secure/team-collaboration')) {
+    if (
+      isContentManagementPath(to.path) ||
+      to.path === '/secure/overview' ||
+      to.path.startsWith('/secure/team-collaboration')
+    ) {
       next();
       return;
     }
@@ -664,7 +669,11 @@ router.beforeEach(async (to, _from, next) => {
     }
     next(getDefaultChildLandingPath(level));
   } catch {
-    if (!getStoredAuthToken()) {
+    if (
+      !getStoredAuthToken() &&
+      !isContentManagementPath(to.path) &&
+      to.path !== '/secure/overview'
+    ) {
       next({ path: '/login', replace: true });
       return;
     }

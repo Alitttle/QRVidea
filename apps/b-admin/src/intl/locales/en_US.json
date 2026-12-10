@@ -3300,6 +3300,16 @@
     "trial_next_step": "Open your workspace to create your first QR and check your trial status. Registering an account does not restart the 14 days."
   },
   "content_page": {
+    "legacy_import": "Import an older share",
+    "legacy_hint": "Paste the URL opened by the old QR code to copy an available share to this workspace. Restore browser-only files in the browser that created them.",
+    "legacy_url": "Old QR code URL",
+    "legacy_submit": "Save to Content management",
+    "legacy_importing": "Importing…",
+    "legacy_invalid": "Enter an older QRVidea share URL.",
+    "legacy_unavailable": "The older share could not be found. It may have expired or been stored in the original browser.",
+    "legacy_save_error": "The import failed. Try again.",
+    "legacy_saved": "Saved to this workspace.",
+    "legacy_invalid_size": "This file is outside the supported size range.",
     "add": "Add content",
     "back": "Back to content",
     "description": "All your videos, images, links, audio and files in one place.",

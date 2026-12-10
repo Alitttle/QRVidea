@@ -1,12 +1,25 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
+import { parseLegacyShareId } from '../src/utils/legacy-share-id.ts';
 import {
   contentRow,
   videoRow,
   materialRow,
   mergeContentRows
 } from '../src/pages/content/content-rows.ts';
+
+test('only older share IDs and same-site older QR URLs can supply an import', () => {
+  const origin = 'https://example.com';
+  const remote = 'v-' + '1'.repeat(32);
+  const local = 'shmif20t7pv8cpxy';
+  assert.equal(parseLegacyShareId(`${origin}/app/#/tools/share/${remote}`, origin), remote);
+  assert.equal(parseLegacyShareId(`#/tools/share/${local}?from=old-qr`, origin), local);
+  assert.equal(parseLegacyShareId(remote, origin), remote);
+  assert.equal(parseLegacyShareId(`https://other.test/app/#/tools/share/${remote}`, origin), '');
+  assert.equal(parseLegacyShareId(`javascript:#/tools/share/${remote}`, origin), '');
+  assert.equal(parseLegacyShareId(`${origin}/app/#/tools/share/c-${'1'.repeat(32)}`, origin), '');
+});
 
 test('all five generator types appear with persistent share URLs and bigint timestamps', () => {
   const mediaSource =
@@ -94,7 +107,9 @@ test('Chinese, Spanish and English name the same content destinations and all lo
       'link',
       'restore',
       'purge',
-      'saved_link'
+      'saved_link',
+      'legacy_import',
+      'legacy_unavailable'
     ])
       assert.ok(pack.content_page[key], `${locale}:${key}`);
     assert.ok(pack.nav_sidebar.quick_create, locale);

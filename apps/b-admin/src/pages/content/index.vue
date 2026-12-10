@@ -17,9 +17,18 @@
           </router-link>
         </template>
       </page-section-header>
+      <div v-if="!authToken" class="content-session" role="status">
+        <p v-if="sessionExpired">{{ t('login_page.toast_session_expired') }}</p>
+        <p v-else>{{ t('auth_modal.login_description') }} {{ t('auth_modal.trial_note') }}</p>
+        <button type="button" class="content-primary" @click="signIn">
+          {{ t('auth_modal.login_title') }}
+        </button>
+      </div>
+      <template v-else>
       <p class="content-description">
         {{ t(trash ? 'content_page.trash_hint' : 'content_page.description') }}
       </p>
+      <import-legacy-share v-if="!trash" @imported="refreshAfterImport" />
       <div class="content-toolbar">
         <form class="content-search" @submit.prevent="load(true)">
           <input
@@ -63,7 +72,7 @@
         </button>
       </p>
       <div class="content-table" :aria-busy="loading">
-        <table>
+        <table role="table">
           <thead>
             <tr>
               <th>{{ t('content_page.name') }}</th>
@@ -84,10 +93,12 @@
                   <span>{{ row.name }}</span>
                 </div>
               </td>
-              <td>{{ t('content_page.' + row.type) }}</td>
-              <td>{{ formatDate(row.createdAt) }}</td>
-              <td class="content-size">{{ formatSize(row.size) }}</td>
-              <td>
+              <td :data-label="t('content_page.type')">{{ t('content_page.' + row.type) }}</td>
+              <td :data-label="t('content_page.time')">{{ formatDate(row.createdAt) }}</td>
+              <td class="content-size" :data-label="t('content_page.size')">
+                {{ formatSize(row.size) }}
+              </td>
+              <td data-mobile-wide>
                 <div class="content-actions">
                   <template v-if="!trash">
                     <a
@@ -169,24 +180,29 @@
       <plv-dialog
         v-model="qrVisible"
         :title="t('content_page.qr')"
-        width="360px"
+        width="min(360px, calc(100vw - 32px))"
       >
         <div ref="qrHost" class="content-qr" />
         <button class="content-more" type="button" @click="downloadQr">
           {{ t('content_page.download_qr') }}
         </button>
       </plv-dialog>
+      </template>
     </secure-page-panel>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onMounted, ref, watch } from 'vue';
+import { computed, nextTick, ref, watch } from 'vue';
 import QRCodeStyling from 'qr-code-styling';
 import { Dialog as PlvDialog } from '@polyv/polyv-ui/lib-admin';
 import SecurePagePanel from '@/components/secure-page-panel.vue';
 import PageSectionHeader from '@/components/page-section-header.vue';
 import { useI18n } from '@/intl/i18n';
+import { useRouter } from '@/hooks/use-router';
+import { useStoredAuthToken } from '@/hooks/use-stored-auth-token';
+import { hasAuthSessionExpired } from '@/utils/auth-session';
+import { openAuthEntry } from '@/utils/auth-entry';
 import { getContentList, changeContent } from '@/apis/content';
 import { getMaterialListApi } from '@/apis/material';
 import {
@@ -204,6 +220,7 @@ import {
 } from '@/utils/overview-video-share';
 import { getOwnerPreviewMp4 } from '@/pages/secure-video/utils/video-preview-access';
 import ContentThumbnail from './content-thumbnail.vue';
+import ImportLegacyShare from './import-legacy-share.vue';
 import {
   contentRow,
   videoRow,
@@ -216,6 +233,9 @@ const props = withDefaults(defineProps<{ trash?: boolean }>(), {
   trash: false
 });
 const { t, currentLang } = useI18n();
+const router = useRouter();
+const authToken = useStoredAuthToken();
+const sessionExpired = ref(hasAuthSessionExpired());
 const types = ['all', 'video', 'image', 'link', 'audio', 'file'];
 const selectedType = ref('all');
 const keyword = ref('');
@@ -233,6 +253,7 @@ const visibleRows = computed(() =>
 );
 
 async function load(reset = true) {
+  if (!authToken.value) return;
   const requestVersion = ++version;
   const nextPage = reset ? 1 : page + 1;
   loading.value = true;
@@ -358,19 +379,33 @@ async function showQr(row: ContentRow) {
 function downloadQr() {
   void qr?.download({ name: 'QRVidea-content', extension: 'png' });
 }
+function signIn() {
+  openAuthEntry('login', router.currentRoute.fullPath);
+}
+
+function refreshAfterImport() {
+  keyword.value = '';
+  selectedType.value = 'all';
+  void load(true);
+}
+
 watch(
-  () => props.trash,
+  [() => props.trash, authToken],
   () => {
+    ++version;
+    rows.value = [];
+    qrVisible.value = false;
+    sessionExpired.value = hasAuthSessionExpired();
     selectedType.value = 'all';
     void load(true);
-  }
+  },
+  { immediate: true }
 );
-onMounted(() => {
-  void load(true);
-});
 </script>
 
 <style scoped lang="scss">
+@use '../../styles/stacked-table';
+
 .content-page {
   min-height: 100%;
 }
@@ -378,6 +413,13 @@ onMounted(() => {
   margin: 0 0 20px;
   color: #576b69;
   line-height: 1.6;
+}
+.content-session {
+  color: #384e4b;
+  line-height: 1.6;
+}
+.content-session button {
+  min-height: 44px;
 }
 .content-toolbar,
 .content-search,
@@ -493,11 +535,25 @@ td {
   display: flex;
   justify-content: center;
 }
+.content-qr :deep(canvas) {
+  max-width: 100%;
+  height: auto;
+}
 button:disabled {
   opacity: 0.55;
   cursor: wait;
 }
-@media (max-width: 640px) {
+@media (min-width: 761px) and (max-width: 1100px) {
+  table {
+    min-width: 620px;
+  }
+  th,
+  td {
+    padding-inline: 8px;
+  }
+}
+
+@media (max-width: 760px) {
   .content-toolbar {
     align-items: stretch;
   }
@@ -508,16 +564,25 @@ button:disabled {
     flex: 1;
     min-width: 0;
     width: 100px;
+    font-size: 16px;
   }
-  th,
-  td {
-    padding: 12px 8px;
+  table {
+    @include stacked-table.stacked-table;
   }
-  .content-name,
-  th:first-child {
-    position: sticky;
-    left: 0;
-    background: white;
+  .content-name {
+    min-width: 0;
+    max-width: none;
+  }
+  .content-actions {
+    gap: 4px 14px;
+  }
+  .content-actions a,
+  .content-actions button,
+  .content-types button,
+  .content-search button {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
   }
 }
 </style>

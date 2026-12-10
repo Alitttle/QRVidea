@@ -3286,6 +3286,16 @@
     "trial_next_step": "작업 공간에서 첫 QR 코드를 만들고 체험 상태를 확인하세요. 계정 등록으로 14일 기간이 초기화되지 않습니다."
   },
   "content_page": {
+    "legacy_import": "이전 공유 가져오기",
+    "legacy_hint": "이전 QR 코드로 열었던 주소를 붙여넣어 아직 열 수 있는 공유를 이 작업 공간에 복사합니다. 브라우저에 저장된 파일은 처음 사용한 브라우저에서 가져오세요.",
+    "legacy_url": "이전 QR 코드 주소",
+    "legacy_submit": "콘텐츠 관리에 저장",
+    "legacy_importing": "가져오는 중…",
+    "legacy_invalid": "이전 QRVidea 공유 주소를 입력하세요.",
+    "legacy_unavailable": "이전 공유를 찾을 수 없습니다. 링크가 만료되었거나 처음 사용한 브라우저에만 저장되었을 수 있습니다.",
+    "legacy_save_error": "가져오지 못했습니다. 다시 시도하세요.",
+    "legacy_saved": "이 작업 공간에 저장했습니다.",
+    "legacy_invalid_size": "파일 크기가 지원 범위를 벗어났습니다.",
     "add": "Add content",
     "back": "Back to content",
     "description": "All your videos, images, links, audio and files in one place.",

@@ -23,6 +23,11 @@ export interface HomeGenCopy {
   clearFile: string;
   fileTooLarge: string;
   videoShareFailed: string;
+  sessionRequired: string;
+  prepareFailed: string;
+  storageFailed: string;
+  storageNetworkFailed: string;
+  completeFailed: string;
   sizeLabel: string;
   sizeS: string;
   sizeM: string;
@@ -46,6 +51,11 @@ export interface HomeGenCopy {
 }
 
 const ZH_CN: HomeGenCopy = {
+  sessionRequired: '请登录或进入免注册试用，然后重试。',
+  prepareFailed: '内容服务未能准备上传，请重试。',
+  storageFailed: '文件存储拒绝了上传，请重试。',
+  storageNetworkFailed: '无法连接文件存储，请检查网络后重试。',
+  completeFailed: '文件已传输，但保存到内容管理失败，请重试。',
   videoShareFailed: '文件上传失败，请点击生成二维码重试。',
   title: '二维码生成工作台',
   tabsLabel: '选择要生成二维码的内容类型',
@@ -87,6 +97,11 @@ const ZH_CN: HomeGenCopy = {
 };
 
 const EN_US: HomeGenCopy = {
+  sessionRequired: 'Sign in or start a guest workspace, then try again.',
+  prepareFailed: 'The content service could not prepare the upload. Try again.',
+  storageFailed: 'File storage rejected the upload. Try again.',
+  storageNetworkFailed: 'Could not reach file storage. Check your connection and try again.',
+  completeFailed: 'The file was transferred, but saving it to Content management failed. Try again.',
   videoShareFailed: 'The file upload failed. Select Generate QR to retry.',
   title: 'QR generator studio',
   tabsLabel: 'Pick what the QR code should carry',
@@ -131,6 +146,11 @@ const EN_US: HomeGenCopy = {
 };
 
 const ZH_TW: HomeGenCopy = {
+  sessionRequired: '請登入或開啟免註冊試用，再試一次。',
+  prepareFailed: '內容服務無法準備上傳，請重試。',
+  storageFailed: '檔案儲存服務拒絕了上傳，請重試。',
+  storageNetworkFailed: '無法連線至檔案儲存服務，請檢查網路後重試。',
+  completeFailed: '檔案已傳輸，但儲存至內容管理失敗，請重試。',
   videoShareFailed: '檔案上傳失敗，請點選產生 QR 碼重試。',
   title: '二維碼生成工作台',
   tabsLabel: '選擇要生成二維碼的內容類型',
@@ -172,6 +192,11 @@ const ZH_TW: HomeGenCopy = {
 };
 
 const ES_ES: HomeGenCopy = {
+  sessionRequired: 'Inicia sesión o abre un espacio de invitado y vuelve a intentarlo.',
+  prepareFailed: 'El servicio de contenido no pudo preparar la carga. Vuelve a intentarlo.',
+  storageFailed: 'El almacenamiento rechazó la carga. Vuelve a intentarlo.',
+  storageNetworkFailed: 'No se pudo conectar con el almacenamiento. Revisa tu conexión y vuelve a intentarlo.',
+  completeFailed: 'El archivo se transfirió, pero no pudo guardarse en Gestión de contenido. Vuelve a intentarlo.',
   videoShareFailed: 'No se pudo subir el archivo. Selecciona Generar QR para reintentar.',
   title: 'Estudio de códigos QR',
   tabsLabel: 'Elige qué llevará el código QR',
@@ -216,6 +241,11 @@ const ES_ES: HomeGenCopy = {
 };
 
 const JA_JP: HomeGenCopy = {
+  sessionRequired: 'ログインするか、ゲスト用ワークスペースを開始してからお試しください。',
+  prepareFailed: 'コンテンツサービスがアップロードを準備できませんでした。もう一度お試しください。',
+  storageFailed: 'ストレージがアップロードを拒否しました。もう一度お試しください。',
+  storageNetworkFailed: 'ストレージに接続できません。接続を確認して再度お試しください。',
+  completeFailed: 'ファイルは転送されましたが、コンテンツ管理に保存できませんでした。もう一度お試しください。',
   videoShareFailed: 'ファイルをアップロードできませんでした。QR コードの生成をもう一度お試しください。',
   title: 'QRコード生成スタジオ',
   tabsLabel: 'QRに載せる内容を選んでください',
@@ -260,6 +290,11 @@ const JA_JP: HomeGenCopy = {
 };
 
 const KO_KR: HomeGenCopy = {
+  sessionRequired: '로그인하거나 게스트 작업 공간을 시작한 뒤 다시 시도하세요.',
+  prepareFailed: '콘텐츠 서비스가 업로드를 준비하지 못했습니다. 다시 시도하세요.',
+  storageFailed: '저장소가 업로드를 거부했습니다. 다시 시도하세요.',
+  storageNetworkFailed: '파일 저장소에 연결할 수 없습니다. 연결을 확인한 후 다시 시도하세요.',
+  completeFailed: '파일을 전송했지만 콘텐츠 관리에 저장하지 못했습니다. 다시 시도하세요.',
   videoShareFailed: '파일을 업로드할 수 없습니다. QR 코드 생성을 다시 시도하세요.',
   title: 'QR 코드 생성 스튜디오',
   tabsLabel: 'QR에 담을 내용을 선택하세요',

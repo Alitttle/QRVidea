@@ -3300,6 +3300,16 @@
     "trial_next_step": "进入工作区创建首个二维码，并查看试用状态。注册账户不会重新获得 14 天试用。"
   },
   "content_page": {
+    "legacy_import": "导入旧版分享",
+    "legacy_hint": "粘贴旧二维码打开的网址。仍可访问的分享可保存一份到当前工作区。浏览器内保存的文件需在原浏览器导入。",
+    "legacy_url": "旧二维码网址",
+    "legacy_submit": "保存到内容管理",
+    "legacy_importing": "正在导入…",
+    "legacy_invalid": "请输入 QRVidea 的旧分享网址。",
+    "legacy_unavailable": "找不到旧分享。链接可能已到期，或文件只保存在原来的浏览器。",
+    "legacy_save_error": "导入失败，请重试。",
+    "legacy_saved": "已保存到当前工作区。",
+    "legacy_invalid_size": "文件大小不在支持范围内。",
     "add": "添加内容",
     "back": "返回内容管理",
     "description": "在这里统一查看和管理你上传的视频、图片、链接、音频和文件。",

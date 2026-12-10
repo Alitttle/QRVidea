@@ -25,6 +25,8 @@ const isSiteAEmbed = computed(() => {
 </script>
 
 <style lang="scss">
+@use '../styles/stacked-table';
+
 .solution-embed-shell {
   width: 100%;
   min-height: 100vh;
@@ -341,6 +343,12 @@ a.solution-card:hover {
 .solution-table tbody tr:last-child th,
 .solution-table tbody tr:last-child td {
   border-bottom: 0;
+}
+
+@media (width <= 760px) {
+  .solution-table {
+    @include stacked-table.stacked-table;
+  }
 }
 
 .solution-form {

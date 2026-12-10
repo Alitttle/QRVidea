@@ -180,6 +180,14 @@ const currentPageTitle = computed(() => {
 }
 
 @media (width <= 720px) {
+  .app-main:not(.app-main--home) {
+    padding: 12px 12px 20px;
+  }
+
+  .app-main--home {
+    padding: 0;
+  }
+
   .app-main__home-nav {
     position: static;
     min-height: 48px;

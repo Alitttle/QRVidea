@@ -84,32 +84,34 @@
           </pwc-table-column>
           <pwc-table-column
             :title="t('user_messages_list.col_actions')"
-            width="180px"
+            :width="compactViewport ? '112px' : '180px'"
             fixed="right"
             type="operation"
           >
             <template #default="{ rowData }">
-              <cuplayer-button
-                link-btn
-                type="operate"
-                @click="handleDetail(rowData)"
-              >
-                {{ t('user_messages_list.action_detail') }}
-              </cuplayer-button>
-              <cuplayer-button
-                link-btn
-                type="operate"
-                @click="handleEdit(rowData)"
-              >
-                {{ t('user_messages_list.action_edit') }}
-              </cuplayer-button>
-              <cuplayer-button
-                link-btn
-                type="delete"
-                @click="handleDelete(rowData)"
-              >
-                {{ t('user_messages_list.action_delete') }}
-              </cuplayer-button>
+              <div class="mobile-table-actions">
+                <cuplayer-button
+                  link-btn
+                  type="operate"
+                  @click="handleDetail(rowData)"
+                >
+                  {{ t('user_messages_list.action_detail') }}
+                </cuplayer-button>
+                <cuplayer-button
+                  link-btn
+                  type="operate"
+                  @click="handleEdit(rowData)"
+                >
+                  {{ t('user_messages_list.action_edit') }}
+                </cuplayer-button>
+                <cuplayer-button
+                  link-btn
+                  type="delete"
+                  @click="handleDelete(rowData)"
+                >
+                  {{ t('user_messages_list.action_delete') }}
+                </cuplayer-button>
+              </div>
             </template>
           </pwc-table-column>
         </pwc-table>
@@ -172,6 +174,7 @@
 </template>
 
 <script setup lang="ts">
+import { useCompactViewport } from '@/hooks/use-compact-viewport';
 import { ref, computed, onMounted } from 'vue';
 import { useI18n } from '@/intl/i18n';
 import { usePolyvPaginationLocaleFromVideoSelectKeys } from '@/hooks/use-polyv-pagination-locale';
@@ -268,6 +271,8 @@ async function fetchList() {
     loading.value = false;
   }
 }
+
+const compactViewport = useCompactViewport();
 
 function handleSearch() {
   page.value = 1;
@@ -428,5 +433,27 @@ onMounted(() => {
   display: flex;
   justify-content: flex-end;
   gap: 12px;
+}
+
+@media (width <= 760px) {
+  .toolbar,
+  .table-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .toolbar .search-input {
+    width: 100%;
+  }
+
+  .batch-actions {
+    flex-wrap: wrap;
+  }
+
+  .pagination-container {
+    overflow-x: auto;
+    justify-content: flex-start;
+  }
 }
 </style>

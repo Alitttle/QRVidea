@@ -368,11 +368,11 @@
                 <pwc-table-column
                   :title="t('material_page.col_actions')"
                   fixed="right"
-                  width="300px"
+                  :width="compactViewport ? '132px' : '300px'"
                   type="operation"
                 >
                   <template #default="{ rowData }">
-                    <div class="action-buttons">
+                    <div class="action-buttons mobile-table-actions">
                       <!-- 非视频素材：分享/替换是主操作；下载与危险动作收进「更多」，不抢行内位（R5） -->
                       <template v-if="rowData.type !== 'video'">
                         <cuplayer-button link-btn @click="handleShare(rowData)">
@@ -604,6 +604,7 @@
 </template>
 
 <script lang="ts" setup>
+import { useCompactViewport } from '@/hooks/use-compact-viewport';
 import {
   Icon as PlvIcon,
   Toast,
@@ -701,6 +702,7 @@ const selectedGroupId = ref<number | null>(null);
 const materialList = ref<MaterialItem[]>([]);
 const groupList = ref<MaterialGroupWithLevel[]>([]);
 const listLoading = ref(false);
+const compactViewport = useCompactViewport();
 const totalMaterialCount = ref(0);
 
 // 分页
@@ -2225,8 +2227,12 @@ onMounted(() => {
     overflow: auto;
 
     .material-table {
-      min-width: 720px;
+      min-width: 0;
     }
+  }
+
+  .action-buttons {
+    flex-wrap: wrap;
   }
 
   .footer {

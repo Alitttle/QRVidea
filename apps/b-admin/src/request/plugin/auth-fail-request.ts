@@ -6,6 +6,7 @@ import {
 } from '@/utils/auth-session';
 import { isPublicAuthPath } from '../public-auth-paths';
 import { handleAuthSessionFailure } from './auth-session-redirect';
+import { TOKEN_KEY } from '@/utils/const';
 
 export class AuthFailRequestPlugin implements RequestPlugin {
   interceptResponse(
@@ -22,8 +23,8 @@ export class AuthFailRequestPlugin implements RequestPlugin {
 
     const errorCode = getAuthFailureCode(result.data);
     if (isAuthFailureCode(errorCode)) {
-      handleAuthSessionFailure();
-      return Promise.reject(new Error('未登录'));
+      handleAuthSessionFailure(options?.headers?.[TOKEN_KEY]);
+      return Promise.reject(result.data);
     }
   }
 }

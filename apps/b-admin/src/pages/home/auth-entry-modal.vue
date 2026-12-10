@@ -566,8 +566,9 @@ async function sendCode() {
 }
 
 async function enterWorkspace() {
+  const target = returnTo.value || '/secure/dashboard';
   closeModal();
-  await router.push(returnTo.value || '/secure/dashboard');
+  if (router.currentRoute.fullPath !== target) await router.push(target);
 }
 
 async function refreshLoginCaptcha() {

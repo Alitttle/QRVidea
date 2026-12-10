@@ -74,7 +74,17 @@ test('the generator uploads video and image files to the remote share page', () 
   assert.match(studio, /uploadContent\(file, request\.signal\)/);
   assert.doesNotMatch(studio, /rememberShareRecord\(/);
   assert.match(studio, /appBase\(\) \+ '#\/tools\/share\/' \+ id/);
-  assert.doesNotMatch(studio, /openAuthEntry|canShareVideo/);
+  assert.match(studio, /openAuthEntry\('login', router\.currentRoute\.fullPath\)/);
   assert.match(viewer, /readSharedMedia\(id, remoteRequest\.signal\)/);
   assert.match(remote, /credentials: 'omit'/);
+});
+
+test('quick create keeps a draft on the workspace route when a guest signs in', () => {
+  const router = read('src/router/index.ts');
+  const studio = read('src/pages/overview/components/HomeGeneratorStudio.vue');
+  const trialEntry = read('public/trial-integration.js');
+  assert.match(router, /if \(to\.path === '\/'\) \{\s*next\(\{ path: '\/secure\/overview'/);
+  assert.match(router, /if \(!getStoredAuthToken\(\)\) \{\s*if \(\s*isContentManagementPath\(to\.path\) \|\|\s*to\.path === '\/secure\/overview'/);
+  assert.match(studio, /if \(token && !generating && resumeAfterSignIn\.value\) void generate\(\)/);
+  assert.match(trialEntry, /dispatchEvent\(new Event\('qrveo:auth-token-change'\)\)/);
 });
