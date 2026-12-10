@@ -22,9 +22,9 @@ const mimeByExtension: Record<string, string> = {
 
 const supported = (mime: string) => mime.startsWith('video/') || mime.startsWith('image/');
 
-/** 服务端短链 ID；视频和图片共用同一套（v- 前缀）。 */
+/** 兼容旧临时分享（v-）与账号内容（c-）的短链 ID。 */
 export function isSharedVideoId(id: string): boolean {
-  return /^v-[a-f0-9]{32}$/.test(id);
+  return /^(?:v|c)-[a-f0-9]{32}$/.test(id);
 }
 
 function resolveMime(file: File): string {
@@ -63,10 +63,11 @@ export async function uploadSharedMedia(file: File, signal: AbortSignal): Promis
 
 /** 读取服务端分享的元数据；type 由服务端存的 MIME 决定，图片才能渲染成 <img>。 */
 export async function readSharedMedia(id: string, signal: AbortSignal) {
-  const url = base() + '/' + id;
+  const url = (id.startsWith('c-') ? resolveApiHost('/backend-api').replace(/\/$/, '') + '/media/content' : base()) + '/' + id;
   const response = await fetch(url, { credentials: 'omit', signal });
   if (!response.ok) return null;
   const metadata = await response.json() as { name: string; size: number; mime?: string };
-  const type = (metadata.mime || '').startsWith('image/') ? 'image' as const : 'video' as const;
+  const mime = metadata.mime || '';
+  const type = mime.startsWith('image/') ? 'image' as const : mime.startsWith('audio/') ? 'audio' as const : mime.startsWith('video/') ? 'video' as const : 'file' as const;
   return { name: metadata.name, size: metadata.size, type, url: url + '/source' };
 }

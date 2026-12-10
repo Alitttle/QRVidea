@@ -18,7 +18,7 @@ test('studio exposes the five content types with real handlers', () => {
   assert.match(vue, /getRawData\('svg'\)/);
   assert.match(vue, /buildMediaPage\(/);
   assert.match(vue, /buildLinkPage\(/);
-  assert.match(vue, /rememberShareRecord\(/);
+  assert.match(vue, /saveContentLink\(/);
   assert.match(vue, /URL\.createObjectURL\(file\)/);
   assert.match(vue, /HARD_LIMIT/);
   assert.doesNotMatch(vue, /MAX_BYTES/);
@@ -71,8 +71,8 @@ test('the generator uploads video and image files to the remote share page', () 
   const studio = read('src/pages/overview/components/HomeGeneratorStudio.vue');
   const viewer = read('src/pages/tools/share-view.vue');
   const remote = read('src/utils/overview-video-share.ts');
-  assert.match(studio, /uploadSharedMedia\(file, request\.signal\)/);
-  assert.match(studio, /type === 'video' \|\| type === 'image'/);
+  assert.match(studio, /uploadContent\(file, request\.signal\)/);
+  assert.doesNotMatch(studio, /rememberShareRecord\(/);
   assert.match(studio, /appBase\(\) \+ '#\/tools\/share\/' \+ id/);
   assert.doesNotMatch(studio, /openAuthEntry|canShareVideo/);
   assert.match(viewer, /readSharedMedia\(id, remoteRequest\.signal\)/);

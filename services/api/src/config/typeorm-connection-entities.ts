@@ -1,3 +1,4 @@
+import { UserContent } from '../content/content.entity';
 import { User } from '../user/entity/user.entity';
 import {
   UploadVideoQueue,
@@ -81,6 +82,7 @@ import {
 
 /** cuplayer（default）连接实体，与 app.module 一致 */
 export const cuplayerConnectionEntities = [
+  UserContent,
   User,
   // Billing commits quota changes in the same cross-database MySQL transaction.
   AvailableTraffic,

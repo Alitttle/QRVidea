@@ -62,7 +62,7 @@ test('zh_CN product shell uses 聚合页', () => {
   }
   assert.equal(getNested(json, 'nav_sidebar.custom_page_create'), '创建聚合页');
   assert.equal(getNested(json, 'nav_sidebar.custom_page_manage'), '聚合页管理');
-  assert.equal(getNested(json, 'nav_sidebar.video_group'), '视频二维码');
+  assert.equal(getNested(json, 'nav_sidebar.video_group'), '内容二维码');
 });
 
 test('en_US and es_ES use aggregate-page short name', () => {
@@ -77,7 +77,7 @@ test('en_US and es_ES use aggregate-page short name', () => {
     'Manage aggregate pages'
   );
   assert.equal(getNested(en, 'custom_page_list.create_page'), 'Create page');
-  assert.equal(getNested(en, 'nav_sidebar.video_group'), 'Video QR');
+  assert.equal(getNested(en, 'nav_sidebar.video_group'), 'Content QR');
 
   const es = loadLocale('es_ES');
   assert.equal(getNested(es, 'nav_sidebar.custom_page'), 'Página agregada');
@@ -89,7 +89,7 @@ test('en_US and es_ES use aggregate-page short name', () => {
     getNested(es, 'nav_sidebar.custom_page_manage'),
     'Gestión de páginas agregadas'
   );
-  assert.equal(getNested(es, 'nav_sidebar.video_group'), 'Video QR');
+  assert.equal(getNested(es, 'nav_sidebar.video_group'), 'QR de contenido');
 });
 
 test('zh_TW ja_JP ko_KR child labels match aggregate-page parent', () => {

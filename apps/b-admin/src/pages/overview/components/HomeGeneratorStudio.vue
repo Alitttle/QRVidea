@@ -33,7 +33,8 @@
             type="url"
             autocomplete="off"
             :placeholder="copy.linkPlaceholder"
-            @input="scheduleGenerate"
+            @input="result = null; linkError = ''; renderQr()"
+            @keydown.enter.prevent="generate"
           />
           <p v-if="linkError" class="gen-field__error" role="alert">
             {{ linkError }}
@@ -189,6 +190,7 @@
           <p v-if="result.localOnly" class="gen-result__note">
             {{ copy.localNote }}
           </p>
+          <router-link class="gen-chip" to="/secure/video">{{ t('content_page.saved_link') }}</router-link>
           <div class="gen-result__actions">
             <button type="button" class="gen-chip" @click="downloadQr('png')">
               {{ copy.downloadPng }}
@@ -237,8 +239,7 @@ import { Toast } from '@polyv/polyv-ui/lib-admin';
 import { useHomeGenCopy } from '../home-gen-copy';
 import { useI18n } from '@/intl/i18n';
 import { formatRequestErrorMessage } from '@/request/plugin/format-request-error-message';
-import { rememberShareRecord } from '@/utils/local-share-store';
-import { uploadSharedMedia } from '@/utils/overview-video-share';
+import { saveContentLink, uploadContent } from '@/apis/content';
 
 type GenType = 'link' | 'image' | 'video' | 'audio' | 'file';
 type QrStyleId =
@@ -268,7 +269,7 @@ interface GenResult {
 }
 
 const copy = useHomeGenCopy();
-const { currentLang } = useI18n();
+const { currentLang, t } = useI18n();
 
 const activeType = ref<GenType>('video');
 const linkUrl = ref('');
@@ -344,13 +345,12 @@ const qrHostRef = ref<HTMLElement | null>(null);
 const fileInputRef = ref<HTMLInputElement | null>(null);
 const result = ref<GenResult | null>(null);
 let videoShare: { file: File; upload: Promise<string>; request: AbortController } | undefined;
+let linkSave: { url: string; promise: ReturnType<typeof saveContentLink> } | undefined;
 
-/* 超过这个体积直接拒绝：浏览器与本地存储都不适合塞下它 */
+/* 与服务端分享上传大小上限保持一致。 */
 const HARD_LIMIT = 512 * 1024 * 1024;
 /* 独立网页需要把文件内嵌成 base64，超过此体积就只保留原文件下载 */
 const EMBED_LIMIT = 25 * 1024 * 1024;
-/* data URI 能直接塞进二维码的体积上限，超过就改指向本机预览页 */
-const QR_INLINE_LIMIT = 1500;
 const SIZE_PX: Record<'S' | 'M', number> = { S: 240, M: 360 };
 
 const tabs = computed<Array<{ id: GenType; label: string }>>(() => [
@@ -401,7 +401,6 @@ let qrPngBlob: Blob | null = null;
 let qrSvgBlob: Blob | null = null;
 let qrImageUrl = '';
 let renderSequence = 0;
-let generateTimer: ReturnType<typeof setTimeout> | null = null;
 
 function currentQrStyle(): QrStyle {
   return (
@@ -538,13 +537,6 @@ function buildMediaPage(type: GenType, name: string, mime: string, source: strin
   );
 }
 
-function scheduleGenerate(): void {
-  if (generateTimer) clearTimeout(generateTimer);
-  generateTimer = setTimeout(() => {
-    void generate();
-  }, 320);
-}
-
 async function generate(): Promise<void> {
   linkError.value = '';
   fileErrorKey.value = null;
@@ -560,6 +552,18 @@ async function generate(): Promise<void> {
       result.value = null;
       void renderQr();
       return;
+    }
+    busy.value = true;
+    try {
+      if (!linkSave || linkSave.url !== url) linkSave = { url, promise: saveContentLink(url) };
+      await linkSave.promise;
+      if (activeType.value !== 'link' || linkUrl.value.trim() !== url) return;
+    } catch {
+      linkSave = undefined;
+      linkError.value = copy.value.videoShareFailed;
+      return;
+    } finally {
+      busy.value = false;
     }
     result.value = {
       payload: url,
@@ -585,15 +589,13 @@ async function generate(): Promise<void> {
       return;
     }
     if (activeType.value !== type || picked.value !== file || previewUrl.value !== preview) return;
-    const inline = Boolean(dataUrl) && dataUrl.length <= QR_INLINE_LIMIT;
-    let payload = inline ? dataUrl : '';
-    let localOnly = false;
-    if (type === 'video' || type === 'image') {
+    let payload = '';
+    {
       busy.value = true;
       try {
         if (!videoShare || videoShare.file !== file) {
           const request = new AbortController();
-          videoShare = { file, request, upload: uploadSharedMedia(file, request.signal) };
+          videoShare = { file, request, upload: uploadContent(file, request.signal) };
         }
         const share = videoShare;
         const id = await share.upload;
@@ -607,21 +609,12 @@ async function generate(): Promise<void> {
         }
         return;
       }
-    } else if (!inline) {
-      const id = await rememberShareRecord({
-        type,
-        name: file.name,
-        mime: file.type,
-        blob: file
-      });
-      payload = appBase() + '#/tools/share/' + id;
-      localOnly = true;
     }
     if (activeType.value !== type || picked.value !== file) return;
     result.value = {
       payload,
-      payloadPreview: inline && type !== 'video' && type !== 'image' ? file.name : payload,
-      localOnly,
+      payloadPreview: payload,
+      localOnly: false,
       embeddable,
       pageHtml: embeddable
         ? buildMediaPage(type, file.name, file.type, dataUrl)
@@ -710,7 +703,7 @@ function selectType(type: GenType): void {
   releasePreview();
   result.value = null;
   if (type === 'link' && linkUrl.value.trim()) {
-    scheduleGenerate();
+    void generate();
   } else {
     void renderQr();
   }
@@ -798,7 +791,6 @@ onMounted(() => {
 onBeforeUnmount(() => {
   releasePreview();
   if (qrImageUrl) URL.revokeObjectURL(qrImageUrl);
-  if (generateTimer) clearTimeout(generateTimer);
 });
 </script>
 

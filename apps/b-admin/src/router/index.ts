@@ -309,7 +309,16 @@ export const routes: RouteConfig[] = [
       },
       {
         path: 'video',
+        component: () => import('@/pages/content/index.vue'),
+        meta: { titleKey: 'nav_sidebar.video' }
+      },
+      {
+        path: 'video-library',
         component: () => import('@/pages/secure-video/index.vue')
+      },
+      {
+        path: 'video-trash-library',
+        component: () => import('@/pages/secure-video/video-recycle-bin/index.vue')
       },
       {
         path: 'video-review',
@@ -367,8 +376,9 @@ export const routes: RouteConfig[] = [
       },
       {
         path: 'video-recycle-bin',
-        component: () =>
-          import('@/pages/secure-video/video-recycle-bin/index.vue')
+        component: () => import('@/pages/content/index.vue'),
+        props: { trash: true },
+        meta: { titleKey: 'nav_sidebar.recycle_bin' }
       },
       {
         path: 'category',

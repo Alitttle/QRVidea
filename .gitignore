@@ -44,6 +44,7 @@ license.sig
 !services/api/db/video-column-anti-record.sql
 !services/api/db/billing-fulfillment-atomic.sql
 !services/api/db/space-stat-atomic-update.sql
+!services/api/db/user-content.sql
 *.vhdx
 *.vhd
 *.iso

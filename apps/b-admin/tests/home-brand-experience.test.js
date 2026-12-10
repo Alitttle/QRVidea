@@ -30,7 +30,6 @@ test('home page includes actionable dashboard and mobile navigation', () => {
   const header = read('src/layout/components/app-header-nav.vue');
 
   for (const pattern of [
-    /home-quick-section/,
     /home-pulse-section/,
     /workspace-grid/,
     /growth-steps/,

@@ -27,7 +27,13 @@ const VIDEO_TYPES = new Set([
 const IMAGE_TYPES = new Set([
   'image/png', 'image/jpeg', 'image/webp', 'image/gif', 'image/avif',
 ]);
-const SHARE_TYPES = new Set([...VIDEO_TYPES, ...IMAGE_TYPES]);
+const SHARE_TYPES = new Set([...VIDEO_TYPES, ...IMAGE_TYPES,
+  'audio/mpeg', 'audio/mp4', 'audio/aac', 'audio/wav', 'audio/x-wav', 'audio/ogg', 'audio/webm', 'audio/flac',
+  'application/pdf', 'text/plain', 'text/csv', 'application/zip', 'application/octet-stream',
+  'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  'application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  'application/vnd.ms-powerpoint', 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+]);
 const RESERVE_SHARE = [
   "local bytes = tonumber(redis.call('HGET', KEYS[1], 'bytes') or '0')",
   "local count = tonumber(redis.call('HGET', KEYS[1], 'count') or '0')",

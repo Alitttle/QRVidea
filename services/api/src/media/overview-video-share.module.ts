@@ -7,5 +7,6 @@ import { OverviewVideoShareService } from './overview-video-share.service';
   imports: [StorageModule],
   controllers: [OverviewVideoShareController],
   providers: [OverviewVideoShareService],
+  exports: [OverviewVideoShareService],
 })
 export class OverviewVideoShareModule {}

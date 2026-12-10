@@ -76,39 +76,6 @@
       />
       <template v-if="dashboardOnly">
       <section
-        id="home-quick-start"
-        class="home-section home-quick-section"
-        data-home-reveal
-      >
-        <header class="home-section__head">
-          <div>
-            <span class="home-kicker">{{ t('home_page.quick_kicker') }}</span>
-            <h2>{{ t('home_page.quick_title') }}</h2>
-          </div>
-          <p>{{ t('home_page.quick_description') }}</p>
-        </header>
-
-        <div class="quick-action-grid">
-          <router-link
-            v-for="(action, index) in quickActions"
-            :key="action.route"
-            class="quick-action"
-            :class="`quick-action--${action.tone}`"
-            :to="action.route"
-          >
-            <span class="quick-action__index">
-              {{ String(index + 1).padStart(2, '0') }}
-            </span>
-            <span class="quick-action__body">
-              <strong>{{ action.title }}</strong>
-              <small>{{ action.description }}</small>
-            </span>
-            <span class="quick-action__arrow" aria-hidden="true">↗</span>
-          </router-link>
-        </div>
-      </section>
-
-      <section
         id="home-pulse"
         class="home-section home-pulse-section"
         data-home-reveal
@@ -814,33 +781,6 @@ const rangeOptions = computed(() => [
 const trendTabs = computed(() => [
   { value: 'views' as const, label: t('home_page.trend_views') },
   { value: 'scans' as const, label: t('home_page.trend_scans') }
-]);
-
-const quickActions = computed(() => [
-  {
-    title: t('home_page.quick_page_title'),
-    description: t('home_page.quick_page_desc'),
-    route: '/secure/custom-page/create',
-    tone: 'green'
-  },
-  {
-    title: t('home_page.quick_video_title'),
-    description: t('home_page.quick_video_desc'),
-    route: '/secure/upload',
-    tone: 'blue'
-  },
-  {
-    title: t('home_page.quick_capture_title'),
-    description: t('home_page.quick_capture_desc'),
-    route: '/secure/user-messages',
-    tone: 'coral'
-  },
-  {
-    title: t('home_page.quick_data_title'),
-    description: t('home_page.quick_data_desc'),
-    route: '/secure/overview',
-    tone: 'violet'
-  }
 ]);
 
 function queryValue() {
