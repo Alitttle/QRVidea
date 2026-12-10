@@ -9,7 +9,7 @@
         <span class="platform-login__eyebrow">QRVidea · PLATFORM CONTROL</span>
         <h1>平台内容治理中心</h1>
         <p>
-          面向平台运营人员，统一处理跨账号视频审核、内容状态与审核记录。
+          面向平台运营人员，统一查看跨账号内容、处理审核和查看审核记录。
           商家账号无法进入此入口。
         </p>
         <div class="platform-login__signals">

@@ -1,4 +1,5 @@
 import { resolveApiHost } from '@/utils/vod-private-runtime';
+import type { ContentType } from '@/apis/content';
 import {
   clearSuperAdminSession,
   getSuperAdminToken,
@@ -49,6 +50,36 @@ export type SuperVideoReviewList = {
   counts: Record<SuperVideoReviewFilter, number>;
   list: SuperVideoReviewItem[];
 };
+
+export type SuperContentReviewItem = {
+  id: string;
+  type: ContentType;
+  name: string;
+  accountId: string;
+  accountName: string;
+  accountType: 'registered' | 'trial' | null;
+  size: number;
+  url: string | null;
+  createdAt: number;
+};
+
+export function getSuperContentReviewListApi(query: {
+  page: number;
+  pageSize: number;
+  keyword?: string;
+  type?: ContentType;
+}) {
+  const params = new URLSearchParams({
+    page: String(query.page),
+    pageSize: String(query.pageSize)
+  });
+  if (query.keyword) params.set('keyword', query.keyword);
+  if (query.type) params.set('type', query.type);
+  return requestSuperAdmin<{
+    list: SuperContentReviewItem[];
+    total: number;
+  }>(`/super-manager/content-review/list?${params.toString()}`);
+}
 
 export type PlatformAccountItem = {
   userid: string;

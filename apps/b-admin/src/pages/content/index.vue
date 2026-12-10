@@ -198,7 +198,10 @@ import {
 import { getVideoCover, getViewLink } from '@/tools/common';
 import { plvConfirm } from '@/tools/components';
 import { appendQrcodeEntryParam } from '@/utils/qrcode-entry';
-import { getContentMediaUrl } from '@/utils/overview-video-share';
+import {
+  getContentLinkQrUrl,
+  getContentMediaUrl
+} from '@/utils/overview-video-share';
 import { getOwnerPreviewMp4 } from '@/pages/secure-video/utils/video-preview-access';
 import ContentThumbnail from './content-thumbnail.vue';
 import {
@@ -340,11 +343,14 @@ async function showQr(row: ContentRow) {
   await nextTick();
   if (!qrHost.value) return;
   qrHost.value.innerHTML = '';
+  const isSavedLink = row.source === 'content' && row.type === 'link';
+  const payload =
+    row.source === 'content' ? row.url : appendQrcodeEntryParam(row.url);
   qr = new QRCodeStyling({
     width: 280,
     height: 280,
-    data: row.source === 'content' ? row.url : appendQrcodeEntryParam(row.url),
-    margin: 10,
+    data: isSavedLink ? getContentLinkQrUrl(row.id) : payload,
+    margin: isSavedLink ? 34 : 10,
     qrOptions: { errorCorrectionLevel: 'M' }
   });
   qr.append(qrHost.value);

@@ -49,7 +49,10 @@ export const routes: RouteConfig[] = [
       {
         path: 'video-review',
         component: () => import('@/pages/platform-admin/video-review.vue'),
-        meta: { titleKey: '视频审核' }
+        props: (route) => ({
+          showQuickCreate: route.query.source === 'quick-create'
+        }),
+        meta: { titleKey: '内容审核' }
       },
       {
         path: 'accounts',

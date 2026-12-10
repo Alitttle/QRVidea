@@ -16,11 +16,15 @@ import { SuperVideoReviewController } from './video-review/super-video-review.co
 import { SuperVideoReviewService } from './video-review/super-video-review.service';
 import config from '../config';
 import { VideoModerationModule } from '../moderation/video-moderation.module';
+import { UserContent } from '../content/content.entity';
+import { User } from '../user/entity/user.entity';
+import { SuperContentReviewController } from './content-review/super-content-review.controller';
+import { SuperContentReviewService } from './content-review/super-content-review.service';
 
 @Module({
   imports: [
     VideoModerationModule,
-    TypeOrmModule.forFeature([SuperAdmin], 'default'),
+    TypeOrmModule.forFeature([SuperAdmin, UserContent, User], 'default'),
     JwtModule.register({
       secret: config.jwtConfig.secret,
       signOptions: { expiresIn: config.jwtConfig.expireTime },
@@ -36,11 +40,13 @@ import { VideoModerationModule } from '../moderation/video-moderation.module';
     SuperManagerViewerController,
     SuperManagerCustomPageController,
     SuperVideoReviewController,
+    SuperContentReviewController,
   ],
   providers: [
     SuperAdminAuthService,
     SuperAdminGuard,
     SuperVideoReviewService,
+    SuperContentReviewService,
   ],
   exports: [SuperAdminAuthService, SuperAdminGuard],
 })

@@ -85,4 +85,29 @@ describe('content HTTP boundaries', () => {
       .get('/media/content/c-deleted/source')
       .expect(404);
   });
+
+  it('redirects a public QR to the saved HTTP(S) destination', async () => {
+    const destination = 'https://example.com/item?category=testing#catalog';
+    content.describe.mockResolvedValueOnce({ type: 'link', url: destination });
+    await request(app.getHttpServer())
+      .get('/media/content/c-saved/open?url=https://different.example')
+      .expect(302)
+      .expect('Location', destination)
+      .expect('Cache-Control', 'no-store');
+    expect(content.describe).toHaveBeenCalledWith('c-saved');
+  });
+
+  it('keeps inactive links and other content types out of the redirect route', async () => {
+    content.describe.mockRejectedValueOnce(new NotFoundException());
+    content.describe.mockResolvedValueOnce({ type: 'image', url: null });
+    content.describe.mockResolvedValueOnce({
+      type: 'link',
+      url: 'javascript:void(0)',
+    });
+    for (const id of ['c-deleted', 'c-image', 'c-invalid']) {
+      await request(app.getHttpServer())
+        .get(`/media/content/${id}/open`)
+        .expect(404);
+    }
+  });
 });

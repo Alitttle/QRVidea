@@ -3,19 +3,47 @@
     <header class="platform-page-head">
       <div>
         <span>CONTENT GOVERNANCE</span>
-        <h1>视频审核</h1>
-        <p>审核范围覆盖全部商家账号，操作结果将同步到商家的视频管理页面。</p>
+        <h1>内容审核</h1>
+        <p>查看正式账号和免注册试用提交的内容，并处理视频发布审核。</p>
       </div>
-      <button class="pa-btn" type="button" :disabled="loading" @click="loadList">
+      <button
+        v-if="!showQuickCreate"
+        class="pa-btn"
+        type="button"
+        :disabled="loading"
+        @click="loadList"
+      >
         {{ loading ? '刷新中…' : '刷新队列' }}
       </button>
     </header>
 
-    <div v-if="errorText" class="platform-error" role="alert">
+    <nav class="platform-review__sources" aria-label="内容来源">
+      <router-link
+        class="pa-btn"
+        :class="{ 'pa-btn--primary': !showQuickCreate }"
+        :aria-current="!showQuickCreate ? 'page' : undefined"
+        to="/platform-admin/video-review"
+      >
+        视频队列
+      </router-link>
+      <router-link
+        class="pa-btn"
+        :class="{ 'pa-btn--primary': showQuickCreate }"
+        :aria-current="showQuickCreate ? 'page' : undefined"
+        :to="{
+          path: '/platform-admin/video-review',
+          query: { source: 'quick-create' }
+        }"
+      >
+        快速创建
+      </router-link>
+    </nav>
+
+    <div v-if="!showQuickCreate && errorText" class="platform-error" role="alert">
       {{ errorText }}
     </div>
 
-    <div class="platform-review__summary">
+    <div v-if="!showQuickCreate" class="platform-review__summary">
       <button
         v-for="item in filterItems"
         :key="item.value"
@@ -32,7 +60,7 @@
       </button>
     </div>
 
-    <article class="platform-review__panel">
+    <article v-if="!showQuickCreate" class="platform-review__panel">
       <div class="platform-review__toolbar">
         <div class="platform-review__tabs">
           <button
@@ -148,9 +176,13 @@
         </div>
       </footer>
     </article>
+    <quick-create-content v-else />
 
     <transition name="platform-drawer">
-      <div v-if="detailOpen && selected" class="platform-detail-root">
+      <div
+        v-if="!showQuickCreate && detailOpen && selected"
+        class="platform-detail-root"
+      >
         <button
           type="button"
           class="platform-detail__backdrop"
@@ -166,7 +198,7 @@
           <header>
             <div>
               <span>REVIEW WORKSPACE</span>
-              <h2 id="platform-review-detail-title">视频审核详情</h2>
+              <h2 id="platform-review-detail-title">内容审核详情</h2>
             </div>
             <button type="button" aria-label="关闭" @click="closeDetail">
               ×
@@ -181,7 +213,7 @@
                 :key="selected.playbackUrl"
                 :src="selected.playbackUrl"
                 :poster="selected.coverUrl || undefined"
-                aria-label="视频审核预览"
+                aria-label="视频预览"
                 controls
                 playsinline
                 preload="metadata"
@@ -347,7 +379,7 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, onMounted, reactive, ref } from 'vue';
+import { computed, reactive, ref, watch } from 'vue';
 import { useRouter } from '@/hooks/use-router';
 import {
   getSuperVideoReviewDetailApi,
@@ -358,7 +390,9 @@ import {
   type SuperVideoReviewItem
 } from '@/apis/super-admin';
 import { clearSuperAdminSession } from '@/utils/super-admin-auth';
+import QuickCreateContent from './quick-create-content.vue';
 
+const props = defineProps<{ showQuickCreate: boolean }>();
 const router = useRouter();
 const loading = ref(false);
 const submitting = ref(false);
@@ -593,13 +627,26 @@ async function submitReview() {
   }
 }
 
-onMounted(loadList);
+watch(
+  () => props.showQuickCreate,
+  (showQuickCreate) => {
+    if (showQuickCreate) closeDetail();
+    else void loadList();
+  },
+  { immediate: true }
+);
 </script>
 
 <style scoped lang="scss">
 .platform-review {
   max-width: 1480px;
   margin: 0 auto;
+}
+
+.platform-review__sources {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
 }
 
 .platform-page-head {

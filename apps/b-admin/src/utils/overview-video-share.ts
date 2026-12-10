@@ -6,6 +6,10 @@ export function getContentMediaUrl(id: string): string {
   return resolveApiHost('/backend-api') + '/media/content/' + encodeURIComponent(id);
 }
 
+export function getContentLinkQrUrl(id: string): string {
+  return new URL(getContentMediaUrl(id) + '/open', window.location.origin).href;
+}
+
 /** 浏览器没有给出 MIME 时按扩展名补全（部分安卓相册、微信内置浏览器会留空）。 */
 const mimeByExtension: Record<string, string> = {
   mp4: 'video/mp4',

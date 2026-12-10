@@ -5,6 +5,7 @@ import {
   Header,
   NotFoundException,
   Param,
+  Redirect,
   Req,
   Res,
 } from '@nestjs/common';
@@ -21,6 +22,18 @@ export class ContentPublicController {
   @Header('Cache-Control', 'no-store')
   describe(@Param('id') id: string) {
     return this.shares.describe(id);
+  }
+
+  @Get(':id/open')
+  @Header('Cache-Control', 'no-store')
+  @Header('Referrer-Policy', 'no-referrer')
+  @Redirect()
+  async open(@Param('id') id: string) {
+    const { type, url } = await this.shares.describe(id);
+    if (type !== 'link' || !url || !/^https?:\/\//i.test(url)) {
+      throw new NotFoundException();
+    }
+    return { url };
   }
 
   @Get(':id/source')

@@ -240,6 +240,7 @@ import { useHomeGenCopy } from '../home-gen-copy';
 import { useI18n } from '@/intl/i18n';
 import { formatRequestErrorMessage } from '@/request/plugin/format-request-error-message';
 import { saveContentLink, uploadContent } from '@/apis/content';
+import { getContentLinkQrUrl } from '@/utils/overview-video-share';
 
 type GenType = 'link' | 'image' | 'video' | 'audio' | 'file';
 type QrStyleId =
@@ -410,10 +411,11 @@ function currentQrStyle(): QrStyle {
 
 function qrOptions(data: string, size: number) {
   const style = currentQrStyle();
+  const isLink = activeType.value === 'link';
   return {
     width: size,
     height: size,
-    margin: 8,
+    margin: isLink ? Math.ceil(size * 0.12) : 8,
     data,
     dotsOptions: { type: 'rounded', color: style.dots },
     cornersSquareOptions: {
@@ -422,7 +424,7 @@ function qrOptions(data: string, size: number) {
     },
     cornersDotOptions: {
       type: 'dot',
-      color: style.cornerDot
+      color: isLink ? style.corners : style.cornerDot
     },
     backgroundOptions: { color: style.background },
     qrOptions: { errorCorrectionLevel: 'M' }
@@ -556,8 +558,16 @@ async function generate(): Promise<void> {
     busy.value = true;
     try {
       if (!linkSave || linkSave.url !== url) linkSave = { url, promise: saveContentLink(url) };
-      await linkSave.promise;
+      const saved = await linkSave.promise;
       if (activeType.value !== 'link' || linkUrl.value.trim() !== url) return;
+      const payload = getContentLinkQrUrl(saved.id);
+      result.value = {
+        payload,
+        payloadPreview: payload,
+        localOnly: false,
+        pageHtml: buildLinkPage(saved.url || url),
+        embeddable: true
+      };
     } catch {
       linkSave = undefined;
       linkError.value = copy.value.videoShareFailed;
@@ -565,13 +575,6 @@ async function generate(): Promise<void> {
     } finally {
       busy.value = false;
     }
-    result.value = {
-      payload: url,
-      payloadPreview: url,
-      localOnly: false,
-      pageHtml: buildLinkPage(url),
-      embeddable: true
-    };
   } else {
     if (!picked.value || !previewUrl.value) return;
     const file = picked.value;

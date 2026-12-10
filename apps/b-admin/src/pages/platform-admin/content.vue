@@ -6,9 +6,20 @@
         <h1>内容管理</h1>
         <p>跨账号查看专栏和聚合页的发布状态、访问量、订阅和内容规模。</p>
       </div>
-      <button class="pa-btn" type="button" :disabled="loading" @click="load">
-        {{ loading ? '加载中…' : '刷新内容' }}
-      </button>
+      <div class="pa-head-actions">
+        <router-link
+          class="pa-btn"
+          :to="{
+            path: '/platform-admin/video-review',
+            query: { source: 'quick-create' }
+          }"
+        >
+          查看快速创建内容
+        </router-link>
+        <button class="pa-btn" type="button" :disabled="loading" @click="load">
+          {{ loading ? '加载中…' : '刷新内容' }}
+        </button>
+      </div>
     </header>
 
     <div v-if="errorText" class="pa-error">{{ errorText }}</div>
@@ -222,3 +233,11 @@ async function load() {
 
 onMounted(load);
 </script>
+
+<style scoped>
+.pa-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+</style>

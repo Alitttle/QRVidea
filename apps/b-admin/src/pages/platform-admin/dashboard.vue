@@ -4,7 +4,7 @@
       <div>
         <span>PLATFORM OVERVIEW</span>
         <h1>平台概览</h1>
-        <p>查看平台账号、内容资产和风险状态，并进入视频审核工作台。</p>
+        <p>查看平台账号、内容资产和风险状态，并进入内容审核工作台。</p>
       </div>
       <button class="pa-btn" type="button" :disabled="loading" @click="load">
         {{ loading ? '刷新中…' : '刷新数据' }}

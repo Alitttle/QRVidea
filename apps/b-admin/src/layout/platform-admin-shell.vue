@@ -77,7 +77,7 @@
         </button>
         <div>
           <span class="platform-topbar__eyebrow">PLATFORM ADMINISTRATION</span>
-          <strong>{{ routeTitle }}</strong>
+          <strong>{{ ($route.meta || {}).titleKey || '平台管理' }}</strong>
         </div>
         <span class="platform-topbar__security">独立超管会话</span>
       </header>
@@ -91,7 +91,7 @@
 
 <script lang="ts" setup>
 import { computed, ref } from 'vue';
-import { useRoute, useRouter } from '@/hooks/use-router';
+import { useRouter } from '@/hooks/use-router';
 import { logoutSuperAdmin } from '@/apis/super-admin';
 import {
   clearSuperAdminSession,
@@ -100,7 +100,6 @@ import {
 import { BRAND_SITE_URL } from '@/constants/brand';
 import '@/styles/platform-admin-shared.scss';
 
-const route = useRoute();
 const router = useRouter();
 const mobileOpen = ref(false);
 const loggingOut = ref(false);
@@ -108,12 +107,6 @@ const adminName = computed(() => getSuperAdminName() || '平台管理员');
 const avatarText = computed(
   () => Array.from(adminName.value.trim())[0]?.toUpperCase() || 'A'
 );
-const routeTitle = computed(() =>
-  navGroups
-    .flatMap((group) => group.items)
-    .find((item) => route.path.startsWith(item.path))?.label || '平台管理'
-);
-
 const navGroups = [
   {
     title: '平台',
@@ -130,7 +123,7 @@ const navGroups = [
     items: [
       {
         code: '04',
-        label: '视频审核',
+        label: '内容审核',
         path: '/platform-admin/video-review',
         badge: '治理'
       },
