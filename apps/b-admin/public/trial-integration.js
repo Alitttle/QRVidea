@@ -531,8 +531,14 @@
 
   function updateBrowserAuthToken(token) {
     if (token === (window.localStorage.getItem(TOKEN_KEY) || '')) return;
-    if (token) window.localStorage.setItem(TOKEN_KEY, token);
-    else window.localStorage.removeItem(TOKEN_KEY);
+    if (token) {
+      window.localStorage.setItem(TOKEN_KEY, token);
+      try {
+        window.sessionStorage.removeItem('cuplayer-auth-session-expired');
+      } catch {
+        // Session storage may be unavailable in restricted browser modes.
+      }
+    } else window.localStorage.removeItem(TOKEN_KEY);
     window.dispatchEvent(new Event('qrveo:auth-token-change'));
   }
 
@@ -566,6 +572,11 @@
     let localInfo = tokenInfo(token);
     let sharedInfo = tokenInfo(sharedToken);
     if (token && !tokenIsUsable(token)) {
+      try {
+        window.sessionStorage.setItem('cuplayer-auth-session-expired', localInfo.isTrial ? 'trial' : '1');
+      } catch {
+        // Session storage may be unavailable in restricted browser modes.
+      }
       updateBrowserAuthToken('');
       token = '';
       localInfo = tokenInfo('');

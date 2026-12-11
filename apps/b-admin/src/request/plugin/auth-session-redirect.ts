@@ -13,7 +13,7 @@ let redirectScheduled = false;
 export function handleAuthSessionFailure(requestToken: unknown): void {
   const currentToken = getStoredAuthToken();
   if (!currentToken || currentToken !== requestToken) return;
-  markAuthSessionExpired();
+  markAuthSessionExpired(window.sessionStorage, currentToken);
   clearStoredAuthToken();
 
   if (

@@ -79,7 +79,7 @@ test('the generator uploads video and image files to the remote share page', () 
   assert.match(remote, /credentials: 'omit'/);
 });
 
-test('quick create keeps a draft on the workspace route when a guest signs in', () => {
+test('quick create keeps a draft on the workspace route when an expired member signs in', () => {
   const router = read('src/router/index.ts');
   const studio = read('src/pages/overview/components/HomeGeneratorStudio.vue');
   const trialEntry = read('public/trial-integration.js');

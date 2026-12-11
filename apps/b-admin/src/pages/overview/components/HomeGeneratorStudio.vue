@@ -33,7 +33,7 @@
             type="url"
             autocomplete="off"
             :placeholder="copy.linkPlaceholder"
-            @input="resumeAfterSignIn = false; result = null; linkError = ''; renderQr()"
+            @input="onLinkEdit"
             @keydown.enter.prevent="generate"
           />
           <p v-if="linkError" class="gen-field__error" role="alert">
@@ -240,9 +240,10 @@ import { Toast } from '@polyv/polyv-ui/lib-admin';
 import { useHomeGenCopy } from '../home-gen-copy';
 import { useI18n } from '@/intl/i18n';
 import { formatRequestErrorMessage } from '@/request/plugin/format-request-error-message';
+import { ensureTrialSession } from '@/apis/auth';
 import { ContentUploadError, saveContentLink, uploadContent } from '@/apis/content';
 import { getContentLinkQrUrl } from '@/utils/overview-video-share';
-import { getStoredAuthToken, hasAuthSessionExpired } from '@/utils/auth-session';
+import { getStoredAuthToken, hasAuthSessionExpired, hasTrialAuthSessionExpired } from '@/utils/auth-session';
 import { openAuthEntry } from '@/utils/auth-entry';
 import { useRouter } from '@/hooks/use-router';
 import { useStoredAuthToken } from '@/hooks/use-stored-auth-token';
@@ -279,6 +280,7 @@ const { currentLang, t } = useI18n();
 const router = useRouter();
 const authToken = useStoredAuthToken();
 const resumeAfterSignIn = ref(false);
+let generation = 0;
 
 const activeType = ref<GenType>('video');
 const linkUrl = ref('');
@@ -546,19 +548,43 @@ function buildMediaPage(type: GenType, name: string, mime: string, source: strin
   );
 }
 
-function requireSession(): string {
-  const token = getStoredAuthToken();
-  if (!token) {
-    resumeAfterSignIn.value = true;
-    openAuthEntry('login', router.currentRoute.fullPath);
-  }
-  return token;
+class SignInRequired extends Error {}
+class TrialStartFailed extends Error {}
+
+function expiredRegisteredSession(): boolean {
+  return hasAuthSessionExpired() && !hasTrialAuthSessionExpired();
 }
 
-function sessionMessage(): string {
-  return hasAuthSessionExpired()
-    ? t('login_page.toast_session_expired')
-    : copy.value.sessionRequired;
+async function quickCreateToken(): Promise<string> {
+  const token = getStoredAuthToken();
+  if (token) return token;
+  if (expiredRegisteredSession()) throw new SignInRequired();
+  try {
+    return await ensureTrialSession();
+  } catch {
+    throw new TrialStartFailed();
+  }
+}
+
+async function withQuickCreateSession<T>(
+  create: (token: string) => Promise<T>,
+  isCurrent: () => boolean
+): Promise<{ value: T; token: string } | undefined> {
+  async function attempt(token: string) {
+    if (!isCurrent() || getStoredAuthToken() !== token) return;
+    return { value: await create(token), token };
+  }
+
+  const token = await quickCreateToken();
+  try {
+    return await attempt(token);
+  } catch (error) {
+    if (!isCurrent() || getStoredAuthToken()) throw error;
+    if (expiredRegisteredSession()) throw new SignInRequired();
+    if (!hasTrialAuthSessionExpired()) throw error;
+    // The server rejected the guest credential. Recover using the same browser ID once.
+    return attempt(await quickCreateToken());
+  }
 }
 
 function uploadMessage(error: unknown): string {
@@ -575,97 +601,111 @@ function uploadMessage(error: unknown): string {
     : message;
 }
 
+async function createLinkResult(url: string, token: string): Promise<GenResult> {
+  if (!linkSave || linkSave.url !== url || linkSave.token !== token) {
+    linkSave = { url, token, promise: saveContentLink(url) };
+  }
+  const request = linkSave;
+  try {
+    const saved = await request.promise;
+    const payload = getContentLinkQrUrl(saved.id);
+    return {
+      payload,
+      payloadPreview: payload,
+      localOnly: false,
+      pageHtml: buildLinkPage(saved.url || url),
+      embeddable: true
+    };
+  } catch (error) {
+    if (linkSave === request) linkSave = undefined;
+    throw error;
+  }
+}
+
+async function createFileResult(type: GenType, file: File, token: string): Promise<GenResult> {
+  if (!videoShare || videoShare.file !== file || videoShare.token !== token) {
+    const request = new AbortController();
+    videoShare = { file, token, request, upload: uploadContent(file, request.signal) };
+  }
+  const share = videoShare;
+  try {
+    const id = await share.upload;
+    const dataUrl = file.size <= EMBED_LIMIT ? await readFile(file).catch(() => '') : '';
+    const payload = appBase() + '#/tools/share/' + id;
+    return {
+      payload,
+      payloadPreview: payload,
+      localOnly: false,
+      embeddable: Boolean(dataUrl),
+      pageHtml: dataUrl ? buildMediaPage(type, file.name, file.type, dataUrl) : ''
+    };
+  } catch (error) {
+    if (videoShare === share) videoShare = undefined;
+    throw error;
+  }
+}
+
 async function generate(): Promise<void> {
   if (busy.value) return;
   resumeAfterSignIn.value = false;
   linkError.value = '';
   fileError.value = '';
-  if (activeType.value === 'link') {
-    const url = linkUrl.value.trim();
-    if (!url) {
+  const type = activeType.value;
+  const url = linkUrl.value.trim();
+  const file = picked.value;
+  let create: (token: string) => Promise<GenResult>;
+  if (type === 'link') {
+    if (!url || !/^https?:\/\//i.test(url)) {
+      if (url) linkError.value = copy.value.linkInvalid;
       result.value = null;
       void renderQr();
       return;
     }
-    if (!/^https?:\/\//i.test(url)) {
-      linkError.value = copy.value.linkInvalid;
-      result.value = null;
-      void renderQr();
-      return;
-    }
-    const token = requireSession();
-    if (!token) {
-      linkError.value = sessionMessage();
-      return;
-    }
-    busy.value = true;
-    try {
-      if (!linkSave || linkSave.url !== url || linkSave.token !== token) {
-        linkSave = { url, token, promise: saveContentLink(url) };
-      }
-      const saved = await linkSave.promise;
-      if (activeType.value !== 'link' || linkUrl.value.trim() !== url || getStoredAuthToken() !== token) return;
-      const payload = getContentLinkQrUrl(saved.id);
-      result.value = {
-        payload,
-        payloadPreview: payload,
-        localOnly: false,
-        pageHtml: buildLinkPage(saved.url || url),
-        embeddable: true
-      };
-    } catch (error) {
-      if (linkSave?.token === token) linkSave = undefined;
-      if (activeType.value === 'link' && linkUrl.value.trim() === url) {
-        linkError.value = requireSession()
-          ? formatRequestErrorMessage(error, copy.value.prepareFailed, currentLang.value)
-          : sessionMessage();
-      }
-      return;
-    } finally {
-      if (activeType.value === 'link') busy.value = false;
-    }
+    create = (token) => createLinkResult(url, token);
   } else {
-    if (!picked.value || !previewUrl.value) return;
-    const token = requireSession();
-    if (!token) {
-      fileError.value = sessionMessage();
-      return;
-    }
-    const file = picked.value;
-    const type = activeType.value;
-    let share = videoShare;
-    busy.value = true;
-    try {
-      if (!share || share.file !== file || share.token !== token) {
-        const request = new AbortController();
-        share = { file, token, request, upload: uploadContent(file, request.signal) };
-        videoShare = share;
-      }
-      const id = await share.upload;
-      const dataUrl = file.size <= EMBED_LIMIT ? await readFile(file).catch(() => '') : '';
-      if (videoShare !== share || getStoredAuthToken() !== token) return;
-      const payload = appBase() + '#/tools/share/' + id;
-      result.value = {
-        payload,
-        payloadPreview: payload,
-        localOnly: false,
-        embeddable: Boolean(dataUrl),
-        pageHtml: dataUrl ? buildMediaPage(type, file.name, file.type, dataUrl) : ''
-      };
-    } catch (error) {
-      if (videoShare === share) {
-        videoShare = undefined;
-        fileError.value = requireSession() ? uploadMessage(error) : sessionMessage();
-      }
-      return;
-    } finally {
-      if (picked.value === file) busy.value = false;
-    }
+    if (!file || !previewUrl.value) return;
+    create = (token) => createFileResult(type, file, token);
   }
+
+  const requestId = ++generation;
+  const isCurrent = () => requestId === generation;
+  const feedback = type === 'link' ? linkError : fileError;
   busy.value = true;
-  await nextTick();
-  await renderQr();
+  try {
+    const created = await withQuickCreateSession(create, isCurrent);
+    if (!created || !isCurrent() || getStoredAuthToken() !== created.token) return;
+    result.value = created.value;
+    await nextTick();
+    if (isCurrent()) await renderQr();
+  } catch (error) {
+    if (!isCurrent()) return;
+    if (error instanceof SignInRequired) {
+      feedback.value = t('login_page.toast_session_expired');
+      resumeAfterSignIn.value = true;
+      openAuthEntry('login', router.currentRoute.fullPath);
+    } else if (error instanceof TrialStartFailed) {
+      feedback.value = copy.value.trialStartFailed;
+    } else {
+      feedback.value = type === 'link'
+        ? formatRequestErrorMessage(error, copy.value.prepareFailed, currentLang.value)
+        : uploadMessage(error);
+    }
+  } finally {
+    if (isCurrent()) busy.value = false;
+  }
+}
+
+function stopGeneration(): void {
+  generation++;
   busy.value = false;
+  resumeAfterSignIn.value = false;
+}
+
+function onLinkEdit(): void {
+  stopGeneration();
+  result.value = null;
+  linkError.value = '';
+  void renderQr();
 }
 
 function readFile(file: File): Promise<string> {
@@ -681,7 +721,6 @@ function releasePreview(): void {
   if (videoShare) {
     videoShare.request.abort();
     videoShare = undefined;
-    busy.value = false;
   }
   if (objectUrl) {
     URL.revokeObjectURL(objectUrl);
@@ -697,6 +736,7 @@ async function acceptFile(file: File | undefined | null): Promise<void> {
     fileError.value = copy.value.fileTooLarge;
     return;
   }
+  stopGeneration();
   releasePreview();
   picked.value = file;
   result.value = null;
@@ -723,8 +763,7 @@ function openPicker(): void {
 }
 
 function clearFile(): void {
-  resumeAfterSignIn.value = false;
-  busy.value = false;
+  stopGeneration();
   picked.value = null;
   releasePreview();
   fileError.value = '';
@@ -734,8 +773,7 @@ function clearFile(): void {
 
 function selectType(type: GenType): void {
   if (activeType.value === type) return;
-  resumeAfterSignIn.value = false;
-  busy.value = false;
+  stopGeneration();
   activeType.value = type;
   linkError.value = '';
   fileError.value = '';
@@ -751,6 +789,7 @@ function selectType(type: GenType): void {
 
 function applySample(url: string): void {
   linkUrl.value = url;
+  onLinkEdit();
   void generate();
 }
 
@@ -833,6 +872,7 @@ onMounted(() => {
 });
 
 onBeforeUnmount(() => {
+  stopGeneration();
   releasePreview();
   if (qrImageUrl) URL.revokeObjectURL(qrImageUrl);
 });

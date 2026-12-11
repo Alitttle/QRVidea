@@ -86,6 +86,15 @@ export class RequestErrorMessagePlugin implements RequestPlugin {
       ) {
         showErrorToast(msg);
       }
+      // The status plugin reduces errors to statusCode, losing the trial code
+      // that inline feedback needs for localization.
+      if (
+        options?.suppressErrorToast &&
+        code !== undefined && code !== 0 && code !== 200 &&
+        typeof data.code === 'string' && data.code.startsWith('TRIAL_')
+      ) {
+        throw data;
+      }
     }
 
     return result;

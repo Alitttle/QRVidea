@@ -1,6 +1,7 @@
 import { request } from '@/request';
 import {
   extractAuthToken,
+  getStoredAuthToken,
   persistAuthToken
 } from '@/utils/auth-session';
 import { resolveApiHost } from '@/utils/vod-private-runtime';
@@ -18,21 +19,38 @@ function getTrialClientId(): string {
   return value;
 }
 
-export function startTrialSession() {
-  return request
-    .post(
-      `/auth/trial`,
-      { clientId: getTrialClientId() },
-      publicAuthRequestOptions
-    )
-    .then((res: unknown) => {
-      const token = extractAuthToken(res);
-      if (!token) {
-        throw new Error('Trial session token is missing');
-      }
-      persistAuthToken(token);
-      return token;
-    });
+async function requestTrialToken(): Promise<string> {
+  const response = await request.post(
+    '/auth/trial',
+    { clientId: getTrialClientId() },
+    publicAuthRequestOptions
+  );
+  const token = extractAuthToken(response);
+  if (!token) throw new Error('Trial session token is missing');
+  return token;
+}
+
+export async function startTrialSession(): Promise<string> {
+  const token = await requestTrialToken();
+  persistAuthToken(token);
+  return token;
+}
+
+let pendingTrialSession: Promise<string> | undefined;
+
+export async function ensureTrialSession(): Promise<string> {
+  const existing = getStoredAuthToken();
+  if (existing) return existing;
+  pendingTrialSession ??= requestTrialToken()
+    .then((trialToken) => {
+      // A sign-in completed while the trial request was in flight takes precedence.
+      const signedIn = getStoredAuthToken();
+      if (signedIn) return signedIn;
+      persistAuthToken(trialToken);
+      return trialToken;
+    })
+    .finally(() => { pendingTrialSession = undefined; });
+  return pendingTrialSession;
 }
 
 export function getLoginCaptcha() {

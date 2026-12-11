@@ -23,7 +23,7 @@ export interface HomeGenCopy {
   clearFile: string;
   fileTooLarge: string;
   videoShareFailed: string;
-  sessionRequired: string;
+  trialStartFailed: string;
   prepareFailed: string;
   storageFailed: string;
   storageNetworkFailed: string;
@@ -51,7 +51,7 @@ export interface HomeGenCopy {
 }
 
 const ZH_CN: HomeGenCopy = {
-  sessionRequired: '请登录或进入免注册试用，然后重试。',
+  trialStartFailed: '暂时无法开启访客试用。所选内容已保留，请重试。',
   prepareFailed: '内容服务未能准备上传，请重试。',
   storageFailed: '文件存储拒绝了上传，请重试。',
   storageNetworkFailed: '无法连接文件存储，请检查网络后重试。',
@@ -97,7 +97,7 @@ const ZH_CN: HomeGenCopy = {
 };
 
 const EN_US: HomeGenCopy = {
-  sessionRequired: 'Sign in or start a guest workspace, then try again.',
+  trialStartFailed: 'We couldn’t start your guest workspace. Your selection is still here. Please try again.',
   prepareFailed: 'The content service could not prepare the upload. Try again.',
   storageFailed: 'File storage rejected the upload. Try again.',
   storageNetworkFailed: 'Could not reach file storage. Check your connection and try again.',
@@ -146,7 +146,7 @@ const EN_US: HomeGenCopy = {
 };
 
 const ZH_TW: HomeGenCopy = {
-  sessionRequired: '請登入或開啟免註冊試用，再試一次。',
+  trialStartFailed: '暫時無法開啟訪客試用。已保留選取的內容，請重試。',
   prepareFailed: '內容服務無法準備上傳，請重試。',
   storageFailed: '檔案儲存服務拒絕了上傳，請重試。',
   storageNetworkFailed: '無法連線至檔案儲存服務，請檢查網路後重試。',
@@ -192,7 +192,7 @@ const ZH_TW: HomeGenCopy = {
 };
 
 const ES_ES: HomeGenCopy = {
-  sessionRequired: 'Inicia sesión o abre un espacio de invitado y vuelve a intentarlo.',
+  trialStartFailed: 'No pudimos abrir tu espacio de invitado. Conservamos tu selección. Vuelve a intentarlo.',
   prepareFailed: 'El servicio de contenido no pudo preparar la carga. Vuelve a intentarlo.',
   storageFailed: 'El almacenamiento rechazó la carga. Vuelve a intentarlo.',
   storageNetworkFailed: 'No se pudo conectar con el almacenamiento. Revisa tu conexión y vuelve a intentarlo.',
@@ -241,7 +241,7 @@ const ES_ES: HomeGenCopy = {
 };
 
 const JA_JP: HomeGenCopy = {
-  sessionRequired: 'ログインするか、ゲスト用ワークスペースを開始してからお試しください。',
+  trialStartFailed: 'ゲスト用ワークスペースを開始できませんでした。選択内容は保持されています。もう一度お試しください。',
   prepareFailed: 'コンテンツサービスがアップロードを準備できませんでした。もう一度お試しください。',
   storageFailed: 'ストレージがアップロードを拒否しました。もう一度お試しください。',
   storageNetworkFailed: 'ストレージに接続できません。接続を確認して再度お試しください。',
@@ -290,7 +290,7 @@ const JA_JP: HomeGenCopy = {
 };
 
 const KO_KR: HomeGenCopy = {
-  sessionRequired: '로그인하거나 게스트 작업 공간을 시작한 뒤 다시 시도하세요.',
+  trialStartFailed: '게스트 작업 공간을 시작할 수 없습니다. 선택한 내용은 유지됩니다. 다시 시도하세요.',
   prepareFailed: '콘텐츠 서비스가 업로드를 준비하지 못했습니다. 다시 시도하세요.',
   storageFailed: '저장소가 업로드를 거부했습니다. 다시 시도하세요.',
   storageNetworkFailed: '파일 저장소에 연결할 수 없습니다. 연결을 확인한 후 다시 시도하세요.',

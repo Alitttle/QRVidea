@@ -113,9 +113,17 @@ export function markAuthSessionExpired(
   storage: Pick<StringStorage, 'setItem'> | undefined = typeof window !==
   'undefined'
     ? window.sessionStorage
-    : undefined
+    : undefined,
+  token?: string
 ): void {
-  storage?.setItem(AUTH_SESSION_EXPIRED_KEY, '1');
+  let isTrial = false;
+  try {
+    const claims = token?.split('.')[1]?.replace(/-/g, '+').replace(/_/g, '/');
+    isTrial = Boolean(claims && JSON.parse(atob(claims)).isTrial === true);
+  } catch {
+    // An unknown session must be reauthenticated as a normal account.
+  }
+  storage?.setItem(AUTH_SESSION_EXPIRED_KEY, isTrial ? 'trial' : '1');
 }
 
 export function consumeAuthSessionExpired(
@@ -139,6 +147,15 @@ export function hasAuthSessionExpired(
     : undefined
 ): boolean {
   return Boolean(storage?.getItem(AUTH_SESSION_EXPIRED_KEY));
+}
+
+export function hasTrialAuthSessionExpired(
+  storage: Pick<StringStorage, 'getItem'> | undefined = typeof window !==
+  'undefined'
+    ? window.sessionStorage
+    : undefined
+): boolean {
+  return storage?.getItem(AUTH_SESSION_EXPIRED_KEY) === 'trial';
 }
 
 export function clearAuthSessionExpired(

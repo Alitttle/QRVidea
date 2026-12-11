@@ -7,6 +7,7 @@ import {
   extractAuthToken,
   getAuthFailureCode,
   hasAuthSessionExpired,
+  hasTrialAuthSessionExpired,
   isForbiddenManageSession,
   isAuthEntryLocation,
   isAuthFailureCode,
@@ -86,6 +87,17 @@ test('session-expired notice is consumed only once', () => {
   markAuthSessionExpired(storage);
   assert.equal(consumeAuthSessionExpired(storage), true);
   assert.equal(consumeAuthSessionExpired(storage), false);
+});
+
+test('distinguishes an expired guest credential from an expired member credential', () => {
+  const storage = createSessionStorage();
+  const token = `header.${Buffer.from(JSON.stringify({ isTrial: true })).toString('base64url')}.signature`;
+  markAuthSessionExpired(storage, token);
+  assert.equal(hasAuthSessionExpired(storage), true);
+  assert.equal(hasTrialAuthSessionExpired(storage), true);
+  markAuthSessionExpired(storage, 'unknown-member-credential');
+  assert.equal(hasAuthSessionExpired(storage), true);
+  assert.equal(hasTrialAuthSessionExpired(storage), false);
 });
 
 test('session-expired notice remains available until explicitly cleared', () => {
