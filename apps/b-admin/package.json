@@ -45,7 +45,7 @@
     "build:pre": "cross-env ASSETS_ENV=ksw-console-pre polyv build -m pre",
     "build:pre:pages": "node scripts/build-without-local-env.mjs pre pages",
     "build:prod": "cross-env ASSETS_ENV=ksw-console-prod polyv build -m prod",
-    "build:private": "cross-env ASSETS_ENV=private VITE_DEPLOY_MODE=private BUILD_ENV=private polyv build -m private",
+    "build:private": "cross-env ASSETS_ENV=private VITE_DEPLOY_MODE=private BUILD_ENV=private polyv build -m private && node scripts/apply-private-base.mjs",
     "build:prod:pages": "node scripts/build-without-local-env.mjs prod pages",
     "publish:test": "plv-publish --src ./dist --package ./package.json --env ksw-console-test --os --osDirname cuplayer-admin",
     "publish:pre": "plv-publish --src ./dist --package ./package.json --env ksw-console-pre --os --osDirname cuplayer-admin",

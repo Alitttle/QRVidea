@@ -49,8 +49,7 @@ ENV BUILD_ENV=private
 RUN rm -f env/.env.local \
   && if [ ! -f env/.env.private ]; then cp env/.env.private.example env/.env.private; fi \
   && sed -i 's#https://player.polyv.net/script/polyvplayer.min.js#__VOD_PLAYER_SCRIPT_URL__#' index.html \
-  && pnpm run build:private \
-  && node scripts/apply-private-base.mjs
+  && pnpm run build:private
 
 FROM ${NGINX_IMAGE}
 COPY nginx.conf /etc/nginx/conf.d/default.conf
